@@ -2,6 +2,175 @@
   "version": 1,
   "days": [
     {
+      "date": "2026-11-28",
+      "added": [],
+      "removed": [],
+      "translated": [
+        "amendments",
+        "deeperdarker",
+        "ftbteams",
+        "mcwbridges",
+        "moonlight",
+        "reliquary",
+        "supplementaries",
+        "twilightforest",
+        "valkyrielib",
+        "waystones"
+      ],
+      "newMc": [
+        {
+          "modId": "amendments",
+          "mcVersions": [
+            "26.1.2"
+          ]
+        },
+        {
+          "modId": "aquaculture",
+          "mcVersions": [
+            "26.3",
+            "26.2"
+          ]
+        },
+        {
+          "modId": "betterend",
+          "mcVersions": [
+            "26.1.2",
+            "26.1.1",
+            "26.1"
+          ]
+        },
+        {
+          "modId": "betternether",
+          "mcVersions": [
+            "26.1.2",
+            "26.1.1",
+            "26.1"
+          ]
+        },
+        {
+          "modId": "jei",
+          "mcVersions": [
+            "1.21.1"
+          ]
+        },
+        {
+          "modId": "presencefootsteps",
+          "mcVersions": [
+            "26.2",
+            "26.1",
+            "1.21.11",
+            "1.21.10"
+          ]
+        },
+        {
+          "modId": "twilightforest",
+          "mcVersions": [
+            "26.2"
+          ]
+        },
+        {
+          "modId": "valkyrielib",
+          "mcVersions": [
+            "1.21.1"
+          ]
+        }
+      ],
+      "updated": [
+        "ae2",
+        "ars_nouveau",
+        "artifacts",
+        "axiom",
+        "balm",
+        "bettercombat",
+        "betterdungeons",
+        "betterf3",
+        "bettermineshafts",
+        "bhmenu",
+        "bookshelf",
+        "chat_heads",
+        "chloride",
+        "collective",
+        "comforts",
+        "controlify",
+        "cookingforblockheads",
+        "craftingtweaks",
+        "craftpresence",
+        "creativecore",
+        "curios",
+        "cyclopscore",
+        "debugify",
+        "deeperdarker",
+        "distanthorizons",
+        "dnt",
+        "drippyloadingscreen",
+        "dynamictrees",
+        "easyanvils",
+        "elevatorid",
+        "enchdesc",
+        "enhancedblockentities",
+        "entity_model_features",
+        "entity_texture_features",
+        "entityculling",
+        "exposure",
+        "fallingleaves",
+        "farmingforblockheads",
+        "ftbchunks",
+        "ftblibrary",
+        "ftbquests",
+        "ftbteams",
+        "fzzy_config",
+        "goblintraders",
+        "integratedtunnels",
+        "inventoryprofilesnext",
+        "inventorysorter",
+        "invmove",
+        "iris",
+        "ironchest",
+        "jade",
+        "journeymap",
+        "kiwi",
+        "make_bubbles_pop",
+        "mantle",
+        "mcwfences",
+        "modernfix",
+        "modmenu",
+        "moonlight",
+        "neat",
+        "notenoughanimations",
+        "particle_core",
+        "particlerain",
+        "physicsmod",
+        "pingwheel",
+        "polytone",
+        "puzzle",
+        "quark",
+        "reborncore",
+        "reeses-sodium-options",
+        "reliquary",
+        "repurposed_structures",
+        "resourcefulconfig",
+        "roughlyenoughitems",
+        "searchables",
+        "shulkerboxtooltip",
+        "sodium-extra",
+        "solcarrot",
+        "sophisticatedbackpacks",
+        "sophisticatedcore",
+        "sophisticatedstorage",
+        "supplementaries",
+        "tacz",
+        "tcdcommons",
+        "tombstone",
+        "toms_storage",
+        "toolbelt",
+        "trashcans",
+        "trashslot",
+        "waystones",
+        "xaerominimap",
+        "xaeroworldmap"
+      ]
+    },
+    {
       "date": "2026-11-22",
       "added": [],
       "removed": [],

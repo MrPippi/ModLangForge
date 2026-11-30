@@ -16,141 +16,159 @@
   },
   "sourceVersions": [
     {
-      "modVersion": "7.2.7-neoforge-26.3",
+      "modVersion": "7.2.8-neoforge-26.3",
       "mcVersion": "26.3",
       "loader": "neoforge",
       "missingKeys": []
     },
     {
-      "modVersion": "7.2.7-fabric-26.3",
+      "modVersion": "7.2.8-fabric-26.3",
       "mcVersion": "26.3",
       "loader": "fabric",
       "missingKeys": []
     },
     {
-      "modVersion": "7.2.7-neoforge-26.2",
+      "modVersion": "7.2.8-forge-26.3",
+      "mcVersion": "26.3",
+      "loader": "forge",
+      "missingKeys": []
+    },
+    {
+      "modVersion": "7.2.8-neoforge-26.2",
       "mcVersion": "26.2",
       "loader": "neoforge",
       "missingKeys": []
     },
     {
-      "modVersion": "7.2.7-fabric-26.2",
+      "modVersion": "7.2.8-fabric-26.2",
       "mcVersion": "26.2",
       "loader": "fabric",
       "missingKeys": []
     },
     {
-      "modVersion": "7.2.7-neoforge-26.1",
+      "modVersion": "7.2.8-forge-26.2",
+      "mcVersion": "26.2",
+      "loader": "forge",
+      "missingKeys": []
+    },
+    {
+      "modVersion": "7.2.8-neoforge-26.1",
       "mcVersion": "26.1",
       "loader": "neoforge",
       "missingKeys": []
     },
     {
-      "modVersion": "7.2.7-fabric-26.1",
+      "modVersion": "7.2.8-fabric-26.1",
       "mcVersion": "26.1",
       "loader": "fabric",
       "missingKeys": []
     },
     {
-      "modVersion": "7.2.7-forge-1.21.11",
+      "modVersion": "7.2.8-forge-26.1",
+      "mcVersion": "26.1",
+      "loader": "forge",
+      "missingKeys": []
+    },
+    {
+      "modVersion": "7.2.8-forge-1.21.11",
       "mcVersion": "1.21.11",
       "loader": "forge",
       "missingKeys": []
     },
     {
-      "modVersion": "7.2.7-neoforge-1.21.11",
+      "modVersion": "7.2.8-neoforge-1.21.11",
       "mcVersion": "1.21.11",
       "loader": "neoforge",
       "missingKeys": []
     },
     {
-      "modVersion": "7.2.7-fabric-1.21.11",
+      "modVersion": "7.2.8-fabric-1.21.11",
       "mcVersion": "1.21.11",
       "loader": "fabric",
       "missingKeys": []
     },
     {
-      "modVersion": "7.2.7-forge-1.21.9",
+      "modVersion": "7.2.8-forge-1.21.9",
       "mcVersion": "1.21.9",
       "loader": "forge",
       "missingKeys": []
     },
     {
-      "modVersion": "7.2.7-neoforge-1.21.9",
+      "modVersion": "7.2.8-neoforge-1.21.9",
       "mcVersion": "1.21.9",
       "loader": "neoforge",
       "missingKeys": []
     },
     {
-      "modVersion": "7.2.7-fabric-1.21.9",
+      "modVersion": "7.2.8-fabric-1.21.9",
       "mcVersion": "1.21.9",
       "loader": "fabric",
       "missingKeys": []
     },
     {
-      "modVersion": "7.2.7-forge-1.21.6",
+      "modVersion": "7.2.8-forge-1.21.6",
       "mcVersion": "1.21.8",
       "loader": "forge",
       "missingKeys": []
     },
     {
-      "modVersion": "7.2.7-neoforge-1.21.6",
+      "modVersion": "7.2.8-neoforge-1.21.6",
       "mcVersion": "1.21.8",
       "loader": "neoforge",
       "missingKeys": []
     },
     {
-      "modVersion": "7.2.7-fabric-1.21.6",
+      "modVersion": "7.2.8-fabric-1.21.6",
       "mcVersion": "1.21.8",
       "loader": "fabric",
       "missingKeys": []
     },
     {
-      "modVersion": "7.2.7-forge-1.21.5",
+      "modVersion": "7.2.8-forge-1.21.5",
       "mcVersion": "1.21.5",
       "loader": "forge",
       "missingKeys": []
     },
     {
-      "modVersion": "7.2.7-neoforge-1.21.5",
+      "modVersion": "7.2.8-neoforge-1.21.5",
       "mcVersion": "1.21.5",
       "loader": "neoforge",
       "missingKeys": []
     },
     {
-      "modVersion": "7.2.7-fabric-1.21.5",
+      "modVersion": "7.2.8-fabric-1.21.5",
       "mcVersion": "1.21.5",
       "loader": "fabric",
       "missingKeys": []
     },
     {
-      "modVersion": "7.2.7-forge-1.21.4",
+      "modVersion": "7.2.8-forge-1.21.4",
       "mcVersion": "1.21.4",
       "loader": "forge",
       "missingKeys": []
     },
     {
-      "modVersion": "7.2.7-neoforge-1.21.4",
+      "modVersion": "7.2.8-neoforge-1.21.4",
       "mcVersion": "1.21.4",
       "loader": "neoforge",
       "missingKeys": []
     },
     {
-      "modVersion": "7.2.7-fabric-1.21.4",
+      "modVersion": "7.2.8-fabric-1.21.4",
       "mcVersion": "1.21.4",
       "loader": "fabric",
       "missingKeys": []
     },
     {
-      "modVersion": "7.2.7-neoforge-1.21",
+      "modVersion": "7.2.8-forge-1.21",
+      "mcVersion": "1.21.1",
+      "loader": "forge",
+      "missingKeys": []
+    },
+    {
+      "modVersion": "7.2.8-neoforge-1.21",
       "mcVersion": "1.21.1",
       "loader": "neoforge",
-      "missingKeys": []
-    },
-    {
-      "modVersion": "7.2.7-forge-1.21",
-      "mcVersion": "1.21.1",
-      "loader": "forge",
       "missingKeys": []
     }
   ],
@@ -188,5 +206,5 @@
     "contributors": [],
     "builtinPercent": 96
   },
-  "updatedAt": "2026-11-28"
+  "updatedAt": "2026-11-30"
 }

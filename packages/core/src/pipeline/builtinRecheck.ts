@@ -63,9 +63,9 @@ function versionsBetween(entry: BuiltinMod, target: BuiltinTarget, builds: reado
     .filter((v) => v.loaders.length > 0);
 }
 
-/** 新建置所在的 MC 版本：檢查的載入器，加上平台上這個版本也有建置的其他載入器 */
+/** 新建置所在的 MC 版本：檢查的載入器，加上平台上這個版本也有正式版的其他載入器（與中間版本的規則一致） */
 function targetVersion(target: BuiltinTarget, builds: readonly PlatformBuild[]): BuiltinVersion {
-  return { mcVersion: target.mcVersion, loaders: [target.loader, ...buildLoadersAt(builds, target.mcVersion)] };
+  return { mcVersion: target.mcVersion, loaders: [target.loader, ...buildLoadersAt(builds, target.mcVersion, { releaseOnly: true })] };
 }
 
 /**

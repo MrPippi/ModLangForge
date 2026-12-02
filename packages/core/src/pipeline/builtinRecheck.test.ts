@@ -165,6 +165,13 @@ describe('recheckBuiltin', () => {
     expect(r.kind === 'complete' && builtinModSchema.safeParse(r.entry).success).toBe(true);
   });
 
+  it('does not add a loader that only has a prerelease at the new version', () => {
+    const t = { mcVersion: '26.1', loader: 'neoforge' as const, build: v('b', '2.0', ['26.1'], ['neoforge'], '2026-09-01') };
+    const list = [v('a', '1.0', ['1.21.1'], ['neoforge'], '2026-01-01'), t.build, v('c', '2.1-beta', ['26.1'], ['fabric'], '2026-09-02', true)];
+    const r = recheckBuiltin(entry, t, detected({ a: 'Apple' }, { a: '蘋果' }), '2026-10-25', list);
+    expect(r.kind === 'complete' && r.entry.versions[0]).toEqual({ mcVersion: '26.1', loaders: ['neoforge'] });
+  });
+
   it('keeps loaders recorded for the new version even without a build in the list', () => {
     const recorded = { ...entry, versions: [{ mcVersion: '26.1', loaders: ['forge' as const] }, ...entry.versions] };
     const r = recheckBuiltin(recorded, target, detected({ a: 'Apple' }, { a: '蘋果' }), '2026-10-25', builds);

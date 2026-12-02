@@ -2,6 +2,18 @@ import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { ModpackModList } from './ModpackModList';
 
+describe('ModpackModList ids', () => {
+  it('uses unique heading ids when rendered twice on one page', () => {
+    const missing = [{ platform: 'curseforge' as const, projectId: '1', slug: 'x' }];
+    const { container } = render(<><ModpackModList included={[]} missing={missing} /><ModpackModList included={[]} missing={missing} /></>);
+    const ids = [...container.querySelectorAll('h3')].map((h) => h.id);
+    expect(new Set(ids).size).toBe(ids.length);
+    for (const section of container.querySelectorAll('section')) {
+      expect(container.querySelector(`#${CSS.escape(section.getAttribute('aria-labelledby') ?? '')}`)).not.toBeNull();
+    }
+  });
+});
+
 describe('ModpackModList', () => {
   it('links included mods with progress and lists missing mods with platform links', () => {
     render(

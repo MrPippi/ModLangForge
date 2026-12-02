@@ -45,6 +45,18 @@ describe('ModpackLoader', () => {
     expect(container).toBeEmptyDOMElement();
   });
 
+  it('offers a retry when the list fails to load', async () => {
+    const loadIndex = vi.fn<() => Promise<typeof options>>()
+      .mockRejectedValueOnce(new Error('offline'))
+      .mockResolvedValue(options);
+    const spy = vi.spyOn(console, 'error').mockImplementation(() => undefined);
+    render(<ModpackLoader loadIndex={loadIndex} />);
+    await userEvent.click(await screen.findByRole('button', { name: '重新載入清單' }));
+    expect(await screen.findByLabelText('選擇整合包')).toBeInTheDocument();
+    expect(loadIndex).toHaveBeenCalledTimes(2);
+    spy.mockRestore();
+  });
+
   it('tells the player when loading fails', async () => {
     const loadModpack = vi.fn(async (_id: string): Promise<ModpackPayload> => {
       throw new Error('boom');
@@ -72,6 +84,18 @@ describe('fetchModpackIndex', () => {
     const bad = vi.fn(async (_url: string) => ({ ok: true, status: 200, json: async () => ({ version: 1, modpacks: [{ id: '../x', name: 'X', nameZh: null, kubejs: null }] }) }));
     await expect(fetchModpackIndex(bad)).rejects.toThrow();
     await expect(fetchModpackIndex(vi.fn(async (_url: string) => ({ ok: false, status: 500, json: async () => ({}) })))).rejects.toThrow('HTTP 500');
+  });
+
+  it('keeps working when the index contains a quest status it does not know yet', async () => {
+    const body = {
+      version: 1,
+      modpacks: [
+        { id: 'a', name: 'A', nameZh: null, kubejs: { total: 1 }, ftbquests: { status: 'future-status', layout: 'x' } },
+        { id: 'b', name: 'B', nameZh: null, kubejs: null, ftbquests: { status: 'future-status' } },
+      ],
+    };
+    const ok = vi.fn(async (_url: string) => ({ ok: true, status: 200, json: async () => body }));
+    expect(await fetchModpackIndex(ok)).toEqual([{ id: 'a', name: 'A', nameZh: null }]);
   });
 
   it('also lists modpacks that only have FTB quest text', async () => {

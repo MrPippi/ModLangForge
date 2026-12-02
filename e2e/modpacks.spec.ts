@@ -20,7 +20,10 @@ async function readQuestTexts(download: Download): Promise<Record<string, string
 }
 
 async function readZipJson(zip: JSZip, path: string): Promise<Record<string, string>> {
-  return JSON.parse((await zip.file(path)?.async('string')) ?? '{}') as Record<string, string>;
+  const file = zip.file(path);
+  // 檔案不存在時直接說明並列出實際內容，不要退成空物件讓後面的比對訊息看不出原因
+  if (!file) throw new Error(`zip 裡沒有 ${path}；實際內容：${zipFileNames(zip).join('、')}`);
+  return JSON.parse(await file.async('string')) as Record<string, string>;
 }
 
 /** 期望值從 repo 資料推導：只有已翻譯的條目會寫入（未翻譯的由遊戲退回英文） */

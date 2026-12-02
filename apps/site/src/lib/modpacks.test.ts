@@ -6,7 +6,7 @@ import { modpackApiUrl, modpackUrl } from './config';
 import { toSiteMod } from './data';
 import type { BuiltinMod } from '@mlf/core/catalog';
 import { modpackDisplayName } from './modpackSummary';
-import { hasModpackResourcePack, toModpackApiBody, toModpackSummary, toSiteModpack } from './modpacks';
+import { byModpackName, hasModpackResourcePack, toModpackApiBody, toModpackSummary, toSiteModpack } from './modpacks';
 
 function mod(modId: string, links: Record<string, string>, en: Record<string, string>, zh: Record<string, string>, nameZh?: string) {
   const meta = catalogModSchema.parse({
@@ -143,5 +143,12 @@ describe('hasModpackResourcePack', () => {
 
   it('is true with KubeJS text even when no regular mod matches', () => {
     expect(hasModpackResourcePack(toSiteModpack(pack, [], builtin))).toBe(true);
+  });
+});
+
+describe('byModpackName', () => {
+  it('sorts by English name independent of the runtime locale', () => {
+    const named = (name: string) => toModpackSummary(toSiteModpack({ meta: { ...meta, name }, kubejs: {} }, catalog, []));
+    expect(['beta', 'Alpha', 'Zeta'].map(named).sort(byModpackName).map((p) => p.name)).toEqual(['Alpha', 'beta', 'Zeta']);
   });
 });

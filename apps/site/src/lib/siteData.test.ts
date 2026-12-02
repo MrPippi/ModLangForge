@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { builtinModSchema, catalogModSchema } from '@mlf/core/catalog';
 import type { LoadedMod } from '@mlf/core/node';
-import { builtinToSummary, modDownloads, toSiteMod, toSummary } from './data';
+import { builtinToSummary, modDownloads, modpackLoadWarning, toSiteMod, toSummary } from './data';
 
 const meta = catalogModSchema.parse({
   modId: 'demo', name: 'Demo', summary: 's', authors: ['a'], links: { modrinth: 'https://modrinth.com/mod/demo' },
@@ -75,5 +75,19 @@ describe('builtinToSummary', () => {
 
   it('emits builtinPercent null for regular mods', () => {
     expect(toSummary(toSiteMod(plain)).builtinPercent).toBeNull();
+  });
+});
+
+describe('modpackLoadWarning', () => {
+  it('is null without errors and lists only errors with their location otherwise', () => {
+    expect(modpackLoadWarning([])).toBeNull();
+    expect(modpackLoadWarning([{ level: 'warning', file: 'modpack.json', modpackId: 'a', message: 'w' }])).toBeNull();
+    const text = modpackLoadWarning([
+      { level: 'error', file: 'modpack.json', modpackId: 'bad', message: '壞了' },
+      { level: 'warning', file: 'modpack.json', modpackId: 'ok', message: '小問題' },
+    ]);
+    expect(text).toContain('整合包資料有誤，已略過');
+    expect(text).toContain('data/modpacks/bad/modpack.json');
+    expect(text).not.toContain('小問題');
   });
 });

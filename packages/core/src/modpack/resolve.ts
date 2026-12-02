@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { MOD_ID_PATTERN } from '../catalog/schema';
 import { modrinthSlug } from '../pipeline/modrinth';
 import { type ModpackMod, modpackModSchema, type ModpackPlatform } from './schema';
 
@@ -26,7 +27,7 @@ export interface CatalogModLinks {
   readonly links: { readonly modrinth?: string; readonly curseforge?: string };
 }
 
-export const resolvedModpackModSchema = modpackModSchema.extend({ modId: z.string().nullable(), builtin: z.boolean().default(false) });
+export const resolvedModpackModSchema = modpackModSchema.extend({ modId: z.string().regex(MOD_ID_PATTERN).nullable(), builtin: z.boolean().default(false) });
 
 /** 整合包使用的模組＋對照到的本站 modId（未收錄為 null；builtin 表示對到的是內建繁中條目） */
 export type ResolvedModpackMod = z.infer<typeof resolvedModpackModSchema>;

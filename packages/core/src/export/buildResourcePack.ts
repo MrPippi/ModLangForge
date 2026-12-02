@@ -38,14 +38,24 @@ function buildPackZip(projects: readonly ModProject[], opts: ExportOptions): JSZ
 
 async function separateZip(projects: readonly ModProject[], opts: ExportOptions): Promise<JSZip> {
   const outer = new JSZip();
-  const used = new Map<string, number>();
+  const taken = new Set<string>();
   for (const p of projects) {
     const inner = await zipBytes(buildPackZip([p], opts));
-    const count = (used.get(p.modId) ?? 0) + 1;
-    used.set(p.modId, count);
-    outer.file(count === 1 ? `${p.modId}-zh_tw.zip` : `${p.modId}-${count}-zh_tw.zip`, inner);
+    const name = uniqueInnerName(p.modId, taken);
+    taken.add(name);
+    outer.file(name, inner);
   }
   return outer;
+}
+
+/** `<modId>-zh_tw.zip`；已被占用（同命名空間重複，或另一個叫 `<modId>-2` 的命名空間）時依序加 -2、-3… 直到不撞名 */
+function uniqueInnerName(modId: string, taken: ReadonlySet<string>): string {
+  const first = `${modId}-zh_tw.zip`;
+  if (!taken.has(first)) return first;
+  for (let n = 2; ; n += 1) {
+    const candidate = `${modId}-${n}-zh_tw.zip`;
+    if (!taken.has(candidate)) return candidate;
+  }
 }
 
 function langZip(projects: readonly ModProject[], opts: ExportOptions): JSZip {

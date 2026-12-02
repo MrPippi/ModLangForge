@@ -35,6 +35,7 @@ export async function fetchModpackData(id: string, fetchImpl: FetchLike = fetch)
   const res = await fetchImpl(modpackApiUrl(id));
   if (!res.ok) throw new Error(`HTTP ${res.status} for modpack ${id}`);
   const body = payloadSchema.parse(await res.json());
+  if (body.meta.id !== id) throw new Error(`modpack payload id mismatch: requested ${id}, got ${body.meta.id}`);
   const quests = body.ftbquests?.status === 'supported'
     ? { layout: body.ftbquests.layout, en: body.ftbquests.en_us, zh: body.ftbquests.zh_tw }
     : undefined;

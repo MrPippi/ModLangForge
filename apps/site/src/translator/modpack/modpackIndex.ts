@@ -8,10 +8,8 @@ export interface ModpackOption {
   readonly nameZh: string | null;
 }
 
-const questSummarySchema = z.union([
-  z.object({ status: z.literal('supported'), total: z.number().int().nonnegative() }),
-  z.object({ status: z.literal('unsupported-version') }),
-]);
+/** status 不限定已知值：日後網站新增狀態時，舊版翻譯工具仍能讀取整份索引，只是不列出該狀態的任務 */
+const questSummarySchema = z.object({ status: z.string(), total: z.number().int().nonnegative().optional() });
 
 const indexSchema = z.object({
   version: z.literal(1),
@@ -32,6 +30,6 @@ export async function fetchModpackIndex(fetchImpl: FetchImpl = fetch): Promise<M
   if (!res.ok) throw new Error(`Modpack index HTTP ${res.status}`);
   const body = indexSchema.parse(await res.json());
   return body.modpacks
-    .filter((p) => (p.kubejs?.total ?? 0) > 0 || (p.ftbquests?.status === 'supported' && p.ftbquests.total > 0))
+    .filter((p) => (p.kubejs?.total ?? 0) > 0 || (p.ftbquests?.status === 'supported' && (p.ftbquests.total ?? 0) > 0))
     .map(({ id, name, nameZh }) => ({ id, name, nameZh }));
 }

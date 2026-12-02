@@ -1,3 +1,4 @@
+import { useId } from 'react';
 import { platformModUrl, type ModpackMod } from '@mlf/core/modpack';
 import { t } from '../i18n/zh-TW';
 import { modUrl } from '../lib/config';
@@ -12,10 +13,11 @@ interface ModpackModListProps {
 
 /** 整合包頁的模組清單：已收錄者連到模組頁並顯示完成度，未收錄者顯示 slug 與平台連結 */
 export function ModpackModList({ included, missing }: ModpackModListProps) {
+  const id = useId();
   return (
     <div className="grid gap-6">
-      <section aria-labelledby="included-title">
-        <h3 id="included-title" className="mb-2 text-base">{t.modpackPage.includedTitle(included.length)}</h3>
+      <section aria-labelledby={`${id}-included`}>
+        <h3 id={`${id}-included`} className="mb-2 text-base">{t.modpackPage.includedTitle(included.length)}</h3>
         {included.length > 0 ? (
           <ul className="card divide-y-2 divide-line p-0">
             {included.map((m) => (
@@ -34,8 +36,8 @@ export function ModpackModList({ included, missing }: ModpackModListProps) {
         )}
       </section>
       {missing.length > 0 && (
-        <section aria-labelledby="missing-title">
-          <h3 id="missing-title" className="mb-1 text-base">{t.modpackPage.missingTitle(missing.length)}</h3>
+        <section aria-labelledby={`${id}-missing`}>
+          <h3 id={`${id}-missing`} className="mb-1 text-base">{t.modpackPage.missingTitle(missing.length)}</h3>
           <p className="mb-2 text-sm text-muted">{t.modpackPage.missingNote}</p>
           <ul className="card divide-y-2 divide-line p-0">
             {missing.map((m) => (

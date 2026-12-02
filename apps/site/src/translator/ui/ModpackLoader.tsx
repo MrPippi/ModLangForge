@@ -21,21 +21,36 @@ export function ModpackLoader({ loadIndex = defaultLoadIndex, loadModpack = defa
   const [options, setOptions] = useState<readonly ModpackOption[]>([]);
   const [chosen, setChosen] = useState('');
   const [busy, setBusy] = useState(false);
+  const [listFailed, setListFailed] = useState(false);
+  const [attempt, setAttempt] = useState(0);
   const id = useId();
 
   useEffect(() => {
     let active = true;
     loadIndex().then(
       (list) => {
-        if (active) setOptions(list);
+        if (!active) return;
+        setOptions(list);
+        setListFailed(false);
       },
-      (err: unknown) => console.error('[translator] 整合包清單載入失敗', err),
+      (err: unknown) => {
+        console.error('[translator] 整合包清單載入失敗', err);
+        if (active) setListFailed(true);
+      },
     );
     return () => {
       active = false;
     };
-  }, [loadIndex]);
+  }, [loadIndex, attempt]);
 
+  if (listFailed && options.length === 0) {
+    return (
+      <div role="status" className="flex flex-wrap items-center gap-x-3 rounded-sm border-2 border-line bg-surface p-3 text-sm text-muted">
+        {t.modpack.listFailed}
+        <button type="button" className="link inline-flex min-h-11 items-center" onClick={() => setAttempt((n) => n + 1)}>{t.modpack.retryList}</button>
+      </div>
+    );
+  }
   if (options.length === 0) return null;
   const selected = options.some((o) => o.id === chosen) ? chosen : (options[0]?.id ?? '');
 

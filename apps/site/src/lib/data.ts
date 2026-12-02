@@ -100,6 +100,12 @@ interface SiteData {
   readonly modpacks: readonly SiteModpack[];
 }
 
+/** 整合包資料有 error 時的警告文字；沒有 error 時為 null */
+export function modpackLoadWarning(issues: Parameters<typeof formatModpackIssues>[0]): string | null {
+  const errors = issues.filter((i) => i.level === 'error');
+  return errors.length > 0 ? `整合包資料有誤，已略過：\n${formatModpackIssues(errors, 'data').join('\n')}` : null;
+}
+
 let cache: Promise<SiteData> | null = null;
 
 async function load(): Promise<SiteData> {
@@ -116,9 +122,9 @@ async function load(): Promise<SiteData> {
   modStats(); // 提早驗證，格式錯誤時在載入階段就失敗
   const siteMods = mods.map(toSiteMod);
   const packs = await loadAllModpacks(DATA_DIR, glossary);
-  const packErrors = packs.issues.filter((i) => i.level === 'error');
   // 有錯誤的整合包已由 loadAllModpacks 排除、不出現在網站；CI 的 validate:data 會擋下這類資料
-  if (packErrors.length > 0) console.warn(`整合包資料有誤，已略過：\n${formatModpackIssues(packErrors, 'data').join('\n')}`);
+  const packWarning = modpackLoadWarning(packs.issues);
+  if (packWarning) console.warn(packWarning);
   return { mods: siteMods, builtinMods: builtin.mods, glossary, modpacks: packs.modpacks.map((p) => toSiteModpack(p, siteMods, builtin.mods)) };
 }
 

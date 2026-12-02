@@ -25,6 +25,8 @@ export const t = {
     loaded: (name: string, n: number) => `已載入「${name}」的 ${n} 組整合包文字`,
     noText: (name: string) => `「${name}」沒有需要翻譯的整合包文字`,
     loadFailed: '整合包載入失敗，請稍後再試',
+    listFailed: '整合包清單載入失敗',
+    retryList: '重新載入清單',
   },
   dropzone: {
     hint: '把模組 .jar 檔拖到這裡，或點一下選擇檔案',

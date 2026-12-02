@@ -515,5 +515,10 @@
   "compat.bigreactors.jei.vaporization.recipecategory.title": "汽化",
   "compat.bigreactors.jei.condensation.recipecategory.title": "冷凝",
   "compat.bigreactors.jei.coolantmappings.recipecategory.title": "流體 <=> 冷卻劑",
-  "compat.bigreactors.jei.vapormappings.recipecategory.title": "流體 <=> 蒸氣"
+  "compat.bigreactors.jei.vapormappings.recipecategory.title": "流體 <=> 蒸氣",
+  "block.bigreactors.energizerpowerportfe_active": "蓄能器主動式 FE 電力埠",
+  "part.bigreactors.energizer.controller": "控制器",
+  "part.bigreactors.energizer.powerportfe": "FE 電力埠（被動）",
+  "part.bigreactors.energizer.powerportfe_active": "FE 電力埠（主動）",
+  "part.bigreactors.energizer.chargingportfe": "充電埠（FE）"
 }

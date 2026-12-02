@@ -14,7 +14,7 @@
   },
   "sourceVersions": [
     {
-      "modVersion": "21.0.1",
+      "modVersion": "21.0.2",
       "mcVersion": "26.3",
       "loader": "fabric",
       "missingKeys": [
@@ -47,7 +47,7 @@
       ]
     },
     {
-      "modVersion": "20.0.3",
+      "modVersion": "20.0.4",
       "mcVersion": "26.2",
       "loader": "fabric",
       "missingKeys": [
@@ -278,5 +278,5 @@
     "contributors": [],
     "builtinPercent": 100
   },
-  "updatedAt": "2026-11-28"
+  "updatedAt": "2026-11-30"
 }

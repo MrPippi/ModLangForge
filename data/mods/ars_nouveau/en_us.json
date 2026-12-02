@@ -518,5 +518,16 @@
   "painting.ars_nouveau.starbuncle.title": "Starbuncle",
   "tooltip.starbuncle_shard2": "Made with love.",
   "tooltip.whirlisprig_shard2": "A natural portrait.",
-  "tooltip.wixie_shard2": "Knowledge for freedom."
+  "tooltip.wixie_shard2": "Knowledge for freedom.",
+  "ars_nouveau.book_offset": "Spellbook Y Offset: ",
+  "ars_nouveau.click_to_add": "Click to favorite color",
+  "ars_nouveau.gradient_color_2": "Optional, right-click to remove.",
+  "ars_nouveau.gradient_mode": "Gradient Color Mode",
+  "ars_nouveau.particle.property.transparency": "Transparency",
+  "ars_nouveau.right_click_to_remove": "Right-click to remove",
+  "ars_nouveau.rotating_turret_aims": "Turret now aims at %s",
+  "ars_nouveau.solid_mode": "Solid Color Mode",
+  "ars_nouveau.spell_book_gui.no_timelines": "Create a spell in this slot to edit its particles, color, sound, and texture.\nConfigurable glyphs will have a spell styles icon:",
+  "ars_nouveau.tooltip.can_be_styled": "Can be Styled",
+  "ars_nouveau.transparency": "Transparency"
 }

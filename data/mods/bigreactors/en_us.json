@@ -515,5 +515,10 @@
   "compat.bigreactors.jei.vaporization.recipecategory.title": "Vaporization",
   "compat.bigreactors.jei.condensation.recipecategory.title": "Condensation",
   "compat.bigreactors.jei.coolantmappings.recipecategory.title": "Fluid <=> Coolant",
-  "compat.bigreactors.jei.vapormappings.recipecategory.title": "Fluid <=> Vapor"
+  "compat.bigreactors.jei.vapormappings.recipecategory.title": "Fluid <=> Vapor",
+  "block.bigreactors.energizerpowerportfe_active": "Energizer Active FE Power Port",
+  "part.bigreactors.energizer.controller": "Controller",
+  "part.bigreactors.energizer.powerportfe": "FE Power Port (Passive)",
+  "part.bigreactors.energizer.powerportfe_active": "FE Power Port (Active)",
+  "part.bigreactors.energizer.chargingportfe": "Charging Port (FE)"
 }

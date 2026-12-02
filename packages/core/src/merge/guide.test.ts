@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { catalogModSchema } from '../catalog/schema';
 import { catalogToProject } from '../catalog/toProject';
 import type { DetectedMod, GuideFiles } from '../types';
-import { buildProject, guideStats, mergeProject, projectStats, updateEntry } from './index';
+import { buildProject, guideStats, mergeEntries, mergeProject, projectStats, updateEntry } from './index';
 
 const PATH = 'guide/en_us/entries/intro.json';
 const K = {
@@ -61,6 +61,16 @@ describe('updateEntry sections', () => {
     expect(p.guide?.entries[0]?.target).toBe('');
   });
 
+  it('clears a guide target when given an empty string and ignores obsolete keys', () => {
+    const translated = updateEntry(p, K.name, '簡介', 5, 'guide');
+    const cleared = updateEntry(translated, K.name, '', 6, 'guide');
+    expect(cleared.guide?.entries[0]).toMatchObject({ target: '', status: 'untranslated' });
+    const obsolete = mergeProject(translated, detected(guideFiles('Hello', false)), 7);
+    const stale = obsolete.guide?.entries.find((e) => e.key === K.title);
+    expect(stale?.status).toBe('obsolete');
+    expect(updateEntry(obsolete, K.title, '標題', 8, 'guide')).toBe(obsolete);
+  });
+
   it('keeps sections apart and leaves projects without a guide unchanged', () => {
     expect(updateEntry(p, K.name, '簡介', 5)).toBe(p);
     expect(updateEntry(p, 'a', '蘋果', 5, 'guide')).toBe(p);
@@ -94,6 +104,20 @@ describe('mergeProject guide', () => {
     const merged = mergeProject(buildProject(detected(), 1), detected(guideFiles('Hello', false)), 3);
     expect(rows(merged.guide?.entries)).toEqual([[K.name, '', 'new'], [K.text, '', 'new']]);
     expect(mergeProject(buildProject(detected(), 1), detected(), 3)).not.toHaveProperty('guide');
+  });
+
+  it('uses guide texts shipped in the jar (zh_tw) and zh_cn references via mergeEntries', () => {
+    const incoming = {
+      source: { [K.name]: 'Intro', [K.text]: 'Hello' },
+      order: [K.name, K.text],
+      zhTw: { [K.name]: '內建簡介' },
+      zhCn: { [K.text]: '你好' },
+    };
+    const entries = mergeEntries([], incoming);
+    expect(entries.find((e) => e.key === K.name)).toMatchObject({ target: '內建簡介', status: 'translated' });
+    expect(entries.find((e) => e.key === K.text)).toMatchObject({ target: '', reference: '你好' });
+    const kept = mergeEntries([{ ...entries[0]!, target: '我的譯文', status: 'translated' }], incoming);
+    expect(kept[0]?.target).toBe('我的譯文');
   });
 
   it('does not mutate the existing project', () => {

@@ -8,6 +8,7 @@ export type ReadText = (path: string) => Promise<string>;
 export const SKIP_REASONS = {
   i18n: 'book.json 設定了 "i18n": true，文字已在語言檔裡',
   data: '手冊內容放在 data/，資源包無法覆蓋',
+  noLang: '此模組沒有英文（en_us）語言檔，無法翻譯手冊',
   noContent: '找不到英文（en_us）手冊內容',
   invalidName: '手冊名稱含不支援的字元',
   invalidJson: (path: string) => `${path} 不是合法的 JSON 物件`,
@@ -60,10 +61,15 @@ async function readBook(book: string, refs: readonly BookRef[], read: ReadText):
   return { files: Object.fromEntries(content.map((r, i) => [`${book}/${r.rest}`, texts[i] ?? ''])) };
 }
 
+/** 命名空間 namespace 下所有手冊名稱（排序、不重複），不讀取內容 */
+export function listBookNames(namespace: string, paths: readonly string[]): string[] {
+  return [...new Set(bookRefs(namespace, paths).map((r) => r.book))].sort();
+}
+
 /** 找出命名空間 namespace 下可翻譯的手冊（依手冊名稱排序）；沒有任何手冊時回傳 undefined */
 export async function findBooks(namespace: string, paths: readonly string[], read: ReadText): Promise<DetectedGuide | undefined> {
   const refs = bookRefs(namespace, paths);
-  const books = [...new Set(refs.map((r) => r.book))].sort();
+  const books = listBookNames(namespace, paths);
   if (books.length === 0) return undefined;
   const results = await Promise.all(books.map((book) => readBook(book, refs.filter((r) => r.book === book), read)));
   return {

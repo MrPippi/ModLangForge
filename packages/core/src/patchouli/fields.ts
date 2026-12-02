@@ -5,7 +5,7 @@ export const TOP_FIELDS = ['name', 'description'] as const;
 /** pages 陣列每頁可翻譯欄位 */
 export const PAGE_FIELDS = ['title', 'text', 'link_text'] as const;
 
-export type JsonObject = Record<string, unknown>;
+export type JsonObject = Readonly<Record<string, unknown>>;
 
 export interface TextField {
   /** JSON 路徑，以 / 連接，例如 pages/0/text */

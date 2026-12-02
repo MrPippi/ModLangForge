@@ -1,5 +1,6 @@
 import { checkGlossary } from '../glossary/check';
 import type { GlossaryTerm } from '../glossary/schema';
+import { isPlainObject } from '../patchouli/fields';
 import { checkFormat, type FormatIssue } from '../validate/formatCodes';
 import { catalogModSchema, type CatalogMod } from './schema';
 
@@ -8,10 +9,6 @@ export interface ModIssue {
   readonly file: 'mod.json' | 'en_us.json' | 'zh_tw.json' | 'glossary.json' | 'patchouli_zh_tw.json' | 'builtin.json' | `patchouli/${string}`;
   readonly key?: string;
   readonly message: string;
-}
-
-function isPlainObject(value: unknown): value is Record<string, unknown> {
-  return value !== null && typeof value === 'object' && !Array.isArray(value);
 }
 
 export function langIssues<F extends string>(file: F, value: unknown): { level: 'error'; file: F; key?: string; message: string }[] {

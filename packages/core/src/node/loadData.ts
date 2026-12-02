@@ -121,11 +121,16 @@ function issuePath(i: DataIssue, dataDirLabel: string): string {
   return `${dataDirLabel}/mods/${i.modId}/${i.file}`;
 }
 
+/** GitHub Actions 註記訊息的跳脫：% 與換行 */
+const escapeData = (text: string): string => text.replace(/%/g, '%25').replace(/\r/g, '%0D').replace(/\n/g, '%0A');
+/** 註記屬性（file=）另需跳脫 : 與 , */
+const escapeProperty = (text: string): string => escapeData(text).replace(/:/g, '%3A').replace(/,/g, '%2C');
+
 /** 轉為 GitHub Actions 註記格式 */
 export function formatIssues(issues: readonly DataIssue[], dataDirLabel: string): string[] {
   return issues.map((i) => {
     const path = issuePath(i, dataDirLabel);
     const where = i.key ? `${i.key}：` : '';
-    return `::${i.level} file=${path}::[${i.modId}] ${where}${i.message}`;
+    return `::${i.level} file=${escapeProperty(path)}::${escapeData(`[${i.modId}] ${where}${i.message}`)}`;
   });
 }

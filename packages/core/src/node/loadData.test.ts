@@ -93,6 +93,14 @@ describe('formatIssues', () => {
     expect(lines).toEqual(['::warning file=data/mods/x/zh_tw.json::[x] a：m']);
   });
 
+  it('escapes special characters in annotation properties and messages', () => {
+    const lines = formatIssues(
+      [{ modId: 'x', level: 'error', file: 'patchouli/a:b,c%d.json', message: '100%\n壞' }],
+      'data',
+    );
+    expect(lines).toEqual(['::error file=data/mods/x/patchouli/a%3Ab%2Cc%25d.json::[x] 100%25%0A壞']);
+  });
+
   it('points builtin issues at data/builtin-mods/<modId>.json', () => {
     const lines = formatIssues([{ modId: 'x', level: 'error', file: 'builtin.json', message: 'bad' }], 'data');
     expect(lines).toEqual(['::error file=data/builtin-mods/x.json::[x] bad']);
@@ -224,5 +232,36 @@ describe('patchouli guides', () => {
     const { mods, issues } = await loadAllMods(dir);
     expect(mods).toEqual([]);
     expect(issues[0]).toMatchObject({ modId: 'alpha', level: 'error', file: 'patchouli_zh_tw.json' });
+  });
+
+  it('still reports raw file errors when patchouli_zh_tw.json is broken', async () => {
+    await writeMod('alpha', validFiles('alpha'));
+    await writeFiles('alpha', { [RAW]: '{"name":', 'patchouli_zh_tw.json': '{' });
+    const { issues } = await loadAllMods(dir);
+    expect(issues.map((i) => i.file)).toEqual(['patchouli_zh_tw.json', `patchouli/guide/en_us/entries/intro.json`]);
+  });
+
+  it('reports stray non-.json files and ignores an empty patchouli/ folder', async () => {
+    await writeMod('stray', validFiles('stray'));
+    await writeFiles('stray', { [RAW]: INTRO, 'patchouli/guide/en_us/notes.txt': 'hi' });
+    await writeMod('empty', validFiles('empty'));
+    await mkdir(join(dir, 'mods', 'empty', 'patchouli'), { recursive: true });
+    const { mods, issues } = await loadAllMods(dir);
+    expect(mods.map((m) => m.meta.modId)).toEqual(['empty']);
+    expect(mods[0]).not.toHaveProperty('guide');
+    expect(issues).toEqual([{ modId: 'stray', level: 'error', file: 'patchouli/guide/en_us/notes.txt', message: expect.stringContaining('.json') }]);
+  });
+
+  it('turns unreadable guide paths into annotated errors instead of throwing', async () => {
+    await writeMod('notdir', validFiles('notdir'));
+    await writeFiles('notdir', { patchouli: 'oops' });
+    await writeMod('zhdir', validFiles('zhdir'));
+    await mkdir(join(dir, 'mods', 'zhdir', 'patchouli_zh_tw.json'), { recursive: true });
+    const { mods, issues } = await loadAllMods(dir);
+    expect(mods).toEqual([]);
+    expect(issues).toEqual([
+      { modId: 'notdir', level: 'error', file: 'patchouli/', message: expect.stringMatching(/^無法讀取：/) },
+      { modId: 'zhdir', level: 'error', file: 'patchouli_zh_tw.json', message: expect.stringMatching(/^無法讀取：/) },
+    ]);
   });
 });

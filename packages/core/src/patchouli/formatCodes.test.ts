@@ -32,6 +32,12 @@ describe('checkGuideFormat', () => {
     expect(checkGuideFormat('$(t:Hover text)x$(/t) $(#FF0000)red$()', '$(t:提示)x$(/t) $(#ff0000)紅$()')).toBeNull();
   });
 
+  it('distinguishes $() from $(t:) and counts duplicate macros', () => {
+    expect(checkGuideFormat('$(t:Tip)x$()', '$()x$()')).toEqual({ missing: ['$(t:)'], extra: ['$()'] });
+    expect(checkGuideFormat('$(br)a$(br)b', '$(br)a b')).toEqual({ missing: ['$(br)'], extra: [] });
+    expect(checkGuideFormat('a', '$(br)a$(br)')).toEqual({ missing: [], extra: ['$(br)', '$(br)'] });
+  });
+
   it('requires link targets to stay identical', () => {
     expect(checkGuideFormat('$(l:basics/intro)Intro$(/l)', '$(l:basics/other)簡介$(/l)')).toEqual({
       missing: ['$(l:basics/intro)'], extra: ['$(l:basics/other)'],

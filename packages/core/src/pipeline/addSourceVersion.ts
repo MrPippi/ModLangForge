@@ -1,6 +1,7 @@
 import { type CatalogMod, LOADERS, type SourceVersion, sourceVersionId } from '../catalog/schema';
 import { PACK_FORMATS } from '../export/packFormats';
 import { extractTokens } from '../validate/formatCodes';
+import { dropShadowedQuiltRows } from './quiltRows';
 
 export type SourceRef = Omit<SourceVersion, 'missingKeys'>;
 
@@ -123,8 +124,10 @@ const mcRank = (mc: string): number => {
 /**
  * 依來源版本更新 mod.json：寫入 sourceVersions，並把 mcVersion／loader 併入支援清單。
  * sourceVersions 依 MC 版本新到舊排列；同一 MC 版本內維持原順序，因此每個組合的最後一列仍是最新版，同一建置的各載入器也維持相鄰。
+ * 被同版本 Fabric 列涵蓋、沒有版本號的 Quilt 舊列會刪除（見 dropShadowedQuiltRows）。
  */
-export function withSourceVersions(meta: CatalogMod, sourceVersions: readonly SourceVersion[], today: string): CatalogMod {
+export function withSourceVersions(meta: CatalogMod, rows: readonly SourceVersion[], today: string): CatalogMod {
+  const sourceVersions = dropShadowedQuiltRows(rows);
   const mc = new Set([...meta.mcVersions, ...sourceVersions.map((v) => v.mcVersion)]);
   const loaders = new Set([...meta.loaders, ...sourceVersions.map((v) => v.loader)]);
   return {

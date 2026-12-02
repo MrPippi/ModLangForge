@@ -7,7 +7,7 @@ import { execFileSync } from 'node:child_process';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 import { z } from 'zod';
-import { type DataCommit, type DayFiles, type FileStatus, groupByDay, taipeiDate, toTranslationDay, type TranslationChangelog, type VersionInfo } from '@mlf/core/changelog';
+import { type DataCommit, type DayFiles, dropEmptyMovedTranslations, type FileStatus, groupByDay, taipeiDate, toTranslationDay, type TranslationChangelog, type VersionInfo } from '@mlf/core/changelog';
 import { toJson } from './lib/modrinth';
 
 const ROOT = resolve(import.meta.dirname, '..');
@@ -88,11 +88,23 @@ function versionPairs(days: readonly DayFiles[]): Map<string, Map<string, { befo
   return byDay;
 }
 
+/** 該版本的 zh_tw.json 是否至少有一條非空的譯文；檔案不存在或格式不符時視為沒有 */
+function hasTranslationAt(rev: string, modId: string): boolean {
+  const spec = `${rev}:data/mods/${modId}/zh_tw.json`;
+  try {
+    git(['cat-file', '-e', spec]);
+  } catch {
+    return false;
+  }
+  const parsed = z.record(z.string(), z.string()).safeParse(JSON.parse(git(['show', spec]).toString('utf8')));
+  return parsed.success && Object.values(parsed.data).some((text) => text !== '');
+}
+
 async function main(): Promise<void> {
   if (git(['rev-parse', '--is-shallow-repository']).toString('utf8').trim() === 'true') {
     throw new Error('需要完整的 git 歷史，請先執行 git fetch --unshallow');
   }
-  const days = groupByDay(readCommits());
+  const days = groupByDay(readCommits()).map((day) => dropEmptyMovedTranslations(day, (modId) => hasTranslationAt(day.after, modId)));
   const pairs = versionPairs(days);
   const changelog: TranslationChangelog = {
     version: 1,

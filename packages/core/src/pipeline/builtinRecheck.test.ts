@@ -109,14 +109,22 @@ describe('recheckBuiltin', () => {
     expect(meta.loaders).toEqual(['neoforge']);
   });
 
-  it('keeps Quilt rows when a Fabric build exists, and 1.20.1 NeoForge rows when a Forge build exists', () => {
+  it('leaves Quilt to the Fabric row of the same version, and keeps 1.20.1 NeoForge rows when a Forge build exists', () => {
     const wide = { ...entry, mcVersions: ['1.21.1', '1.20.1'], loaders: ['forge' as const, 'neoforge' as const, 'fabric' as const, 'quilt' as const] };
     const list = [...builds, v('f', '0.9', ['1.21.1'], ['fabric'], '2026-01-01'), v('g', '0.8', ['1.20.1'], ['forge'], '2025-01-01')];
     const r = recheckBuiltin(wide, target, detected({ a: 'Apple', b: 'Banana' }, { a: '蘋果' }), '2026-10-25', list);
     if (r.kind !== 'incomplete') throw new Error('expected incomplete');
     expect(catalogModSchema.parse(r.meta).sourceVersions.map((s) => `${s.mcVersion}/${s.loader}`)).toEqual([
-      '1.21.1/neoforge', '1.21.1/fabric', '1.21.1/quilt', '1.20.1/forge', '1.20.1/neoforge', '26.1/neoforge',
+      '1.21.1/neoforge', '1.21.1/fabric', '1.20.1/forge', '1.20.1/neoforge', '26.1/neoforge',
     ]);
+  });
+
+  it('keeps a Quilt row when the entry has no Fabric loader to stand in for it', () => {
+    const quiltOnly = { ...entry, mcVersions: ['1.21.1'], loaders: ['neoforge' as const, 'quilt' as const] };
+    const list = [...builds, v('f', '0.9', ['1.21.1'], ['fabric'], '2026-01-01')];
+    const r = recheckBuiltin(quiltOnly, target, detected({ a: 'Apple', b: 'Banana' }, { a: '蘋果' }), '2026-10-25', list);
+    if (r.kind !== 'incomplete') throw new Error('expected incomplete');
+    expect(catalogModSchema.parse(r.meta).sourceVersions.map((s) => `${s.mcVersion}/${s.loader}`)).toEqual(['1.21.1/neoforge', '1.21.1/quilt', '26.1/neoforge']);
   });
 
   it('keeps the recorded loaders of a Minecraft version that has no build in the list (older files may be cut off)', () => {

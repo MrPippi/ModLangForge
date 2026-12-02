@@ -5,7 +5,7 @@ import { ftbquestsMetaSchema, noProtoKey } from '../ftbquests/schema';
 /** 整合包 id 規則同模組 modId */
 export const MODPACK_ID_PATTERN = MOD_ID_PATTERN;
 /** KubeJS 命名空間規則同 jar 命名空間 */
-export const NAMESPACE_PATTERN = /^[a-z0-9_.-]+$/;
+export const NAMESPACE_PATTERN = MOD_ID_PATTERN;
 export const MODPACK_PLATFORMS = ['modrinth', 'curseforge'] as const;
 
 export type ModpackPlatform = (typeof MODPACK_PLATFORMS)[number];

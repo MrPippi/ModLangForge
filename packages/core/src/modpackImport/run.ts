@@ -60,6 +60,11 @@ export function redact(message: string, secret: string | undefined): string {
   return secret ? message.split(secret).join(REDACTED) : message;
 }
 
+/** 腳本最外層的未預期錯誤訊息：任何型別都轉成字串並遮蔽金鑰 */
+export function describeFatal(err: unknown, secret: string | undefined): string {
+  return redact(err instanceof Error ? err.message : String(err), secret);
+}
+
 function fileName(path: string): string {
   return path.split(/[\\/]/).pop() || path;
 }
@@ -81,6 +86,7 @@ async function importPack(io: AddModpackIO, args: AddModpackArgs, apiKey: string
 /** 新增或更新一個整合包；格式碼衝突時不寫入任何檔案 */
 export async function runAddModpack(io: AddModpackIO, args: AddModpackArgs, today: string): Promise<AddModpackResult> {
   if (args.platform === 'modrinth' && args.filePath !== undefined) return { kind: 'error', message: '--file 只能搭配 --curseforge 使用' };
+  if (args.filePath !== undefined && args.version !== undefined) return { kind: 'error', message: '--file 已指定整合包檔案，不能再搭配 --version' };
   const apiKey = io.apiKey ?? '';
   if (args.platform === 'curseforge' && apiKey === '') return { kind: 'error', message: MISSING_KEY_MESSAGE };
   try {
@@ -88,6 +94,9 @@ export async function runAddModpack(io: AddModpackIO, args: AddModpackArgs, toda
     const id = modpackIdFromSlug(incoming.slug);
     if (!id) return { kind: 'error', message: `整合包 slug「${incoming.slug}」不能當作 id（只能包含 a-z 0-9 _ . -，且不可為 index）` };
     const existing = await io.readExisting(id);
+    if (existing && existing.meta.id !== id) {
+      return { kind: 'error', message: `既有 data/modpacks/${id} 的 modpack.json id 是「${existing.meta.id}」，與資料夾不一致，請先修正` };
+    }
     const plan = planModpackWrite(id, existing, incoming, today);
     if (plan.kind === 'refused') return { kind: 'conflict', id, conflicts: plan.conflicts };
     await io.write(id, { meta: plan.meta, kubejsEn: plan.kubejsEn, ...(plan.questsEn ? { questsEn: plan.questsEn } : {}) });
@@ -97,6 +106,6 @@ export async function runAddModpack(io: AddModpackIO, args: AddModpackArgs, toda
       ...(plan.questChange ? { questChange: plan.questChange } : {}),
     };
   } catch (err) {
-    return { kind: 'error', message: redact(err instanceof Error ? err.message : String(err), io.apiKey) };
+    return { kind: 'error', message: describeFatal(err, io.apiKey) };
   }
 }

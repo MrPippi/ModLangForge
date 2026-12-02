@@ -6,7 +6,7 @@
  */
 import { readFile } from 'node:fs/promises';
 import { parseArgs } from 'node:util';
-import { type AddModpackArgs, type AddModpackResult, runAddModpack } from '@mlf/core/modpackImport';
+import { type AddModpackArgs, type AddModpackResult, describeFatal, runAddModpack } from '@mlf/core/modpackImport';
 import { readCurseforgeKey } from './lib/curseforgeKey';
 import { readExisting, writeModpack } from './lib/modpackFiles';
 
@@ -50,11 +50,11 @@ function report(result: AddModpackResult): void {
   }
 }
 
-async function main(): Promise<void> {
+async function main(apiKey: string | undefined): Promise<void> {
   const args = parseCli();
   const result = await runAddModpack({
     fetch,
-    apiKey: readCurseforgeKey(),
+    apiKey,
     readLocalFile: async (path) => new Uint8Array(await readFile(path)),
     readExisting,
     write: writeModpack,
@@ -62,7 +62,8 @@ async function main(): Promise<void> {
   report(result);
 }
 
-main().catch((err: unknown) => {
-  console.error('add-modpack 執行失敗：', err instanceof Error ? err.message : err);
+const apiKey = readCurseforgeKey();
+main(apiKey).catch((err: unknown) => {
+  console.error('add-modpack 執行失敗：', describeFatal(err, apiKey));
   process.exitCode = 1;
 });

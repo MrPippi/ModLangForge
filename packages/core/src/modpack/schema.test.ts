@@ -29,6 +29,13 @@ describe('catalogModpackSchema', () => {
     expect(parsed.mods).toHaveLength(2);
   });
 
+  it('rejects empty slugs and project ids and unknown top-level shapes', () => {
+    expect(messages({ ...VALID, mods: [{ platform: 'modrinth', projectId: '', slug: 'a' }] })).toHaveLength(1);
+    expect(messages({ ...VALID, mods: [{ platform: 'modrinth', projectId: '1', slug: '' }] })).toHaveLength(1);
+    expect(messages({ ...VALID, authors: [] })).toHaveLength(1);
+    expect(messages(null)).toHaveLength(1);
+  });
+
   it('allows the same projectId on different platforms', () => {
     const mods = [{ platform: 'modrinth', projectId: '1', slug: 'a' }, { platform: 'curseforge', projectId: '1', slug: 'a' }];
     expect(messages({ ...VALID, mods })).toEqual([]);

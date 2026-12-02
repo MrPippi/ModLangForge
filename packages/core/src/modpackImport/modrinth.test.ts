@@ -71,4 +71,32 @@ describe('listModrinthPackVersions / latestModrinthPackVersion', () => {
     const f = fakeFetch({ [`${MR_API}/project/a%2Fb/version`]: [{ version_number: '' }] });
     await expect(listModrinthPackVersions(f, 'a/b')).rejects.toThrow('Modrinth 版本 格式不符');
   });
+
+  it('refuses .mrpack downloads that are not on the Modrinth CDN over https', async () => {
+    const routes = await modrinthRoutes();
+    for (const url of ['https://evil.test/p.mrpack', 'http://cdn.modrinth.com/p.mrpack', 'https://cdn.modrinth.com.evil.test/p.mrpack']) {
+      const evil = {
+        ...routes,
+        [`${MR_API}/project/AbCd1234/version`]: [
+          { version_number: '1.4.0', date_published: '2026-04-01T00:00:00Z', files: [{ url, filename: 'p.mrpack', primary: true }] },
+        ],
+      };
+      const f = fakeFetch(evil);
+      await expect(importFromModrinth(f, { ref: 'example-pack' })).rejects.toThrow('Modrinth CDN');
+      expect(f.calls.map((c) => c.url)).not.toContain(url);
+    }
+  });
+
+  it('encodes the project id in follow-up URLs', async () => {
+    const routes = await modrinthRoutes();
+    const odd = 'a/b?c';
+    const f = fakeFetch({
+      ...routes,
+      [`${MR_API}/project/example-pack`]: { id: odd, slug: 'example-pack', title: 'Example Pack', project_type: 'modpack' },
+    });
+    await expect(importFromModrinth(f, { ref: 'example-pack' })).rejects.toThrow();
+    const urls = f.calls.map((c) => c.url);
+    expect(urls).toContain(`${MR_API}/project/${encodeURIComponent(odd)}/members`);
+    expect(urls.some((u) => u.includes('/project/a/b'))).toBe(false);
+  });
 });

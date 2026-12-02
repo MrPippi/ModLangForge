@@ -86,10 +86,14 @@ export async function loadAllModpacks(dataDir: string, terms: readonly GlossaryT
   const entries = await listEntries(root);
   if (entries === null) return { modpacks: [], issues: [] };
   const names = entries.filter((e) => e.isDirectory()).map((e) => e.name).sort();
+  // 不是資料夾的項目（誤放的檔案）回報錯誤，不再靜默略過；隱藏檔（如 .keep）不算
+  const stray = entries
+    .filter((e) => !e.isDirectory() && !e.name.startsWith('.'))
+    .map((e): ModpackDataIssue => ({ level: 'error', file: MODPACK_FILE, modpackId: e.name, message: 'modpacks/ 底下只能放整合包資料夾' }));
   const results = await Promise.all(names.map((id) => loadOne(root, id, terms)));
   return {
     modpacks: results.flatMap((r) => (r.modpack ? [r.modpack] : [])),
-    issues: results.flatMap((r) => r.issues),
+    issues: [...stray, ...results.flatMap((r) => r.issues)],
   };
 }
 

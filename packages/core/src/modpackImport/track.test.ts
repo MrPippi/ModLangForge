@@ -161,7 +161,8 @@ describe('trackModpacks', () => {
     };
     const { io } = store(leaky, [pack('tracked-pack', 'curseforge', '555', 'Example Pack 1.3.0')], CF_FAKE_KEY);
     const report = await trackModpacks(io, ['tracked-pack'], TODAY);
-    expect(report.entries).toEqual([{ kind: 'manual', id: 'tracked-pack', reason: '處理失敗：connect failed with key [已隱藏]' }]);
+    expect(report.entries).toEqual([{ kind: 'manual', id: 'tracked-pack', reason: expect.stringMatching(/^處理失敗：.*connect failed with key \[已隱藏\]$/) }]);
+    expect(JSON.stringify(report)).not.toContain(CF_FAKE_KEY);
     const ok = store(fakeFetch(await cfRoutes()), [pack('tracked-pack', 'curseforge', '555', 'Example Pack 1.3.0')], CF_FAKE_KEY);
     const written = await trackModpacks(ok.io, ['tracked-pack'], TODAY);
     expect(JSON.stringify([report, written, ok.writes])).not.toContain(CF_FAKE_KEY);

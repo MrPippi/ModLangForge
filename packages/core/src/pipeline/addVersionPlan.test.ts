@@ -76,6 +76,10 @@ describe('selectNamespace (I2b)', () => {
     expect(selectNamespace([d('lib', 'json', 900), d('demo', 'lang', 5), d('demo', 'json', 10)], 'demo')?.format).toBe('json');
   });
 
+  it('ignores a namespace that only has a guide and no English lang file', () => {
+    expect(selectNamespace([d('demo', 'json', 0)], 'demo')).toBeUndefined();
+  });
+
   it('never falls back to another namespace', () => {
     expect(selectNamespace([d('lib', 'json', 900)], 'demo')).toBeUndefined();
   });

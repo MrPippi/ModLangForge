@@ -26,7 +26,8 @@ export function validateAddVersionArgs(meta: Pick<CatalogMod, 'format'>, mcVersi
 
 /** 只接受與 modId 相同的 JSON 命名空間；不退回其他命名空間，避免誤併內嵌函式庫的語言檔 */
 export function selectNamespace(mods: readonly DetectedMod[], modId: string): DetectedMod | undefined {
-  return mods.find((m) => m.modId === modId && m.format === 'json');
+  // 只有手冊、沒有英文語言檔的命名空間（readJar 為了顯示略過原因而列出）沒有可追蹤的 key
+  return mods.find((m) => m.modId === modId && m.format === 'json' && m.order.length > 0);
 }
 
 /** 決定要寫入的內容；有格式碼衝突時拒絕，呼叫端不得寫入任何檔案 */

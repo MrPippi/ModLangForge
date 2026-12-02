@@ -31,7 +31,7 @@ export async function downloadModrinthFile(filename: string, url: string): Promi
 }
 
 export function largestNamespace(mods: readonly DetectedMod[]): DetectedMod | undefined {
-  return [...mods].filter((m) => m.format === 'json').sort((a, b) => b.order.length - a.order.length)[0];
+  return [...mods].filter((m) => m.format === 'json' && m.order.length > 0).sort((a, b) => b.order.length - a.order.length)[0];
 }
 
 export function toJson(value: unknown): string {

@@ -106,6 +106,18 @@ describe('withSourceVersions', () => {
     expect(meta.sourceVersions).toHaveLength(1);
   });
 
+  it('drops unrecorded Quilt rows that the Fabric row of the same version covers', () => {
+    const meta = catalogModSchema.parse({
+      modId: 'demo', name: 'Demo', summary: '示範', authors: ['x'], links: { modrinth: 'https://modrinth.com/mod/demo' },
+      mcVersions: ['1.21.1'], loaders: ['fabric', 'quilt'], format: 'json',
+      translation: { status: 'machine', license: 'CC-BY-SA-4.0', source: { name: 'x', url: null } },
+      updatedAt: '2026-01-01', sourceVersions: [{ mcVersion: '1.21.1', loader: 'quilt', missingKeys: ['a'] }],
+    });
+    const next = withSourceVersions(meta, [...meta.sourceVersions, { modVersion: '2.0', mcVersion: '1.21.1', loader: 'fabric', missingKeys: [] }], '2026-10-15');
+    expect(next.sourceVersions.map((r) => r.loader)).toEqual(['fabric']);
+    expect(next.loaders).toEqual(['fabric', 'quilt']);
+  });
+
   it('orders rows newest MC first and keeps the order within each MC version', () => {
     const meta = catalogModSchema.parse({
       modId: 'demo', name: 'Demo', summary: '示範', authors: ['x'], links: { modrinth: 'https://modrinth.com/mod/demo' },

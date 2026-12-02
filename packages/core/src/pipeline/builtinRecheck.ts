@@ -4,6 +4,7 @@ import { PACK_FORMATS } from '../export/packFormats';
 import type { DetectedMod } from '../types';
 import { isPrerelease, loaderPreference, pickBuildFor, type PlatformBuild } from './build';
 import { MACHINE_SOURCE_NAME } from './modrinth';
+import { dropShadowedQuiltRows } from './quiltRows';
 import { sourceOf, uncoveredKeys } from './select';
 import { type Loader, TRACKED_MC_VERSIONS } from './trackPlan';
 
@@ -135,7 +136,7 @@ export function recheckBuiltin(
       },
     };
   }
-  const sourceVersions = [...builtinHistoryRows(entry, target, keys, builds), { ...source, missingKeys: [] }];
+  const sourceVersions = dropShadowedQuiltRows([...builtinHistoryRows(entry, target, keys, builds), { ...source, missingKeys: [] }]);
   const meta = {
     modId: entry.modId,
     name: entry.name,

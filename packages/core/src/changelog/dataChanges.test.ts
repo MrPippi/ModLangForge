@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { type DataCommit, groupByDay, taipeiDate, toTranslationDay, translationChangelogSchema, versionChanges } from './index';
+import { type DataCommit, dropEmptyMovedTranslations, groupByDay, taipeiDate, toTranslationDay, translationChangelogSchema, versionChanges } from './index';
 
 const commit = (hash: string, parent: string | null, date: string, files: DataCommit['files']): DataCommit => ({ hash, parent, date, files });
 
@@ -44,6 +44,17 @@ describe('groupByDay', () => {
     expect(day).toMatchObject({ added: [], removed: [], translated: [] });
   });
 
+  it('keeps the translation of a built-in entry that became a regular mod on the same day', () => {
+    const [day] = groupByDay([
+      commit('a', 'z', '2026-11-28', [
+        { status: 'D', path: 'data/builtin-mods/ncr.json' },
+        { status: 'A', path: 'data/mods/ncr/mod.json' },
+        { status: 'A', path: 'data/mods/ncr/zh_tw.json' },
+      ]),
+    ]);
+    expect(day).toMatchObject({ added: [], removed: [], translated: ['ncr'], moved: ['ncr'] });
+  });
+
   it('counts guide translations and ignores English-only changes', () => {
     const [day] = groupByDay([
       commit('a', 'z', '2026-10-01', [
@@ -53,6 +64,22 @@ describe('groupByDay', () => {
       ]),
     ]);
     expect(day).toMatchObject({ translated: ['ars'], metaChanged: [] });
+  });
+});
+
+describe('dropEmptyMovedTranslations', () => {
+  const day = { date: '2026-11-28', before: 'a', after: 'b', added: [], removed: [], translated: ['jei', 'ncr', 'tacz'], metaChanged: [], moved: ['ncr', 'tacz'] };
+
+  it('drops moved mods whose zh_tw has no translation, and keeps everything else', () => {
+    const next = dropEmptyMovedTranslations(day, (id) => id === 'ncr');
+    expect(next.translated).toEqual(['jei', 'ncr']);
+    expect(day.translated).toEqual(['jei', 'ncr', 'tacz']);
+  });
+
+  it('only asks about moved mods', () => {
+    const asked: string[] = [];
+    dropEmptyMovedTranslations(day, (id) => (asked.push(id), true));
+    expect(asked).toEqual(['ncr', 'tacz']);
   });
 });
 
@@ -74,7 +101,7 @@ describe('versionChanges', () => {
 });
 
 describe('toTranslationDay', () => {
-  const base = { date: '2026-10-02', before: 'a', after: 'b', added: [], removed: [], translated: [], metaChanged: ['jei', 'ae2', 'gone'] };
+  const base = { date: '2026-10-02', before: 'a', after: 'b', added: [], removed: [], translated: [], metaChanged: ['jei', 'ae2', 'gone'], moved: [] };
   const v = (mc: string[], modVersion: string) => ({ mcVersions: mc, sourceVersions: [{ mcVersion: mc[0] ?? '', modVersion }] });
 
   it('splits meta changes into new Minecraft versions and mod updates', () => {

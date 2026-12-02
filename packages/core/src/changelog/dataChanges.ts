@@ -24,6 +24,8 @@ export interface DayFiles {
   readonly translated: readonly string[];
   /** mod.json 有修改、要比對版本的模組 */
   readonly metaChanged: readonly string[];
+  /** 同一天移除又收錄（內建條目與一般模組互換）的模組；不算新增或移除，但仍可能有翻譯 */
+  readonly moved: readonly string[];
 }
 
 const MOD_FILE = /^data\/mods\/([^/]+)\/(.+)$/;
@@ -73,9 +75,20 @@ function finishDay(date: string, commits: readonly DataCommit[], draft: DayDraft
     after: commits.at(-1)?.hash ?? '',
     added,
     removed: sorted([...draft.removed].filter((id) => !moved.has(id))),
-    translated: sorted([...draft.translated].filter((id) => !isNew.has(id) && !draft.removed.has(id))),
+    // 改為一般模組時會新增 zh_tw.json，可能是空的；是否真的有譯文由呼叫端依檔案內容判斷
+    translated: sorted([...draft.translated].filter((id) => !isNew.has(id) && (!draft.removed.has(id) || moved.has(id)))),
     metaChanged: sorted([...draft.metaChanged].filter((id) => !isNew.has(id) && !draft.removed.has(id))),
+    moved: sorted(moved),
   };
+}
+
+/**
+ * 內建條目改為一般模組時會新增 zh_tw.json，內容可能是空的 `{}`；
+ * 這種模組只有在當天結束時 zh_tw 真的有譯文才算翻譯更新。hasTranslation 只會對 moved 中的模組呼叫。
+ */
+export function dropEmptyMovedTranslations(day: DayFiles, hasTranslation: (modId: string) => boolean): DayFiles {
+  const moved = new Set(day.moved);
+  return { ...day, translated: day.translated.filter((id) => !moved.has(id) || hasTranslation(id)) };
 }
 
 /** 依日期歸類 commit（輸入由舊到新），回傳由新到舊 */

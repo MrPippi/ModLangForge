@@ -517,5 +517,16 @@
   "painting.ars_nouveau.starbuncle.title": "星兔",
   "tooltip.starbuncle_shard2": "以愛製成。",
   "tooltip.whirlisprig_shard2": "天然的肖像。",
-  "tooltip.wixie_shard2": "為自由而生的知識。"
+  "tooltip.wixie_shard2": "為自由而生的知識。",
+  "ars_nouveau.book_offset": "法術書 Y 位移：",
+  "ars_nouveau.click_to_add": "點擊將顏色加入最愛",
+  "ars_nouveau.gradient_color_2": "可選，按右鍵移除。",
+  "ars_nouveau.gradient_mode": "漸層色模式",
+  "ars_nouveau.particle.property.transparency": "透明度",
+  "ars_nouveau.right_click_to_remove": "按右鍵移除",
+  "ars_nouveau.rotating_turret_aims": "砲塔現在瞄準 %s",
+  "ars_nouveau.solid_mode": "單色模式",
+  "ars_nouveau.spell_book_gui.no_timelines": "在這個欄位建立法術後，即可編輯它的粒子、顏色、音效與材質。\n可設定的符文會顯示法術樣式圖示：",
+  "ars_nouveau.tooltip.can_be_styled": "可設定樣式",
+  "ars_nouveau.transparency": "透明度"
 }

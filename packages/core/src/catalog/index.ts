@@ -1,5 +1,6 @@
 export * from './schema';
 export * from './builtinSchema';
+export * from './builtinVersions';
 export { catalogToProject, type CatalogGuide } from './toProject';
 export { validateModData, type ModIssue } from './validateMod';
 export { keysNotNeededFor, splitLatestCoverage, versionCoverage, type SplitCoverage, type VersionCoverage } from './coverage';

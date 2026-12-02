@@ -15,6 +15,8 @@ export type EnrichMeta = (meta: Readonly<Record<string, unknown>>) => Promise<{ 
 export interface IngestArgs {
   readonly draft: DraftProject;
   readonly build: PlatformBuild;
+  /** 平台上的全部建置；建內建條目時用來記錄每個 MC 版本實際有 jar 的載入器 */
+  readonly builds?: readonly PlatformBuild[];
   readonly jar: Uint8Array;
   /** 已存在的 modId；收錄成功後會加入，避免同一次執行重複收錄 */
   readonly existing: Set<string>;
@@ -43,7 +45,7 @@ async function writeBuiltin(modId: string, meta: Readonly<Record<string, unknown
 const keepMeta: EnrichMeta = async (meta) => ({ meta, note: null });
 
 /** 回傳結果字串：`ADDED …`、`ADDED-BUILTIN …` 或 `skip: …`（dryRun 時格式相同，但不寫入） */
-export async function ingestBuild({ draft, build, jar, existing, today, dryRun, enrichMeta = keepMeta }: IngestArgs): Promise<string> {
+export async function ingestBuild({ draft, build, builds, jar, existing, today, dryRun, enrichMeta = keepMeta }: IngestArgs): Promise<string> {
   const source = buildSourceRef(build);
   if (!source) return UNKNOWN_SOURCE_SKIP;
   let detected: DetectedMod | undefined;
@@ -58,7 +60,7 @@ export async function ingestBuild({ draft, build, jar, existing, today, dryRun, 
   if (selection.action === 'skip') return `skip: ${selection.reason}`;
   const modId = detected.modId;
   if (selection.action === 'builtin') {
-    const { meta, note } = await enrichMeta(buildBuiltinMeta({ project: draft, modId, source, today }));
+    const { meta, note } = await enrichMeta(buildBuiltinMeta({ project: draft, modId, source, today, ...(builds !== undefined ? { builds } : {}) }));
     if (!dryRun) await writeBuiltin(modId, meta);
     existing.add(modId);
     return `ADDED-BUILTIN ${modId}${note !== null ? ` (${note})` : ''}`;

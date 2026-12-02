@@ -1,8 +1,10 @@
 import type { BuiltinMod } from '../catalog/builtinSchema';
+import { builtinCombos, type BuiltinVersion, mergeBuiltinVersions } from '../catalog/builtinVersions';
 import { LOADERS } from '../catalog/schema';
 import { PACK_FORMATS } from '../export/packFormats';
 import type { DetectedMod } from '../types';
 import { isPrerelease, loaderPreference, pickBuildFor, type PlatformBuild } from './build';
+import { buildLoadersAt, loaderExisted, offered } from './builtinAvailability';
 import { MACHINE_SOURCE_NAME } from './modrinth';
 import { dropShadowedQuiltRows } from './quiltRows';
 import { sourceOf, uncoveredKeys } from './select';
@@ -51,43 +53,19 @@ const byPackFormat = (versions: Iterable<string>): string[] => {
   return PACK_FORMATS.map((f) => f.mcVersion).filter((v) => set.has(v));
 };
 
-/** 載入器第一個支援的 MC 版本：內建條目把 mcVersions 與 loaders 分開記，組合時要排除當時還不存在的載入器 */
-const LOADER_SINCE: Partial<Readonly<Record<Loader, string>>> = { neoforge: '1.20.1', quilt: '1.18.2' };
-const packFormatOf = (mc: string): number => PACK_FORMATS.find((f) => f.mcVersion === mc)?.packFormat ?? 0;
-
-function loaderExisted(mcVersion: string, loader: Loader): boolean {
-  const since = LOADER_SINCE[loader];
-  return since === undefined || packFormatOf(mcVersion) >= packFormatOf(since);
-}
-
-/** 可以代替該載入器執行的 jar：Quilt 可載入 Fabric 模組，1.20.1 的 NeoForge 可載入 Forge 模組 */
-function runnableLoaders(mcVersion: string, loader: Loader): readonly Loader[] {
-  if (loader === 'quilt') return ['quilt', 'fabric'];
-  if (loader === 'neoforge' && mcVersion === '1.20.1') return ['neoforge', 'forge'];
-  return [loader];
-}
-
-const buildsAt = (builds: readonly PlatformBuild[], mcVersion: string): PlatformBuild[] => builds.filter((b) => b.mcVersions.includes(mcVersion));
-
-/**
- * 內建條目把 MC 版本與載入器分開記，兩兩組合會產生平台上沒有的組合（例如只有 NeoForge 版的 MC 版本也配上 Forge）。
- * 該 MC 版本在平台上有建置時，只保留有對應 jar 的載入器；完全沒有建置時（舊檔案可能沒列出）沿用原本的記錄。
- */
-function offered(builds: readonly PlatformBuild[], mcVersion: string, loader: Loader): boolean {
-  const atVersion = buildsAt(builds, mcVersion);
-  if (atVersion.length === 0) return true;
-  const runnable = runnableLoaders(mcVersion, loader);
-  return atVersion.some((b) => b.loaders.some((l) => (runnable as readonly string[]).includes(l)));
-}
-
-/** 上次檢查與新建置之間、平台上有正式版的 MC 版本（不含兩端） */
-function versionsBetween(entry: BuiltinMod, target: BuiltinTarget, builds: readonly PlatformBuild[]): string[] {
+/** 上次檢查與新建置之間、平台上有正式版的 MC 版本（不含兩端），各自只記有正式版的載入器 */
+function versionsBetween(entry: BuiltinMod, target: BuiltinTarget, builds: readonly PlatformBuild[]): BuiltinVersion[] {
   const from = TRACKED_MC_VERSIONS.indexOf(target.mcVersion);
   const to = TRACKED_MC_VERSIONS.indexOf(entry.checkedVersion.mcVersion);
   if (from < 0 || to <= from + 1) return [];
-  const loaders: readonly string[] = [...entry.loaders, target.loader];
   return TRACKED_MC_VERSIONS.slice(from + 1, to)
-    .filter((mc) => buildsAt(builds, mc).some((b) => !isPrerelease(b) && b.loaders.some((l) => loaders.includes(l))));
+    .map((mcVersion) => ({ mcVersion, loaders: buildLoadersAt(builds, mcVersion, { releaseOnly: true }) }))
+    .filter((v) => v.loaders.length > 0);
+}
+
+/** 新建置所在的 MC 版本：檢查的載入器，加上平台上這個版本也有建置的其他載入器 */
+function targetVersion(target: BuiltinTarget, builds: readonly PlatformBuild[]): BuiltinVersion {
+  return { mcVersion: target.mcVersion, loaders: [target.loader, ...buildLoadersAt(builds, target.mcVersion)] };
 }
 
 /**
@@ -98,15 +76,15 @@ function versionsBetween(entry: BuiltinMod, target: BuiltinTarget, builds: reado
 function builtinHistoryRows(entry: BuiltinMod, target: BuiltinTarget, keys: readonly string[], builds: readonly PlatformBuild[]) {
   const c = entry.checkedVersion;
   const isChecked = (mcVersion: string, loader: Loader): boolean => mcVersion === c.mcVersion && loader === c.loader;
-  return entry.mcVersions.flatMap((mcVersion) => entry.loaders
-    .filter((loader) => loaderExisted(mcVersion, loader) && !(mcVersion === target.mcVersion && loader === target.loader))
-    .filter((loader) => isChecked(mcVersion, loader) || offered(builds, mcVersion, loader))
-    .map((loader) => ({
+  return builtinCombos(entry.versions)
+    .filter(({ mcVersion, loader }) => loaderExisted(mcVersion, loader) && !(mcVersion === target.mcVersion && loader === target.loader))
+    .filter(({ mcVersion, loader }) => isChecked(mcVersion, loader) || offered(builds, mcVersion, loader))
+    .map(({ mcVersion, loader }) => ({
       ...(isChecked(mcVersion, loader) ? { modVersion: c.modVersion } : {}),
       mcVersion,
       loader,
       missingKeys: mcVersion === target.mcVersion ? [] : [...keys],
-    })));
+    }));
 }
 
 /**
@@ -122,15 +100,13 @@ export function recheckBuiltin(
 ): BuiltinRecheck {
   const { keys, builtinPercent } = uncoveredKeys(detected);
   const source = { modVersion: target.build.modVersion, mcVersion: target.mcVersion, loader: target.loader };
-  const loaders = entry.loaders.includes(target.loader) ? entry.loaders : [...entry.loaders, target.loader];
   if (builtinPercent !== undefined && keys.length === 0) {
     return {
       kind: 'complete',
       entry: {
         ...entry,
         // 上次檢查與這次之間的 MC 版本沒有逐一下載檢查；前後兩個版本的內建繁中都完整，視為同樣完整
-        mcVersions: byPackFormat([...entry.mcVersions, ...versionsBetween(entry, target, builds), target.mcVersion]),
-        loaders,
+        versions: mergeBuiltinVersions(entry.versions, [...versionsBetween(entry, target, builds), targetVersion(target, builds)]),
         checkedVersion: source,
         updatedAt: today,
       },

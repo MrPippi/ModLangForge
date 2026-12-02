@@ -64,7 +64,7 @@ async function backfillOne(io: BackfillIO, apiKey: string, modId: string, dryRun
   }
 }
 
-/** --mod 只接受 data/mods 既有的資料夾名稱；找不到時回傳 null */
+/** --mod 只接受 data/mods 或 data/builtin-mods 既有的模組；找不到時回傳 null */
 async function selectMods(io: BackfillIO, modId: string | undefined): Promise<readonly string[] | null> {
   const all = [...(await io.listMods())].sort();
   if (modId === undefined) return all;
@@ -76,7 +76,7 @@ export async function runCurseforgeBackfill(io: BackfillIO, args: BackfillArgs):
   const apiKey = io.apiKey ?? '';
   if (apiKey === '') return { kind: 'error', message: MISSING_KEY_MESSAGE };
   const mods = await selectMods(io, args.modId);
-  if (mods === null) return { kind: 'error', message: `data/mods 沒有模組 ${args.modId ?? ''}` };
+  if (mods === null) return { kind: 'error', message: `data/mods 與 data/builtin-mods 都沒有模組 ${args.modId ?? ''}` };
   const entries: BackfillEntry[] = [];
   for (const modId of mods) entries.push(await backfillOne(io, apiKey, modId, args.dryRun));
   return { kind: 'done', dryRun: args.dryRun, entries };

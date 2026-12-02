@@ -7,8 +7,7 @@ const litematica = {
   summary: '建築投影輔助模組',
   authors: ['masa'],
   links: { modrinth: 'https://modrinth.com/mod/litematica' },
-  mcVersions: ['1.20.1'],
-  loaders: ['fabric'],
+  versions: [{ mcVersion: '1.20.1', loaders: ['fabric'] }],
   checkedVersion: { modVersion: '0.15.4', mcVersion: '1.20.1', loader: 'fabric' },
   updatedAt: '2026-10-17',
 };
@@ -36,6 +35,38 @@ describe('builtinModSchema', () => {
     const r = builtinModSchema.safeParse({ ...litematica, links: {} });
     expect(r.success).toBe(false);
     expect(!r.success && r.error.issues.map((i) => i.message)).toContain('內建條目必須提供 Modrinth 或 CurseForge 連結');
+  });
+
+  it('拒絕舊格式的 mcVersions／loaders 欄位', () => {
+    const { versions: _versions, ...rest } = litematica;
+    expect(builtinModSchema.safeParse({ ...rest, mcVersions: ['1.20.1'], loaders: ['fabric'] }).success).toBe(false);
+  });
+
+  it('versions 順序錯誤或重複時失敗並說明原因', () => {
+    const versions = [{ mcVersion: '1.20.1', loaders: ['fabric'] }, { mcVersion: '1.21.1', loaders: ['fabric'] }];
+    const r = builtinModSchema.safeParse({ ...litematica, versions });
+    expect(!r.success && r.error.issues.map((i) => i.message)).toContain('versions 須依 Minecraft 版本由新到舊排列');
+  });
+
+  it('某個版本沒有任何載入器時失敗', () => {
+    expect(builtinModSchema.safeParse({ ...litematica, versions: [{ mcVersion: '1.20.1', loaders: [] }] }).success).toBe(false);
+  });
+
+  it('checkedVersion 的組合不在 versions 裡時失敗並說明原因', () => {
+    const checkedVersion = { modVersion: '0.15.4', mcVersion: '1.20.1', loader: 'forge' };
+    const r = builtinModSchema.safeParse({ ...litematica, checkedVersion });
+    expect(r.success).toBe(false);
+    expect(!r.success && r.error.issues.map((i) => i.message)).toContain('checkedVersion 的 1.20.1 forge 必須列在 versions 中');
+  });
+
+  it.each([
+    ['不支援的 MC 版本', { modVersion: '0.15.4', mcVersion: '1.7.10', loader: 'fabric' }],
+    ['不認得的載入器', { modVersion: '0.15.4', mcVersion: '1.20.1', loader: 'rift' }],
+    ['空的模組版本', { modVersion: '', mcVersion: '1.20.1', loader: 'fabric' }],
+  ])('checkedVersion 有%s時失敗', (_name, checkedVersion) => {
+    const r = builtinModSchema.safeParse({ ...litematica, checkedVersion });
+    expect(r.success).toBe(false);
+    expect(!r.success && r.error.issues.some((i) => i.path[0] === 'checkedVersion')).toBe(true);
   });
 });
 

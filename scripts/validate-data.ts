@@ -2,7 +2,7 @@ import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { siteChangelogSchema, translationChangelogSchema } from '@mlf/core/changelog';
 import { checkBuiltinConflicts, checkCurseforgeLinks, checkModStats } from '@mlf/core/catalog';
-import { formatIssues, formatModpackIssues, GLOBAL_GLOSSARY_ID, listModIdsIn, loadAllBuiltinMods, loadAllModpacks, loadAllMods } from '@mlf/core/node';
+import { formatIssues, formatModpackIssues, GLOBAL_GLOSSARY_ID, listModIdsBySourceIn, listModIdsIn, loadAllBuiltinMods, loadAllModpacks, loadAllMods } from '@mlf/core/node';
 
 const DATA_DIR = resolve(import.meta.dirname, '..', 'data');
 
@@ -54,7 +54,9 @@ async function main(): Promise<void> {
   const packs = await loadAllModpacks(DATA_DIR, glossary);
   [...formatIssues(issues, 'data'), ...formatIssues(builtin.issues, 'data'), ...formatModpackIssues(packs.issues, 'data')].forEach((line) => console.log(line));
   const knownIds = await listModIdsIn(DATA_DIR);
-  const conflictErrors = checkBuiltinConflicts(mods.map((m) => m.meta.modId), builtin.mods.map((m) => m.modId));
+  // 依檔案位置比對，內容有誤而沒載入成功的條目也要檢查
+  const bySource = await listModIdsBySourceIn(DATA_DIR);
+  const conflictErrors = checkBuiltinConflicts(bySource.mods, bySource.builtin);
   conflictErrors.forEach((line) => console.log(`error ${line}`));
   const linkErrors = checkCurseforgeLinks([...mods.map((m) => ({ modId: m.meta.modId, links: m.meta.links })), ...builtin.mods]);
   linkErrors.forEach((line) => console.log(`error ${line}`));
@@ -66,7 +68,7 @@ async function main(): Promise<void> {
   const errors = all.filter((i) => i.level === 'error').length + conflictErrors.length + linkErrors.length + bannerErrors.length + changelogErrors.length;
   const warnings = all.filter((i) => i.level !== 'error').length;
   const failedMods = new Set(issues.filter((i) => i.level === 'error' && i.modId !== GLOBAL_GLOSSARY_ID).map((i) => i.modId)).size;
-  const failedBuiltin = new Set(builtin.issues.map((i) => i.modId)).size;
+  const failedBuiltin = new Set(builtin.issues.filter((i) => i.level === 'error').map((i) => i.modId)).size;
   const failedPacks = new Set(packs.issues.filter((i) => i.level === 'error').map((i) => i.modpackId)).size;
   console.log(
     `已檢查 ${mods.length + failedMods} 個模組、${builtin.mods.length + failedBuiltin} 個內建繁中模組、${packs.modpacks.length + failedPacks} 個整合包：${errors} 個錯誤、${warnings} 個警告`,

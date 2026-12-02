@@ -97,7 +97,8 @@ async function findModrinthCounterpart(project: CurseforgeProject): Promise<Coun
 async function ingestFromModrinth(ctx: Context, project: CurseforgeProject, counterpart: Counterpart): Promise<string> {
   const { hit } = counterpart;
   if (ctx.existingModrinthSlugs.has(hit.slug)) return 'skip: 已收錄';
-  const version = pickVersion(await getJson<ModrinthVersion[]>(`${API}/project/${hit.project_id}/version`));
+  const versions = await getJson<ModrinthVersion[]>(`${API}/project/${hit.project_id}/version`);
+  const version = pickVersion(versions);
   if (!version) return `skip: Modrinth 上${NO_VERSION}`;
   const build = fromModrinthVersion(version);
   if (!buildSourceRef(build)) return UNKNOWN_SOURCE_SKIP;
@@ -107,7 +108,7 @@ async function ingestFromModrinth(ctx: Context, project: CurseforgeProject, coun
   const authors = pickDraftAuthors(counterpart.authors, project.authors);
   if (authors.length === 0) return 'skip: 找不到作者名稱';
   const draft = draftFromModrinthHit(hit, curseforgeModUrl(project.slug), authors);
-  return ingestBuild({ draft, build, jar, existing: ctx.existing, today: ctx.today, dryRun: ctx.dryRun });
+  return ingestBuild({ draft, build, builds: versions.map(fromModrinthVersion), jar, existing: ctx.existing, today: ctx.today, dryRun: ctx.dryRun });
 }
 
 /** CurseForge 專有模組：直接從 CurseForge 下載 */
@@ -124,7 +125,7 @@ async function ingestFromCurseforge(ctx: Context, project: CurseforgeProject): P
     if (err instanceof CurseforgeDownloadBlocked) return 'skip: 作者不允許第三方下載';
     throw err;
   }
-  return ingestBuild({ draft: draftFromCurseforge(project, builds), build, jar, existing: ctx.existing, today: ctx.today, dryRun: ctx.dryRun });
+  return ingestBuild({ draft: draftFromCurseforge(project, builds), build, builds, jar, existing: ctx.existing, today: ctx.today, dryRun: ctx.dryRun });
 }
 
 async function processProject(ctx: Context, project: CurseforgeProject): Promise<string> {

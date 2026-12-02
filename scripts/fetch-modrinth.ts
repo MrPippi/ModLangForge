@@ -22,13 +22,15 @@ async function searchPage(offset: number): Promise<ModrinthHit[]> {
 }
 
 async function processHit(hit: ModrinthHit, existing: Set<string>, today: string, apiKey: string | undefined): Promise<string> {
-  const version = pickVersion(await getJson<ModrinthVersion[]>(`${API}/project/${hit.project_id}/version`));
+  const versions = await getJson<ModrinthVersion[]>(`${API}/project/${hit.project_id}/version`);
+  const version = pickVersion(versions);
   if (!version) return 'skip: no 1.21.1/1.20.1 version';
   if (!resolveSourceRef(version)) return UNKNOWN_SOURCE_SKIP;
   const jar = await downloadJar(version);
   if (!jar) return 'skip: no usable jar';
   const enrichMeta: EnrichMeta = (meta) => draftCurseforgeLink({ fetch, apiKey }, meta, { slug: hit.slug, name: hit.title, authors: [hit.author] });
-  return ingestBuild({ draft: draftFromModrinthHit(hit), build: fromModrinthVersion(version), jar, existing, today, dryRun: false, enrichMeta });
+  const builds = versions.map(fromModrinthVersion);
+  return ingestBuild({ draft: draftFromModrinthHit(hit), build: fromModrinthVersion(version), builds, jar, existing, today, dryRun: false, enrichMeta });
 }
 
 async function main(): Promise<void> {

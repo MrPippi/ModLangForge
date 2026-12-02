@@ -24,7 +24,7 @@ const catalog = [
 
 const builtin: BuiltinMod[] = [{
   modId: 'litematica', name: 'Litematica', aliases: [], summary: 's', authors: ['a'], links: { modrinth: 'https://modrinth.com/mod/litematica' },
-  mcVersions: ['1.20.1'], loaders: ['forge'], checkedVersion: { modVersion: '1.0', mcVersion: '1.20.1', loader: 'forge' }, updatedAt: '2026-10-15',
+  versions: [{ mcVersion: '1.20.1', loaders: ['forge'] }], checkedVersion: { modVersion: '1.0', mcVersion: '1.20.1', loader: 'forge' }, updatedAt: '2026-10-15',
 }];
 
 const meta = catalogModpackSchema.parse({

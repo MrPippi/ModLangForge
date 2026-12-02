@@ -1,7 +1,7 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { siteChangelogSchema, translationChangelogSchema } from '@mlf/core/changelog';
-import { catalogToProject, type BuiltinMod, modStatsSchema, type ModStats } from '@mlf/core/catalog';
+import { builtinLoaders, builtinMcVersions, catalogToProject, type BuiltinMod, modStatsSchema, type ModStats } from '@mlf/core/catalog';
 import { guideStats, projectStats, type ProjectStats } from '@mlf/core/merge';
 import type { GlossaryTerm } from '@mlf/core/glossary';
 import { formatIssues, formatModpackIssues, loadAllBuiltinMods, loadAllModpacks, loadAllMods, type LoadedMod } from '@mlf/core/node';
@@ -185,8 +185,10 @@ export function builtinToSummary(b: BuiltinMod): ModSummary {
     name: b.name,
     nameZh: null,
     summary: b.summary,
-    mcVersions: b.mcVersions,
-    loaders: b.loaders,
+    // 單純清單供列表與舊版 API 使用者；versions 才看得出哪個版本有哪些載入器
+    mcVersions: builtinMcVersions(b.versions),
+    loaders: builtinLoaders(b.versions),
+    versions: b.versions,
     status: 'builtin',
     percent: 100,
     total: 0,

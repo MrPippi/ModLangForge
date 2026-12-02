@@ -86,5 +86,9 @@
   "config.polytone.attribute_time_smoothing": "屬性平滑",
   "config.polytone.attribute_time_smoothing.tooltip": "隨時間混合的環境屬性淡入新數值所需的秒數。",
   "config.polytone.texture_light_colors": "自動光源顏色",
-  "config.polytone.texture_light_colors.tooltip": "依材質顏色為模組方塊產生光源顏色。資源包仍可（且建議）覆寫這些設定以獲得最佳效果"
+  "config.polytone.texture_light_colors.tooltip": "依材質顏色為模組方塊產生光源顏色。資源包仍可（且建議）覆寫這些設定以獲得最佳效果",
+  "gui.polytone.color_picker": "顏色選取器",
+  "gui.polytone.color_pick": "選取",
+  "pack.polytone.needs_opengl.vulkan": "需要 OpenGL %s，遊戲目前使用 Vulkan 執行",
+  "pack.polytone.needs_opengl.confirm.vulkan": "此資源包需要 OpenGL %s，但遊戲目前使用 Vulkan 執行。部分效果（例如彩色光源）將不會顯示。仍要載入嗎？"
 }

@@ -427,5 +427,12 @@
   "advancement.dnt.adventure.conquer_illager_barracks.title": "先驅",
   "item.dnt.filled_map.tavern": "酒館地圖",
   "enchantment.dnt.non_survival_enchant": "蟲蟲附魔",
-  "enchantment.dnt.non_survival_enchant.desc": "會錯亂變成節肢剋星"
+  "enchantment.dnt.non_survival_enchant.desc": "會錯亂變成節肢剋星",
+  "item.dnt.chart.dappled_witch_hut": "斑駁女巫小屋海圖",
+  "item.dnt.chart.swamp_hut": "沼澤小屋海圖",
+  "item.dnt.chart.igloo": "冰屋海圖",
+  "item.dnt.filled_map.dappled_witch_hut": "斑駁女巫小屋地圖",
+  "item.dnt.filled_map.swamp_hut": "沼澤小屋地圖",
+  "item.dnt.filled_map.igloo": "冰屋地圖",
+  "structure.dnt.dappled_witch_hut": "斑駁女巫小屋"
 }

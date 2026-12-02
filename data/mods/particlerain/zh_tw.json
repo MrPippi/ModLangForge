@@ -191,5 +191,8 @@
   "particlerain.SpawnOptions.useHeightmapTemp": "使用高度圖溫度",
   "particlerain.SpawnOptions.useHeightmapTemp.description": "在天氣會隨高度變化的生態域（例如強風丘陵），避免在應該下雨的地方下雪。",
   "particlerain.SpawnOptions.dustyBlockTags": "在帶有以下標籤的方塊上生成灰塵：",
-  "particlerain.SpawnOptions.openWiki": "在 Minecraft Wiki 查看方塊標籤"
+  "particlerain.SpawnOptions.openWiki": "在 Minecraft Wiki 查看方塊標籤",
+  "particlerain.renderDefaultRain": "繪製預設雨",
+  "particlerain.renderDefaultSnow": "繪製預設雪",
+  "particlerain.dontTintWithShaders": "使用光影包時不為水粒子著色"
 }

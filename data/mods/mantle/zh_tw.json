@@ -73,5 +73,6 @@
   "block.mantle.tank.drained": "已抽出 %s mb %s",
   "block.mantle.tank.filled": "已注入 %s mb %s",
   "block.mantle.retextured.id": "材質 ID：%s",
-  "item.mantle.book.click_to_open": "按右鍵開啟"
+  "item.mantle.book.click_to_open": "按右鍵開啟",
+  "book.mantle.section_list": "章節列表"
 }

@@ -317,5 +317,8 @@
   "sophisticatedcore.configuration.sortButtonsPosition.below_upgrades": "升級下方",
   "sophisticatedcore.configuration.sortButtonsPosition.below_upgrade_tabs": "升級分頁下方",
   "sophisticatedcore.configuration.sortButtonsPosition.hidden": "隱藏",
-  "gui.sophisticatedcore.settings.message.save_template.empty_name": "欄位名稱不能為空"
+  "gui.sophisticatedcore.settings.message.save_template.empty_name": "欄位名稱不能為空",
+  "item.sophisticatedcore.storage.tooltip.fluid_xp": "%s 經驗等級 %s",
+  "item.sophisticatedcore.storage.tooltip.fluid_with_capacity": "%s／%s mB %s",
+  "item.sophisticatedcore.storage.tooltip.fluid_xp_with_capacity": "%s／%s 經驗等級 %s"
 }

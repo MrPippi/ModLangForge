@@ -42,5 +42,6 @@
   "sodium-extra.option.more_hud_overlays": "更多 HUD 疊加層⋯",
   "sodium-extra.option.more_hud_overlays.tooltip": "開啟原版的偵錯選項畫面（F3+F6），可在 F3 畫面上顯示更多偵錯標籤，或作為常駐疊加層。",
   "sodium-extra.option.panini_projection_quality": "帕尼尼投影品質",
-  "sodium-extra.option.panini_projection_quality.tooltip": "設定啟用帕尼尼投影時，世界渲染的寬高佔視窗解析度的百分比。設定越高細節越好，移動時尤其明顯，但會增加 GPU 負擔。\n100%：原生解析度\n150%：世界像素數為 2.25 倍\n200%：世界像素數為 4 倍\n400%：世界像素數為 16 倍\n手部與介面維持原本的解析度。"
+  "sodium-extra.option.panini_projection_quality.tooltip": "設定啟用帕尼尼投影時，世界渲染的寬高佔視窗解析度的百分比。設定越高細節越好，移動時尤其明顯，但會增加 GPU 負擔。\n100%：原生解析度\n150%：世界像素數為 2.25 倍\n200%：世界像素數為 4 倍\n400%：世界像素數為 16 倍\n手部與介面維持原本的解析度。",
+  "sodium-extra.option.use_spherical_render_fog.tooltip": "請改用 Sodium Extra 的霧形狀設定。\nSodium Extra > 渲染 > 霧形狀\n選擇「徑向」即為球形霧。若已啟用各維度霧設定，請使用該維度的霧形狀。"
 }

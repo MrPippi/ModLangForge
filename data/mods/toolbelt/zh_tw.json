@@ -12,5 +12,18 @@
   "text.toolbelt.config.clip_mouse_to_circle": "將滑鼠限制在圓形內",
   "text.toolbelt.config.click_outside_bounds": "允許點擊範圍外",
   "text.toolbelt.config.display_empty_slots": "顯示空欄位",
-  "text.toolbelt.config.minecraft_has_no_circles": "Minecraft 沒有圓形"
+  "text.toolbelt.config.minecraft_has_no_circles": "Minecraft 沒有圓形",
+  "item.toolbelt.belt": "工具腰帶",
+  "item.toolbelt.pouch": "腰帶小袋",
+  "key.toolbelt.open": "切換工具",
+  "key.toolbelt.category": "工具腰帶",
+  "key.toolbelt.slot": "開啟腰帶欄位物品欄",
+  "key.toolbelt.cycle.left": "向左輪替工具",
+  "key.toolbelt.cycle.right": "向右輪替工具",
+  "text.toolbelt.empty": "空",
+  "text.toolbelt.swap": "切換",
+  "text.toolbelt.insert": "放入",
+  "text.toolbelt.extract": "取出",
+  "text.toolbelt.tooltip": "升級：%s（%s 個欄位）",
+  "text.toolbelt": "工具腰帶"
 }

@@ -19,11 +19,20 @@ export type FtbquestsMeta = z.infer<typeof ftbquestsMetaSchema>;
 /** FTB Quests 2100（MC 1.21）起任務文字才放在 lang 檔 */
 export const MIN_QUEST_MC_VERSION = '1.21';
 
-export function supportsQuestLang(mcVersion: string): boolean {
-  const parts = mcVersion.split('.').map(Number);
-  if (parts.some((n) => !Number.isInteger(n))) return false;
+function versionParts(version: string): readonly [number, number] | null {
+  const parts = version.split('.').map(Number);
+  if (parts.some((n) => !Number.isInteger(n))) return null;
   const [major = 0, minor = 0] = parts;
-  return major > 1 || (major === 1 && minor >= 21);
+  return [major, minor];
+}
+
+const MIN_PARTS = versionParts(MIN_QUEST_MC_VERSION) ?? [1, 21];
+
+export function supportsQuestLang(mcVersion: string): boolean {
+  const parts = versionParts(mcVersion);
+  if (parts === null) return false;
+  const [major, minor] = parts;
+  return major > MIN_PARTS[0] || (major === MIN_PARTS[0] && minor >= MIN_PARTS[1]);
 }
 
 export const questKeySchema = z.string().refine(isQuestKey, { message: 'FTB 任務 key 格式不符' });

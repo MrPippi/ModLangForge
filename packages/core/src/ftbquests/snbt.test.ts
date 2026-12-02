@@ -93,3 +93,29 @@ describe('field helpers', () => {
     expect(compounds(undefined)).toEqual([]);
   });
 });
+
+describe('parseSnbt edge cases', () => {
+  it('reads bare words with characters outside the BMP', () => {
+    const c = parseSnbt('{ title: 𠀀𠀁 }');
+    expect(stringField(c, 'title')).toBe('𠀀𠀁');
+  });
+
+  it('still rejects a bare emoji, which is not a word character in FTB Library', () => {
+    expect(() => parseSnbt('{ title: 😀 }')).toThrow(SnbtParseError);
+  });
+
+  it('accepts whitespace between [ and the array type and before the semicolon', () => {
+    const c = parseSnbt('{ ids: [ I; 1, 2 ] longs: [L ; 3L] }');
+    expect(c.entries.ids).toEqual({ kind: 'array', type: 'I', items: ['1', '2'] });
+    expect(c.entries.longs).toEqual({ kind: 'array', type: 'L', items: ['3L'] });
+  });
+
+  it('keeps a list of bare words that merely starts with a type letter', () => {
+    expect(parseSnbt('{ a: [ I am ] }').entries.a).toEqual({ kind: 'list', items: [str('I'), str('am')] });
+  });
+
+  it('reports what was unexpected', () => {
+    expect(() => parseSnbt('{ a: "x" ] }')).toThrow(/無法辨識的字元「\]」/);
+    expect(() => parseSnbt('{ a }')).toThrow(/「a」後面應該是冒號/);
+  });
+});

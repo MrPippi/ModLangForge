@@ -128,13 +128,19 @@ class Parser {
     }
   }
 
+  /** `[` 之後（可有空白）接型別字母與分號才是型別陣列；回傳型別並移到分號之後，否則不移動 */
+  private arrayType(): SnbtArrayType | undefined {
+    const rest = this.text.slice(this.pos + 1, this.pos + 64);
+    const m = /^\s*([BbIiLl])\s*;/.exec(rest);
+    const type = m?.[1] === undefined ? undefined : own(ARRAY_TYPES, m[1]);
+    if (type !== undefined && m) this.pos += 1 + m[0].length;
+    return type;
+  }
+
   private collection(depth: number): SnbtValue {
     const start = this.pos;
-    const type = own(ARRAY_TYPES, this.peek(1) ?? '');
-    if (type !== undefined && this.peek(2) === ';') {
-      this.pos += 3;
-      return this.array(type, depth, start);
-    }
+    const type = this.arrayType();
+    if (type !== undefined) return this.array(type, depth, start);
     this.pos += 1;
     const items: SnbtValue[] = [];
     for (;;) {
@@ -194,8 +200,11 @@ class Parser {
 
   private wordText(): string {
     const start = this.pos;
-    while (this.pos < this.text.length && WORD_CHAR.test(this.text[this.pos] ?? '')) this.pos += 1;
-    if (this.pos === start) throw this.error(`無法辨識的字元「${this.peek() ?? ''}」`);
+    for (const ch of this.text.slice(this.pos)) {
+      if (!WORD_CHAR.test(ch)) break;
+      this.pos += ch.length;
+    }
+    if (this.pos === start) throw this.error(`無法辨識的字元「${String.fromCodePoint(this.text.codePointAt(this.pos) ?? 0xfffd)}」`);
     return this.text.slice(start, this.pos);
   }
 

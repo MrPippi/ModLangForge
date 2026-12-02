@@ -72,7 +72,7 @@ async function loadOne(root: string, id: string, terms: readonly GlossaryTerm[])
     loadQuestDir(dir, terms),
   ]);
   const metaIssues = !meta ? [] : meta.ok ? validateModpackMeta(id, meta.value) : [meta.issue];
-  const parsed = meta?.ok && metaIssues.length === 0 ? catalogModpackSchema.parse(meta.value) : null;
+  const parsed = meta?.ok && !metaIssues.some(isError) ? catalogModpackSchema.parse(meta.value) : null;
   const consistency = parsed ? questMetaIssues(parsed, quests) : [];
   const tagged = [...metaIssues, ...kubejs.issues, ...quests.issues, ...consistency].map((i) => ({ ...i, modpackId: id }));
   if (!parsed || tagged.some(isError)) return { issues: tagged };

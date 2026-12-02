@@ -25,6 +25,15 @@ describe('ModList', () => {
     expect(screen.getByText('0/2 · 0%')).toBeInTheDocument();
   });
 
+  it('shows guide progress only for mods that have a guide', () => {
+    const guide = { files: { 'book/en_us/entries/a.json': JSON.stringify({ name: 'A' }) }, skipped: [] };
+    const withGuide = buildProject({ ...detected('gamma', 'Gamma Mod'), guide }, 1);
+    useWorkspace.setState({ mods: [withGuide, buildProject(detected('beta', 'Beta Mod'), 1)] });
+    render(<ModList />);
+    expect(screen.getAllByText(/^手冊 \d+\/\d+$/)).toHaveLength(1);
+    expect(screen.getByText('手冊 0/1')).toBeInTheDocument();
+  });
+
   it('activates a mod on click', async () => {
     render(<ModList />);
     await userEvent.click(screen.getByText('Beta Mod'));

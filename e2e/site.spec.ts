@@ -214,7 +214,8 @@ test('translator translates a Patchouli guide and exports it in the resource pac
   expect(entry.pages[0].text).toBe('歡迎使用$(item)指南模組$()。');
   expect(entry.name).toBe('Introduction');
   expect(entry.category).toBe('guidemod:basics');
-  expect(zip.file('assets/guidemod/lang/zh_tw.json')).not.toBeNull();
+  const lang = JSON.parse((await zip.file('assets/guidemod/lang/zh_tw.json')?.async('string')) ?? '{}');
+  expect(lang['item.guidemod.book']).toBe('Guide Book');
 });
 
 test('pages run under a hash-based CSP without violations', async ({ page }) => {

@@ -1,4 +1,4 @@
-import { projectStats } from '@mlf/core/merge';
+import { guideStats, projectStats } from '@mlf/core/merge';
 import { t } from '../i18n/zh-TW';
 import { useWorkspace } from '../store/workspaceStore';
 import type { ModProject } from '@mlf/core';
@@ -8,6 +8,7 @@ function ModItem({ mod, active }: { readonly mod: ModProject; readonly active: b
   const setActive = useWorkspace((s) => s.setActive);
   const removeMod = useWorkspace((s) => s.removeMod);
   const stats = projectStats(mod);
+  const guide = guideStats(mod);
 
   return (
     <li className="relative">
@@ -30,6 +31,12 @@ function ModItem({ mod, active }: { readonly mod: ModProject; readonly active: b
           <span>{`${stats.translated}/${stats.total} · ${stats.percent}%`}</span>
           {stats.warnings > 0 && <span className="text-warn">{t.modList.warnings(stats.warnings)}</span>}
         </span>
+        {guide !== null && guide.total > 0 && (
+          <span className="mt-0.5 flex justify-between text-xs text-muted">
+            <span>{t.modList.guide(guide.translated, guide.total)}</span>
+            {guide.warnings > 0 && <span className="text-warn">{t.modList.warnings(guide.warnings)}</span>}
+          </span>
+        )}
       </button>
       {/* 移除鈕與選取鈕並列而非巢狀，避免互動元素包互動元素 */}
       <ConfirmButton

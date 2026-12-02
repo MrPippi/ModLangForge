@@ -58,7 +58,7 @@ export function TranslationTable({ hits, showModId, showReference, onCommit, ter
           if (!hit) return null;
           return (
             <div
-              key={`${hit.modId}:${hit.entry.key}`}
+              key={`${hit.modId}:${hit.section}:${hit.entry.key}`}
               ref={virtualizer.measureElement}
               data-index={item.index}
               style={{ position: 'absolute', top: 0, left: 0, width: '100%', transform: `translateY(${item.start}px)` }}

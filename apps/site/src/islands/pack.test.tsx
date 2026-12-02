@@ -221,6 +221,29 @@ describe('PackPage', () => {
     await expect(fetchModData('broken', f)).rejects.toThrow('Invalid guide payload for broken');
   });
 
+  it('never writes guide files outside the book folder, even with a tampered payload', async () => {
+    const page = JSON.stringify({ name: 'Evil', pages: [] });
+    const guide = {
+      files: {
+        'guide/en_us/entries/ok.json': JSON.stringify({ name: 'Ok', pages: [] }),
+        '../../evil/en_us/entries/x.json': page,
+        'guide/en_us/../../../escape.json': page,
+        '/abs/en_us/entries/x.json': page,
+      },
+      zh_tw: {},
+    };
+    const payload = await fetchModData('create', fakeFetch({ create: { ...body('create', ['1.20.1']), guide } }));
+    const zip = await JSZip.loadAsync(await (await buildPack([payload as ModPayload], '1.20.1')).blob.arrayBuffer());
+    const names = Object.keys(zip.files);
+    expect(names.some((n) => n.includes('..') || n.includes('evil') || n.includes('escape') || n.startsWith('/'))).toBe(false);
+  });
+
+  it('rejects guide payloads that are implausibly large', async () => {
+    const files = Object.fromEntries(Array.from({ length: 5001 }, (_, i) => [`guide/en_us/entries/${i}.json`, '{}']));
+    const f = fakeFetch({ big: { ...body('big', ['1.20.1']), guide: { files, zh_tw: {} } } });
+    await expect(fetchModData('big', f)).rejects.toThrow('Invalid guide payload for big');
+  });
+
   it('treats payloads without a guide as having none', async () => {
     const payload = await fetchModData('create', fakeFetch({ create: body('create', ['1.20.1']) }));
     expect(payload).not.toHaveProperty('guide');

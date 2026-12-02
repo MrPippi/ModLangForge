@@ -7,6 +7,8 @@ export type SearchScope = 'current' | 'all';
 
 export interface SearchHit {
   readonly modId: string;
+  /** 條目所屬區塊；用來讓語言檔與手冊的同名 key 在列表中有不同的識別 */
+  readonly section: EntrySection;
   readonly entry: TranslationEntry;
 }
 
@@ -51,6 +53,6 @@ export function filterEntries(mods: readonly ModProject[], opts: FilterOptions):
     const test = statusTest(opts.status, opts.section, m.id);
     return sectionEntries(m, opts.section)
       .filter((e) => e.status !== 'obsolete' && test(e) && matchesQuery(e, q))
-      .map((entry) => ({ modId: m.id, entry }));
+      .map((entry) => ({ modId: m.id, section: opts.section, entry }));
   });
 }

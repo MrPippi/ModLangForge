@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { render, screen, waitFor } from '@testing-library/react';
+import { act, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { buildProject } from '@mlf/core/merge';
 import type { DetectedMod } from '@mlf/core';
@@ -108,6 +108,26 @@ describe('Editor guide section', () => {
     render(<Editor />);
     await userEvent.selectOptions(screen.getByLabelText('內容'), 'guide');
     expect(screen.getByText('缺少 $(item) $()')).toBeInTheDocument();
+  });
+
+  it('does not carry a typed draft across sections when a lang key equals a guide key', async () => {
+    const lang = buildProject({
+      ...detected, source: { [TEXT_KEY]: 'Lang text' }, order: [TEXT_KEY], guide: { files: guideFiles, skipped: [] },
+    }, 1);
+    useWorkspace.setState({ mods: [lang] });
+    render(<Editor />);
+    await userEvent.type(textareas()[0]!, '草稿');
+    await userEvent.selectOptions(screen.getByLabelText('內容'), 'guide');
+    expect(textareas().every((el) => (el as HTMLTextAreaElement).value === '')).toBe(true);
+  });
+
+  it('falls back to the lang section when the guide disappears, and stays there when it returns', async () => {
+    const mod = useWorkspace.getState().mods[0]!;
+    render(<Editor />);
+    await userEvent.selectOptions(screen.getByLabelText('內容'), 'guide');
+    act(() => useWorkspace.setState({ mods: [{ ...mod, guide: undefined }] }));
+    act(() => useWorkspace.setState({ mods: [mod] }));
+    expect((screen.getByLabelText('內容') as HTMLSelectElement).value).toBe('lang');
   });
 
   it('hides the section switch when no mod has a guide', () => {

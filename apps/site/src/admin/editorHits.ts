@@ -8,7 +8,7 @@ export function buildHits(modId: string, strings: ModStrings, overrides: Readonl
   return Object.keys(strings.en)
     .map((key): SearchHit => {
       const target = ownString(overrides, key) ?? ownString(strings.zh, key) ?? '';
-      return { modId, entry: { key, source: ownString(strings.en, key) ?? '', target, status: target === '' ? 'untranslated' : 'translated' } };
+      return { modId, section: 'lang', entry: { key, source: ownString(strings.en, key) ?? '', target, status: target === '' ? 'untranslated' : 'translated' } };
     })
     .filter((h) => q === '' || [h.entry.key, h.entry.source, h.entry.target].some((x) => x.toLowerCase().includes(q)));
 }

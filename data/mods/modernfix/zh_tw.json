@@ -21,5 +21,15 @@
   "modernfix.option.mixin.perf.potential_spawns_alloc": "最佳化尋找可生成生物的 Forge 事件。在沒有模組修改可生成生物時，減少記憶體配置與重建加權清單的開銷。",
   "modernfix.option.mixin.perf.ticking_chunk_alloc": "最佳化原版的區塊刻運算，以減少記憶體配置。",
   "modernfix.option.mixin.perf.worldgen_allocation": "最佳化原版部分世界生成邏輯，以減少物件配置。",
-  "modernfix.option.mixin.feature.suppress_narrator_stacktrace": "在 Linux 上旁白功能載入失敗時（通常是因為未安裝 libflite），避免遊戲記錄一長串堆疊追蹤。"
+  "modernfix.option.mixin.feature.suppress_narrator_stacktrace": "在 Linux 上旁白功能載入失敗時（通常是因為未安裝 libflite），避免遊戲記錄一長串堆疊追蹤。",
+  "modernfix.option.mixin.perf.climate_column_cache": "在生態域生成時，將溫度、植被等不隨高度改變的氣候值改為每個直行計算一次，而非在每個高度重複計算。產生的生態域與原版完全相同。",
+  "modernfix.option.mixin.perf.flat_climate_search": "透過搜尋氣候參數樹的扁平副本，加快世界生成時的生態域查詢。回傳的生態域與原版完全相同。",
+  "modernfix.option.mixin.perf.compact_entity_models": "讓生物與其他實體模型共用相同的部件，以減少記憶體用量。若有修改實體模型的模組導致其他實體外觀異常，請嘗試停用此選項。",
+  "modernfix.option.mixin.perf.faster_capabilities": "加快模組查詢附加在物品、實體、方塊實體與世界上的功能與資料（「capabilities」）的速度。",
+  "modernfix.option.mixin.perf.faster_capabilities.bytecode_analysis": "事先判斷哪些模組能回應查詢，進一步加快 capability 查詢速度。若其他模組的功能失效（例如背包的能力，或管線與漏斗無法再存取的物品欄），請嘗試停用此選項。",
+  "modernfix.option.mixin.perf.ingredient_item_deduplication": "在配方眾多的整合包中，讓相同的配方材料共用同一份資料，而非每個配方各存一份，以減少記憶體用量。若配方開始要求錯誤的物品或數量，請嘗試停用此選項。",
+  "modernfix.option.mixin.perf.faster_loot_loading": "加快加入世界或執行 /reload 時載入戰利品表的速度，在模組與資料包眾多的整合包中效果尤其明顯。",
+  "modernfix.option.mixin.perf.faster_biome_lookups": "加快伺服器上的生態域檢查，減少生物生成、天氣以及經常檢查生態域的模組所造成的延遲。若已載入區域的生態域看起來不對（例如生成錯誤的生物或出現錯誤的天氣），請嘗試停用此選項。",
+  "modernfix.option.mixin.perf.architectury_event_dispatch": "大幅降低以 Architectury 製作的模組的事件執行成本，在這類模組每刻都會對每隻生物作出反應的整合包中，可明顯減少延遲。若依賴 Architectury 的模組不再對原本會處理的事件作出反應，請嘗試停用此選項。",
+  "modernfix.option.mixin.perf.background_system_info": "改為在背景只收集一次崩潰報告所需的硬體資訊，加快遊戲與伺服器的啟動速度。在某些系統上可節省一秒以上。若啟動卡住或崩潰報告缺少硬體資訊，請嘗試停用此選項。"
 }

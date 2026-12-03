@@ -177,5 +177,7 @@
   "structure.repurposed_structures.outpost_dappled": "斑駁前哨站",
   "structure.repurposed_structures.village_dappled": "斑駁村莊",
   "structure.repurposed_structures.village_pale_garden": "蒼白之園村莊",
-  "structure.repurposed_structures.witch_hut_dappled": "斑駁女巫小屋"
+  "structure.repurposed_structures.witch_hut_dappled": "斑駁女巫小屋",
+  "repurposed_structures.midnightconfig.disableLogspamHiding": "停用日誌洗版隱藏",
+  "repurposed_structures.midnightconfig.disableLogspamHiding.tooltip": "讓原版的錯誤得以繼續洗版日誌"
 }

@@ -942,6 +942,7 @@
   "tooltip.betternether.gloomwood_sapling.space": "上方需要 12 格的空間",
   "gamerule.betternether.fix_sky_light_spawn_rules": "修正無天空光照的生怪規則",
   "gamerule.betternether.fix_sky_light_spawn_rules.description": "控制是否修正沒有天空光照的維度中 custom_spawn_rules 的天空光照判定。未修正時，使用這些規則的所有生怪磚（包含地獄城市守衛的生怪磚）都無法生成任何生物。",
+  "pack.betternether.glimmerwild_extensions.description": "將 Better Nether 的植物加入 Across the Glimmerwild 的羊毛花草甸",
   "entity.betternether.anchor_tree_boat": "錨樹船",
   "entity.betternether.anchor_tree_chest_boat": "附箱子的錨樹船",
   "entity.betternether.crimson_boat": "緋紅船",
@@ -965,5 +966,6 @@
   "entity.betternether.wart_boat": "疣船",
   "entity.betternether.wart_chest_boat": "附箱子的疣船",
   "entity.betternether.willow_boat": "柳樹船",
-  "entity.betternether.willow_chest_boat": "附箱子的柳樹船"
+  "entity.betternether.willow_chest_boat": "附箱子的柳樹船",
+  "title.link.betternether.asset_license": "素材授權"
 }

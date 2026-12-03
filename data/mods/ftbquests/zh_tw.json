@@ -272,5 +272,20 @@
   "ftbquests.gui.info.ctrl_d_deselect_all": "Ctrl + D / Esc：取消全選",
   "ftbquests.gui.info.ctrl_arrow_move": "Ctrl + 方向鍵：移動選取項目",
   "commands.ftbquests.command.feedback.progression_paused": "玩家「%s」的進度暫停已設為：%s",
-  "ftbquests.gui.hover_text": "懸停提示"
+  "ftbquests.gui.hover_text": "懸停提示",
+  "ftbquests.image.aspect": "長寬比提示",
+  "ftbquests.gui.resize": "調整大小",
+  "ftbquests.gui.rotate": "旋轉",
+  "ftbquests.gui.rotate_angle": "旋轉角度：%s°",
+  "ftbquests.gui.rotate_hint_ctrl": "Ctrl：停用吸附（15° 為一級）",
+  "ftbquests.gui.resize_size": "大小：%s x %s",
+  "ftbquests.gui.resize_hint_shift": "Shift：鎖定長寬比",
+  "ftbquests.gui.resize_hint_ctrl": "Ctrl：停用吸附（1/16 為一級）",
+  "ftbquests.gui.resize_hint_cancel": "Esc：取消",
+  "ftbquests.quest_link.hide_dependency_lines": "隱藏相依線",
+  "ftbquests.quest_link.hide_dependency_lines.tooltip": "控制指向此連結的相依線是否顯示。預設：跟隨被連結的任務",
+  "ftbquests.gui.dependency_line_visibility": "相依線可見度",
+  "ftbquests.task.ftbquests.custom.recipe_focus": "配方焦點物品",
+  "ftbquests.task.ftbquests.custom.recipe_focus.tooltip": "若不為空，點擊此任務時會在你使用的配方檢視模組中顯示此物品的配方\n若此自訂任務有相關物品，這可能很有用",
+  "ftbquests.reward.ftbquests.currency.title": "§e⬤§r %s"
 }

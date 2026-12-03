@@ -14,5 +14,6 @@
   "entity.quark.torch_arrow": "火把箭",
   "advancements.quark.tatami_gaeshi.title": "畳返し！",
   "advancements.quark.tatami_gaeshi.description": "用竹蓆地毯擊中某樣東西",
-  "quark.pack.emote_icon_pack": "Quark 表情圖示包"
+  "quark.pack.emote_icon_pack": "Quark 表情圖示包",
+  "quark.gui.config.social.github": "Quark 的 GitHub"
 }

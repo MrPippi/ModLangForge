@@ -84,5 +84,7 @@
   "rso.options.support_project.name": "透過 Ko-fi 支持此專案",
   "rso.options.support_project.tooltip": "在瀏覽器中開啟 FlashyReese 的 Ko-fi 頁面。",
   "rso.options.value.milliseconds": "%s 毫秒",
-  "rso.options.value.results": "%s 個結果"
+  "rso.options.value.results": "%s 個結果",
+  "rso.options.other_projects.name": "看看我的其他專案",
+  "rso.options.other_projects.tooltip": "在瀏覽器中開啟 https://flashyreese.me/projects。"
 }

@@ -35,5 +35,6 @@
   "jade.villagerRestock.time": "%s 後補貨",
   "jade.villagerRestock.limit": "已達補貨上限，下次補貨於 %s 後",
   "config.jade.always_list_mode": "一律使用清單模式",
-  "config.jade.always_list_mode_desc": "一律以清單模式開啟外掛設定畫面，而非卡片模式。"
+  "config.jade.always_list_mode_desc": "一律以清單模式開啟外掛設定畫面，而非卡片模式。",
+  "jade.fluid.more_tanks": "還有 %s 個儲罐"
 }

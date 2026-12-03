@@ -116,9 +116,12 @@ describe('SuggestDialog', () => {
   });
 
   it('focuses the search input and shows loading text', async () => {
-    mount(vi.fn(async () => { await new Promise((r) => setTimeout(r, 50)); return jsonRes(modJson); }));
+    let release!: () => void;
+    const gate = new Promise<void>((resolve) => { release = resolve; });
+    mount(vi.fn(async () => { await gate; return jsonRes(modJson); }));
     await userEvent.click(screen.getByRole('button', { name: '搜尋這個模組的所有文字' }));
     expect(screen.getByText('載入中…')).toBeInTheDocument();
+    release();
     expect(await screen.findByLabelText('搜尋文字')).toHaveFocus();
   });
 

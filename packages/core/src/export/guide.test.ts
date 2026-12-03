@@ -51,6 +51,24 @@ describe('buildGuidePackFiles', () => {
     expect(buildGuidePackFiles(p).map(([path]) => path)).toEqual(['assets/demo/patchouli_books/guide/zh_tw/entries/a.json']);
   });
 
+  it('writes nothing when every guide entry is obsolete or the file set is empty', () => {
+    const obsolete = mergeProject(project(), detected({}), 3);
+    expect(buildGuidePackFiles(obsolete)).toEqual([]);
+    expect(buildGuidePackFiles({ ...project(), guide: { files: {}, entries: [] } })).toEqual([]);
+  });
+
+  it('does not ship unparseable guide files, even when a translation key points at them', () => {
+    const base = project();
+    const tampered: ModProject = { ...base, guide: { ...base.guide!, files: { ...base.guide!.files, [INTRO]: '{"name":' } } };
+    expect(buildGuidePackFiles(tampered)).toEqual([]);
+  });
+
+  it('matches files for keys without # without cutting off the last character', () => {
+    const base = project();
+    const entries = [...base.guide!.entries, { key: 'guide/entries/intro.jso', source: 's', target: '譯', status: 'translated' as const }];
+    expect(buildGuidePackFiles({ ...base, guide: { ...base.guide!, entries } }).map(([path]) => path)).toEqual([PACK_INTRO]);
+  });
+
   it('returns nothing for projects without a guide', () => {
     const { guide: _g, ...plain } = detected();
     expect(buildGuidePackFiles(buildProject(plain, 1))).toEqual([]);

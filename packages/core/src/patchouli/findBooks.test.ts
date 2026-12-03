@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { findBooks, SKIP_REASONS } from './index';
+import { listBookNames } from './findBooks';
 
 const ENTRY = JSON.stringify({ name: 'Intro', pages: [{ type: 'patchouli:text', text: 'Hi' }] });
 
@@ -58,14 +59,38 @@ describe('findBooks', () => {
       'assets/demo/patchouli_books/broken/en_us/entries/a.json': '{"name":',
       'assets/demo/patchouli_books/empty/book.json': '{}',
       'assets/demo/patchouli_books/badmeta/book.json': '{',
-      'assets/demo/patchouli_books/ok/en_us/entries/a.json': '﻿' + ENTRY,
+      'assets/demo/patchouli_books/ok/en_us/entries/a.json': '\uFEFF' + ENTRY,
     });
-    expect(guide?.files).toEqual({ 'ok/en_us/entries/a.json': '﻿' + ENTRY });
+    expect(guide?.files).toEqual({ 'ok/en_us/entries/a.json': '\uFEFF' + ENTRY });
     expect(guide?.skipped).toEqual([
       { book: 'Bad Book', reason: SKIP_REASONS.invalidName },
       { book: 'badmeta', reason: SKIP_REASONS.invalidJson('assets/demo/patchouli_books/badmeta/book.json') },
       { book: 'broken', reason: SKIP_REASONS.invalidJson('assets/demo/patchouli_books/broken/en_us/entries/a.json') },
       { book: 'empty', reason: SKIP_REASONS.noContent },
     ]);
+  });
+
+  it('prefers data/ book.json over assets/ book.json', async () => {
+    const entry = 'assets/demo/patchouli_books/guide/en_us/entries/a.json';
+    const guide = await find('demo', {
+      'data/demo/patchouli_books/guide/book.json': JSON.stringify({ i18n: true }),
+      'assets/demo/patchouli_books/guide/book.json': JSON.stringify({ i18n: false }),
+      [entry]: ENTRY,
+    });
+    expect(guide).toEqual({ files: {}, skipped: [{ book: 'guide', reason: SKIP_REASONS.i18n }] });
+    const reversed = await find('demo', {
+      'data/demo/patchouli_books/guide/book.json': JSON.stringify({ i18n: false }),
+      'assets/demo/patchouli_books/guide/book.json': JSON.stringify({ i18n: true }),
+      [entry]: ENTRY,
+    });
+    expect(Object.keys(reversed?.files ?? {})).toEqual(['guide/en_us/entries/a.json']);
+  });
+
+  it('lists book names without reading content', () => {
+    expect(listBookNames('demo', [
+      'assets/demo/patchouli_books/b/en_us/a.json',
+      'data/demo/patchouli_books/a/book.json',
+      'assets/other/patchouli_books/z/book.json',
+    ])).toEqual(['a', 'b']);
   });
 });

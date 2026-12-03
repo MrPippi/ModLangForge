@@ -20,7 +20,7 @@ describe('validateGuideData', () => {
     expect(issues).toEqual([
       { level: 'error', file: `patchouli/${PATH}`, message: expect.stringMatching(/^JSON 解析失敗：/) },
       { level: 'error', file: 'patchouli/guide/en_us/entries/list.json', message: '手冊檔頂層必須是物件' },
-      { level: 'error', file: 'patchouli/guide/en_us/templates/custom.json', message: '手冊檔必須是 patchouli/<手冊>/en_us/ 下的 .json（templates/ 除外）' },
+      { level: 'error', file: 'patchouli/guide/en_us/templates/custom.json', message: expect.stringMatching(/templates\/ 除外.*小寫英文字母/) },
     ]);
   });
 

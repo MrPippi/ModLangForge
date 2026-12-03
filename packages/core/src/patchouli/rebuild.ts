@@ -42,7 +42,10 @@ export function rebuild(files: GuideFiles, translations: Translations): GuideFil
     Object.entries(files).map(([path, text]) => {
       const parsed = parseGuidePath(path);
       const data = parsed ? parseGuideJson(text) : null;
-      return [path, parsed && data ? serializeGuide(translateFile(parsed, data, translations)) : text];
+      if (!parsed || !data) return [path, text];
+      const next = translateFile(parsed, data, translations);
+      // 沒有任何欄位被替換時保留原始文字，避免無謂地重新排版
+      return [path, JSON.stringify(next) === JSON.stringify(data) ? text : serializeGuide(next)];
     }),
   );
 }

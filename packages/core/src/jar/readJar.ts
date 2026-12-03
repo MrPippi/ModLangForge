@@ -1,7 +1,7 @@
 import JSZip from 'jszip';
 import type { DetectedMod, LangFormat } from '../types';
 import { LangParseError, parseLangText } from '../lang';
-import { findBooks } from '../patchouli/findBooks';
+import { findBooks, listBookNames, SKIP_REASONS } from '../patchouli/findBooks';
 import { JarError, MAX_JAR_BYTES, MAX_UNCOMPRESSED_BYTES } from './errors';
 import { findLangFiles, type LangFileRef } from './findLangFiles';
 import { type ModMeta, readModMetadata } from './metadata';
@@ -54,9 +54,26 @@ function pickRef(refs: readonly LangFileRef[], locale: Locale, format: LangForma
   return refs.find((r) => r.locale === locale && r.format === format) ?? refs.find((r) => r.locale === locale);
 }
 
+/** 沒有 en_us 語言檔的命名空間：語言檔無法翻譯，但若有手冊要明確標示略過，不能靜默丟棄 */
+async function noEnglishGuideOnly(ctx: ReadContext, namespace: string, meta: readonly ModMeta[]): Promise<DetectedMod | null> {
+  const books = listBookNames(namespace, ctx.paths);
+  if (books.length === 0) return null;
+  const info = meta.find((m) => m.modId === namespace);
+  return {
+    modId: namespace,
+    name: info?.name ?? namespace,
+    version: info?.version ?? 'unknown',
+    jarName: ctx.jarName,
+    format: 'json',
+    source: {},
+    order: [],
+    guide: { files: {}, skipped: books.map((book) => ({ book, reason: SKIP_REASONS.noLang })) },
+  };
+}
+
 async function buildDetected(ctx: ReadContext, namespace: string, refs: readonly LangFileRef[], meta: readonly ModMeta[]): Promise<DetectedMod | null> {
   const enRefs = refs.filter((r) => r.locale === 'en_us');
-  if (enRefs.length === 0) return null;
+  if (enRefs.length === 0) return noEnglishGuideOnly(ctx, namespace, meta);
   const format: LangFormat = enRefs.some((r) => r.format === 'json') ? 'json' : 'lang';
   const [en, tw, cn] = await Promise.all(
     LOCALES.map((loc) => {

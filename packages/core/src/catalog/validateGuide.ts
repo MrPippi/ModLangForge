@@ -17,7 +17,7 @@ function fileIssue(path: string, message: string): ModIssue {
 }
 
 function rawFileIssues(path: string, text: string): ModIssue[] {
-  if (!parseGuidePath(path)) return [fileIssue(path, '手冊檔必須是 patchouli/<手冊>/en_us/ 下的 .json（templates/ 除外）')];
+  if (!parseGuidePath(path)) return [fileIssue(path, '手冊檔必須是 patchouli/<手冊>/en_us/ 下的 .json（templates/ 除外），且手冊名稱與路徑只能使用小寫英文字母、數字、_、-、.')];
   let data: unknown;
   try {
     data = JSON.parse(stripBom(text));
@@ -40,9 +40,14 @@ function translationIssues(source: Readonly<Record<string, string>>, zh: Record<
   });
 }
 
+/** 只驗證手冊原樣檔本身（路徑、JSON 格式） */
+export function validateGuideFiles(files: GuideFiles): ModIssue[] {
+  return Object.entries(files).flatMap(([path, text]) => rawFileIssues(path, text));
+}
+
 /** 驗證手冊原樣檔與譯文；zh 為 patchouli_zh_tw.json 的內容（不存在時傳 {}）；回傳空陣列代表完全合法 */
 export function validateGuideData(files: GuideFiles, zh: unknown, terms: readonly GlossaryTerm[] = []): ModIssue[] {
-  const base = [...Object.entries(files).flatMap(([path, text]) => rawFileIssues(path, text)), ...langIssues(GUIDE_ZH_FILE, zh)];
+  const base = [...validateGuideFiles(files), ...langIssues(GUIDE_ZH_FILE, zh)];
   if (base.some((i) => i.level === 'error')) return base;
   return translationIssues(flatten(files).source, zh as Record<string, string>, terms);
 }

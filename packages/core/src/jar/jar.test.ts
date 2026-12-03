@@ -186,4 +186,15 @@ describe('readJar Patchouli guides', () => {
     const [mod] = await readJar(await makeJar(lang), 'demo.jar');
     expect(mod).not.toHaveProperty('guide');
   });
+
+  it('reports books in a namespace without en_us as skipped instead of dropping them', async () => {
+    const jar = await makeJar({
+      'assets/a/lang/en_us.json': EN,
+      'assets/c/lang/zh_tw.json': '{}',
+      'assets/c/patchouli_books/manual/en_us/entries/x.json': entry,
+    });
+    const mods = await readJar(jar, 'multi.jar');
+    expect(mods.map((m) => m.modId)).toEqual(['a', 'c']);
+    expect(mods[1]).toMatchObject({ source: {}, order: [], guide: { files: {}, skipped: [{ book: 'manual', reason: SKIP_REASONS.noLang }] } });
+  });
 });

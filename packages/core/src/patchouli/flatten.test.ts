@@ -39,7 +39,7 @@ describe('flatten', () => {
   });
 
   it('strips a BOM before parsing', () => {
-    const { order } = flatten({ 'guide/en_us/a.json': '﻿' + JSON.stringify({ name: 'A' }) });
+    const { order } = flatten({ 'guide/en_us/a.json': '\uFEFF' + JSON.stringify({ name: 'A' }) });
     expect(order).toEqual(['guide/a.json#name']);
   });
 
@@ -97,6 +97,19 @@ describe('rebuild', () => {
       if (path.endsWith('broken.json')) continue;
       expect(JSON.parse(out[path] ?? 'null')).toEqual(JSON.parse(text));
     }
+  });
+
+  it('keeps files without applicable translations byte-for-byte', () => {
+    const raw = '{"name":"Compact","pages":[{"text":"x"}]}';
+    const out = rebuild({ 'guide/en_us/a.json': raw }, { 'guide/entries/other.json#name': '別的' });
+    expect(out['guide/en_us/a.json']).toBe(raw);
+  });
+
+  it('ignores prototype-chain keys in translations and in the JSON being rebuilt', () => {
+    const raw = '{"name":"Real","__proto__":{"name":"Evil"},"pages":[{"text":"x"}]}';
+    const out = rebuild({ 'guide/en_us/a.json': raw }, { constructor: 'x', toString: 'y', 'guide/entries/a.json#name': '' });
+    expect(out['guide/en_us/a.json']).toBe(raw);
+    expect(flatten({ 'guide/en_us/a.json': '{"pages":[{}]}' }).order).toEqual([]);
   });
 
   it('writes pretty JSON with a trailing newline and does not mutate its inputs', () => {

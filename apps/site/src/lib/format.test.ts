@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { displayName, downloadsLabel, downloadsValue, formatDate, formatDownloads, formatPercent, formatSourceVersion, modPageDescription, modPageTitle, builtinPageTitle } from './format';
+import { displayName, downloadsLabel, downloadsValue, formatDate, formatDownloads, formatPercent, formatSourceVersion, formatLoaders, modPageDescription, modPageTitle, builtinPageTitle } from './format';
 
 describe('format helpers', () => {
   it('builds display name with optional Chinese name', () => {
@@ -18,6 +18,10 @@ describe('format helpers', () => {
     expect(title).toBe('Litematica 已內建繁體中文 | ModLangForge');
     expect(title).toContain('內建');
     expect(title).not.toContain('下載');
+  });
+
+  it('joins loader names for a built-in version line', () => {
+    expect(formatLoaders(['neoforge', 'fabric', 'quilt'])).toBe('NeoForge / Fabric / Quilt');
   });
 
   it('formats dates and clamps percentages', () => {

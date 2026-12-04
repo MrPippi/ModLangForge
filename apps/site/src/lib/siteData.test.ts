@@ -50,7 +50,8 @@ describe('toSummary', () => {
 describe('builtinToSummary', () => {
   const builtin = builtinModSchema.parse({
     modId: 'litematica', name: 'Litematica', aliases: ['原理圖'], summary: 's', authors: ['masa'],
-    links: { modrinth: 'https://modrinth.com/mod/litematica' }, mcVersions: ['1.21.1'], loaders: ['fabric'],
+    links: { modrinth: 'https://modrinth.com/mod/litematica' },
+    versions: [{ mcVersion: '1.21.1', loaders: ['fabric', 'quilt'] }, { mcVersion: '1.20.1', loaders: ['forge', 'fabric'] }],
     checkedVersion: { modVersion: '0.19.61', mcVersion: '1.21.1', loader: 'fabric' }, updatedAt: '2026-10-17',
   });
 
@@ -58,6 +59,18 @@ describe('builtinToSummary', () => {
     expect(builtinToSummary(builtin)).toMatchObject({
       modId: 'litematica', status: 'builtin', builtinPercent: 100, percent: 100, total: 0, translated: 0, nameZh: null, hasGuide: false,
     });
+  });
+
+  it('derives the flat version and loader lists and carries the per-version loaders', () => {
+    expect(builtinToSummary(builtin)).toMatchObject({
+      mcVersions: ['1.21.1', '1.20.1'],
+      loaders: ['forge', 'fabric', 'quilt'],
+      versions: [{ mcVersion: '1.21.1', loaders: ['fabric', 'quilt'] }, { mcVersion: '1.20.1', loaders: ['forge', 'fabric'] }],
+    });
+  });
+
+  it('leaves versions out for regular mods', () => {
+    expect(toSummary(toSiteMod(plain))).not.toHaveProperty('versions');
   });
 
   it('emits builtinPercent null for regular mods', () => {

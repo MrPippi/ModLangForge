@@ -11,30 +11,148 @@
   "links": {
     "curseforge": "https://www.curseforge.com/minecraft/mc-mods/inventory-hud-forge"
   },
-  "mcVersions": [
-    "26.3",
-    "26.2",
-    "26.1.2",
-    "26.1.1",
-    "26.1",
-    "1.21.11",
-    "1.21.10",
-    "1.21.9",
-    "1.21.8",
-    "1.21.5",
-    "1.21.4",
-    "1.21.1",
-    "1.20.6",
-    "1.20.4",
-    "1.20.1",
-    "1.19.2",
-    "1.18.2",
-    "1.16.5"
-  ],
-  "loaders": [
-    "forge",
-    "neoforge",
-    "fabric"
+  "versions": [
+    {
+      "mcVersion": "26.3",
+      "loaders": [
+        "forge",
+        "neoforge",
+        "fabric"
+      ]
+    },
+    {
+      "mcVersion": "26.2",
+      "loaders": [
+        "forge",
+        "neoforge",
+        "fabric"
+      ]
+    },
+    {
+      "mcVersion": "26.1.2",
+      "loaders": [
+        "forge",
+        "neoforge",
+        "fabric"
+      ]
+    },
+    {
+      "mcVersion": "26.1.1",
+      "loaders": [
+        "forge",
+        "neoforge",
+        "fabric"
+      ]
+    },
+    {
+      "mcVersion": "26.1",
+      "loaders": [
+        "forge",
+        "neoforge",
+        "fabric"
+      ]
+    },
+    {
+      "mcVersion": "1.21.11",
+      "loaders": [
+        "forge",
+        "neoforge",
+        "fabric"
+      ]
+    },
+    {
+      "mcVersion": "1.21.10",
+      "loaders": [
+        "forge",
+        "neoforge",
+        "fabric"
+      ]
+    },
+    {
+      "mcVersion": "1.21.9",
+      "loaders": [
+        "forge",
+        "neoforge",
+        "fabric"
+      ]
+    },
+    {
+      "mcVersion": "1.21.8",
+      "loaders": [
+        "forge",
+        "neoforge",
+        "fabric"
+      ]
+    },
+    {
+      "mcVersion": "1.21.5",
+      "loaders": [
+        "forge",
+        "neoforge",
+        "fabric"
+      ]
+    },
+    {
+      "mcVersion": "1.21.4",
+      "loaders": [
+        "forge",
+        "neoforge",
+        "fabric"
+      ]
+    },
+    {
+      "mcVersion": "1.21.1",
+      "loaders": [
+        "forge",
+        "neoforge",
+        "fabric"
+      ]
+    },
+    {
+      "mcVersion": "1.20.6",
+      "loaders": [
+        "forge",
+        "neoforge",
+        "fabric"
+      ]
+    },
+    {
+      "mcVersion": "1.20.4",
+      "loaders": [
+        "forge",
+        "neoforge",
+        "fabric"
+      ]
+    },
+    {
+      "mcVersion": "1.20.1",
+      "loaders": [
+        "forge",
+        "neoforge",
+        "fabric"
+      ]
+    },
+    {
+      "mcVersion": "1.19.2",
+      "loaders": [
+        "forge",
+        "fabric"
+      ]
+    },
+    {
+      "mcVersion": "1.18.2",
+      "loaders": [
+        "forge",
+        "fabric"
+      ]
+    },
+    {
+      "mcVersion": "1.16.5",
+      "loaders": [
+        "forge",
+        "fabric"
+      ]
+    }
   ],
   "checkedVersion": {
     "modVersion": "inventoryhud.neoforge.26.3-3.4.37",

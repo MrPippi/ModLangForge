@@ -18,14 +18,19 @@ async function readDirOrEmpty(dir: string) {
   }
 }
 
+/** 依檔案位置分開列出 modId（不讀內容，內容有誤的條目也會列出）：data/mods 的資料夾、data/builtin-mods 的 .json 檔 */
+export async function listModIdsBySourceIn(dataDir: string): Promise<{ readonly mods: readonly string[]; readonly builtin: readonly string[] }> {
+  const [mods, builtin] = await Promise.all([readDirOrEmpty(join(dataDir, 'mods')), readDirOrEmpty(join(dataDir, BUILTIN_DIR))]);
+  return {
+    mods: mods.filter((e) => e.isDirectory()).map((e) => e.name).sort(),
+    builtin: builtin.filter((e) => e.isFile() && e.name.endsWith(JSON_EXT)).map((e) => e.name.slice(0, -JSON_EXT.length)).sort(),
+  };
+}
+
 /** data/mods 資料夾與 data/builtin-mods/*.json 的所有 modId（排序、去重） */
 export async function listModIdsIn(dataDir: string): Promise<readonly string[]> {
-  const [mods, builtin] = await Promise.all([readDirOrEmpty(join(dataDir, 'mods')), readDirOrEmpty(join(dataDir, BUILTIN_DIR))]);
-  const ids = [
-    ...mods.filter((e) => e.isDirectory()).map((e) => e.name),
-    ...builtin.filter((e) => e.isFile() && e.name.endsWith(JSON_EXT)).map((e) => e.name.slice(0, -JSON_EXT.length)),
-  ];
-  return [...new Set(ids)].sort();
+  const { mods, builtin } = await listModIdsBySourceIn(dataDir);
+  return [...new Set([...mods, ...builtin])].sort();
 }
 
 interface MetaLinks {

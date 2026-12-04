@@ -16,6 +16,11 @@ export const LOADER_LABELS: Readonly<Record<CatalogMod['loaders'][number], strin
   quilt: 'Quilt',
 };
 
+/** 載入器名稱以「 / 」連接，例如「NeoForge / Fabric」 */
+export function formatLoaders(loaders: readonly CatalogMod['loaders'][number][]): string {
+  return loaders.map((l) => LOADER_LABELS[l]).join(' / ');
+}
+
 export function formatSourceVersion(v: Pick<SourceVersion, 'modVersion' | 'mcVersion' | 'loader'>): string {
   return [v.mcVersion, LOADER_LABELS[v.loader], v.modVersion].filter((part) => part !== undefined).join(' · ');
 }

@@ -12,21 +12,77 @@
   "links": {
     "modrinth": "https://modrinth.com/mod/fastquit"
   },
-  "mcVersions": [
-    "26.2",
-    "1.21.8",
-    "1.21.5",
-    "1.21.4",
-    "1.21.1",
-    "1.20.6",
-    "1.20.4",
-    "1.20.1",
-    "1.19.2",
-    "1.18.2"
-  ],
-  "loaders": [
-    "fabric",
-    "quilt"
+  "versions": [
+    {
+      "mcVersion": "26.2",
+      "loaders": [
+        "fabric",
+        "quilt"
+      ]
+    },
+    {
+      "mcVersion": "1.21.8",
+      "loaders": [
+        "fabric",
+        "quilt"
+      ]
+    },
+    {
+      "mcVersion": "1.21.5",
+      "loaders": [
+        "fabric",
+        "quilt"
+      ]
+    },
+    {
+      "mcVersion": "1.21.4",
+      "loaders": [
+        "fabric",
+        "quilt"
+      ]
+    },
+    {
+      "mcVersion": "1.21.1",
+      "loaders": [
+        "fabric",
+        "quilt"
+      ]
+    },
+    {
+      "mcVersion": "1.20.6",
+      "loaders": [
+        "fabric",
+        "quilt"
+      ]
+    },
+    {
+      "mcVersion": "1.20.4",
+      "loaders": [
+        "fabric",
+        "quilt"
+      ]
+    },
+    {
+      "mcVersion": "1.20.1",
+      "loaders": [
+        "fabric",
+        "quilt"
+      ]
+    },
+    {
+      "mcVersion": "1.19.2",
+      "loaders": [
+        "fabric",
+        "quilt"
+      ]
+    },
+    {
+      "mcVersion": "1.18.2",
+      "loaders": [
+        "fabric",
+        "quilt"
+      ]
+    }
   ],
   "checkedVersion": {
     "modVersion": "3.1.5+mc26.2",

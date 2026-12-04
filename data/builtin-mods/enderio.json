@@ -17,19 +17,31 @@
     "modrinth": "https://modrinth.com/mod/enderio",
     "curseforge": "https://www.curseforge.com/minecraft/mc-mods/ender-io"
   },
-  "mcVersions": [
-    "26.1.2",
-    "1.21.1",
-    "1.20.1"
+  "versions": [
+    {
+      "mcVersion": "26.1.2",
+      "loaders": [
+        "neoforge"
+      ]
+    },
+    {
+      "mcVersion": "1.21.1",
+      "loaders": [
+        "neoforge"
+      ]
+    },
+    {
+      "mcVersion": "1.20.1",
+      "loaders": [
+        "forge",
+        "neoforge"
+      ]
+    }
   ],
-  "loaders": [
-    "forge",
-    "neoforge"
-  ],
-  "updatedAt": "2026-10-24",
   "checkedVersion": {
     "mcVersion": "1.21.1",
     "loader": "neoforge",
     "modVersion": "v8.2.12-beta"
-  }
+  },
+  "updatedAt": "2026-10-24"
 }

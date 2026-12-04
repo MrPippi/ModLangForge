@@ -14,22 +14,82 @@
   "links": {
     "modrinth": "https://modrinth.com/mod/modern-ui"
   },
-  "mcVersions": [
-    "26.1.2",
-    "1.21.8",
-    "1.21.4",
-    "1.21.1",
-    "1.20.6",
-    "1.20.4",
-    "1.20.1",
-    "1.19.2",
-    "1.18.2"
-  ],
-  "loaders": [
-    "forge",
-    "neoforge",
-    "fabric",
-    "quilt"
+  "versions": [
+    {
+      "mcVersion": "26.1.2",
+      "loaders": [
+        "forge",
+        "neoforge",
+        "fabric",
+        "quilt"
+      ]
+    },
+    {
+      "mcVersion": "1.21.8",
+      "loaders": [
+        "forge",
+        "neoforge",
+        "fabric",
+        "quilt"
+      ]
+    },
+    {
+      "mcVersion": "1.21.4",
+      "loaders": [
+        "forge",
+        "neoforge",
+        "fabric",
+        "quilt"
+      ]
+    },
+    {
+      "mcVersion": "1.21.1",
+      "loaders": [
+        "forge",
+        "neoforge",
+        "fabric",
+        "quilt"
+      ]
+    },
+    {
+      "mcVersion": "1.20.6",
+      "loaders": [
+        "forge",
+        "neoforge",
+        "fabric",
+        "quilt"
+      ]
+    },
+    {
+      "mcVersion": "1.20.4",
+      "loaders": [
+        "forge",
+        "neoforge",
+        "fabric",
+        "quilt"
+      ]
+    },
+    {
+      "mcVersion": "1.20.1",
+      "loaders": [
+        "forge",
+        "neoforge",
+        "fabric",
+        "quilt"
+      ]
+    },
+    {
+      "mcVersion": "1.19.2",
+      "loaders": [
+        "forge"
+      ]
+    },
+    {
+      "mcVersion": "1.18.2",
+      "loaders": [
+        "forge"
+      ]
+    }
   ],
   "checkedVersion": {
     "modVersion": "3.13.0.5",

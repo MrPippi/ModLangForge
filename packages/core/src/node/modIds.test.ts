@@ -2,7 +2,7 @@ import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { listModIdsIn, readTrackingSourceIn } from './modIds';
+import { listModIdsBySourceIn, listModIdsIn, readTrackingSourceIn } from './modIds';
 
 let dir: string;
 
@@ -36,6 +36,16 @@ describe('listModIdsIn', () => {
     expect(await listModIdsIn(dir)).toEqual([]);
     await writeBuiltin('b', 'https://modrinth.com/mod/b');
     expect(await listModIdsIn(dir)).toEqual(['b']);
+  });
+});
+
+describe('listModIdsBySourceIn', () => {
+  it('lists data/mods folders and builtin json files separately, even when their content is broken', async () => {
+    await writeMod('a');
+    await mkdir(join(dir, 'builtin-mods'), { recursive: true });
+    await writeFile(join(dir, 'builtin-mods', 'a.json'), '{ broken', 'utf8');
+    await writeFile(join(dir, 'builtin-mods', 'README.txt'), 'x', 'utf8');
+    expect(await listModIdsBySourceIn(dir)).toEqual({ mods: ['a'], builtin: ['a'] });
   });
 });
 

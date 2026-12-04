@@ -21,3 +21,4 @@ export { runWithinBudget } from './runTargets';
 export { dropShadowedQuiltRows } from './quiltRows';
 export { keepBranchTranslations, type BranchTranslationInput, type BranchTranslationResult } from './keepBranchTranslations';
 export { builtinRecheckTarget, recheckBuiltin, type BuiltinRecheck, type BuiltinTarget } from './builtinRecheck';
+export { buildLoadersAt, keepOfferedVersions } from './builtinAvailability';

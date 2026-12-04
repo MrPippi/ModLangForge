@@ -3,9 +3,13 @@ import { builtinModSchema, catalogModSchema, keysNotNeededFor } from '../catalog
 import type { DetectedMod } from '../types';
 import { builtinRecheckTarget, fromModrinthVersion, type PlatformBuild, recheckBuiltin, renderTrackSummary } from './index';
 
+type Loader = 'forge' | 'neoforge' | 'fabric' | 'quilt';
+/** 測試用：每個 MC 版本都配上同一組載入器 */
+const every = (mcVersions: readonly string[], loaders: readonly Loader[]) => mcVersions.map((mcVersion) => ({ mcVersion, loaders: [...loaders] }));
+
 const entry = builtinModSchema.parse({
   modId: 'demo', name: 'Demo', summary: '示範模組。', authors: ['x'], links: { modrinth: 'https://modrinth.com/mod/demo' },
-  mcVersions: ['1.21.1'], loaders: ['neoforge'], checkedVersion: { modVersion: '1.0', mcVersion: '1.21.1', loader: 'neoforge' },
+  versions: [{ mcVersion: '1.21.1', loaders: ['neoforge'] }], checkedVersion: { modVersion: '1.0', mcVersion: '1.21.1', loader: 'neoforge' },
   updatedAt: '2026-10-01',
 });
 
@@ -57,7 +61,7 @@ describe('recheckBuiltin', () => {
   it('updates the checked version when the built-in translation is still complete', () => {
     const r = recheckBuiltin(entry, target, detected({ a: 'Apple' }, { a: '蘋果' }), '2026-10-25', builds);
     expect(r.kind === 'complete' && r.entry).toMatchObject({
-      mcVersions: ['26.1', '1.21.1'], checkedVersion: { modVersion: '2.0', mcVersion: '26.1', loader: 'neoforge' }, updatedAt: '2026-10-25',
+      versions: [{ mcVersion: '26.1', loaders: ['neoforge'] }, { mcVersion: '1.21.1', loaders: ['neoforge'] }], checkedVersion: { modVersion: '2.0', mcVersion: '26.1', loader: 'neoforge' }, updatedAt: '2026-10-25',
     });
     expect(r.kind === 'complete' && builtinModSchema.parse(r.entry).modId).toBe('demo');
   });
@@ -78,14 +82,14 @@ describe('recheckBuiltin', () => {
   });
 
   it('skips loaders that did not exist yet for older Minecraft versions', () => {
-    const old = { ...entry, mcVersions: ['1.21.1', '1.16.5'], loaders: ['forge' as const, 'neoforge' as const, 'quilt' as const] };
+    const old = { ...entry, versions: every(['1.21.1', '1.16.5'], ['forge', 'neoforge', 'quilt']) };
     const r = recheckBuiltin(old, target, detected({ a: 'Apple', b: 'Banana' }, { a: '蘋果' }), '2026-10-25', builds);
     if (r.kind !== 'incomplete') throw new Error('expected incomplete');
     expect(catalogModSchema.parse(r.meta).sourceVersions.filter((s) => s.mcVersion === '1.16.5').map((s) => s.loader)).toEqual(['forge']);
   });
 
   it('keeps older versions the built-in entry covered, so packs for them stay empty', () => {
-    const wide = { ...entry, mcVersions: ['26.1', '1.21.1'], loaders: ['neoforge' as const, 'fabric' as const] };
+    const wide = { ...entry, versions: every(['26.1', '1.21.1'], ['neoforge', 'fabric']) };
     const both = [v('a', '1.0', ['1.21.1'], ['neoforge', 'fabric'], '2026-01-01'), v('b', '2.0', ['26.1'], ['neoforge', 'fabric'], '2026-09-01')];
     const r = recheckBuiltin(wide, target, detected({ a: 'Apple', b: 'Banana' }, { a: '蘋果' }), '2026-10-25', both);
     if (r.kind !== 'incomplete') throw new Error('expected incomplete');
@@ -101,7 +105,7 @@ describe('recheckBuiltin', () => {
   });
 
   it('drops rows for loaders that have no build at that Minecraft version', () => {
-    const wide = { ...entry, mcVersions: ['26.1', '1.21.1'], loaders: ['forge' as const, 'neoforge' as const] };
+    const wide = { ...entry, versions: every(['26.1', '1.21.1'], ['forge', 'neoforge']) };
     const r = recheckBuiltin(wide, target, detected({ a: 'Apple', b: 'Banana' }, { a: '蘋果' }), '2026-10-25', builds);
     if (r.kind !== 'incomplete') throw new Error('expected incomplete');
     const meta = catalogModSchema.parse(r.meta);
@@ -110,7 +114,7 @@ describe('recheckBuiltin', () => {
   });
 
   it('leaves Quilt to the Fabric row of the same version, and keeps 1.20.1 NeoForge rows when a Forge build exists', () => {
-    const wide = { ...entry, mcVersions: ['1.21.1', '1.20.1'], loaders: ['forge' as const, 'neoforge' as const, 'fabric' as const, 'quilt' as const] };
+    const wide = { ...entry, versions: every(['1.21.1', '1.20.1'], ['forge', 'neoforge', 'fabric', 'quilt']) };
     const list = [...builds, v('f', '0.9', ['1.21.1'], ['fabric'], '2026-01-01'), v('g', '0.8', ['1.20.1'], ['forge'], '2025-01-01')];
     const r = recheckBuiltin(wide, target, detected({ a: 'Apple', b: 'Banana' }, { a: '蘋果' }), '2026-10-25', list);
     if (r.kind !== 'incomplete') throw new Error('expected incomplete');
@@ -120,7 +124,7 @@ describe('recheckBuiltin', () => {
   });
 
   it('keeps a Quilt row when the entry has no Fabric loader to stand in for it', () => {
-    const quiltOnly = { ...entry, mcVersions: ['1.21.1'], loaders: ['neoforge' as const, 'quilt' as const] };
+    const quiltOnly = { ...entry, versions: every(['1.21.1'], ['neoforge', 'quilt']) };
     const list = [...builds, v('f', '0.9', ['1.21.1'], ['fabric'], '2026-01-01')];
     const r = recheckBuiltin(quiltOnly, target, detected({ a: 'Apple', b: 'Banana' }, { a: '蘋果' }), '2026-10-25', list);
     if (r.kind !== 'incomplete') throw new Error('expected incomplete');
@@ -128,7 +132,7 @@ describe('recheckBuiltin', () => {
   });
 
   it('keeps the recorded loaders of a Minecraft version that has no build in the list (older files may be cut off)', () => {
-    const wide = { ...entry, mcVersions: ['1.21.1', '1.20.6'], loaders: ['forge' as const, 'neoforge' as const] };
+    const wide = { ...entry, versions: every(['1.21.1', '1.20.6'], ['forge', 'neoforge']) };
     const r = recheckBuiltin(wide, target, detected({ a: 'Apple', b: 'Banana' }, { a: '蘋果' }), '2026-10-25', builds);
     if (r.kind !== 'incomplete') throw new Error('expected incomplete');
     expect(catalogModSchema.parse(r.meta).sourceVersions.filter((s) => s.mcVersion === '1.20.6').map((s) => s.loader)).toEqual(['forge', 'neoforge']);
@@ -137,7 +141,49 @@ describe('recheckBuiltin', () => {
   it('adds the Minecraft versions between the last check and the new build when they have a release', () => {
     const list = [...builds, v('m', '1.5', ['1.21.4'], ['neoforge'], '2026-04-01'), v('p', '1.6-beta', ['1.21.5'], ['neoforge'], '2026-05-01', true)];
     const r = recheckBuiltin(entry, target, detected({ a: 'Apple' }, { a: '蘋果' }), '2026-10-25', list);
-    expect(r.kind === 'complete' && r.entry.mcVersions).toEqual(['26.1', '1.21.4', '1.21.1']);
+    expect(r.kind === 'complete' && r.entry.versions).toEqual([
+      { mcVersion: '26.1', loaders: ['neoforge'] }, { mcVersion: '1.21.4', loaders: ['neoforge'] }, { mcVersion: '1.21.1', loaders: ['neoforge'] },
+    ]);
+  });
+
+  it('gives each version in between only the loaders that have a release there', () => {
+    const list = [
+      ...builds,
+      v('m', '1.5', ['1.21.4'], ['neoforge'], '2026-04-01'),
+      v('n', '1.5', ['1.21.4'], ['fabric'], '2026-04-02'),
+      v('q', '1.5-beta', ['1.21.4'], ['forge'], '2026-04-03', true),
+    ];
+    const r = recheckBuiltin(entry, target, detected({ a: 'Apple' }, { a: '蘋果' }), '2026-10-25', list);
+    expect(r.kind === 'complete' && r.entry.versions.find((x) => x.mcVersion === '1.21.4')).toEqual({ mcVersion: '1.21.4', loaders: ['neoforge', 'fabric'] });
+  });
+
+  it('records the checked loader plus the other loaders that have a build at the new version', () => {
+    const t = { mcVersion: '26.1', loader: 'neoforge' as const, build: v('b', '2.0', ['26.1'], ['neoforge'], '2026-09-01') };
+    const list = [v('a', '1.0', ['1.21.1'], ['neoforge'], '2026-01-01'), t.build, v('c', '2.0', ['26.1'], ['fabric'], '2026-09-02')];
+    const r = recheckBuiltin(entry, t, detected({ a: 'Apple' }, { a: '蘋果' }), '2026-10-25', list);
+    expect(r.kind === 'complete' && r.entry.versions[0]).toEqual({ mcVersion: '26.1', loaders: ['neoforge', 'fabric'] });
+    expect(r.kind === 'complete' && builtinModSchema.safeParse(r.entry).success).toBe(true);
+  });
+
+  it('does not add a loader that only has a prerelease at the new version', () => {
+    const t = { mcVersion: '26.1', loader: 'neoforge' as const, build: v('b', '2.0', ['26.1'], ['neoforge'], '2026-09-01') };
+    const list = [v('a', '1.0', ['1.21.1'], ['neoforge'], '2026-01-01'), t.build, v('c', '2.1-beta', ['26.1'], ['fabric'], '2026-09-02', true)];
+    const r = recheckBuiltin(entry, t, detected({ a: 'Apple' }, { a: '蘋果' }), '2026-10-25', list);
+    expect(r.kind === 'complete' && r.entry.versions[0]).toEqual({ mcVersion: '26.1', loaders: ['neoforge'] });
+  });
+
+  it('keeps loaders recorded for the new version even without a build in the list', () => {
+    const recorded = { ...entry, versions: [{ mcVersion: '26.1', loaders: ['forge' as const] }, ...entry.versions] };
+    const r = recheckBuiltin(recorded, target, detected({ a: 'Apple' }, { a: '蘋果' }), '2026-10-25', builds);
+    expect(r.kind === 'complete' && r.entry.versions[0]).toEqual({ mcVersion: '26.1', loaders: ['forge', 'neoforge'] });
+  });
+
+  it('only turns the recorded version and loader pairs into rows, not every pair', () => {
+    const split = { ...entry, versions: [{ mcVersion: '26.1', loaders: ['neoforge' as const] }, { mcVersion: '1.21.1', loaders: ['fabric' as const] }] };
+    const list = [v('a', '1.0', ['1.21.1'], ['neoforge', 'fabric'], '2026-01-01'), target.build];
+    const r = recheckBuiltin({ ...split, checkedVersion: { modVersion: '1.0', mcVersion: '1.21.1', loader: 'fabric' } }, target, detected({ a: 'Apple', b: 'Banana' }, { a: '蘋果' }), '2026-10-25', list);
+    if (r.kind !== 'incomplete') throw new Error('expected incomplete');
+    expect(catalogModSchema.parse(r.meta).sourceVersions.map((s) => `${s.mcVersion}/${s.loader}`)).toEqual(['1.21.1/fabric', '26.1/neoforge']);
   });
 
   it('keeps every key when the new jar no longer ships zh_tw', () => {

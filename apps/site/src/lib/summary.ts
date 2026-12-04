@@ -13,6 +13,12 @@ export interface ModDownloads {
   readonly platform: StatsPlatform;
 }
 
+/** 一個 MC 版本與它可用的載入器 */
+export interface SummaryVersion {
+  readonly mcVersion: string;
+  readonly loaders: readonly CatalogMod['loaders'][number][];
+}
+
 /** 目錄摘要（首頁、列表頁、API index 共用）；本檔不可匯入 node 模組，供 client island 使用 */
 export interface ModSummary {
   readonly modId: string;
@@ -21,6 +27,8 @@ export interface ModSummary {
   readonly summary: string;
   readonly mcVersions: readonly string[];
   readonly loaders: readonly CatalogMod['loaders'][number][];
+  /** 內建繁中條目：每個 MC 版本實際有 jar 的載入器（mcVersions／loaders 由此推導）；一般模組沒有此欄位 */
+  readonly versions?: readonly SummaryVersion[];
   readonly status: SummaryStatus;
   readonly percent: number;
   readonly total: number;

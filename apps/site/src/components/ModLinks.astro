@@ -1,0 +1,25 @@
+---
+import { Icon } from './Icon';
+import { t } from '../i18n/zh-TW';
+
+interface Props {
+  links: Readonly<Record<string, string | undefined>>;
+}
+
+/** 模組資訊欄的「模組連結」一列（一般模組頁與內建繁中頁共用）；沒有任何連結時不輸出 */
+const { links } = Astro.props;
+const LINK_LABELS: Record<string, string> = { modrinth: 'Modrinth', curseforge: 'CurseForge', source: '原始碼', homepage: '首頁' };
+const entries = Object.entries(links).filter((entry): entry is [string, string] => typeof entry[1] === 'string');
+const external = 'link inline-flex items-center gap-1';
+---
+
+{entries.length > 0 && (
+  <>
+    <dt class="text-muted">{t.modPage.links}</dt>
+    <dd class="flex flex-wrap gap-x-3 gap-y-1">
+      {entries.map(([kind, url]) => (
+        <a class={external} href={url} rel="noopener noreferrer" target="_blank">{LINK_LABELS[kind] ?? kind}<Icon name="external" size={10} /><span class="sr-only">{t.common.newWindow}</span></a>
+      ))}
+    </dd>
+  </>
+)}

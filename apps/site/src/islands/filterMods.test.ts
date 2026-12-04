@@ -31,6 +31,17 @@ describe('filterMods', () => {
     expect(filterMods(list, { ...NONE, status: 'builtin' }).map((x) => x.modId)).toEqual(['b']);
   });
 
+  it('matches built-in mods only on Minecraft version and loader pairs that have a jar', () => {
+    const rrls = mod('rrls', {
+      status: 'builtin', mcVersions: ['26.3', '1.20.1'], loaders: ['forge', 'neoforge'],
+      versions: [{ mcVersion: '26.3', loaders: ['neoforge'] }, { mcVersion: '1.20.1', loaders: ['forge'] }],
+    });
+    expect(filterMods([rrls], { ...NONE, loader: 'forge', version: '26.3' })).toEqual([]);
+    expect(filterMods([rrls], { ...NONE, loader: 'neoforge', version: '26.3' }).map((m) => m.modId)).toEqual(['rrls']);
+    expect(filterMods([rrls], { ...NONE, loader: 'forge' }).map((m) => m.modId)).toEqual(['rrls']);
+    expect(filterMods([rrls], { ...NONE, version: '1.20.1' }).map((m) => m.modId)).toEqual(['rrls']);
+  });
+
   it('filters by status', () => {
     expect(filterMods(mods, { ...NONE, status: 'machine' }).map((m) => m.modId)).toEqual(['gamma']);
   });

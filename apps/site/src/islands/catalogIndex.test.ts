@@ -28,6 +28,15 @@ describe('fetchCatalogIndex', () => {
     expect(mods[1]!.builtinPercent).toBeNull();
   });
 
+  it('keeps per-version loaders of built-in entries, and older indexes without them', async () => {
+    const versions = [{ mcVersion: '26.3', loaders: ['neoforge', 'fabric'] }];
+    const builtin = { ...summary, modId: 'rrls', status: 'builtin', builtinPercent: 100, total: 0, translated: 0, versions };
+    const f = fakeFetch({ version: 1, generatedAt: 'x', mods: [builtin, summary] });
+    const mods = await fetchCatalogIndex(undefined, f);
+    expect(mods[0]!.versions).toEqual(versions);
+    expect(mods[1]).not.toHaveProperty('versions');
+  });
+
   it('aborts the request when the caller aborts', async () => {
     const f = fakeFetch({ version: 1, generatedAt: 'x', mods: [] });
     const controller = new AbortController();

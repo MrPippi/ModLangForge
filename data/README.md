@@ -48,8 +48,8 @@
 | 欄位 | 說明 |
 |---|---|
 | `modId`、`name`、`aliases`、`summary`、`authors`、`links` | 模組基本資訊；`name` 只填英文名稱，中文叫法放在 `aliases` |
-| `mcVersions`、`loaders` | 支援的遊戲版本與模組載入器 |
-| `checkedVersion` | 檢查「已有完整繁中」時用的模組版本、遊戲版本與載入器，之後可用同樣的版本重新檢查 |
+| `versions` | 支援的遊戲版本，每個版本各自列出有模組檔的載入器，例如 `{ "mcVersion": "26.3", "loaders": ["neoforge", "fabric"] }`；遊戲版本由新到舊排列，載入器依 forge、neoforge、fabric、quilt 的順序 |
+| `checkedVersion` | 檢查「已有完整繁中」時用的模組版本、遊戲版本與載入器，之後可用同樣的版本重新檢查；這組遊戲版本＋載入器必須列在 `versions` 中 |
 | `updatedAt` | 最後確認的日期 |
 
 （格式定義見 `packages/core/src/catalog/builtinSchema.ts`。）
@@ -57,6 +57,8 @@
 - **何時建立**：執行 `npm run fetch:modrinth` 或 `npm run fetch:curseforge` 時，如果模組 jar 內的 `zh_tw.json` 已涵蓋所有英文 key，就會建立這個檔案，而不是一般的 `mods/<modId>/`。只要缺少任何 key，就照一般模組收錄未涵蓋的部分。
 - **為什麼不放譯文**：譯文是原作者的作品，這類模組已經內建，本站不需要也不複製一份；也避免日後與模組自己的翻譯不一致。
 - 同一個 modId 不能同時存在於 `mods/` 與 `builtin-mods/`，`npm run validate:data` 會檢查。
+- 不是每個遊戲版本都有每種載入器的模組檔，所以 `versions` 依版本分開記錄，網站才不會把沒有模組檔的組合（例如某版本只有 NeoForge 版）也顯示為內建繁中。
+- `builtin-mods/` 裡只能放 `<modId>.json`，其他檔案會讓 `npm run validate:data` 報錯。
 
 ## 整合包
 

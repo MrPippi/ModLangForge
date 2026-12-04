@@ -89,7 +89,7 @@ describe('runCurseforgeBackfill', () => {
   it('also backfills built-in entries, which have no translation fields', async () => {
     const builtin = {
       modId: 'appleskin', name: 'AppleSkin', aliases: [], summary: 's', authors: ['squeek502'], links: { modrinth: MR('appleskin') },
-      mcVersions: ['1.21.1'], loaders: ['neoforge'], checkedVersion: { modVersion: '3.0', mcVersion: '1.21.1', loader: 'neoforge' }, updatedAt: '2026-10-17',
+      versions: [{ mcVersion: '1.21.1', loaders: ['neoforge'] }], checkedVersion: { modVersion: '3.0', mcVersion: '1.21.1', loader: 'neoforge' }, updatedAt: '2026-10-17',
     };
     const f = fakeFetch({ [cfSlugSearch('appleskin')]: { data: [cfMod(5, 'AppleSkin', 'appleskin')] } });
     const { io, writes } = memoryIO(f, CF_FAKE_KEY, { appleskin: builtin });
@@ -99,10 +99,10 @@ describe('runCurseforgeBackfill', () => {
     expect(writes[0]?.meta).toMatchObject({ modId: 'appleskin', links: { modrinth: MR('appleskin'), curseforge: CF('appleskin') } });
   });
 
-  it('rejects --mod values that are not in data/mods', async () => {
+  it('rejects --mod values that are not in data/mods or data/builtin-mods', async () => {
     const f = fakeFetch(ROUTES);
     const { io, writes } = memoryIO(f);
-    expect(await runCurseforgeBackfill(io, { dryRun: false, modId: '../jei' })).toEqual({ kind: 'error', message: 'data/mods 沒有模組 ../jei' });
+    expect(await runCurseforgeBackfill(io, { dryRun: false, modId: '../jei' })).toEqual({ kind: 'error', message: 'data/mods 與 data/builtin-mods 都沒有模組 ../jei' });
     expect(f.calls).toEqual([]);
     expect(writes).toEqual([]);
   });

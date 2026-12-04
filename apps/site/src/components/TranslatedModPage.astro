@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import { Icon } from '../components/Icon';
 import { ModIcon } from '../components/ModIcon';
 import { ModBanner } from '../components/ModBanner';
+import ModLinks from '../components/ModLinks.astro';
 import { ProgressLine } from '../components/ProgressLine';
 import { GuideProgress } from '../components/GuideProgress';
 import { StatusBadge } from '../components/StatusBadge';
@@ -25,8 +26,6 @@ const { meta, stats } = mod;
 const preview = Object.entries(mod.en).slice(0, PREVIEW_LIMIT);
 const { latest: latestCoverage, older: olderCoverage } = splitLatestCoverage(versionCoverage(meta, mod.en, mod.zh));
 const coverageLabel = (c: VersionCoverage): string => (c.nothingToTranslate ? t.modPage.versionSelfTranslated : formatPercent(c.percent));
-const linkEntries = Object.entries(meta.links).filter((entry): entry is [string, string] => typeof entry[1] === 'string');
-const LINK_LABELS: Record<string, string> = { modrinth: 'Modrinth', curseforge: 'CurseForge', source: '原始碼', homepage: '首頁' };
 const versions = sortVersions(meta.mcVersions);
 const banner = modBanner(meta.modId);
 const downloads = modDownloads(meta.modId);
@@ -149,16 +148,7 @@ const external = 'link inline-flex items-center gap-1';
             </dd>
             {meta.translation.contributors.length > 0 && (<><dt class="text-muted">{t.modPage.contributors}</dt><dd>{meta.translation.contributors.join('、')}</dd></>)}
             <dt class="text-muted">{t.modPage.community}</dt><dd><a class="link" href={contributorsUrl(meta.modId)}>{t.modPage.communityContributors}</a></dd>
-            {linkEntries.length > 0 && (
-              <>
-                <dt class="text-muted">{t.modPage.links}</dt>
-                <dd class="flex flex-wrap gap-x-3 gap-y-1">
-                  {linkEntries.map(([kind, url]) => (
-                    <a class={external} href={url} rel="noopener noreferrer" target="_blank">{LINK_LABELS[kind] ?? kind}<Icon name="external" size={10} /><span class="sr-only">{t.common.newWindow}</span></a>
-                  ))}
-                </dd>
-              </>
-            )}
+            <ModLinks links={meta.links} />
           </dl>
         </section>
       </aside>

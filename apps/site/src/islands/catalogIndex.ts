@@ -15,6 +15,8 @@ export const modSummarySchema = z.object({
   summary: z.string(),
   mcVersions: z.array(z.string()),
   loaders: z.array(z.enum(LOADERS)),
+  // 只有內建繁中條目有；舊版 index 沒有此欄位
+  versions: z.array(z.object({ mcVersion: z.string(), loaders: z.array(z.enum(LOADERS)) })).optional(),
   status: z.enum(SUMMARY_STATUSES),
   percent: z.number().min(0).max(100),
   total: z.number().int().min(0),

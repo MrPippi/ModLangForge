@@ -99,6 +99,17 @@ describe('fetchModpackData', () => {
     }
   });
 
+  it('rejects mod ids that are not valid modIds before requesting them', async () => {
+    for (const modId of ['../evil', 'Create', 'a b', '']) {
+      const body = packBody({ mods: [{ platform: 'modrinth', projectId: '1', slug: 'create', modId }] });
+      await expect(fetchModpackData('example-pack', fakeFetch(routes(body)))).rejects.toThrow();
+    }
+  });
+
+  it('rejects a payload whose meta.id is not the requested modpack', async () => {
+    await expect(fetchModpackData('other-pack', fakeFetch({ '/api/v1/modpacks/other-pack.json': packBody() }))).rejects.toThrow('other-pack');
+  });
+
   it('rejects namespaces that could escape assets/<ns>/lang/', async () => {
     for (const ns of ['../evil', '..', 'KubeJS', 'a b']) {
       const body = packBody({ kubejs: { [ns]: { en_us: { a: 'A' }, zh_tw: {} } } });

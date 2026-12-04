@@ -82,7 +82,7 @@ export function toModpackSummary(p: SiteModpack): ModpackSummary {
 }
 
 export function byModpackName(a: ModpackSummary, b: ModpackSummary): number {
-  return a.name.localeCompare(b.name);
+  return a.name.localeCompare(b.name, 'en');
 }
 
 /** /api/v1/modpacks/<id>.json 的內容 */

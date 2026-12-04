@@ -29,6 +29,10 @@ describe('questFiles', () => {
     expect(names(questFiles([{ modpackId: 'p', layout: 'split', translations: { [TITLE]: '甲' } }]))).toEqual(['modlangforge.snbt']);
   });
 
+  it('skips modpacks whose translations are only control characters or foreign keys', () => {
+    expect(questFiles([{ modpackId: 'p', layout: 'single', translations: { [TITLE]: '', other: '甲' } }])).toEqual([]);
+  });
+
   it('skips modpacks without translations and prefixes the modpack id when several are exported', () => {
     expect(questFiles([{ modpackId: 'p', layout: 'single', translations: {} }])).toEqual([]);
     const two = questFiles([

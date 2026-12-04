@@ -154,4 +154,29 @@ describe('decompressed size budget', () => {
     await expect(readMrpack(bytes, 'p.mrpack', { maxUncompressedBytes: budget })).rejects.toThrow('解壓後內容超過');
     await expect(readMrpack(bytes, 'p.mrpack')).resolves.toBeDefined();
   });
+
+  it('stops decompressing a single oversized entry early and counts bytes, not UTF-16 length', async () => {
+    const huge = JSON.stringify({ k: 'x'.repeat(5_000_000) });
+    const bytes = await makeJar({ 'modrinth.index.json': JSON.stringify(INDEX), 'overrides/kubejs/assets/kubejs/lang/en_us.json': huge });
+    await expect(readMrpack(bytes, 'p.mrpack', { maxUncompressedBytes: 1_000_000 })).rejects.toThrow('p.mrpack 解壓後內容超過');
+    // 中文每字 3 bytes：字數未超過上限但位元組超過
+    const cjk = JSON.stringify({ k: '譯'.repeat(100) });
+    const cjkJar = await makeJar({ 'modrinth.index.json': JSON.stringify(INDEX), 'overrides/kubejs/assets/kubejs/lang/en_us.json': cjk });
+    const budget = JSON.stringify(INDEX).length + cjk.length + 10;
+    await expect(readMrpack(cjkJar, 'p.mrpack', { maxUncompressedBytes: budget })).rejects.toThrow('解壓後內容超過');
+  });
+});
+
+describe('archive notes', () => {
+  it('lists overrides/mods jars and KubeJS lang warnings for the maintainer', async () => {
+    const bytes = await makeJar({
+      'modrinth.index.json': JSON.stringify(INDEX),
+      'overrides/mods/custom.jar': 'x',
+      'overrides/kubejs/assets/kubejs/lang/en_us.json': JSON.stringify({ ok: 'A', bad: 5 }),
+    });
+    const { notes } = await readMrpack(bytes, 'p.mrpack');
+    expect(notes).toEqual(['KubeJS kubejs：略過非字串值：bad', '整合包自帶模組檔 overrides/mods/custom.jar，不在模組清單內']);
+    const zip = await makeJar({ 'manifest.json': JSON.stringify(MANIFEST), 'overrides/mods/other.JAR': 'x' });
+    expect((await readCurseZip(zip, 'p.zip')).notes).toEqual(['整合包自帶模組檔 overrides/mods/other.JAR，不在模組清單內']);
+  });
 });

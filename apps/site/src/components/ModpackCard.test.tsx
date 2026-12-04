@@ -30,8 +30,9 @@ describe('ModpackCard', () => {
     expect(screen.queryByText('沒有整合包自己的文字')).toBeNull();
   });
 
-  it('says when quests of this version cannot be translated yet', () => {
+  it('says when quests of this version cannot be translated yet, without a second "no text" line', () => {
     render(<ModpackCard pack={pack(null, { status: 'unsupported-version' })} />);
     expect(screen.getByText('此版本的任務暫不支援翻譯')).toBeInTheDocument();
+    expect(screen.queryByText('沒有整合包自己的文字')).toBeNull();
   });
 });

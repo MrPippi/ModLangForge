@@ -72,7 +72,7 @@ async function loadOne(root: string, id: string, terms: readonly GlossaryTerm[])
     loadQuestDir(dir, terms),
   ]);
   const metaIssues = !meta ? [] : meta.ok ? validateModpackMeta(id, meta.value) : [meta.issue];
-  const parsed = meta?.ok && metaIssues.length === 0 ? catalogModpackSchema.parse(meta.value) : null;
+  const parsed = meta?.ok && !metaIssues.some(isError) ? catalogModpackSchema.parse(meta.value) : null;
   const consistency = parsed ? questMetaIssues(parsed, quests) : [];
   const tagged = [...metaIssues, ...kubejs.issues, ...quests.issues, ...consistency].map((i) => ({ ...i, modpackId: id }));
   if (!parsed || tagged.some(isError)) return { issues: tagged };
@@ -86,10 +86,14 @@ export async function loadAllModpacks(dataDir: string, terms: readonly GlossaryT
   const entries = await listEntries(root);
   if (entries === null) return { modpacks: [], issues: [] };
   const names = entries.filter((e) => e.isDirectory()).map((e) => e.name).sort();
+  // 不是資料夾的項目（誤放的檔案）回報錯誤，不再靜默略過；隱藏檔（如 .keep）不算
+  const stray = entries
+    .filter((e) => !e.isDirectory() && !e.name.startsWith('.'))
+    .map((e): ModpackDataIssue => ({ level: 'error', file: MODPACK_FILE, modpackId: e.name, message: 'modpacks/ 底下只能放整合包資料夾' }));
   const results = await Promise.all(names.map((id) => loadOne(root, id, terms)));
   return {
     modpacks: results.flatMap((r) => (r.modpack ? [r.modpack] : [])),
-    issues: results.flatMap((r) => r.issues),
+    issues: [...stray, ...results.flatMap((r) => r.issues)],
   };
 }
 

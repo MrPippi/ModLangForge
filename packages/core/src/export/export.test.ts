@@ -78,6 +78,12 @@ describe('exportProjects', () => {
     expect(await text(inner, 'assets/b/lang/zh_tw.json')).toBeDefined();
   });
 
+  it('separate-packs never overwrites a zip when a duplicate id collides with another namespace name', async () => {
+    const res = await exportProjects([project('a'), project('a'), project('a-2'), project('a')], opts({ kind: 'separate-packs' }));
+    const names = Object.keys((await unzip(res.blob)).files).sort();
+    expect(names).toEqual(['a-2-2-zh_tw.zip', 'a-2-zh_tw.zip', 'a-3-zh_tw.zip', 'a-zh_tw.zip']);
+  });
+
   it('lang-files with one mod downloads the file directly', async () => {
     const res = await exportProjects([project('a')], opts({ kind: 'lang-files', untranslated: 'skip' }));
     expect(res.fileName).toBe('zh_tw.json');

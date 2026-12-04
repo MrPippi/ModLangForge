@@ -24,6 +24,18 @@ describe('validateModpackMeta', () => {
     expect(validateModpackMeta('example-pack', [])[0]).toMatchObject({ level: 'error', file: 'modpack.json', message: expect.stringMatching(/^\(root\)：/) });
   });
 
+  it('requires ftbquests.status to match the Minecraft version', () => {
+    const supported = { ...META, ftbquests: { status: 'supported', layout: 'single' } };
+    expect(validateModpackMeta('example-pack', supported)).toEqual([
+      { level: 'error', file: 'modpack.json', message: 'ftbquests 為 supported 時，source.mcVersion 必須是 1.21 以上' },
+    ]);
+    const modern = { ...META, source: { ...META.source, mcVersion: '1.21.1', loader: 'neoforge' } };
+    expect(validateModpackMeta('example-pack', { ...modern, ftbquests: { status: 'unsupported-version' } })).toEqual([
+      { level: 'error', file: 'modpack.json', message: 'ftbquests 為 unsupported-version 時，source.mcVersion 必須低於 1.21' },
+    ]);
+    expect(validateModpackMeta('example-pack', { ...modern, ftbquests: { status: 'supported', layout: 'split' } })).toEqual([]);
+  });
+
   it('reports a folder name that differs from id', () => {
     expect(validateModpackMeta('other', META)).toEqual([
       { level: 'error', file: 'modpack.json', message: 'id「example-pack」與資料夾名稱「other」不一致' },

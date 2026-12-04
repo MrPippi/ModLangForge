@@ -45,12 +45,14 @@ export function packZhTwQuestNote(): string {
 }
 
 function questFiles(ctx: ArchiveContext): QuestFile[] {
-  return Object.keys(ctx.zip.files)
+  const all = Object.keys(ctx.zip.files)
     .flatMap((raw): QuestFile[] => {
       const path = raw.replaceAll('\\', '/');
       return path.startsWith(QUESTS_ROOT) && path.endsWith('.snbt') ? [[path.slice(QUESTS_ROOT.length), raw]] : [];
     })
-    .sort((a, b) => (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0));
+    .sort((a, b) => (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : a[1] < b[1] ? -1 : a[1] > b[1] ? 1 : 0));
+  // 斜線與反斜線寫法指向同一路徑時只讀第一個，避免重複解析並重複計入解壓上限
+  return all.filter(([rel], i) => all[i - 1]?.[0] !== rel);
 }
 
 /** 經由 readText 讀取，計入共用的解壓大小上限 */

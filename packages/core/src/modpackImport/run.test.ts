@@ -5,7 +5,7 @@ import {
   CF_API, CF_FAKE_KEY, curseforgeRoutes, curseZipBytes, MR_API, MR_INDEX_121, modrinthRoutes, mrpackBytes, QUEST_CHAPTER_SNBT, QUEST_EN, QUEST_LANG_SNBT,
 } from '../test/modpackFixtures';
 import {
-  type AddModpackIO, type ExistingModpack, type FetchLike, MISSING_KEY_MESSAGE, type ModpackFiles, noDownloadMessage, redact, runAddModpack, unsupportedQuestNote,
+  type AddModpackIO, type ExistingModpack, type FetchLike, MISSING_KEY_MESSAGE, type ModpackFiles, describeFatal, noDownloadMessage, redact, runAddModpack, unsupportedQuestNote,
 } from './index';
 
 const TODAY = '2026-10-17';
@@ -131,9 +131,10 @@ describe('runAddModpack', () => {
     const leaky: FetchLike = async () => {
       throw new Error(`connect failed with key ${CF_FAKE_KEY}`);
     };
-    expect(await runAddModpack(memoryIO(leaky, { apiKey: CF_FAKE_KEY }).io, { platform: 'curseforge', ref: 'example-pack' }, TODAY)).toEqual({
-      kind: 'error', message: 'connect failed with key [已隱藏]',
-    });
+    const failed = await runAddModpack(memoryIO(leaky, { apiKey: CF_FAKE_KEY }).io, { platform: 'curseforge', ref: 'example-pack' }, TODAY);
+    expect(failed.kind).toBe('error');
+    expect(failed.kind === 'error' ? failed.message : '').toMatch(/connect failed with key \[已隱藏\]$/);
+    expect(JSON.stringify(failed)).not.toContain(CF_FAKE_KEY);
     const ok = memoryIO(fakeFetch(await curseforgeRoutes()), { apiKey: CF_FAKE_KEY });
     await runAddModpack(ok.io, { platform: 'curseforge', ref: 'example-pack' }, TODAY);
     expect(ok.writes).toHaveLength(1);
@@ -230,5 +231,33 @@ describe('redact', () => {
     expect(redact(`a ${CF_FAKE_KEY} b ${CF_FAKE_KEY}`, CF_FAKE_KEY)).toBe('a [已隱藏] b [已隱藏]');
     expect(redact('plain', undefined)).toBe('plain');
     expect(redact('plain', '')).toBe('plain');
+  });
+});
+
+describe('describeFatal', () => {
+  it('redacts the key from unexpected errors, including non-Error throws', () => {
+    expect(describeFatal(new Error(`boom ${CF_FAKE_KEY}`), CF_FAKE_KEY)).toBe('boom [已隱藏]');
+    expect(describeFatal(`raw ${CF_FAKE_KEY}`, CF_FAKE_KEY)).toBe('raw [已隱藏]');
+    expect(describeFatal(new Error('x'), undefined)).toBe('x');
+  });
+});
+
+describe('--file with --version', () => {
+  it('is rejected because the local zip already fixes the version', async () => {
+    const { io, writes } = memoryIO(fakeFetch({}), { apiKey: CF_FAKE_KEY });
+    const result = await runAddModpack(io, { platform: 'curseforge', ref: 'x', version: '1.0', filePath: 'a.zip' }, TODAY);
+    expect(result).toEqual({ kind: 'error', message: '--file 已指定整合包檔案，不能再搭配 --version' });
+    expect(writes).toEqual([]);
+  });
+});
+
+describe('mismatched id in existing data', () => {
+  it('refuses to write when the stored modpack.json id differs from its folder', async () => {
+    const stored = questExisting(QUEST_EN);
+    const { io, writes } = memoryIO(fakeFetch(await modrinthRoutes()), { existing: { ...stored, meta: { ...stored.meta, id: 'other-id' } } });
+    const result = await runAddModpack(io, args, TODAY);
+    expect(result.kind).toBe('error');
+    expect(result.kind === 'error' ? result.message : '').toContain('other-id');
+    expect(writes).toEqual([]);
   });
 });

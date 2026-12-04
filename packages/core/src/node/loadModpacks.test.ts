@@ -37,6 +37,15 @@ describe('loadAllModpacks', () => {
     expect(await loadAllModpacks(dir)).toEqual({ modpacks: [], issues: [] });
   });
 
+  it('reports stray files under data/modpacks instead of ignoring them', async () => {
+    await writePack('alpha', { 'modpack.json': JSON.stringify(meta('alpha')) });
+    await writeFile(join(dir, 'modpacks', 'notes.txt'), 'x', 'utf8');
+    await writeFile(join(dir, 'modpacks', '.keep'), '', 'utf8');
+    const result = await loadAllModpacks(dir);
+    expect(result.modpacks.map((m) => m.meta.id)).toEqual(['alpha']);
+    expect(result.issues).toEqual([{ level: 'error', file: 'modpack.json', modpackId: 'notes.txt', message: 'modpacks/ 底下只能放整合包資料夾' }]);
+  });
+
   it('loads modpacks sorted by id with KubeJS texts per namespace', async () => {
     await writePack('beta', { 'modpack.json': JSON.stringify(meta('beta')) });
     await writePack('alpha', {

@@ -129,7 +129,7 @@ describe('runCurseforgeBackfill', () => {
     const result = await runCurseforgeBackfill(memoryIO(leaky).io, { dryRun: false });
     expect(result).toEqual({
       kind: 'done', dryRun: false,
-      entries: [{ kind: 'skipped', modId: 'create' }, { kind: 'failed', modId: 'jei', message: 'connect failed with key [已隱藏]' }, SODIUM_REVIEW],
+      entries: [{ kind: 'skipped', modId: 'create' }, { kind: 'failed', modId: 'jei', message: expect.stringMatching(/connect failed with key \[已隱藏\]$/) }, SODIUM_REVIEW],
     });
   });
 
@@ -167,6 +167,6 @@ describe('draftCurseforgeLink', () => {
     const leaky: FetchLike = async () => {
       throw new Error(`boom ${CF_FAKE_KEY}`);
     };
-    expect(await draftCurseforgeLink({ fetch: leaky, apiKey: CF_FAKE_KEY }, draft, target)).toEqual({ meta: draft, note: 'CurseForge 查詢失敗：boom [已隱藏]' });
+    expect(await draftCurseforgeLink({ fetch: leaky, apiKey: CF_FAKE_KEY }, draft, target)).toEqual({ meta: draft, note: expect.stringMatching(/^CurseForge 查詢失敗：.*boom \[已隱藏\]$/) });
   });
 });

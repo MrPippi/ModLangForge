@@ -7,6 +7,7 @@ import type { ImportedModpack } from './plan';
 
 export const MODRINTH_API = 'https://api.modrinth.com/v2';
 const BATCH_SIZE = 100;
+const MODRINTH_CDN_HOST = 'cdn.modrinth.com';
 
 const projectSchema = z.object({ id: z.string().min(1), slug: z.string().min(1), title: z.string().min(1), project_type: z.string() });
 const membersSchema = z.array(z.object({ user: z.object({ username: z.string().min(1) }) }));
@@ -53,7 +54,21 @@ function mrpackFile(version: MrVersion): MrVersion['files'][number] {
   const packs = version.files.filter((f) => f.filename.endsWith('.mrpack'));
   const file = packs.find((f) => f.primary) ?? packs[0];
   if (!file) throw new ModpackImportError(`${version.version_number} 沒有 .mrpack 檔案`);
+  assertModrinthCdn(file.url);
   return file;
+}
+
+/** API 回傳的下載網址只接受 Modrinth CDN 的 https，避免被導去其他主機 */
+function assertModrinthCdn(url: string): void {
+  let parsed: URL | null = null;
+  try {
+    parsed = new URL(url);
+  } catch {
+    // 無法解析的網址與非 CDN 網址同樣拒絕
+  }
+  if (parsed?.protocol !== 'https:' || parsed.hostname !== MODRINTH_CDN_HOST) {
+    throw new ModpackImportError(`.mrpack 下載網址不在 Modrinth CDN（https://${MODRINTH_CDN_HOST}）：${url}`);
+  }
 }
 
 async function lookupSlugs(fetchImpl: FetchLike, ids: readonly string[]): Promise<ReadonlyMap<string, string>> {
@@ -69,12 +84,12 @@ export async function importFromModrinth(fetchImpl: FetchLike, args: ModrinthImp
   const project = parseOrThrow(projectSchema, await fetchJson(fetchImpl, projectUrl), 'Modrinth 專案');
   if (project.project_type !== 'modpack') throw new ModpackImportError(`${project.slug} 不是整合包（類型：${project.project_type}）`);
   const [members, versions] = await Promise.all([
-    fetchJson(fetchImpl, `${MODRINTH_API}/project/${project.id}/members`).then((raw) => parseOrThrow(membersSchema, raw, 'Modrinth 成員')),
+    fetchJson(fetchImpl, `${MODRINTH_API}/project/${encodeURIComponent(project.id)}/members`).then((raw) => parseOrThrow(membersSchema, raw, 'Modrinth 成員')),
     listModrinthPackVersions(fetchImpl, project.id),
   ]);
   const version = pickVersion(versions, args.version);
   const file = mrpackFile(version);
-  const { index, kubejs, ftbquests } = await readMrpack(await fetchBytes(fetchImpl, file.url), file.filename);
+  const { index, kubejs, ftbquests, notes: archiveNotes } = await readMrpack(await fetchBytes(fetchImpl, file.url), file.filename);
   const slugs = await lookupSlugs(fetchImpl, index.projectIds);
   const mods: ModpackMod[] = index.projectIds.flatMap((id) => {
     const slug = slugs.get(id);
@@ -83,6 +98,7 @@ export async function importFromModrinth(fetchImpl: FetchLike, args: ModrinthImp
   const notes = [
     ...index.unknownFiles.map((path) => `略過非 Modrinth 來源的檔案：${path}`),
     ...index.projectIds.filter((id) => !slugs.has(id)).map((id) => `Modrinth 查不到專案 ${id}，未列入模組清單`),
+    ...archiveNotes,
     ...ftbquests.notes,
   ];
   return {

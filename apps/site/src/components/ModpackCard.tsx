@@ -24,7 +24,7 @@ export function ModpackCard({ pack }: { readonly pack: ModpackSummary }) {
       <p className="text-sm font-medium">{t.modpacks.includedMods(pack.includedMods, pack.totalMods)}</p>
       {pack.kubejs
         ? <p className="text-sm text-muted">{t.modpacks.kubejs(pack.kubejs.percent)}</p>
-        : pack.ftbquests?.status !== 'supported' && <p className="text-sm text-muted">{t.modpacks.noKubejs}</p>}
+        : !pack.ftbquests && <p className="text-sm text-muted">{t.modpacks.noKubejs}</p>}
       {pack.ftbquests && <p className="text-sm text-muted">{questLine(pack.ftbquests)}</p>}
     </article>
   );

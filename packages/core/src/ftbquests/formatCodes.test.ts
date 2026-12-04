@@ -75,3 +75,19 @@ describe('projectStats for quest projects', () => {
     expect(projectStats({ ...plain, id: questProjectId('example-pack') }).warnings).toBe(0);
   });
 });
+
+describe('extractQuestTokens: ampersands that are not formatting codes', () => {
+  it.each([['Tom & Jerry'], ['&&'], ['&g'], ['5 & 6'], ['R& D'], ['&'], ['AT&T'], ['&;']])('finds no token in %j', (text) => {
+    expect(extractQuestTokens(text)).toEqual([]);
+  });
+
+  // 與遊戲一致：FTB 把 &d、&a 當顏色碼，所以 R&D、Q&A 會被認成 &d、&a
+  it.each([['R&D', ['&d']], ['Q&A', ['&a']], ['AT&amp;T', ['&a']]])('treats %j like the game does', (text, tokens) => {
+    expect(extractQuestTokens(text)).toEqual(tokens);
+  });
+
+  it('lets the translator keep or drop such a code without a warning only when both sides match', () => {
+    expect(checkQuestFormat('R&D lab', '研發 R&D 實驗室')).toBeNull();
+    expect(checkQuestFormat('R&D lab', '研發實驗室')).toEqual({ missing: ['&d'], extra: [] });
+  });
+});

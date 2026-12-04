@@ -69,6 +69,14 @@ describe('readMrpack: FTB quests', () => {
     expect((await quests({ [name]: QUEST_LANG_SNBT })).quests).toEqual({ status: 'supported', layout: 'single', en: QUEST_EN });
   });
 
+  it('reads a file listed under both slash and backslash names only once', async () => {
+    const slash = `${ROOT}/lang/en_us.snbt`;
+    const back = slash.split('/').join(BACKSLASH);
+    const bytes = await pack({ [slash]: QUEST_LANG_SNBT, [back]: '{ broken' });
+    // 反斜線版本若被重複讀取會因解析失敗而丟錯
+    expect((await readMrpack(bytes, 'p.mrpack')).ftbquests.quests).toEqual({ status: 'supported', layout: 'single', en: QUEST_EN });
+  });
+
   it('skips quest text below Minecraft 1.21 without parsing it', async () => {
     expect(await quests({ [`${ROOT}/chapters/a.snbt`]: '{ broken' }, MR_INDEX)).toEqual({
       quests: { status: 'unsupported-version' }, notes: [unsupportedQuestNote('1.20.1')],

@@ -45,6 +45,14 @@ describe('mergeSameNamespace', () => {
     expect(mergeSameNamespace([translated, blank])[0]?.entries.map((e) => [e.key, e.source, e.target])).toEqual([['a', 'A', '甲']]);
   });
 
+  it('lets an untranslated winner replace an obsolete earlier entry, and keeps the first format', () => {
+    const old: ModProject = { ...create, format: 'lang', entries: [{ key: 'a', source: 'A', target: '舊', status: 'obsolete' }] };
+    const blank: ModProject = { ...kube, entries: [{ key: 'a', source: 'A', target: '', status: 'untranslated' }] };
+    const merged = mergeSameNamespace([old, blank])[0];
+    expect(merged?.entries.map((e) => [e.key, e.target, e.status])).toEqual([['a', '', 'untranslated']]);
+    expect(merged?.format).toBe('lang');
+  });
+
   it('keeps the first guide and returns single projects unchanged', () => {
     const guide = { files: { 'guide/en_us/a.json': '{"name":"A"}' }, entries: [] };
     const guided: ModProject = { ...create, guide };

@@ -40,10 +40,14 @@ const CONTROL_CHARS = /[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g;
 
 /** 譯文 → lang 檔文字；清單欄位依 \n 拆回字串清單；空字串與不符規則的 key 不輸出；\r\n 統一為 \n；\t \n \r 以外的 C0 控制字元移除 */
 export function questLangText(translations: Readonly<Record<string, string>>): string {
-  const entries = Object.entries(translations)
+  return writeSnbtLang(questLangEntries(translations));
+}
+
+/** 實際會寫進 lang 檔的條目；控制字元移除後變成空字串的譯文不算 */
+export function questLangEntries(translations: Readonly<Record<string, string>>): (readonly [string, SnbtLangValue])[] {
+  return Object.entries(translations)
     .filter(([key]) => isQuestKey(key))
     .map(([key, text]) => [key, text.replace(CONTROL_CHARS, '')] as const)
     .filter(([, text]) => text !== '')
     .map(([key, text]): readonly [string, SnbtLangValue] => [key, isListKey(key) ? splitLines(text) : text.replace(/\r\n/g, '\n')]);
-  return writeSnbtLang(entries);
 }

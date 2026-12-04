@@ -20,10 +20,16 @@ export interface SiteMod extends LoadedMod {
   readonly guideStats: ProjectStats | null;
 }
 
+/** 手冊沒有任何可翻譯的段落時視為沒有手冊，避免顯示 0/0 的進度條與徽章 */
+function nonEmptyGuideStats(project: Parameters<typeof guideStats>[0]): ProjectStats | null {
+  const stats = guideStats(project);
+  return stats !== null && stats.total > 0 ? stats : null;
+}
+
 /** 語言檔與手冊分別統計 */
 export function toSiteMod(m: LoadedMod): SiteMod {
   const project = catalogToProject(m.meta, m.en, m.zh, m.guide);
-  return { ...m, stats: projectStats(project), guideStats: guideStats(project) };
+  return { ...m, stats: projectStats(project), guideStats: nonEmptyGuideStats(project) };
 }
 
 /** 建置時讀取的資料目錄；可用 MLF_DATA_DIR 覆寫 */
@@ -173,7 +179,7 @@ export function toSummary(m: SiteMod): ModSummary {
     icon: modIcon(m.meta.modId),
     banner: modBanner(m.meta.modId),
     downloads: modDownloads(m.meta.modId),
-    hasGuide: m.guide !== undefined,
+    hasGuide: m.guideStats !== null,
     builtinPercent: m.meta.translation.builtinPercent ?? null,
   };
 }

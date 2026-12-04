@@ -25,6 +25,8 @@ export function Editor() {
     [mods, filter.scope, activeModId],
   );
   const section = showSection ? filter.section : 'lang';
+  // 手冊暫時消失時把選擇改回語言檔，避免手冊之後又出現時畫面突然跳回手冊
+  if (!showSection && filter.section !== 'lang') setFilter({ ...filter, section: 'lang' });
 
   const hits = useMemo(
     () => filterEntries(mods, { scope: filter.scope, activeModId, query, status: filter.status, section }),

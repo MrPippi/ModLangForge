@@ -53,9 +53,9 @@ async function readFile(file: File): Promise<DetectedMod[]> {
   }
   try {
     const detected = await readJar(new Uint8Array(await file.arrayBuffer()), file.name);
-    for (const mod of detected) {
-      for (const { book, reason } of mod.guide?.skipped ?? []) toastInfo(t.notices.guideSkipped(file.name, book, reason));
-    }
+    // 略過原因只和模組檔本身有關，與之後是否有衝突無關；同一個檔案只通知一次
+    const skipped = detected.flatMap((mod) => mod.guide?.skipped ?? []);
+    if (skipped.length > 0) toastInfo(t.notices.guideSkipped(file.name, skipped));
     return detected;
   } catch (err) {
     if (import.meta.env.DEV) console.error('readJar failed', file.name, err);

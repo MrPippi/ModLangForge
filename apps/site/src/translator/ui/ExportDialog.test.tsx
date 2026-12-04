@@ -86,6 +86,7 @@ describe('buildContribution', () => {
     const result = await buildContribution([unsafe], '2026-10-17');
     const zip = await JSZip.loadAsync(await result.blob.arrayBuffer());
     expect(Object.values(zip.files).filter((f) => !f.dir && f.name.includes('patchouli/')).map((f) => f.name)).toEqual([`gamma/patchouli/${GUIDE_PATH}`]);
+    expect(zip.file('gamma/patchouli_zh_tw.json')).not.toBeNull();
   });
 });
 

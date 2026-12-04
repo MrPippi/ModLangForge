@@ -38,6 +38,7 @@ export const t = {
     remove: '移除',
     removeConfirm: '確定移除？',
     warnings: (n: number) => `${n} 處待確認`,
+    guide: (done: number, total: number) => `手冊 ${done}/${total}`,
   },
   conflict: {
     title: '模組已存在',
@@ -109,7 +110,9 @@ export const t = {
     done: '下載完成',
   },
   notices: {
-    guideSkipped: (file: string, book: string, reason: string) => `${file} 的手冊「${book}」沒有載入：${reason}`,
+    /** 同一個模組檔有多本手冊沒載入時合併成一則通知 */
+    guideSkipped: (file: string, skipped: readonly { readonly book: string; readonly reason: string }[]) =>
+      `${file} 的手冊` + skipped.map(({ book, reason }) => `「${book}」沒有載入：${reason}`).join('；'),
     questSkipped: '所選的 FTB 任務還沒有已翻譯的文字，這次沒有下載任務檔。',
   },
   errors: {

@@ -11,7 +11,7 @@ export interface ModApiBody {
   readonly guide?: { readonly files: GuideFiles; readonly zh_tw: Readonly<Record<string, string>> };
 }
 
-/** 手冊只輸出原樣檔與譯文；英文由使用端自行攤平 */
+/** 手冊只輸出未修改的英文檔與譯文；英文由使用端自行攤平 */
 export function toModApiBody(mod: Pick<LoadedMod, 'meta' | 'en' | 'zh' | 'guide'>): ModApiBody {
   return {
     version: 1,

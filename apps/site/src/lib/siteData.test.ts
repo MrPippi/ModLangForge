@@ -25,6 +25,12 @@ describe('toSiteMod', () => {
     expect(site.guideStats).toEqual({ total: 2, translated: 1, warnings: 0, percent: 50 });
     expect(toSiteMod(plain).guideStats).toBeNull();
   });
+
+  it('treats a guide with no translatable strings as no guide (no 0/0 bar, no badge)', () => {
+    const empty: LoadedMod = { ...plain, guide: { files: {}, en: {}, zh: {} } };
+    expect(toSiteMod(empty).guideStats).toBeNull();
+    expect(toSummary(toSiteMod(empty)).hasGuide).toBe(false);
+  });
 });
 
 describe('modDownloads', () => {

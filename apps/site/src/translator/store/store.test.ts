@@ -133,8 +133,23 @@ describe('workspace store', () => {
     }));
     await ws().addJars([await file]);
     expect(useToasts.getState().toasts.map((x) => [x.kind, x.message])).toEqual([
-      ['info', t.notices.guideSkipped('a.jar', 'guide', SKIP_REASONS.i18n)],
+      ['info', t.notices.guideSkipped('a.jar', [{ book: 'guide', reason: SKIP_REASONS.i18n }])],
     ]);
     expect(ws().mods[0]?.guide).toBeUndefined();
+  });
+
+  it('reports several skipped books of one jar in a single toast', async () => {
+    const file = makeJarFile('b.jar', await makeJar({
+      'assets/alpha/lang/en_us.json': JSON.stringify({ k: 'v' }),
+      'assets/alpha/patchouli_books/one/book.json': JSON.stringify({ i18n: true }),
+      'assets/alpha/patchouli_books/one/en_us/entries/a.json': JSON.stringify({ name: 'A' }),
+      'assets/alpha/patchouli_books/two/book.json': JSON.stringify({ i18n: true }),
+      'assets/alpha/patchouli_books/two/en_us/entries/a.json': JSON.stringify({ name: 'A' }),
+    }));
+    await ws().addJars([await file]);
+    const toasts = useToasts.getState().toasts;
+    expect(toasts).toHaveLength(1);
+    expect(toasts[0]?.message).toContain('「one」');
+    expect(toasts[0]?.message).toContain('「two」');
   });
 });

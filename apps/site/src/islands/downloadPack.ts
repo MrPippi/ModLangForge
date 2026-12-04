@@ -19,8 +19,18 @@ export interface ModPayload {
 
 type FetchLike = (url: string) => Promise<Pick<Response, 'ok' | 'status' | 'json'>>;
 
+/** 手冊資料的合理上限（只擋明顯異常的回應，正常手冊遠低於此） */
+const MAX_GUIDE_FILES = 5000;
+const MAX_GUIDE_FILE_CHARS = 2_000_000;
+const MAX_GUIDE_STRINGS = 200_000;
+
 const guidePayloadSchema = z
-  .object({ files: z.record(z.string(), z.string()), zh_tw: z.record(z.string(), z.string()) })
+  .object({
+    files: z.record(z.string(), z.string().max(MAX_GUIDE_FILE_CHARS))
+      .refine((r) => Object.keys(r).length <= MAX_GUIDE_FILES),
+    zh_tw: z.record(z.string(), z.string())
+      .refine((r) => Object.keys(r).length <= MAX_GUIDE_STRINGS),
+  })
   .optional();
 
 function isStringRecord(value: unknown): value is Record<string, string> {

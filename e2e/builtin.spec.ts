@@ -11,7 +11,7 @@ test('home search shows Litematica with the built-in tag', async ({ page }) => {
 
 test('mods list shows Litematica card with the built-in tag', async ({ page }) => {
   await gotoHydrated(page, '/mods/');
-  await page.getByLabel('翻譯狀態').selectOption({ label: '內建繁中' });
+  await page.getByRole('checkbox', { name: /^模組內建繁中/ }).check();
   const items = page.getByRole('list', { name: '模組清單' }).getByRole('listitem');
   const card = items.filter({ has: page.locator('a[href="/mods/litematica/"]') });
   await expect(card).toHaveCount(1);
@@ -29,7 +29,7 @@ test('built-in mod page explains the language setting and links to Modrinth', as
 
 test('status filter 內建繁中 keeps only built-in mods', async ({ page }) => {
   await gotoHydrated(page, '/mods/');
-  await page.getByLabel('翻譯狀態').selectOption({ label: '內建繁中' });
+  await page.getByRole('checkbox', { name: /^模組內建繁中/ }).check();
   const items = page.getByRole('list', { name: '模組清單' }).getByRole('listitem');
   await expect(items.filter({ has: page.locator('a[href="/mods/litematica/"]') })).toHaveCount(1);
   await expect(items.filter({ hasText: 'Create' })).toHaveCount(0);

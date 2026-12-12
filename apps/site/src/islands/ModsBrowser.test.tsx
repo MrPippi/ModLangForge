@@ -41,7 +41,8 @@ describe('ModsBrowser', () => {
     expect(names()).toEqual(['alpha']);
     expect(screen.getByText('共 3 個模組')).toBeInTheDocument();
     expect(screen.getByText('載入中…')).toBeInTheDocument();
-    expect(screen.getByLabelText('翻譯狀態')).toBeDisabled();
+    expect(screen.getByRole('checkbox', { name: '已校對' })).toBeDisabled();
+    expect(screen.getByLabelText('在模組目錄中搜尋')).toBeDisabled();
     expect(screen.getByLabelText('排序')).toBeDisabled();
   });
 
@@ -50,7 +51,7 @@ describe('ModsBrowser', () => {
     render(<ModsBrowser initial={mods.slice(0, 1)} total={3} />);
     expect(await screen.findByText('gamma')).toBeInTheDocument();
     expect(names()).toEqual(['alpha', 'beta', 'gamma']);
-    expect(screen.getByLabelText('翻譯狀態')).toBeEnabled();
+    expect(screen.getByRole('checkbox', { name: '已校對 2' })).toBeEnabled();
     expect(screen.queryByText('載入中…')).not.toBeInTheDocument();
   });
 
@@ -58,7 +59,7 @@ describe('ModsBrowser', () => {
     stubIndex(mods);
     render(<ModsBrowser initial={[]} total={3} />);
     await screen.findByText('gamma');
-    await userEvent.selectOptions(screen.getByLabelText('翻譯狀態'), 'reviewed');
+    await userEvent.click(screen.getByRole('checkbox', { name: '已校對 2' }));
     expect(names()).toEqual(['alpha', 'gamma']);
     await userEvent.selectOptions(screen.getByLabelText('排序'), 'percent');
     expect(names()).toEqual(['gamma', 'alpha']);
@@ -69,8 +70,33 @@ describe('ModsBrowser', () => {
     stubIndex(mods);
     render(<ModsBrowser initial={[]} total={3} />);
     await screen.findByText('gamma');
-    await userEvent.selectOptions(screen.getByLabelText('模組載入器'), 'quilt');
+    await userEvent.click(screen.getByRole('checkbox', { name: 'Quilt 0' }));
     expect(screen.getByText('沒有符合條件的模組')).toBeInTheDocument();
+  });
+
+  it('combines several loaders, the guide filter and text search, then clears them', async () => {
+    const list = [...mods, mod('delta', { loaders: ['neoforge'], hasGuide: true, summary: 'Magic books' })];
+    stubIndex(list);
+    render(<ModsBrowser initial={[]} total={4} />);
+    await screen.findByText('delta');
+    await userEvent.click(screen.getByRole('checkbox', { name: 'Fabric 1' }));
+    await userEvent.click(screen.getByRole('checkbox', { name: 'NeoForge 1' }));
+    expect(names()).toEqual(['alpha', 'delta']);
+    await userEvent.click(screen.getByRole('checkbox', { name: '含手冊 1' }));
+    expect(names()).toEqual(['delta']);
+    await userEvent.click(screen.getByRole('checkbox', { name: '含手冊 1' }));
+    await userEvent.type(screen.getByLabelText('在模組目錄中搜尋'), 'ALPHA');
+    expect(names()).toEqual(['alpha']);
+    await userEvent.click(screen.getByRole('button', { name: '清除篩選' }));
+    expect(names()).toEqual(['alpha', 'beta', 'delta', 'gamma']);
+    expect(screen.getByLabelText('在模組目錄中搜尋')).toHaveValue('');
+  });
+
+  it('hides the guide filter when no mod has a guide', async () => {
+    stubIndex(mods);
+    render(<ModsBrowser initial={[]} total={3} />);
+    await screen.findByText('gamma');
+    expect(screen.queryByRole('checkbox', { name: /^含手冊/ })).not.toBeInTheDocument();
   });
 
   it('handles an empty catalog', async () => {

@@ -1,11 +1,10 @@
 import { useMemo, useRef, useState } from 'react';
-import { LOADERS } from '@mlf/core/catalog';
 import { t } from '../i18n/zh-TW';
-import { SUMMARY_STATUSES, type ModSummary } from '../lib/summary';
+import type { ModSummary } from '../lib/summary';
 import { ModCard } from '../components/ModCard';
 import { ModRow } from '../components/ModRow';
-import { LOADER_LABELS, STATUS_LABELS } from '../lib/format';
-import { ALL, filterMods, SORT_KEYS, type SortKey, sortMods } from './filterMods';
+import { filterMods, isFiltering, type ModFilter, NO_FILTER, SORT_KEYS, type SortKey, sortMods } from './filterMods';
+import { CatalogFilters } from './CatalogFilters';
 import { sortVersions } from './pickVersion';
 import { useCatalogIndex } from './useCatalogIndex';
 import { useHydrated } from './useHydrated';
@@ -19,26 +18,6 @@ interface Option {
   readonly label: string;
 }
 
-function SelectField(props: {
-  readonly label: string;
-  readonly value: string;
-  readonly options: readonly Option[];
-  readonly disabled: boolean;
-  readonly onChange: (value: string) => void;
-}) {
-  return (
-    <label className="flex flex-col gap-1.5">
-      <span className="text-xs font-bold text-subtle">{props.label}</span>
-      <select className="input" value={props.value} disabled={props.disabled} onChange={(e) => props.onChange(e.target.value)}>
-        {props.options.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
-      </select>
-    </label>
-  );
-}
-
-const withAll = (options: readonly Option[]): Option[] => [{ value: ALL, label: t.mods.all }, ...options];
-const LOADER_OPTIONS = withAll(LOADERS.map((l) => ({ value: l, label: LOADER_LABELS[l] })));
-const STATUS_OPTIONS = withAll(SUMMARY_STATUSES.map((s) => ({ value: s, label: STATUS_LABELS[s] })));
 const SORT_OPTIONS: Option[] = SORT_KEYS.map((k) => ({ value: k, label: t.mods.sortLabels[k] }));
 
 function LoadState({ kind, onRetry }: { readonly kind: 'loading' | 'error'; readonly onRetry: () => void }) {
@@ -57,18 +36,16 @@ export default function ModsBrowser({ initial, total }: { readonly initial: read
   const hydrated = useHydrated();
   const [view, setView] = useViewMode();
   const statusRef = useRef<HTMLSpanElement>(null);
-  const [loader, setLoader] = useState(ALL);
-  const [version, setVersion] = useState(ALL);
-  const [status, setStatus] = useState(ALL);
+  const [filter, setFilter] = useState<ModFilter>(NO_FILTER);
   const [sort, setSort] = useState<SortKey>('name');
   const ready = state.kind === 'ready';
   const all = ready ? state.mods : initial;
-  const versionOptions = useMemo(() => withAll(sortVersions(all.flatMap((m) => m.mcVersions)).map((v) => ({ value: v, label: v }))), [all]);
+  const versions = useMemo(() => sortVersions(all.flatMap((m) => m.mcVersions)), [all]);
   const shown = useMemo(
-    () => (ready ? sortMods(filterMods(all, { loader, version, status }), sort) : all),
-    [ready, all, loader, version, status, sort],
+    () => (ready ? sortMods(filterMods(all, filter), sort) : all),
+    [ready, all, filter, sort],
   );
-  const { visible, hasMore, sentinelRef } = useIncrementalList(shown, `${loader}|${version}|${status}|${sort}|${state.kind}`);
+  const { visible, hasMore, sentinelRef } = useIncrementalList(shown, `${JSON.stringify(filter)}|${sort}|${state.kind}`);
   // 重試時按鈕會被移除，先把焦點移到持久存在的狀態區，避免掉到 <body>
   const handleRetry = () => {
     statusRef.current?.focus();
@@ -76,12 +53,8 @@ export default function ModsBrowser({ initial, total }: { readonly initial: read
   };
 
   const [filtersOpen, setFiltersOpen] = useState(false);
-  const filtered = loader !== ALL || version !== ALL || status !== ALL;
-  const clearFilters = () => {
-    setLoader(ALL);
-    setVersion(ALL);
-    setStatus(ALL);
-  };
+  const filtered = isFiltering(filter);
+  const clearFilters = () => setFilter(NO_FILTER);
   const listClass = view === 'list' ? 'grid grid-cols-1 gap-2.5' : 'grid grid-cols-1 gap-4 xl:grid-cols-2';
 
   return (
@@ -89,6 +62,18 @@ export default function ModsBrowser({ initial, total }: { readonly initial: read
       <div className="mb-4 flex flex-wrap items-center gap-3">
         {hydrated && (
           <>
+            <label className="relative flex w-full items-center sm:w-auto sm:min-w-64 sm:flex-1 lg:max-w-sm">
+              <span className="pointer-events-none absolute left-3 text-subtle"><Icon name="search" size={15} /></span>
+              <input
+                type="search"
+                className="input w-full pl-9"
+                aria-label={t.mods.searchLabel}
+                placeholder={t.mods.searchPlaceholder}
+                value={filter.query}
+                disabled={!ready}
+                onChange={(e) => setFilter({ ...filter, query: e.target.value })}
+              />
+            </label>
             <button
               type="button"
               className="btn btn-secondary lg:hidden"
@@ -115,18 +100,12 @@ export default function ModsBrowser({ initial, total }: { readonly initial: read
       </div>
       <div className={hydrated ? 'grid items-start gap-6 lg:grid-cols-[240px_minmax(0,1fr)]' : ''}>
         {hydrated && (
-          <aside
-            id="catalog-filters"
-            aria-label={t.mods.filtersLabel}
-            className={`${filtersOpen ? 'card grid' : 'hidden'} gap-4 lg:sticky lg:top-20 lg:grid lg:p-0 lg:shadow-none lg:[background:transparent]`}
-          >
-            <SelectField label={t.mods.filterLoader} value={loader} options={LOADER_OPTIONS} disabled={!ready} onChange={setLoader} />
-            <SelectField label={t.mods.filterVersion} value={version} options={versionOptions} disabled={!ready} onChange={setVersion} />
-            <SelectField label={t.mods.filterStatus} value={status} options={STATUS_OPTIONS} disabled={!ready} onChange={setStatus} />
+          <div className="grid content-start gap-3">
+            <CatalogFilters id="catalog-filters" open={filtersOpen} mods={all} versions={versions} filter={filter} disabled={!ready} onChange={setFilter} />
             {filtered && (
-              <button type="button" className="btn btn-quiet btn-sm justify-self-start" onClick={clearFilters}>{t.mods.clearFilters}</button>
+              <button type="button" className={`btn btn-quiet btn-sm justify-self-start ${filtersOpen ? '' : 'hidden lg:inline-flex'}`} onClick={clearFilters}>{t.mods.clearFilters}</button>
             )}
-          </aside>
+          </div>
         )}
         <div className="min-w-0">
           {shown.length === 0 ? (

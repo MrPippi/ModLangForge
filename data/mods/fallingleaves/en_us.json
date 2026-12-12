@@ -8,5 +8,10 @@
   "config.fallingleaves2.particle_implementation.VANILLA": "Vanilla",
   "config.fallingleaves2.particle_implementation.REGULAR": "Regular",
   "config.fallingleaves2.particle_implementation.CONIFER": "Conifer",
-  "config.fallingleaves2.particle_implementation.CHERRY": "Cherry"
+  "config.fallingleaves2.particle_implementation.CHERRY": "Cherry",
+  "text.autoconfig.fallingleaves.option.cherrySpawnRate": "Cherry Petals Spawn Rate",
+  "text.autoconfig.fallingleaves.option.cherrySpawnRate.@Tooltip": "Changes the vanilla cherry petals spawn rate in factors of 10%, i.e.\n5 = 50% (half rate)\n10 = 100% (original rate)\n20 = 200% (double rate)",
+  "text.autoconfig.fallingleaves.option.registerParticles": "Register Leaf Particles",
+  "text.autoconfig.fallingleaves.option.registerParticles.@Tooltip": "Allows the /particle command to be used (in singleplayer).\nCan cause issues when hosting LAN servers (e.g. via Essential)\nwhen the client doesn't have Falling Leaves installed.\nChanging this setting requires a restart.",
+  "config.fallingleaves.spawn_breaking_leaves": "Drop some leaves when this block is hit or decays?"
 }

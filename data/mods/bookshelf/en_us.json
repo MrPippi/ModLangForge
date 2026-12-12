@@ -206,5 +206,9 @@
   "table.minecraft.spawners.trial_chamber.consumables.name": "Trial Chamber - Consumables",
   "table.minecraft.spawners.trial_chamber.items_to_drop_when_ominous.name": "Trial Chamber - Ominous Drops",
   "table.minecraft.spawners.trial_chamber.key.name": "Trial Chamber - Key",
-  "table.builtin.block_drops": "Block - %s"
+  "table.builtin.block_drops": "Block - %s",
+  "commands.bookshelf.loot_tables": "Found %d missing loot tables for %s.",
+  "commands.bookshelf.loot_tables.wildcard": "Found %d missing loot tables for all mods.",
+  "argument.bookshelf.unknown_value": "The value '%s' is unknown.",
+  "text.bookshelf.ticks": "Ticks: %s"
 }

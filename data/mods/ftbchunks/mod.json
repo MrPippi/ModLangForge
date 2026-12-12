@@ -45,7 +45,7 @@
       ]
     },
     {
-      "modVersion": "ftb-chunks-neoforge-2101.1.24",
+      "modVersion": "ftb-chunks-neoforge-2101.1.25",
       "mcVersion": "1.21.1",
       "loader": "neoforge",
       "missingKeys": [
@@ -107,5 +107,5 @@
     },
     "contributors": []
   },
-  "updatedAt": "2026-11-28"
+  "updatedAt": "2026-12-12"
 }

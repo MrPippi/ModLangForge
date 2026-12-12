@@ -17,58 +17,85 @@
   },
   "sourceVersions": [
     {
-      "modVersion": "6.1.5",
+      "modVersion": "6.2.0",
       "mcVersion": "26.3",
       "loader": "fabric",
       "missingKeys": []
     },
     {
-      "modVersion": "6.1.5",
+      "modVersion": "6.2.0",
       "mcVersion": "26.2",
       "loader": "fabric",
       "missingKeys": []
     },
     {
-      "modVersion": "6.1.5",
+      "modVersion": "6.2.0",
       "mcVersion": "26.1",
       "loader": "fabric",
       "missingKeys": []
     },
     {
-      "modVersion": "6.1.5",
+      "modVersion": "6.2.0",
       "mcVersion": "1.21.11",
       "loader": "fabric",
       "missingKeys": []
     },
     {
-      "modVersion": "6.1.5",
+      "modVersion": "6.2.0",
       "mcVersion": "1.21.10",
       "loader": "fabric",
       "missingKeys": []
     },
     {
-      "modVersion": "6.1.5",
+      "modVersion": "6.2.0",
       "mcVersion": "1.21.8",
       "loader": "fabric",
       "missingKeys": []
     },
     {
-      "modVersion": "6.1.5",
+      "modVersion": "6.2.0",
       "mcVersion": "1.21.5",
       "loader": "fabric",
       "missingKeys": []
     },
     {
-      "modVersion": "6.1.5",
+      "modVersion": "6.2.0",
       "mcVersion": "1.21.4",
       "loader": "fabric",
       "missingKeys": []
     },
     {
-      "modVersion": "6.1.5",
+      "modVersion": "6.2.0",
       "mcVersion": "1.21.1",
       "loader": "fabric",
       "missingKeys": []
+    },
+    {
+      "modVersion": "5.4.2",
+      "mcVersion": "1.20.6",
+      "loader": "fabric",
+      "missingKeys": [
+        "axiom.editorui.mainmenu.operations.palette_replace",
+        "axiom.editorui.mainmenu.operations.noise_fill",
+        "axiom.editorui.mainmenu.operations.noise_fill_description",
+        "axiom.editorui.window.palette_replace",
+        "axiom.editorui.window.palette_replace.please_wait",
+        "axiom.editorui.window.palette_replace.replacements",
+        "axiom.editorui.window.palette_replace.reset_changes",
+        "axiom.editorui.window.palette_replace.apply_changes",
+        "axiom.editorui.window.noise_fill",
+        "axiom.editorui.window.noise_fill.apply_noise_to_selection",
+        "axiom.editorui.window.noise_fill.noise_shape",
+        "axiom.tool.path.roll_rotation",
+        "axiom.tutorial.builder_tool_fill",
+        "axiom.create_display_entity.sprite_display",
+        "axiom.create_display_entity.select_atlas",
+        "axiom.create_display_entity.search_sprites",
+        "axiom.tool.stamp.random_yz_flip",
+        "axiom.tool.stamp.random_xy_flip",
+        "axiom.tool.stamp.random_x_rotation",
+        "axiom.tool.stamp.random_z_rotation"
+      ]
     }
   ],
   "mcVersions": [
@@ -98,5 +125,5 @@
     },
     "contributors": []
   },
-  "updatedAt": "2026-11-28"
+  "updatedAt": "2026-12-12"
 }

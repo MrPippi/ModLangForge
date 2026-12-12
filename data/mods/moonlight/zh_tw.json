@@ -207,5 +207,15 @@
   "moonlight.configuration.test_time": "測試時間",
   "moonlight.configuration.test_time.hour": "時",
   "moonlight.configuration.test_time.minute": "分",
-  "gui.moonlight.config.general": "一般"
+  "gui.moonlight.config.general": "一般",
+  "moonlight.configuration.dynamic_pack.multi_threaded_generation": "多執行緒生成",
+  "moonlight.configuration.dynamic_pack.multi_threaded_generation.description": "為動態資源啟用多執行緒生成（若支援）。在核心數較多的系統上可能提升效能。",
+  "moonlight.configuration.dynamic_pack.faster_cache_search": "更快的快取搜尋",
+  "moonlight.configuration.dynamic_pack.faster_cache_search.description": "讓動態資源快取使用樹狀結構建立索引，可大幅加快查詢速度，但可能多佔用一些記憶體。",
+  "moonlight.configuration.dynamic_pack.extra_debug": "額外除錯",
+  "moonlight.configuration.dynamic_pack.extra_debug.description": "僅供除錯使用。開啟部分除錯功能，例如更多紀錄或 blocktypes_debug.txt，該檔案位於 ~/.minecraft/debug/dynamic_registry_dump…",
+  "moonlight.configuration.dynamic_pack.extra_children_debug": "額外子項目除錯",
+  "moonlight.configuration.dynamic_pack.extra_children_debug.description": "啟用後會列出每個 BlockType 的子項目，清單會透過 EXTRA_DEBUG 寫入同一個檔案。注意：必須同時啟用 EXTRA_DEBUG 才會生效。",
+  "moonlight.configuration.dynamic_pack.merge_dynamic_resource_packs": "合併動態資源包",
+  "moonlight.configuration.dynamic_pack.merge_dynamic_resource_packs.description": "將所有使用此函式庫的模組所產生的動態資源包合併成單一資源包"
 }

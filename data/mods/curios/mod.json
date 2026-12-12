@@ -68,6 +68,17 @@
       "mcVersion": "1.21.1",
       "loader": "neoforge",
       "missingKeys": []
+    },
+    {
+      "modVersion": "8.1.0+1.20.6",
+      "mcVersion": "1.20.6",
+      "loaders": [
+        "forge",
+        "neoforge"
+      ],
+      "missingKeys": [
+        "curios.tooltip.inactive"
+      ]
     }
   ],
   "mcVersions": [
@@ -103,5 +114,5 @@
     "contributors": [],
     "builtinPercent": 92
   },
-  "updatedAt": "2026-11-28"
+  "updatedAt": "2026-12-12"
 }

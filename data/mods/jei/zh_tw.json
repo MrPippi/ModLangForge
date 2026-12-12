@@ -525,5 +525,6 @@
   "jei.config.client.ingredientList.hideIngredientsWhenNotSearching": "未搜尋時隱藏素材",
   "jei.config.client.ingredientList.hideIngredientsWhenNotSearching.description": "搜尋欄為空時隱藏素材。",
   "jei.config.client.ingredientList.hideIngredientsWhenNotSearching.value.true.description": "未搜尋時隱藏素材。",
-  "jei.config.client.ingredientList.hideIngredientsWhenNotSearching.value.false.description": "一律顯示素材。"
+  "jei.config.client.ingredientList.hideIngredientsWhenNotSearching.value.false.description": "一律顯示素材。",
+  "jei.config.client.bookmarkList.bookmarkPreviewMode.value.DISABLED.description": "在配方書籤上隱藏配方預覽。"
 }

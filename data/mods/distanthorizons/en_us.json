@@ -487,5 +487,13 @@
   "distanthorizons.config.enum.EDhApiGrassSideRendering.AS_DIRT": "As Dirt",
   "distanthorizons.config.enum.EDhApiRenderingEngine.AUTO": "Auto",
   "distanthorizons.config.enum.EDhApiRenderingEngine.OPEN_GL": "OpenGL",
-  "distanthorizons.config.enum.EDhApiRenderingEngine.BLAZE_3D": "Blaze3D"
+  "distanthorizons.config.enum.EDhApiRenderingEngine.BLAZE_3D": "Blaze3D",
+  "distanthorizons.config.client.advanced.graphics.model": "LOD Models",
+  "distanthorizons.config.client.advanced.graphics.model.enableBlockModels": "Enable LOD Models",
+  "distanthorizons.config.client.advanced.graphics.model.enableBlockModels.@tooltip": "If true nearby LODs will render blocks with their real shape \ninstead of full cubes. \nIf false all LODs render as full cubes. \n\nOnly applies to the highest detail LODs.",
+  "distanthorizons.config.client.advanced.graphics.model.enableNonCollidingBlockModels": "Render Models Without Collision",
+  "distanthorizons.config.client.advanced.graphics.model.enableNonCollidingBlockModels.@tooltip": "If true blocks without collision (plants, flowers) \nalso render with their block model. \n\nTurned off when LOD block models are turned off.",
+  "distanthorizons.config.client.advanced.graphics.model.blocksDontRenderModelCsv": "Blocks Don't Render Models",
+  "distanthorizons.config.client.advanced.graphics.model.blocksDontRenderModelCsv.@tooltip": "A comma separated list of block resource locations \nthat DH won't render with their model. \nPartial matches/incomplete resource locations will also match. \n\nExample: \"minecraft:oak_fence,stairs\" \n\nChanges require a restart.",
+  "distanthorizons.config.enum.EDhApiGrassSideRendering.GRASS_TOP_BLOCK": "Grass Top Block"
 }

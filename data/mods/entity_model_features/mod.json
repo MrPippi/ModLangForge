@@ -15,160 +15,232 @@
   },
   "sourceVersions": [
     {
-      "modVersion": "3.3.15-neoforge-26.3",
-      "mcVersion": "26.3",
-      "loader": "neoforge",
-      "missingKeys": []
-    },
-    {
-      "modVersion": "3.3.15-fabric-26.3",
-      "mcVersion": "26.3",
-      "loader": "fabric",
-      "missingKeys": []
-    },
-    {
-      "modVersion": "3.3.15-forge-26.3",
+      "modVersion": "3.3.16-forge-26.3",
       "mcVersion": "26.3",
       "loader": "forge",
       "missingKeys": []
     },
     {
-      "modVersion": "3.3.15-neoforge-26.2",
+      "modVersion": "3.3.16-neoforge-26.3",
+      "mcVersion": "26.3",
+      "loader": "neoforge",
+      "missingKeys": []
+    },
+    {
+      "modVersion": "3.3.16-fabric-26.3",
+      "mcVersion": "26.3",
+      "loader": "fabric",
+      "missingKeys": []
+    },
+    {
+      "modVersion": "3.3.16-forge-26.2",
+      "mcVersion": "26.2",
+      "loader": "forge",
+      "missingKeys": []
+    },
+    {
+      "modVersion": "3.3.16-neoforge-26.2",
       "mcVersion": "26.2",
       "loader": "neoforge",
       "missingKeys": []
     },
     {
-      "modVersion": "3.3.15-fabric-26.2",
+      "modVersion": "3.3.16-fabric-26.2",
       "mcVersion": "26.2",
       "loader": "fabric",
       "missingKeys": []
     },
     {
-      "modVersion": "3.3.15-forge-26.2",
-      "mcVersion": "26.2",
-      "loader": "forge",
-      "missingKeys": []
-    },
-    {
-      "modVersion": "3.3.15-neoforge-26.1",
-      "mcVersion": "26.1",
-      "loader": "neoforge",
-      "missingKeys": []
-    },
-    {
-      "modVersion": "3.3.15-fabric-26.1",
-      "mcVersion": "26.1",
-      "loader": "fabric",
-      "missingKeys": []
-    },
-    {
-      "modVersion": "3.3.15-forge-26.1",
+      "modVersion": "3.3.16-forge-26.1",
       "mcVersion": "26.1",
       "loader": "forge",
       "missingKeys": []
     },
     {
-      "modVersion": "3.3.15-forge-1.21.11",
+      "modVersion": "3.3.16-neoforge-26.1",
+      "mcVersion": "26.1",
+      "loader": "neoforge",
+      "missingKeys": []
+    },
+    {
+      "modVersion": "3.3.16-fabric-26.1",
+      "mcVersion": "26.1",
+      "loader": "fabric",
+      "missingKeys": []
+    },
+    {
+      "modVersion": "3.3.16-forge-1.21.11",
       "mcVersion": "1.21.11",
       "loader": "forge",
       "missingKeys": []
     },
     {
-      "modVersion": "3.3.15-neoforge-1.21.11",
+      "modVersion": "3.3.16-neoforge-1.21.11",
       "mcVersion": "1.21.11",
       "loader": "neoforge",
       "missingKeys": []
     },
     {
-      "modVersion": "3.3.15-fabric-1.21.11",
+      "modVersion": "3.3.16-fabric-1.21.11",
       "mcVersion": "1.21.11",
       "loader": "fabric",
       "missingKeys": []
     },
     {
-      "modVersion": "3.3.15-forge-1.21.9",
+      "modVersion": "3.3.16-forge-1.21.9",
       "mcVersion": "1.21.9",
       "loader": "forge",
       "missingKeys": []
     },
     {
-      "modVersion": "3.3.15-neoforge-1.21.9",
+      "modVersion": "3.3.16-neoforge-1.21.9",
       "mcVersion": "1.21.9",
       "loader": "neoforge",
       "missingKeys": []
     },
     {
-      "modVersion": "3.3.15-fabric-1.21.9",
+      "modVersion": "3.3.16-fabric-1.21.9",
       "mcVersion": "1.21.9",
       "loader": "fabric",
       "missingKeys": []
     },
     {
-      "modVersion": "3.3.15-forge-1.21.6",
+      "modVersion": "3.3.16-forge-1.21.6",
       "mcVersion": "1.21.8",
       "loader": "forge",
       "missingKeys": []
     },
     {
-      "modVersion": "3.3.15-neoforge-1.21.6",
+      "modVersion": "3.3.16-neoforge-1.21.6",
       "mcVersion": "1.21.8",
       "loader": "neoforge",
       "missingKeys": []
     },
     {
-      "modVersion": "3.3.15-fabric-1.21.6",
+      "modVersion": "3.3.16-fabric-1.21.6",
       "mcVersion": "1.21.8",
       "loader": "fabric",
       "missingKeys": []
     },
     {
-      "modVersion": "3.3.15-forge-1.21.5",
+      "modVersion": "3.3.16-forge-1.21.5",
       "mcVersion": "1.21.5",
       "loader": "forge",
       "missingKeys": []
     },
     {
-      "modVersion": "3.3.15-neoforge-1.21.5",
+      "modVersion": "3.3.16-neoforge-1.21.5",
       "mcVersion": "1.21.5",
       "loader": "neoforge",
       "missingKeys": []
     },
     {
-      "modVersion": "3.3.15-fabric-1.21.5",
+      "modVersion": "3.3.16-fabric-1.21.5",
       "mcVersion": "1.21.5",
       "loader": "fabric",
       "missingKeys": []
     },
     {
-      "modVersion": "3.3.15-forge-1.21.4",
+      "modVersion": "3.3.16-forge-1.21.4",
       "mcVersion": "1.21.4",
       "loader": "forge",
       "missingKeys": []
     },
     {
-      "modVersion": "3.3.15-neoforge-1.21.4",
+      "modVersion": "3.3.16-neoforge-1.21.4",
       "mcVersion": "1.21.4",
       "loader": "neoforge",
       "missingKeys": []
     },
     {
-      "modVersion": "3.3.15-fabric-1.21.4",
+      "modVersion": "3.3.16-fabric-1.21.4",
       "mcVersion": "1.21.4",
       "loader": "fabric",
       "missingKeys": []
     },
     {
-      "modVersion": "3.3.15-forge-1.21",
+      "modVersion": "3.3.16-forge-1.21",
       "mcVersion": "1.21.1",
       "loader": "forge",
       "missingKeys": []
     },
     {
-      "modVersion": "3.3.15-neoforge-1.21",
+      "modVersion": "3.3.16-neoforge-1.21",
       "mcVersion": "1.21.1",
       "loader": "neoforge",
       "missingKeys": []
+    },
+    {
+      "modVersion": "3.3.16-fabric-1.21",
+      "mcVersion": "1.21.1",
+      "loader": "fabric",
+      "missingKeys": []
+    },
+    {
+      "modVersion": "3.0.17-forge-1.20.6",
+      "mcVersion": "1.20.6",
+      "loader": "forge",
+      "missingKeys": [
+        "entity_model_features.config.parrot_shoulder_animate",
+        "entity_model_features.config.parrot_shoulder_animate.tooltip",
+        "entity_model_features.config.sulfur_cube_block",
+        "entity_model_features.config.sulfur_cube_block.tooltip",
+        "entity_model_features.config.logASM",
+        "entity_model_features.config.asmmaths.logASM",
+        "entity_model_features.config.asmmaths",
+        "entity_model_features.config.asmmaths.tooltip",
+        "entity_model_features.config.allowed_cem",
+        "entity_model_features.config.allowed_cem.tooltip",
+        "entity_model_features.config.allowed_cem.all",
+        "entity_model_features.config.allowed_cem.known_only",
+        "entity_model_features.config.allowed_cem.unknown_only",
+        "entity_model_features.config.sodium_vertex_writer",
+        "entity_model_features.config.sodium_vertex_writer.tooltip"
+      ]
+    },
+    {
+      "modVersion": "3.0.17-neoforge-1.20.6",
+      "mcVersion": "1.20.6",
+      "loader": "neoforge",
+      "missingKeys": [
+        "entity_model_features.config.parrot_shoulder_animate",
+        "entity_model_features.config.parrot_shoulder_animate.tooltip",
+        "entity_model_features.config.sulfur_cube_block",
+        "entity_model_features.config.sulfur_cube_block.tooltip",
+        "entity_model_features.config.logASM",
+        "entity_model_features.config.asmmaths.logASM",
+        "entity_model_features.config.asmmaths",
+        "entity_model_features.config.asmmaths.tooltip",
+        "entity_model_features.config.allowed_cem",
+        "entity_model_features.config.allowed_cem.tooltip",
+        "entity_model_features.config.allowed_cem.all",
+        "entity_model_features.config.allowed_cem.known_only",
+        "entity_model_features.config.allowed_cem.unknown_only",
+        "entity_model_features.config.sodium_vertex_writer",
+        "entity_model_features.config.sodium_vertex_writer.tooltip"
+      ]
+    },
+    {
+      "modVersion": "3.0.17-fabric-1.20.6",
+      "mcVersion": "1.20.6",
+      "loader": "fabric",
+      "missingKeys": [
+        "entity_model_features.config.parrot_shoulder_animate",
+        "entity_model_features.config.parrot_shoulder_animate.tooltip",
+        "entity_model_features.config.sulfur_cube_block",
+        "entity_model_features.config.sulfur_cube_block.tooltip",
+        "entity_model_features.config.logASM",
+        "entity_model_features.config.asmmaths.logASM",
+        "entity_model_features.config.asmmaths",
+        "entity_model_features.config.asmmaths.tooltip",
+        "entity_model_features.config.allowed_cem",
+        "entity_model_features.config.allowed_cem.tooltip",
+        "entity_model_features.config.allowed_cem.all",
+        "entity_model_features.config.allowed_cem.known_only",
+        "entity_model_features.config.allowed_cem.unknown_only",
+        "entity_model_features.config.sodium_vertex_writer",
+        "entity_model_features.config.sodium_vertex_writer.tooltip"
+      ]
     }
   ],
   "mcVersions": [
@@ -202,7 +274,7 @@
       "url": null
     },
     "contributors": [],
-    "builtinPercent": 91
+    "builtinPercent": 90
   },
-  "updatedAt": "2026-11-30"
+  "updatedAt": "2026-12-12"
 }

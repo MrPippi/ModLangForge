@@ -65,5 +65,7 @@
   "drippyloadingscreen.config.allow_universal_layouts": "允許通用版面配置",
   "drippyloadingscreen.config.allow_universal_layouts.desc": "是否將通用版面配置%%n%%套用至載入畫面。",
   "drippyloadingscreen.config.early_fade_out_elements": "提早淡出元素",
-  "drippyloadingscreen.config.early_fade_out_elements.desc": "是否讓元素比載入畫面背景%%n%%更早開始淡出。"
+  "drippyloadingscreen.config.early_fade_out_elements.desc": "是否讓元素比載入畫面背景%%n%%更早開始淡出。",
+  "drippyloadingscreen.early_loading.context.usage_indicator.set_background": "設定進度條背景圖片",
+  "drippyloadingscreen.early_loading.context.usage_indicator.size": "設定進度條大小"
 }

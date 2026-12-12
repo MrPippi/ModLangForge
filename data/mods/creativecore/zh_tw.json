@@ -45,5 +45,6 @@
   "facing.up": "上",
   "facing.down": "下",
   "facing.south": "南",
-  "facing.north": "北"
+  "facing.north": "北",
+  "gui.reset": "r"
 }

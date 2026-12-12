@@ -18,111 +18,200 @@
       "modVersion": "2.3.1+26.3-neoforge",
       "mcVersion": "26.3",
       "loader": "neoforge",
-      "missingKeys": []
+      "missingKeys": [
+        "puzzle.midnightconfig.category.gui",
+        "puzzle.midnightconfig.category.features",
+        "puzzle.midnightconfig.category.debug"
+      ]
     },
     {
       "modVersion": "2.3.1+26.3-fabric",
       "mcVersion": "26.3",
       "loader": "fabric",
-      "missingKeys": []
+      "missingKeys": [
+        "puzzle.midnightconfig.category.gui",
+        "puzzle.midnightconfig.category.features",
+        "puzzle.midnightconfig.category.debug"
+      ]
     },
     {
       "modVersion": "2.3.1.1+26.2-neoforge",
       "mcVersion": "26.2",
       "loader": "neoforge",
-      "missingKeys": []
+      "missingKeys": [
+        "puzzle.midnightconfig.category.gui",
+        "puzzle.midnightconfig.category.features",
+        "puzzle.midnightconfig.category.debug"
+      ]
     },
     {
       "modVersion": "2.3.1+26.2-fabric",
       "mcVersion": "26.2",
       "loader": "fabric",
-      "missingKeys": []
+      "missingKeys": [
+        "puzzle.midnightconfig.category.gui",
+        "puzzle.midnightconfig.category.features",
+        "puzzle.midnightconfig.category.debug"
+      ]
     },
     {
       "modVersion": "2.3.1+26.1-neoforge",
       "mcVersion": "26.1",
       "loader": "neoforge",
-      "missingKeys": []
+      "missingKeys": [
+        "puzzle.midnightconfig.category.gui",
+        "puzzle.midnightconfig.category.features",
+        "puzzle.midnightconfig.category.debug"
+      ]
     },
     {
       "modVersion": "2.3.1+26.1-fabric",
       "mcVersion": "26.1",
       "loader": "fabric",
-      "missingKeys": []
+      "missingKeys": [
+        "puzzle.midnightconfig.category.gui",
+        "puzzle.midnightconfig.category.features",
+        "puzzle.midnightconfig.category.debug"
+      ]
     },
     {
       "modVersion": "2.3.0+1.21.11-neoforge",
       "mcVersion": "1.21.11",
       "loader": "neoforge",
-      "missingKeys": []
+      "missingKeys": [
+        "puzzle.midnightconfig.category.gui",
+        "puzzle.midnightconfig.category.features",
+        "puzzle.midnightconfig.category.debug"
+      ]
     },
     {
       "modVersion": "2.3.0+1.21.11-fabric",
       "mcVersion": "1.21.11",
       "loader": "fabric",
-      "missingKeys": []
+      "missingKeys": [
+        "puzzle.midnightconfig.category.gui",
+        "puzzle.midnightconfig.category.features",
+        "puzzle.midnightconfig.category.debug"
+      ]
     },
     {
       "modVersion": "2.3.0+1.21.10-neoforge",
       "mcVersion": "1.21.10",
       "loader": "neoforge",
-      "missingKeys": []
+      "missingKeys": [
+        "puzzle.midnightconfig.category.gui",
+        "puzzle.midnightconfig.category.features",
+        "puzzle.midnightconfig.category.debug"
+      ]
     },
     {
       "modVersion": "2.3.0+1.21.10-fabric",
       "mcVersion": "1.21.10",
       "loader": "fabric",
-      "missingKeys": []
+      "missingKeys": [
+        "puzzle.midnightconfig.category.gui",
+        "puzzle.midnightconfig.category.features",
+        "puzzle.midnightconfig.category.debug"
+      ]
     },
     {
       "modVersion": "2.1.2-fabric",
       "mcVersion": "1.21.9",
       "loader": "fabric",
       "missingKeys": [
-        "puzzle.action.open_config_screen"
+        "puzzle.action.open_config_screen",
+        "puzzle.midnightconfig.category.gui",
+        "puzzle.midnightconfig.category.features",
+        "puzzle.midnightconfig.category.debug"
       ]
     },
     {
       "modVersion": "2.3.0+1.21.8-neoforge",
       "mcVersion": "1.21.8",
       "loader": "neoforge",
-      "missingKeys": []
+      "missingKeys": [
+        "puzzle.midnightconfig.category.gui",
+        "puzzle.midnightconfig.category.features",
+        "puzzle.midnightconfig.category.debug"
+      ]
     },
     {
       "modVersion": "2.3.0+1.21.8-fabric",
       "mcVersion": "1.21.8",
       "loader": "fabric",
-      "missingKeys": []
+      "missingKeys": [
+        "puzzle.midnightconfig.category.gui",
+        "puzzle.midnightconfig.category.features",
+        "puzzle.midnightconfig.category.debug"
+      ]
     },
     {
       "modVersion": "2.3.0+1.21.5-neoforge",
       "mcVersion": "1.21.5",
       "loader": "neoforge",
-      "missingKeys": []
+      "missingKeys": [
+        "puzzle.midnightconfig.category.gui",
+        "puzzle.midnightconfig.category.features",
+        "puzzle.midnightconfig.category.debug"
+      ]
     },
     {
       "modVersion": "2.3.0+1.21.5-fabric",
       "mcVersion": "1.21.5",
       "loader": "fabric",
-      "missingKeys": []
+      "missingKeys": [
+        "puzzle.midnightconfig.category.gui",
+        "puzzle.midnightconfig.category.features",
+        "puzzle.midnightconfig.category.debug"
+      ]
     },
     {
       "modVersion": "2.3.0+1.21.4-neoforge",
       "mcVersion": "1.21.4",
       "loader": "neoforge",
-      "missingKeys": []
+      "missingKeys": [
+        "puzzle.midnightconfig.category.gui",
+        "puzzle.midnightconfig.category.features",
+        "puzzle.midnightconfig.category.debug"
+      ]
     },
     {
       "modVersion": "2.3.0+1.21.4-fabric",
       "mcVersion": "1.21.4",
       "loader": "fabric",
-      "missingKeys": []
+      "missingKeys": [
+        "puzzle.midnightconfig.category.gui",
+        "puzzle.midnightconfig.category.features",
+        "puzzle.midnightconfig.category.debug"
+      ]
     },
     {
       "modVersion": "2.3.0+1.21.1-neoforge",
       "mcVersion": "1.21.1",
       "loader": "neoforge",
-      "missingKeys": []
+      "missingKeys": [
+        "puzzle.midnightconfig.category.gui",
+        "puzzle.midnightconfig.category.features",
+        "puzzle.midnightconfig.category.debug"
+      ]
+    },
+    {
+      "modVersion": "2.3.0+1.21.1-fabric",
+      "mcVersion": "1.21.1",
+      "loader": "fabric",
+      "missingKeys": [
+        "puzzle.midnightconfig.category.gui",
+        "puzzle.midnightconfig.category.features",
+        "puzzle.midnightconfig.category.debug"
+      ]
+    },
+    {
+      "modVersion": "1.6.2+1.20.6",
+      "mcVersion": "1.20.6",
+      "loader": "fabric",
+      "missingKeys": [
+        "puzzle.action.open_config_screen"
+      ]
     }
   ],
   "mcVersions": [
@@ -158,5 +247,5 @@
     "contributors": [],
     "builtinPercent": 92
   },
-  "updatedAt": "2026-11-28"
+  "updatedAt": "2026-12-12"
 }

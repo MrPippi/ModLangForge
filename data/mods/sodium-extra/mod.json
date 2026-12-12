@@ -16,7 +16,7 @@
   },
   "sourceVersions": [
     {
-      "modVersion": "mc26.3-0.9.6+neoforge",
+      "modVersion": "mc26.3-0.9.7+neoforge",
       "mcVersion": "26.3",
       "loader": "neoforge",
       "missingKeys": [
@@ -25,7 +25,7 @@
       ]
     },
     {
-      "modVersion": "mc26.3-0.9.6+fabric",
+      "modVersion": "mc26.3-0.9.7+fabric",
       "mcVersion": "26.3",
       "loader": "fabric",
       "missingKeys": [
@@ -34,7 +34,7 @@
       ]
     },
     {
-      "modVersion": "mc26.2-0.9.5+neoforge",
+      "modVersion": "mc26.2-0.9.6+neoforge",
       "mcVersion": "26.2",
       "loader": "neoforge",
       "missingKeys": [
@@ -44,7 +44,7 @@
       ]
     },
     {
-      "modVersion": "mc26.2-0.9.5+fabric",
+      "modVersion": "mc26.2-0.9.6+fabric",
       "mcVersion": "26.2",
       "loader": "fabric",
       "missingKeys": [
@@ -54,7 +54,7 @@
       ]
     },
     {
-      "modVersion": "mc26.1.2-0.9.5+neoforge",
+      "modVersion": "mc26.1.2-0.9.6+neoforge",
       "mcVersion": "26.1.2",
       "loader": "neoforge",
       "missingKeys": [
@@ -64,7 +64,7 @@
       ]
     },
     {
-      "modVersion": "mc26.1.2-0.9.5+fabric",
+      "modVersion": "mc26.1.2-0.9.6+fabric",
       "mcVersion": "26.1.2",
       "loader": "fabric",
       "missingKeys": [
@@ -230,7 +230,7 @@
       ]
     },
     {
-      "modVersion": "mc1.21.11-0.9.5+neoforge",
+      "modVersion": "mc1.21.11-0.9.6+neoforge",
       "mcVersion": "1.21.11",
       "loader": "neoforge",
       "missingKeys": [
@@ -240,7 +240,7 @@
       ]
     },
     {
-      "modVersion": "mc1.21.11-0.9.5+fabric",
+      "modVersion": "mc1.21.11-0.9.6+fabric",
       "mcVersion": "1.21.11",
       "loader": "fabric",
       "missingKeys": [
@@ -700,7 +700,19 @@
       ]
     },
     {
-      "modVersion": "mc1.21.1-0.9.5+fabric",
+      "modVersion": "mc1.21.1-0.9.7+neoforge",
+      "mcVersion": "1.21.1",
+      "loader": "neoforge",
+      "missingKeys": [
+        "options.particles.minecraft.block_crumble.tooltip",
+        "options.particles.minecraft.ominous_spawning.tooltip",
+        "sodium-extra.option.more_hud_overlays",
+        "sodium-extra.option.more_hud_overlays.tooltip",
+        "sodium-extra.option.use_spherical_render_fog.tooltip"
+      ]
+    },
+    {
+      "modVersion": "mc1.21.1-0.9.7+fabric",
       "mcVersion": "1.21.1",
       "loader": "fabric",
       "missingKeys": [
@@ -712,14 +724,53 @@
       ]
     },
     {
-      "modVersion": "mc1.21.1-0.9.5+neoforge",
-      "mcVersion": "1.21.1",
-      "loader": "neoforge",
+      "modVersion": "mc1.20.6-0.5.6",
+      "mcVersion": "1.20.6",
+      "loader": "fabric",
       "missingKeys": [
         "options.particles.minecraft.block_crumble.tooltip",
-        "options.particles.minecraft.ominous_spawning.tooltip",
+        "sodium-extra.option.advanced_fog_settings",
+        "sodium-extra.option.advanced_fog_settings.tooltip",
+        "sodium-extra.option.cloud_fog",
+        "sodium-extra.option.cloud_fog.tooltip",
+        "sodium-extra.option.cloud_height_override",
+        "sodium-extra.option.cloud_height_override.tooltip",
+        "sodium-extra.option.fog_distance",
+        "sodium-extra.option.fog_distance.tooltip",
+        "sodium-extra.option.fog_shape",
+        "sodium-extra.option.fog_shape.tooltip",
+        "sodium-extra.option.fog_shape.cylindrical",
+        "sodium-extra.option.fog_shape.planar",
+        "sodium-extra.option.fog_shape.radial",
+        "sodium-extra.option.fog_shape.vanilla",
+        "sodium-extra.option.wayland_fullscreen_resolution",
+        "sodium-extra.option.wayland_fullscreen_resolution.tooltip",
+        "sodium-extra.option.wayland_fullscreen_resolution.confirm.title",
+        "sodium-extra.option.wayland_fullscreen_resolution.confirm.message",
+        "sodium-extra.option.wayland_fullscreen_resolution.confirm.keep",
+        "sodium-extra.option.wayland_fullscreen_resolution.confirm.keep_countdown",
+        "sodium-extra.option.wayland_fullscreen_resolution.confirm.revert",
+        "sodium-extra.option.panini_projection",
+        "sodium-extra.option.panini_projection.tooltip",
+        "sodium-extra.option.panini_projection_strength",
+        "sodium-extra.option.panini_projection_strength.tooltip",
+        "sodium-extra.option.protected_gameplay_fog",
+        "sodium-extra.option.protected_gameplay_fog.tooltip",
+        "sodium-extra.option.protected_gameplay_fog.blindness",
+        "sodium-extra.option.protected_gameplay_fog.blindness.tooltip",
+        "sodium-extra.option.protected_gameplay_fog.darkness",
+        "sodium-extra.option.protected_gameplay_fog.darkness.tooltip",
+        "sodium-extra.option.protected_gameplay_fog.lava",
+        "sodium-extra.option.protected_gameplay_fog.lava.tooltip",
+        "sodium-extra.option.protected_gameplay_fog.powder_snow",
+        "sodium-extra.option.protected_gameplay_fog.powder_snow.tooltip",
+        "sodium-extra.option.protected_gameplay_fog.water",
+        "sodium-extra.option.protected_gameplay_fog.water.tooltip",
+        "sodium-extra.units.blocks",
         "sodium-extra.option.more_hud_overlays",
         "sodium-extra.option.more_hud_overlays.tooltip",
+        "sodium-extra.option.panini_projection_quality",
+        "sodium-extra.option.panini_projection_quality.tooltip",
         "sodium-extra.option.use_spherical_render_fog.tooltip"
       ]
     }
@@ -760,5 +811,5 @@
     "contributors": [],
     "builtinPercent": 90
   },
-  "updatedAt": "2026-11-28"
+  "updatedAt": "2026-12-12"
 }

@@ -529,6 +529,38 @@
         "gui.easyanvils.chat.formatting.white",
         "gui.easyanvils.chat.formatting.yellow"
       ]
+    },
+    {
+      "modVersion": "v21.1.0-1.21.1-Fabric",
+      "mcVersion": "1.21.1",
+      "loader": "fabric",
+      "missingKeys": [
+        "item.easyanvils.name_tag.description",
+        "item.easyanvils.name_tag.edit",
+        "gui.easyanvils.chat.formatting.aqua",
+        "gui.easyanvils.chat.formatting.black",
+        "gui.easyanvils.chat.formatting.blue",
+        "gui.easyanvils.chat.formatting.bold",
+        "gui.easyanvils.chat.formatting.dark_aqua",
+        "gui.easyanvils.chat.formatting.dark_blue",
+        "gui.easyanvils.chat.formatting.dark_gray",
+        "gui.easyanvils.chat.formatting.dark_green",
+        "gui.easyanvils.chat.formatting.dark_purple",
+        "gui.easyanvils.chat.formatting.dark_red",
+        "gui.easyanvils.chat.formatting.format",
+        "gui.easyanvils.chat.formatting.gold",
+        "gui.easyanvils.chat.formatting.gray",
+        "gui.easyanvils.chat.formatting.green",
+        "gui.easyanvils.chat.formatting.italic",
+        "gui.easyanvils.chat.formatting.light_purple",
+        "gui.easyanvils.chat.formatting.obfuscated",
+        "gui.easyanvils.chat.formatting.red",
+        "gui.easyanvils.chat.formatting.reset",
+        "gui.easyanvils.chat.formatting.strikethrough",
+        "gui.easyanvils.chat.formatting.underline",
+        "gui.easyanvils.chat.formatting.white",
+        "gui.easyanvils.chat.formatting.yellow"
+      ]
     }
   ],
   "mcVersions": [
@@ -564,5 +596,5 @@
     },
     "contributors": []
   },
-  "updatedAt": "2026-11-28"
+  "updatedAt": "2026-12-12"
 }

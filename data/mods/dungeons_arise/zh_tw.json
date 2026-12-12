@@ -117,5 +117,7 @@
   "enchantment.dungeons_arise.lolths_curse": "洛絲詛咒",
   "enchantment.dungeons_arise.lolths_curse.desc": "攻擊敵人時有機率回復生命值，但敵人身上可能會長出蜘蛛。傷害節肢生物會將傷害反彈給持有者。",
   "enchantment.dungeons_arise.ensnaring": "纏繞",
-  "enchantment.dungeons_arise.ensnaring.desc": "傷害敵人時有機率施加更強的緩速效果，並召喚尖牙攻擊周圍所有怪物。"
+  "enchantment.dungeons_arise.ensnaring.desc": "傷害敵人時有機率施加更強的緩速效果，並召喚尖牙攻擊周圍所有怪物。",
+  "advancement.dungeons_arise.find_monasteries.title": "寂靜之地",
+  "advancement.dungeons_arise.find_monasteries.desc": "找到修道院"
 }

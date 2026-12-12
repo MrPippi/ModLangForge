@@ -565,7 +565,10 @@
     {
       "modVersion": "1.21-5.3.8",
       "mcVersion": "1.21.1",
-      "loader": "neoforge",
+      "loaders": [
+        "neoforge",
+        "fabric"
+      ],
       "missingKeys": [
         "toast.polytone.lenient_load",
         "toast.polytone.lenient_load_desc",
@@ -619,7 +622,7 @@
     },
     "contributors": []
   },
-  "updatedAt": "2026-11-28",
+  "updatedAt": "2026-12-12",
   "excludeKeyPrefixes": [
     "config.test_pack_"
   ]

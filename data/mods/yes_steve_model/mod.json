@@ -36,6 +36,23 @@
         "gui.yes_steve_model.texture.button.swing.pike",
         "gui.yes_steve_model.texture.button.swing.pike.desc"
       ]
+    },
+    {
+      "modVersion": "2.6.5-fabric+mc1.21.1",
+      "mcVersion": "1.21.1",
+      "loader": "fabric",
+      "missingKeys": [
+        "error.yes_steve_model.unsatisfied_runtime_env",
+        "error.yes_steve_model.incompatible_mod_version",
+        "error.yes_steve_model.incompatible_mod",
+        "key.category.yes_steve_model.main",
+        "gui.yes_steve_model.texture.button.hold_mainhand.pike",
+        "gui.yes_steve_model.texture.button.hold_mainhand.pike.desc",
+        "gui.yes_steve_model.texture.button.hold_offhand.pike",
+        "gui.yes_steve_model.texture.button.hold_offhand.pike.desc",
+        "gui.yes_steve_model.texture.button.swing.pike",
+        "gui.yes_steve_model.texture.button.swing.pike.desc"
+      ]
     }
   ],
   "mcVersions": [
@@ -62,5 +79,5 @@
     "contributors": [],
     "builtinPercent": 84
   },
-  "updatedAt": "2026-10-24"
+  "updatedAt": "2026-12-12"
 }

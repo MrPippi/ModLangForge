@@ -12,128 +12,294 @@
   },
   "sourceVersions": [
     {
-      "modVersion": "26.3-6.0.11+forge",
+      "modVersion": "26.3-6.0.12+forge",
       "mcVersion": "26.3",
       "loader": "forge",
       "missingKeys": [
         "jm.waypoint.settings.override",
         "jm.waypoint.settings.override.tooltip",
-        "jm.waypoint.settings.row_icon_color"
+        "jm.waypoint.settings.row_icon_color",
+        "jm.advanced.tile_render_type",
+        "jm.advanced.tile_render_type.tooltip",
+        "jm.common.grid_style_checkers",
+        "jm.common.grid_style_dots",
+        "jm.common.renderdistance_cave_min",
+        "jm.common.renderdistance_cave_min.tooltip",
+        "jm.common.renderdistance_surface_min",
+        "jm.common.renderdistance_surface_min.tooltip"
       ]
     },
     {
-      "modVersion": "26.3-6.0.11+neoforge",
+      "modVersion": "26.3-6.0.12+neoforge",
       "mcVersion": "26.3",
       "loader": "neoforge",
       "missingKeys": [
         "jm.waypoint.settings.override",
         "jm.waypoint.settings.override.tooltip",
-        "jm.waypoint.settings.row_icon_color"
+        "jm.waypoint.settings.row_icon_color",
+        "jm.advanced.tile_render_type",
+        "jm.advanced.tile_render_type.tooltip",
+        "jm.common.grid_style_checkers",
+        "jm.common.grid_style_dots",
+        "jm.common.renderdistance_cave_min",
+        "jm.common.renderdistance_cave_min.tooltip",
+        "jm.common.renderdistance_surface_min",
+        "jm.common.renderdistance_surface_min.tooltip"
       ]
     },
     {
-      "modVersion": "26.3-6.0.11+fabric",
+      "modVersion": "26.3-6.0.12+fabric",
       "mcVersion": "26.3",
       "loader": "fabric",
       "missingKeys": [
         "jm.waypoint.settings.override",
         "jm.waypoint.settings.override.tooltip",
-        "jm.waypoint.settings.row_icon_color"
+        "jm.waypoint.settings.row_icon_color",
+        "jm.advanced.tile_render_type",
+        "jm.advanced.tile_render_type.tooltip",
+        "jm.common.grid_style_checkers",
+        "jm.common.grid_style_dots",
+        "jm.common.renderdistance_cave_min",
+        "jm.common.renderdistance_cave_min.tooltip",
+        "jm.common.renderdistance_surface_min",
+        "jm.common.renderdistance_surface_min.tooltip"
       ]
     },
     {
-      "modVersion": "26.2-6.0.11+forge",
+      "modVersion": "26.2-6.0.12+forge",
       "mcVersion": "26.2",
       "loader": "forge",
       "missingKeys": [
         "jm.waypoint.settings.override",
         "jm.waypoint.settings.override.tooltip",
-        "jm.waypoint.settings.row_icon_color"
+        "jm.waypoint.settings.row_icon_color",
+        "jm.advanced.tile_render_type",
+        "jm.advanced.tile_render_type.tooltip",
+        "jm.common.grid_style_checkers",
+        "jm.common.grid_style_dots",
+        "jm.common.renderdistance_cave_min",
+        "jm.common.renderdistance_cave_min.tooltip",
+        "jm.common.renderdistance_surface_min",
+        "jm.common.renderdistance_surface_min.tooltip"
       ]
     },
     {
-      "modVersion": "26.2-6.0.11+neoforge",
+      "modVersion": "26.2-6.0.12+neoforge",
       "mcVersion": "26.2",
       "loader": "neoforge",
       "missingKeys": [
         "jm.waypoint.settings.override",
         "jm.waypoint.settings.override.tooltip",
-        "jm.waypoint.settings.row_icon_color"
+        "jm.waypoint.settings.row_icon_color",
+        "jm.advanced.tile_render_type",
+        "jm.advanced.tile_render_type.tooltip",
+        "jm.common.grid_style_checkers",
+        "jm.common.grid_style_dots",
+        "jm.common.renderdistance_cave_min",
+        "jm.common.renderdistance_cave_min.tooltip",
+        "jm.common.renderdistance_surface_min",
+        "jm.common.renderdistance_surface_min.tooltip"
       ]
     },
     {
-      "modVersion": "26.2-6.0.11+fabric",
+      "modVersion": "26.2-6.0.12+fabric",
       "mcVersion": "26.2",
       "loader": "fabric",
       "missingKeys": [
         "jm.waypoint.settings.override",
         "jm.waypoint.settings.override.tooltip",
-        "jm.waypoint.settings.row_icon_color"
+        "jm.waypoint.settings.row_icon_color",
+        "jm.advanced.tile_render_type",
+        "jm.advanced.tile_render_type.tooltip",
+        "jm.common.grid_style_checkers",
+        "jm.common.grid_style_dots",
+        "jm.common.renderdistance_cave_min",
+        "jm.common.renderdistance_cave_min.tooltip",
+        "jm.common.renderdistance_surface_min",
+        "jm.common.renderdistance_surface_min.tooltip"
       ]
     },
     {
-      "modVersion": "26.1.2-6.0.11+forge",
+      "modVersion": "26.1.2-6.0.12+forge",
       "mcVersion": "26.1.2",
       "loader": "forge",
       "missingKeys": [
         "jm.waypoint.settings.override",
         "jm.waypoint.settings.override.tooltip",
-        "jm.waypoint.settings.row_icon_color"
+        "jm.waypoint.settings.row_icon_color",
+        "jm.advanced.tile_render_type",
+        "jm.advanced.tile_render_type.tooltip",
+        "jm.common.grid_style_checkers",
+        "jm.common.grid_style_dots",
+        "jm.common.renderdistance_cave_min",
+        "jm.common.renderdistance_cave_min.tooltip",
+        "jm.common.renderdistance_surface_min",
+        "jm.common.renderdistance_surface_min.tooltip"
       ]
     },
     {
-      "modVersion": "26.1.2-6.0.11+neoforge",
+      "modVersion": "26.1.2-6.0.12+neoforge",
       "mcVersion": "26.1.2",
       "loader": "neoforge",
       "missingKeys": [
         "jm.waypoint.settings.override",
         "jm.waypoint.settings.override.tooltip",
-        "jm.waypoint.settings.row_icon_color"
+        "jm.waypoint.settings.row_icon_color",
+        "jm.advanced.tile_render_type",
+        "jm.advanced.tile_render_type.tooltip",
+        "jm.common.grid_style_checkers",
+        "jm.common.grid_style_dots",
+        "jm.common.renderdistance_cave_min",
+        "jm.common.renderdistance_cave_min.tooltip",
+        "jm.common.renderdistance_surface_min",
+        "jm.common.renderdistance_surface_min.tooltip"
       ]
     },
     {
-      "modVersion": "26.1.2-6.0.11+fabric",
+      "modVersion": "26.1.2-6.0.12+fabric",
       "mcVersion": "26.1.2",
       "loader": "fabric",
       "missingKeys": [
         "jm.waypoint.settings.override",
         "jm.waypoint.settings.override.tooltip",
-        "jm.waypoint.settings.row_icon_color"
+        "jm.waypoint.settings.row_icon_color",
+        "jm.advanced.tile_render_type",
+        "jm.advanced.tile_render_type.tooltip",
+        "jm.common.grid_style_checkers",
+        "jm.common.grid_style_dots",
+        "jm.common.renderdistance_cave_min",
+        "jm.common.renderdistance_cave_min.tooltip",
+        "jm.common.renderdistance_surface_min",
+        "jm.common.renderdistance_surface_min.tooltip"
       ]
     },
     {
       "modVersion": "1.21.11-6.0.0+forge",
       "mcVersion": "1.21.11",
       "loader": "forge",
-      "missingKeys": []
+      "missingKeys": [
+        "jm.advanced.tile_render_type",
+        "jm.advanced.tile_render_type.tooltip",
+        "jm.common.grid_style_checkers",
+        "jm.common.grid_style_dots",
+        "jm.common.renderdistance_cave_min",
+        "jm.common.renderdistance_cave_min.tooltip",
+        "jm.common.renderdistance_surface_min",
+        "jm.common.renderdistance_surface_min.tooltip"
+      ]
     },
     {
       "modVersion": "1.21.11-6.0.0+neoforge",
       "mcVersion": "1.21.11",
       "loader": "neoforge",
-      "missingKeys": []
+      "missingKeys": [
+        "jm.advanced.tile_render_type",
+        "jm.advanced.tile_render_type.tooltip",
+        "jm.common.grid_style_checkers",
+        "jm.common.grid_style_dots",
+        "jm.common.renderdistance_cave_min",
+        "jm.common.renderdistance_cave_min.tooltip",
+        "jm.common.renderdistance_surface_min",
+        "jm.common.renderdistance_surface_min.tooltip"
+      ]
     },
     {
       "modVersion": "1.21.11-6.0.0+fabric",
       "mcVersion": "1.21.11",
       "loader": "fabric",
-      "missingKeys": []
+      "missingKeys": [
+        "jm.advanced.tile_render_type",
+        "jm.advanced.tile_render_type.tooltip",
+        "jm.common.grid_style_checkers",
+        "jm.common.grid_style_dots",
+        "jm.common.renderdistance_cave_min",
+        "jm.common.renderdistance_cave_min.tooltip",
+        "jm.common.renderdistance_surface_min",
+        "jm.common.renderdistance_surface_min.tooltip"
+      ]
     },
     {
-      "modVersion": "1.21.1-6.0.10+neoforge",
+      "modVersion": "1.21.1-6.0.11+forge",
+      "mcVersion": "1.21.1",
+      "loader": "forge",
+      "missingKeys": [
+        "jm.waypoint.settings.override",
+        "jm.waypoint.settings.override.tooltip",
+        "jm.waypoint.settings.row_icon_color",
+        "jm.advanced.tile_render_type",
+        "jm.advanced.tile_render_type.tooltip",
+        "jm.common.grid_style_checkers",
+        "jm.common.grid_style_dots",
+        "jm.common.renderdistance_cave_min",
+        "jm.common.renderdistance_cave_min.tooltip",
+        "jm.common.renderdistance_surface_min",
+        "jm.common.renderdistance_surface_min.tooltip"
+      ]
+    },
+    {
+      "modVersion": "1.21.1-6.0.11+neoforge",
       "mcVersion": "1.21.1",
       "loader": "neoforge",
       "missingKeys": [
+        "jm.waypoint.settings.override",
+        "jm.waypoint.settings.override.tooltip",
+        "jm.waypoint.settings.row_icon_color",
+        "jm.advanced.tile_render_type",
+        "jm.advanced.tile_render_type.tooltip",
+        "jm.common.grid_style_checkers",
+        "jm.common.grid_style_dots",
+        "jm.common.renderdistance_cave_min",
+        "jm.common.renderdistance_cave_min.tooltip",
+        "jm.common.renderdistance_surface_min",
+        "jm.common.renderdistance_surface_min.tooltip"
+      ]
+    },
+    {
+      "modVersion": "1.21.1-6.0.11+fabric",
+      "mcVersion": "1.21.1",
+      "loader": "fabric",
+      "missingKeys": [
+        "jm.waypoint.settings.override",
+        "jm.waypoint.settings.override.tooltip",
+        "jm.waypoint.settings.row_icon_color",
+        "jm.advanced.tile_render_type",
+        "jm.advanced.tile_render_type.tooltip",
+        "jm.common.grid_style_checkers",
+        "jm.common.grid_style_dots",
+        "jm.common.renderdistance_cave_min",
+        "jm.common.renderdistance_cave_min.tooltip",
+        "jm.common.renderdistance_surface_min",
+        "jm.common.renderdistance_surface_min.tooltip"
+      ]
+    },
+    {
+      "modVersion": "1.20.6-5.10.0-forge",
+      "mcVersion": "1.20.6",
+      "loader": "forge",
+      "missingKeys": [
+        "jm.webmap.automap_dialog_start",
         "jm.waypoint.settings.override",
         "jm.waypoint.settings.override.tooltip",
         "jm.waypoint.settings.row_icon_color"
       ]
     },
     {
-      "modVersion": "1.21.1-6.0.10+forge",
-      "mcVersion": "1.21.1",
-      "loader": "forge",
+      "modVersion": "1.20.6-5.10.0-neoforge",
+      "mcVersion": "1.20.6",
+      "loader": "neoforge",
       "missingKeys": [
+        "jm.webmap.automap_dialog_start",
+        "jm.waypoint.settings.override",
+        "jm.waypoint.settings.override.tooltip",
+        "jm.waypoint.settings.row_icon_color"
+      ]
+    },
+    {
+      "modVersion": "1.20.6-5.10.0-fabric",
+      "mcVersion": "1.20.6",
+      "loader": "fabric",
+      "missingKeys": [
+        "jm.webmap.automap_dialog_start",
         "jm.waypoint.settings.override",
         "jm.waypoint.settings.override.tooltip",
         "jm.waypoint.settings.row_icon_color"
@@ -177,5 +343,5 @@
     "contributors": [],
     "builtinPercent": 100
   },
-  "updatedAt": "2026-11-28"
+  "updatedAt": "2026-12-12"
 }

@@ -288,6 +288,39 @@
       "missingKeys": [
         "key.craftpresence.category"
       ]
+    },
+    {
+      "modVersion": "2.7.0+1.20.6-forge",
+      "mcVersion": "1.20.6",
+      "loader": "forge",
+      "missingKeys": [
+        "gui.config.message.editor.presence.application_name",
+        "gui.config.message.editor.presence.status_display_type",
+        "gui.config.message.hover.presence.status_display_type",
+        "key.craftpresence.category"
+      ]
+    },
+    {
+      "modVersion": "2.7.0+1.20.6-neoforge",
+      "mcVersion": "1.20.6",
+      "loader": "neoforge",
+      "missingKeys": [
+        "gui.config.message.editor.presence.application_name",
+        "gui.config.message.editor.presence.status_display_type",
+        "gui.config.message.hover.presence.status_display_type",
+        "key.craftpresence.category"
+      ]
+    },
+    {
+      "modVersion": "2.7.0+1.20.6-fabric",
+      "mcVersion": "1.20.6",
+      "loader": "fabric",
+      "missingKeys": [
+        "gui.config.message.editor.presence.application_name",
+        "gui.config.message.editor.presence.status_display_type",
+        "gui.config.message.hover.presence.status_display_type",
+        "key.craftpresence.category"
+      ]
     }
   ],
   "mcVersions": [
@@ -325,5 +358,5 @@
     },
     "contributors": []
   },
-  "updatedAt": "2026-11-28"
+  "updatedAt": "2026-12-12"
 }

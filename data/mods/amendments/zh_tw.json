@@ -247,5 +247,7 @@
   "amendments.configuration.treading_water_swim.leg_splay": "腿部張開",
   "amendments.configuration.treading_water_swim.leg_splay.description": "直立游泳時雙腿稍微向兩側張開",
   "amendments.configuration.hotbar_slot_animation.opaque_behavior": "不透明行為",
-  "amendments.configuration.hotbar_slot_animation.opaque_behavior.description": "選取框材質不透明時動畫的行為。NONE 會保持在物品上方，IN_BACKGROUND 會移至物品後方，TURNS_OFF 會停用動畫"
+  "amendments.configuration.hotbar_slot_animation.opaque_behavior.description": "選取框材質不透明時動畫的行為。NONE 會保持在物品上方，IN_BACKGROUND 會移至物品後方，TURNS_OFF 會停用動畫",
+  "block.amendments.double_cake": "雙層蛋糕",
+  "block.amendments.directional_cake": "方向性蛋糕"
 }

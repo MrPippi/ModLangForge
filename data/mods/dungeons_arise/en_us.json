@@ -117,5 +117,9 @@
   "enchantment.dungeons_arise.lolths_curse": "Curse of Lolth",
   "enchantment.dungeons_arise.lolths_curse.desc": "Bestows a chance to regenerate health when attacking enemies, however, spiders may sprout from their body. Damaging an arthropod will reflect damage to the wielder.",
   "enchantment.dungeons_arise.ensnaring": "Ensnaring",
-  "enchantment.dungeons_arise.ensnaring.desc": "Confers a chance to inflict greater slowness when damaging enemies, and summons fangs that attack all monsters around them."
+  "enchantment.dungeons_arise.ensnaring.desc": "Confers a chance to inflict greater slowness when damaging enemies, and summons fangs that attack all monsters around them.",
+  "advancement.dungeons_arise.find_monasteries.title": "A Quiet Place",
+  "advancement.dungeons_arise.find_monasteries.desc": "Find a Monastery",
+  "advancement.dungeons_arise.find_small_prairie_house.title": "The Good Place",
+  "advancement.dungeons_arise.find_small_prairie_house.desc": "Find a Small Prairie House"
 }

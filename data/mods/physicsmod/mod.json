@@ -15,7 +15,7 @@
   },
   "sourceVersions": [
     {
-      "modVersion": "3.2.6",
+      "modVersion": "3.2.8",
       "mcVersion": "26.3",
       "loaders": [
         "forge",
@@ -367,7 +367,7 @@
       ]
     },
     {
-      "modVersion": "3.1.43",
+      "modVersion": "3.1.44",
       "mcVersion": "26.1",
       "loaders": [
         "forge",
@@ -852,9 +852,30 @@
       ]
     },
     {
-      "modVersion": "3.0.35",
+      "modVersion": "3.0.31",
       "mcVersion": "1.21.1",
-      "loader": "neoforge",
+      "loader": "forge",
+      "missingKeys": [
+        "physicsmod.menu.liquid.size",
+        "physicsmod.menu.liquid.size.info",
+        "physicsmod.menu.liquid.reset",
+        "physicsmod.menu.liquid.amount",
+        "physicsmod.menu.liquid.maxpersource",
+        "// Quick Setup",
+        "physicsmod.keybinding.grabobject",
+        "physicsmod.menu.smoke.cudasmoke",
+        "physicsmod.menu.smoke.cudasmoke.info",
+        "physicsmod.menu.smoke.cudasmoke.error",
+        "key.category.physicsmod.general"
+      ]
+    },
+    {
+      "modVersion": "3.0.37",
+      "mcVersion": "1.21.1",
+      "loaders": [
+        "neoforge",
+        "fabric"
+      ],
       "missingKeys": [
         "//OpenComment1",
         "//OpenComment2",
@@ -1014,9 +1035,13 @@
       ]
     },
     {
-      "modVersion": "3.0.31",
-      "mcVersion": "1.21.1",
-      "loader": "forge",
+      "modVersion": "3.0.14",
+      "mcVersion": "1.20.6",
+      "loaders": [
+        "forge",
+        "neoforge",
+        "fabric"
+      ],
       "missingKeys": [
         "physicsmod.menu.liquid.size",
         "physicsmod.menu.liquid.size.info",
@@ -1067,5 +1092,5 @@
     "contributors": [],
     "builtinPercent": 92
   },
-  "updatedAt": "2026-11-28"
+  "updatedAt": "2026-12-12"
 }

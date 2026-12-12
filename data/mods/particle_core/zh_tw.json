@@ -27,5 +27,14 @@
   "particle_core.particle_core_config.particleRenderDistanceMultiplier.desc": "§6影響：中§r\n\n[介於 0.1 到 1.0 之間的數值] 以方塊渲染距離為基準，粒子渲染距離的倍率。預設為 1（完整渲染距離）。\n\n範例：設為 0.5 時，在 12 區塊渲染距離下，粒子只會渲染到 6 個區塊遠。",
   "particle_core.particle_core_config.asynchronousTicking.desc": "§6影響：中§r\n\n[true 或 false] 為 true（預設）時，粒子會以非同步方式更新（不在客戶端主迴圈中）。這可能造成不穩定。\n\nParticle Core 會在發生不穩定時嘗試自動停用此功能。若無法自動停用，請手動停用\n\n當粒子數量偏少時，無論此設定為何，Particle Core 都會以同步方式更新，以避免浪費時間在非同步的額外負擔上。",
   "particle_core.particle_core_config.cullingBlacklist.desc": "§3影響：與效能無關§r\n\n剔除時應忽略的粒子。這能避免在剔除（尤其是積極剔除）下行為怪異的粒子出現問題。\n\n特別是體積很大的粒子，若你使用積極剔除，將它們加入黑名單會有幫助。",
-  "particle_core.particle_core_config.cullingBehavior.desc": "§c影響：高§r\n\nParticle Core 剔除粒子的方式。停用此功能會對效能造成很大的影響。"
+  "particle_core.particle_core_config.cullingBehavior.desc": "§c影響：高§r\n\nParticle Core 剔除粒子的方式。停用此功能會對效能造成很大的影響。",
+  "particle_core.particle_core_config.NONE.desc": "不停用任何藥水粒子",
+  "particle_core.particle_core_config.SELF.desc": "停用你自己產生的藥水粒子",
+  "particle_core.particle_core_config.PLAYER.desc": "停用所有玩家（包含你）產生的藥水粒子",
+  "particle_core.particle_core_config.ALL.desc": "停用所有藥水粒子",
+  "particle_core.particle_core_config.turnOffPotionParticles.desc": "依所選項目，以不同程度停用藥水粒子。",
+  "particle_core.particle_core_config.reduceAllChance.desc": "[介於 0.0 到 1.0 之間的值] 在 ALL 模式下減少粒子。例如 0.1 會讓 10% 的粒子變為 DECREASED。基本上是介於 ALL 與 DECREASED 之間的調節。",
+  "particle_core.particle_core_config.reduceDecreasedChance.desc": "[介於 0.0 到 1.0 之間的值] 在 DECREASED 模式下減少粒子。例如 0.1 會讓 10% 的粒子變為 MINIMAL。基本上是介於 DECREASED 與 MINIMAL 之間的調節。",
+  "particle_core.particle_core_config.disableParticles.desc": "[true 或 false] 完全關閉用戶端上的所有粒子。",
+  "particle_core.particle_core_config.byTypeReductions.desc": "允許減少或停用個別粒子類型。例如將 'minecraft:smoke' 設為 0.3，會讓煙霧與營火粒子以正常速率的 30% 生成。"
 }

@@ -194,5 +194,15 @@
   "particlerain.SpawnOptions.openWiki": "在 Minecraft Wiki 查看方塊標籤",
   "particlerain.renderDefaultRain": "繪製預設雨",
   "particlerain.renderDefaultSnow": "繪製預設雪",
-  "particlerain.dontTintWithShaders": "使用光影包時不為水粒子著色"
+  "particlerain.dontTintWithShaders": "使用光影包時不為水粒子著色",
+  "text.autoconfig.particlerain.option.maxParticleAmount": "最大粒子數量",
+  "text.autoconfig.particlerain.option.doShrubParticles": "啟用灌木粒子",
+  "text.autoconfig.particlerain.option.size": "粒子大小",
+  "text.autoconfig.particlerain.option.size.rainDropSize": "雨滴大小",
+  "text.autoconfig.particlerain.option.size.rainSheetSize": "片狀雨大小",
+  "text.autoconfig.particlerain.option.size.snowFlakeSize": "雪花大小",
+  "text.autoconfig.particlerain.option.size.snowSheetSize": "片狀雪大小",
+  "text.autoconfig.particlerain.option.size.dustMoteSize": "塵埃微粒大小",
+  "text.autoconfig.particlerain.option.size.dustSheetSize": "片狀塵埃大小",
+  "text.autoconfig.particlerain.option.size.fogSize": "霧大小"
 }

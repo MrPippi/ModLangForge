@@ -8,5 +8,10 @@
   "config.fallingleaves2.particle_implementation.VANILLA": "原版",
   "config.fallingleaves2.particle_implementation.REGULAR": "一般",
   "config.fallingleaves2.particle_implementation.CONIFER": "針葉",
-  "config.fallingleaves2.particle_implementation.CHERRY": "櫻花"
+  "config.fallingleaves2.particle_implementation.CHERRY": "櫻花",
+  "text.autoconfig.fallingleaves.option.cherrySpawnRate": "櫻花花瓣生成率",
+  "text.autoconfig.fallingleaves.option.cherrySpawnRate.@Tooltip": "以 10% 為單位調整原版櫻花花瓣的生成率，例如：\n5 = 50%（一半）\n10 = 100%（原始速率）\n20 = 200%（兩倍）",
+  "text.autoconfig.fallingleaves.option.registerParticles": "註冊落葉粒子",
+  "text.autoconfig.fallingleaves.option.registerParticles.@Tooltip": "允許使用 /particle 指令（單人遊戲中）。\n在建立區域網路伺服器（例如透過 Essential）時，\n若用戶端未安裝 Falling Leaves，可能會造成問題。\n變更此設定需要重新啟動。",
+  "config.fallingleaves.spawn_breaking_leaves": "此方塊被擊打或枯萎時是否掉落一些樹葉？"
 }

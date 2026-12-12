@@ -107,5 +107,10 @@
   "preset.tectonic.frozen_wasteland": "冰封荒原",
   "preset.tectonic.overkill": "過度誇張",
   "preset.tectonic.overkill.dh": "我有裝 Distant Horizons 喔",
-  "preset.tectonic.overkill.voxy": "我有裝 Voxy 喔"
+  "preset.tectonic.overkill.voxy": "我有裝 Voxy 喔",
+  "pack_name.tectonic.tectonic": "Tectonic",
+  "pack_name.tectonic.terratonic": "Terratonic",
+  "pack_name.tectonic.increased_height": "提高建築高度上限",
+  "pack_name.tectonic.xl_biomes": "XL 生態域",
+  "pack_name.tectonic.legacy": "Tectonic 舊版"
 }

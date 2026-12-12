@@ -31,5 +31,18 @@
   "modernfix.option.mixin.perf.faster_loot_loading": "加快加入世界或執行 /reload 時載入戰利品表的速度，在模組與資料包眾多的整合包中效果尤其明顯。",
   "modernfix.option.mixin.perf.faster_biome_lookups": "加快伺服器上的生態域檢查，減少生物生成、天氣以及經常檢查生態域的模組所造成的延遲。若已載入區域的生態域看起來不對（例如生成錯誤的生物或出現錯誤的天氣），請嘗試停用此選項。",
   "modernfix.option.mixin.perf.architectury_event_dispatch": "大幅降低以 Architectury 製作的模組的事件執行成本，在這類模組每刻都會對每隻生物作出反應的整合包中，可明顯減少延遲。若依賴 Architectury 的模組不再對原本會處理的事件作出反應，請嘗試停用此選項。",
-  "modernfix.option.mixin.perf.background_system_info": "改為在背景只收集一次崩潰報告所需的硬體資訊，加快遊戲與伺服器的啟動速度。在某些系統上可節省一秒以上。若啟動卡住或崩潰報告缺少硬體資訊，請嘗試停用此選項。"
+  "modernfix.option.mixin.perf.background_system_info": "改為在背景只收集一次崩潰報告所需的硬體資訊，加快遊戲與伺服器的啟動速度。在某些系統上可節省一秒以上。若啟動卡住或崩潰報告缺少硬體資訊，請嘗試停用此選項。",
+  "modernfix.option.mixin.perf.cache_profile_texture_url": "避免無謂地建立 URL 物件，並加快頭顱方塊的渲染速度。",
+  "modernfix.option.mixin.bugfix.entity_pose_stack": "修正 Forge 問題 #9118：模組推入矩陣堆疊卻未彈出，可能造成無法除錯的渲染崩潰。",
+  "modernfix.option.mixin.bugfix.file_dialog_title": "修正世界生成設定檔對話框的安全性問題",
+  "modernfix.option.mixin.bugfix.forge_vehicle_packets": "修正 Forge 修補程式造成的錯誤：玩家在區塊邊界上乘坐載具時，會被傳送過量的區塊資料封包。",
+  "modernfix.option.mixin.bugfix.mantle_model_cme": "修正 Mantle 的錯誤：渲染 Tinkers Construct 內容時，可能隨機發生 ConcurrentModificationException 崩潰。",
+  "modernfix.option.mixin.bugfix.model_data_manager_cme": "繞過 Forge ModelDataManager 系統的設計缺陷，避免非預期的並行問題。",
+  "modernfix.option.mixin.bugfix.recipe_book_type_desync": "修正模組新增自訂配方書條目類型時，Forge 用戶端連線至原版伺服器會被中斷連線的問題。",
+  "modernfix.option.mixin.bugfix.unsafe_modded_shape_caches": "修正內容模組在計算方塊形狀時可能發生的各種 ConcurrentModificationException",
+  "modernfix.option.mixin.feature.stalled_chunk_load_detection": "此選項可能有助於找出區塊載入凍結的原因，但保持啟用可能會讓效能略為下降。",
+  "modernfix.option.mixin.perf.fix_loop_spin_waiting": "修正 Minecraft 內建等待函式消耗過多 CPU 資源的問題。",
+  "modernfix.option.mixin.perf.forge_cap_retrieval": "小幅的微最佳化，讓 Forge 上取得自訂實體資料的效率略為提升。",
+  "modernfix.option.mixin.perf.forge_registry_lambda": "修正 Forge 的疏漏：熱點註冊表方法會造成過度的記憶體配置。",
+  "modernfix.option.mixin.bugfix.restore_old_dragon_movement": "修正 MC-272431：終界龍無法像 1.13 及更早版本那樣俯衝至傳送門。這會讓終界龍的飛行方式與現代玩家習慣的相當不同，也會修掉單循環擊殺，因此預設不啟用。感謝 Jukitsu 找出原版程式碼中的此項退化。"
 }

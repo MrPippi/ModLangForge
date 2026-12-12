@@ -25,5 +25,7 @@
   "entity_model_features.config.load_warn.2": "EMF 可從下列位置再次記錄這些錯誤：模型 > 除錯 >",
   "entity_model_features.config.load_warn.title": "再次記錄所有載入錯誤",
   "entity_model_features.config.load_warn.title2": "再次記錄所有載入錯誤（含堆疊追蹤）",
-  "entity_model_features.config.load_warn.tooltip": "此選項會依照遇到的順序，將上次資源重新載入期間遇到的所有 EMF 載入錯誤重新輸出至日誌\n由於可能缺少周圍的日誌上下文，這裡的錯誤並非都很有幫助"
+  "entity_model_features.config.load_warn.tooltip": "此選項會依照遇到的順序，將上次資源重新載入期間遇到的所有 EMF 載入錯誤重新輸出至日誌\n由於可能缺少周圍的日誌上下文，這裡的錯誤並非都很有幫助",
+  "entity_model_features.config.sodium_vertex_writer": "Sodium 快速頂點寫入",
+  "entity_model_features.config.sodium_vertex_writer.tooltip": "將自訂模型方塊直接寫入 Sodium 的頂點緩衝區，\n比 EMF 原本必須使用的原版路徑更快。\n僅在已安裝 Sodium（1.20.1 上為 Embeddium）時有效。\n資源重新載入期間一律略過。\n若設定了 JVM 系統屬性 'emf.sodiumVertexWriter'，則以該屬性為準。"
 }

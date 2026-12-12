@@ -119,5 +119,7 @@
   "enchantment.dungeons_arise.ensnaring": "纏繞",
   "enchantment.dungeons_arise.ensnaring.desc": "傷害敵人時有機率施加更強的緩速效果，並召喚尖牙攻擊周圍所有怪物。",
   "advancement.dungeons_arise.find_monasteries.title": "寂靜之地",
-  "advancement.dungeons_arise.find_monasteries.desc": "找到修道院"
+  "advancement.dungeons_arise.find_monasteries.desc": "找到修道院",
+  "advancement.dungeons_arise.find_small_prairie_house.title": "美好之地",
+  "advancement.dungeons_arise.find_small_prairie_house.desc": "找到一間小型草原小屋"
 }

@@ -24,5 +24,7 @@
   "option.modmenu.sorting.has_update": "有可用更新",
   "modmenu.modrinth.v2_removed.title": "檢查更新失敗",
   "modmenu.modrinth.v2_removed.description": "Modrinth 的 API v2 已停止提供，無法檢查更新。",
-  "modmenu.bluesky": "Bluesky"
+  "modmenu.bluesky": "Bluesky",
+  "option.modmenu.game_menu_button_style.below_bugs": "位於 Bugs 下方",
+  "option.modmenu.game_menu_button_style.replace_bugs": "取代 Bugs"
 }

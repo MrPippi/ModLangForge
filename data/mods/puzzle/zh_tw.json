@@ -1,3 +1,6 @@
 {
-  "puzzle.action.open_config_screen": "開啟設定畫面"
+  "puzzle.action.open_config_screen": "開啟設定畫面",
+  "puzzle.midnightconfig.category.gui": "介面",
+  "puzzle.midnightconfig.category.features": "功能",
+  "puzzle.midnightconfig.category.debug": "除錯"
 }

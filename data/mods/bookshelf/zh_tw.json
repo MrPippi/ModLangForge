@@ -206,5 +206,9 @@
   "table.minecraft.spawners.trial_chamber.consumables.name": "試煉密室 - 消耗品",
   "table.minecraft.spawners.trial_chamber.items_to_drop_when_ominous.name": "試煉密室 - 不祥掉落物",
   "table.minecraft.spawners.trial_chamber.key.name": "試煉密室 - 鑰匙",
-  "table.builtin.block_drops": "方塊 - %s"
+  "table.builtin.block_drops": "方塊 - %s",
+  "commands.bookshelf.loot_tables": "發現 %d 個 %s 缺少的戰利品表。",
+  "commands.bookshelf.loot_tables.wildcard": "發現 %d 個所有模組缺少的戰利品表。",
+  "argument.bookshelf.unknown_value": "未知的值「%s」。",
+  "text.bookshelf.ticks": "刻數：%s"
 }

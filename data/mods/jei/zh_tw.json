@@ -526,5 +526,20 @@
   "jei.config.client.ingredientList.hideIngredientsWhenNotSearching.description": "搜尋欄為空時隱藏素材。",
   "jei.config.client.ingredientList.hideIngredientsWhenNotSearching.value.true.description": "未搜尋時隱藏素材。",
   "jei.config.client.ingredientList.hideIngredientsWhenNotSearching.value.false.description": "一律顯示素材。",
-  "jei.config.client.bookmarkList.bookmarkPreviewMode.value.DISABLED.description": "在配方書籤上隱藏配方預覽。"
+  "jei.tooltip.config.open.quick": "點擊開啟 JEI 快速設定選單。",
+  "jei.tooltip.config.open.full": "再次點擊以開啟設定畫面。",
+  "jei.tooltip.config.open.full.direct": "點擊以開啟設定畫面。",
+  "jei.config.client.quickMenu": "JEI 快速選單",
+  "jei.config.client.bookmarkList.bookmarkPreviewMode": "配方書籤預覽",
+  "jei.config.client.bookmarkList.bookmarkPreviewMode.description": "選擇配方書籤上何時顯示配方預覽與額外詳細資訊。Shift 選項會使用所設定的書籤詳細資訊按鍵。",
+  "jei.config.client.bookmarkList.bookmarkPreviewMode.value.DISABLED": "停用",
+  "jei.config.client.bookmarkList.bookmarkPreviewMode.value.DISABLED.description": "在配方書籤上隱藏配方預覽。",
+  "jei.config.client.bookmarkList.bookmarkPreviewMode.value.SHIFT": "按住 Shift 時顯示",
+  "jei.config.client.bookmarkList.bookmarkPreviewMode.value.SHIFT.description": "按住書籤詳細資訊按鍵（預設為 Shift）時，顯示配方預覽與額外詳細資訊。",
+  "jei.config.client.bookmarkList.bookmarkPreviewMode.value.ALWAYS": "一律顯示",
+  "jei.config.client.bookmarkList.bookmarkPreviewMode.value.ALWAYS.description": "不需按住按鍵即可顯示配方預覽與額外詳細資訊。",
+  "jei.config.client.recipes.showTagBadges": "顯示標籤徽章",
+  "jei.config.client.recipes.showTagBadges.description": "在可接受某個標籤內材料的配方欄位上顯示徽章。",
+  "jei.config.client.recipes.showListBadges": "顯示清單徽章",
+  "jei.config.client.recipes.showListBadges.description": "在可接受一組替代材料的配方欄位上顯示徽章。"
 }

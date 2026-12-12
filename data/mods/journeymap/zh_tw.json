@@ -2,5 +2,13 @@
   "jm.webmap.automap_dialog_start": "開始自動繪製",
   "jm.waypoint.settings.override": "覆寫",
   "jm.waypoint.settings.override.tooltip": "將此群組在此列的值強制套用到群組內所有路徑點。",
-  "jm.waypoint.settings.row_icon_color": "圖示顏色"
+  "jm.waypoint.settings.row_icon_color": "圖示顏色",
+  "jm.advanced.tile_render_type": "地圖圖塊渲染類型",
+  "jm.advanced.tile_render_type.tooltip": "若地圖圖塊變得模糊，可針對你的顯示卡最佳化圖塊渲染。數值會調整紋理過濾與環繞類型：1=線性+鏡像、2=線性+夾住、3=最近點+鏡像、4=最近點+夾住。",
+  "jm.common.grid_style_checkers": "棋盤格",
+  "jm.common.grid_style_dots": "點狀",
+  "jm.common.renderdistance_cave_min": "洞穴最小距離",
+  "jm.common.renderdistance_cave_min.tooltip": "在地底或無天空的維度時，你周圍一律會繪製的區塊半徑。較低的值可提升效能。大於 Minecraft 渲染距離的值無效。\n設為 0 則與影像選項的區塊渲染範圍相同。",
+  "jm.common.renderdistance_surface_min": "地表最小距離",
+  "jm.common.renderdistance_surface_min.tooltip": "在有天空的維度中，你周圍的地表一律會繪製的區塊半徑。較低的值可提升效能。大於 Minecraft 渲染距離的值無效。\n設為 0 則與影像選項的區塊渲染範圍相同。"
 }

@@ -44,18 +44,18 @@ export default function ModpackDownload({ modpackId, hasPack, questLayout, fetch
 
   const working = phase === 'working';
   return (
-    <div className="flex flex-col items-start gap-3">
+    <div className="grid gap-3">
       {hasPack && (
-        <button type="button" className="btn btn-primary" disabled={working} onClick={() => void download('pack')}>
+        <button type="button" className="btn btn-primary btn-lg w-full" disabled={working} onClick={() => void download('pack')}>
           {working && last === 'pack' ? t.download.working : <><Icon name="download" />{t.modpackPage.download}</>}
         </button>
       )}
       {questLayout && (
-        <div className="flex flex-col items-start gap-1">
-          <button type="button" className={hasPack ? 'btn btn-secondary' : 'btn btn-primary'} disabled={working} onClick={() => void download('quests')}>
+        <div className="grid gap-1.5">
+          <button type="button" className={`btn btn-lg w-full ${hasPack ? 'btn-secondary' : 'btn-primary'}`} disabled={working} onClick={() => void download('quests')}>
             {working && last === 'quests' ? t.download.working : <><Icon name="download" />{t.modpackPage.downloadQuests}</>}
           </button>
-          <p className="text-xs text-muted">{t.modpackPage.questsHint(questLayout)}</p>
+          <p className="text-hint">{t.modpackPage.questsHint(questLayout)}</p>
         </div>
       )}
       {phase === 'error' && (

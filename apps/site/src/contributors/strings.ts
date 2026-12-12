@@ -15,5 +15,8 @@ export const cs = {
   back: '回到貢獻者列表',
   mods: '貢獻的模組',
   unverified: '未驗證',
+  joinTitle: '想出現在這裡？',
+  joinBody: '在任一模組頁按「建議修改」送出譯文，審核通過並發佈後就會列入。登入後可以選擇是否公開署名。',
+  joinCta: '找模組來翻',
   note: '只列出登入且公開署名的貢獻者；匿名送出的建議被採用時不署名。Minecraft 名稱為本人自填，未經驗證。',
 } as const;

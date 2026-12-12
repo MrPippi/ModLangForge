@@ -17,20 +17,18 @@ const legend = SUMMARY_STATUSES.filter((s) => s === 'builtin' || showStatusBadge
 ---
 
 <BaseLayout title={`${t.mods.title} | ${SITE_SHORT_NAME}`} description={t.mods.description}>
-  <div class="mb-8 grid gap-6 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
-    <div>
-      <h1 class="text-[1.75rem] sm:text-[2.0625rem]">{t.mods.title}</h1>
-      <p class="mt-2 max-w-[60ch] text-muted">{t.mods.description}</p>
-    </div>
-    <dl aria-label={t.mods.legendLabel} class="grid gap-2 text-sm sm:grid-cols-2 lg:grid-cols-1">
-      {legend.map((s) => (
-        <div class="flex items-center gap-2">
-          <dt>{s === 'builtin' ? <BuiltinTag /> : <StatusBadge status={s} />}</dt>
-          <dd class="text-sm text-muted">{t.mods.legend[s]}</dd>
-        </div>
-      ))}
-    </dl>
+  <div class="page-head">
+    <h1 class="text-[28px] sm:text-[34px]">{t.mods.title}</h1>
+    <p>{t.mods.description}</p>
   </div>
+  <dl aria-label={t.mods.legendLabel} class="mb-6 flex flex-wrap gap-x-5 gap-y-2 text-[13px] text-muted">
+    {legend.map((s) => (
+      <div class="flex items-center gap-2">
+        <dt>{s === 'builtin' ? <BuiltinTag /> : <StatusBadge status={s} />}</dt>
+        <dd>{t.mods.legend[s]}</dd>
+      </div>
+    ))}
+  </dl>
   <noscript><p class="mb-4 text-sm text-muted">{t.mods.noscript}</p></noscript>
   <ModsBrowser client:load initial={initial} total={all.length} />
 </BaseLayout>

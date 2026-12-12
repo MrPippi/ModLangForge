@@ -16,15 +16,15 @@ function ModItem({ mod, active }: { readonly mod: ModProject; readonly active: b
         type="button"
         aria-current={active || undefined}
         onClick={() => setActive(mod.id)}
-        className={`block w-full cursor-pointer rounded-sm border-2 py-2 pr-16 pl-3 text-left transition-colors ${
-          active ? 'border-primary bg-primary-soft' : 'border-transparent hover:bg-surface'
+        className={`block w-full cursor-pointer rounded-lg py-2 pr-16 pl-3 text-left transition-colors ${
+          active ? 'bg-surface font-medium shadow-hair' : 'hover:bg-surface'
         }`}
       >
         <span className="block truncate font-medium">{mod.name}</span>
         <span className="block truncate text-xs text-muted">
           {mod.modId} · {mod.version}
         </span>
-        <span className="mt-1 block h-1.5 overflow-hidden rounded-sm bg-line">
+        <span className="mt-1 block h-1.5 overflow-hidden rounded-full bg-line">
           <span className="block h-full bg-primary" style={{ width: `${stats.percent}%` }} />
         </span>
         <span className="mt-1 flex justify-between text-xs text-muted">
@@ -43,7 +43,7 @@ function ModItem({ mod, active }: { readonly mod: ModProject; readonly active: b
         label={t.modList.remove}
         confirmLabel={t.modList.removeConfirm}
         onConfirm={() => void removeMod(mod.id)}
-        className="absolute top-1 right-1 min-h-9 cursor-pointer rounded-sm px-2 text-xs text-muted hover:bg-surface hover:text-fg"
+        className="absolute top-1 right-1 min-h-9 cursor-pointer rounded-lg px-2 text-xs text-muted hover:bg-surface hover:text-fg"
       />
     </li>
   );

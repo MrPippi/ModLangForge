@@ -6,6 +6,5 @@ import { SITE_SHORT_NAME } from '../../lib/config';
 ---
 
 <BaseLayout title={`${s.title} | ${SITE_SHORT_NAME}`} description={s.description} noindex>
-  <h1 class="mb-4 text-2xl font-bold">{s.title}</h1>
   <AdminApp client:only="react" />
 </BaseLayout>

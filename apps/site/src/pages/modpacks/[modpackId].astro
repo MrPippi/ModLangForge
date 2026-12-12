@@ -9,7 +9,8 @@ import ModpackDownload from '../../islands/ModpackDownload';
 import { getModpacks } from '../../lib/data';
 import { hasModpackResourcePack, type SiteModpack, toModpackSummary } from '../../lib/modpacks';
 import { modpackDisplayName } from '../../lib/modpackSummary';
-import { CHIP_CLASS, formatDate, LOADER_LABELS } from '../../lib/format';
+import { formatDate, LOADER_LABELS } from '../../lib/format';
+import { packHue } from '../../components/packHue';
 import { SITE_SHORT_NAME } from '../../lib/config';
 import { t } from '../../i18n/zh-TW';
 
@@ -24,7 +25,6 @@ interface Props {
 
 const { pack } = Astro.props;
 const { meta, included, missing, kubejsStats, questStats } = pack;
-const questsUnsupported = meta.ftbquests?.status === 'unsupported-version';
 const hasOwnText = kubejsStats !== null || questStats !== null;
 const hasTranslatedText = (kubejsStats?.translated ?? 0) > 0 || (questStats?.translated ?? 0) > 0;
 const name = modpackDisplayName(meta);
@@ -36,11 +36,19 @@ const canDownload = hasPack || questLayout !== undefined;
 const LINK_LABELS: Record<string, string> = { modrinth: 'Modrinth', curseforge: 'CurseForge', homepage: '首頁' };
 const linkEntries = Object.entries(meta.links).filter((entry): entry is [string, string] => typeof entry[1] === 'string');
 const external = 'link inline-flex items-center gap-1';
+const hue = packHue(meta.id);
+const tileStyle = `background-image:linear-gradient(135deg,hsl(${hue} 45% 52%),hsl(${(hue + 30) % 360} 40% 28%))`;
+const includedPercent = summary.totalMods > 0 ? Math.min(100, (summary.includedMods / summary.totalMods) * 100) : 0;
+const ownTextLines = [
+  summary.kubejs ? t.modpacks.kubejs(summary.kubejs.percent) : null,
+  summary.ftbquests ? (summary.ftbquests.status === 'supported' ? t.modpacks.quests(summary.ftbquests.percent) : t.modpacks.questsUnsupported) : null,
+].filter((line): line is string => line !== null);
+if (ownTextLines.length === 0) ownTextLines.push(t.modpacks.noKubejs);
 ---
 
 <BaseLayout title={`${name} 繁體中文翻譯下載 | ${SITE_SHORT_NAME}`} description={`${name} 整合包的繁體中文資源包，${includedLabel}。${meta.summary}`}>
   <article>
-    <nav aria-label={t.modPage.breadcrumb} class="mb-4 text-sm">
+    <nav aria-label={t.modPage.breadcrumb} class="mb-2 text-sm">
       <ol class="flex flex-wrap items-center gap-1 text-muted">
         <li><a class="link inline-flex min-h-11 items-center" href="/modpacks/">{t.modpacks.title}</a></li>
         <li aria-hidden="true" class="px-1">/</li>
@@ -48,80 +56,105 @@ const external = 'link inline-flex items-center gap-1';
       </ol>
     </nav>
 
-    <div class="grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_380px]">
-      <header class="min-w-0">
-        <h1 class="min-w-0 font-sans text-[1.75rem] leading-tight font-bold tracking-normal text-balance sm:text-[2.25rem]">{name}</h1>
-        <p class="mt-3 max-w-[60ch] text-muted">{meta.summary}</p>
-        <div class="mt-4 flex flex-wrap items-center gap-2">
-          <StatusBadge status={meta.translation.status} />
-          <span class={CHIP_CLASS}>{LOADER_LABELS[meta.source.loader]}</span>
-          <span class={CHIP_CLASS}>Minecraft {meta.source.mcVersion}</span>
-          <span class={CHIP_CLASS}>{t.modpackPage.modpackVersion} {meta.source.version}</span>
-        </div>
-        <p class="mt-3 text-hint">{t.modpackPage.updatedAt} {formatDate(meta.updatedAt)}</p>
-        {hasTranslatedText && meta.translation.status === 'machine' && (
-          <p class="mt-5 max-w-[65ch] rounded-sm border-l-4 border-warn bg-warn-soft p-3 text-sm text-fg">{t.modpackPage.machineNote}</p>
-        )}
-      </header>
+    <header class="flex flex-wrap items-center gap-4">
+      <span class="inline-grid size-16 shrink-0 place-items-center rounded-2xl text-[26px] font-black text-white" style={tileStyle} aria-hidden="true">{name.charAt(0).toUpperCase()}</span>
+      <div class="min-w-0 flex-1 basis-56">
+        <h1 class="text-[28px] leading-tight font-black text-balance sm:text-[34px]">{name}</h1>
+        <p class="mt-1 max-w-[60ch] text-muted">{meta.summary}</p>
+        <p class="mt-1 text-hint">{t.modpackPage.authors}：{meta.authors.join('、')}</p>
+      </div>
+    </header>
+    <div class="mt-4 flex flex-wrap items-center gap-2">
+      <StatusBadge status={meta.translation.status} />
+      <span class="chip">{LOADER_LABELS[meta.source.loader]}</span>
+      <span class="chip">Minecraft {meta.source.mcVersion}</span>
+      <span class="chip">{t.modpackPage.modpackVersion} {meta.source.version}</span>
+    </div>
+    <p class="mt-2 text-hint">{t.modpackPage.updatedAt} {formatDate(meta.updatedAt)}</p>
+    {hasTranslatedText && meta.translation.status === 'machine' && (
+      <p class="mt-4 max-w-[65ch] rounded-lg bg-warn-soft p-3 text-sm text-fg">{t.modpackPage.machineNote}</p>
+    )}
 
-      <section class="card grid gap-4 p-5" aria-labelledby="download-title">
-        <h2 id="download-title" class="text-[1.375rem]">{t.modpackPage.downloadTitle}</h2>
-        <p class="text-sm font-medium">{includedLabel}</p>
-        {kubejsStats && (
-          <div>
-            <ProgressLine
-              translated={kubejsStats.translated}
-              total={kubejsStats.total}
-              percent={kubejsStats.percent}
-              detail={t.modpackPage.kubejsProgress(kubejsStats.translated, kubejsStats.total)}
-              label={t.modpackPage.kubejsProgress(kubejsStats.translated, kubejsStats.total)}
-            />
-            {kubejsStats.warnings > 0 && <p class="mt-2 text-xs text-warn">{t.modpackPage.kubejsWarnings(kubejsStats.warnings)}</p>}
-          </div>
-        )}
-        {questStats && (
-          <div>
-            <ProgressLine
-              translated={questStats.translated}
-              total={questStats.total}
-              percent={questStats.percent}
-              detail={t.modpackPage.questProgress(questStats.translated, questStats.total)}
-              label={t.modpackPage.questProgress(questStats.translated, questStats.total)}
-            />
-            {questStats.warnings > 0 && <p class="mt-2 text-xs text-warn">{t.modpackPage.questWarnings(questStats.warnings)}</p>}
-          </div>
-        )}
-        {questsUnsupported && <p class="text-sm text-muted">{t.modpackPage.questsUnsupported}</p>}
-        {canDownload ? (
-          <>
-            <ModpackDownload client:visible modpackId={meta.id} hasPack={hasPack} questLayout={questLayout} />
-            <p class="text-xs text-muted">{t.modpackPage.downloadNote(meta.source.mcVersion)}</p>
-          </>
-        ) : (
-          <p class="text-sm text-muted">{t.modpackPage.nothing}</p>
-        )}
-        <details class="group border-t-2 border-line pt-3 text-sm">
-          <summary class="flex min-h-11 cursor-pointer items-center justify-between font-medium marker:content-none">
-            {t.modPage.installTitle}
-            <Icon name="plus" size={12} className="text-muted transition-transform group-open:rotate-45" />
-          </summary>
-          <ol class="mt-1 list-decimal space-y-1 pl-5 text-muted">
-            {t.modpackPage.installSteps.map((step) => <li>{step}</li>)}
-          </ol>
-        </details>
-      </section>
+    <div class="mt-5 grid gap-3 sm:grid-cols-3">
+      <div class="card grid gap-1.5">
+        <span class="text-xl font-black tabular-nums">{summary.includedMods}<span class="text-base font-medium text-muted"> / {summary.totalMods}</span></span>
+        <span class="text-hint">{includedLabel}</span>
+        <div class="h-2 overflow-hidden rounded-full bg-surface-3" aria-hidden="true"><div class="h-full rounded-full bg-primary" style={`width:${includedPercent}%`}></div></div>
+      </div>
+      <div class="card grid content-start gap-1.5">
+        <span class="text-xl font-black">{meta.source.mcVersion}</span>
+        <span class="text-hint">{t.modpackPage.mcVersion}・{LOADER_LABELS[meta.source.loader]}</span>
+      </div>
+      <div class="card grid content-start gap-1.5">
+        {ownTextLines.map((line) => <span class="text-sm font-bold">{line}</span>)}
+      </div>
     </div>
 
-    <div class="mt-12 grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_320px]">
+    <div class="mt-8 grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_360px]">
       <section class="min-w-0" aria-labelledby="mods-title">
-        <h2 id="mods-title" class="mb-3 text-[1.375rem]">{t.modpackPage.modsTitle}</h2>
+        <h2 id="mods-title" class="mb-3 text-[22px] font-bold">{t.modpackPage.modsTitle}</h2>
         <ModpackModList included={included} missing={missing} />
       </section>
 
-      <aside class="grid gap-6 text-sm lg:sticky lg:top-24">
-        <section aria-labelledby="info-title">
-          <h2 id="info-title" class="mb-3 text-base">{t.modpackPage.infoTitle}</h2>
-          <dl class="grid grid-cols-[auto_1fr] gap-x-4 gap-y-2.5 border-t-2 border-line pt-3">
+      <aside class="grid gap-4 lg:sticky lg:top-24">
+        <section class="card grid gap-4 p-5" aria-labelledby="download-title">
+          <h2 id="download-title" class="text-lg font-bold">{t.modpackPage.downloadTitle}</h2>
+          <p class="text-sm font-medium">{includedLabel}</p>
+          {kubejsStats && (
+            <div>
+              <ProgressLine
+                translated={kubejsStats.translated}
+                total={kubejsStats.total}
+                percent={kubejsStats.percent}
+                detail={t.modpackPage.kubejsProgress(kubejsStats.translated, kubejsStats.total)}
+                label={t.modpackPage.kubejsProgress(kubejsStats.translated, kubejsStats.total)}
+              />
+              {kubejsStats.warnings > 0 && <p class="mt-2 text-xs text-warn">{t.modpackPage.kubejsWarnings(kubejsStats.warnings)}</p>}
+            </div>
+          )}
+          {questStats && (
+            <div>
+              <ProgressLine
+                translated={questStats.translated}
+                total={questStats.total}
+                percent={questStats.percent}
+                detail={t.modpackPage.questProgress(questStats.translated, questStats.total)}
+                label={t.modpackPage.questProgress(questStats.translated, questStats.total)}
+              />
+              {questStats.warnings > 0 && <p class="mt-2 text-xs text-warn">{t.modpackPage.questWarnings(questStats.warnings)}</p>}
+            </div>
+          )}
+          {canDownload ? (
+            <>
+              <ModpackDownload client:idle modpackId={meta.id} hasPack={hasPack} questLayout={questLayout} />
+              <p class="text-hint">{t.modpackPage.downloadNote(meta.source.mcVersion)}</p>
+            </>
+          ) : (
+            <p class="text-sm text-muted">{t.modpackPage.nothing}</p>
+          )}
+          <hr class="border-line" />
+          <div>
+            <h3 class="mb-2 text-sm font-bold">{t.modPage.installTitle}</h3>
+            <ol class="grid gap-3 text-sm text-muted">
+              {t.modpackPage.installSteps.map((step, i) => (
+                <li class="grid grid-cols-[28px_1fr] gap-3">
+                  <span class="grid size-7 place-items-center rounded-full bg-primary-soft text-[13px] font-bold text-link" aria-hidden="true">{i + 1}</span>
+                  <span>{step}</span>
+                </li>
+              ))}
+            </ol>
+          </div>
+          {hasOwnText && (
+            <div>
+              <h3 class="mb-1 text-sm font-bold">{t.modpackPage.translateTitle}</h3>
+              <a class="link inline-flex min-h-11 items-center gap-2 text-sm" href="/translate/"><Icon name="edit" size={14} />{t.modpackPage.translate}</a>
+            </div>
+          )}
+        </section>
+
+        <section class="card" aria-labelledby="info-title">
+          <h2 id="info-title" class="mb-3 text-base font-bold">{t.modpackPage.infoTitle}</h2>
+          <dl class="grid grid-cols-[auto_1fr] gap-x-4 gap-y-2.5 text-sm">
             <dt class="text-muted">{t.modpackPage.authors}</dt><dd>{meta.authors.join('、')}</dd>
             <dt class="text-muted">{t.modpackPage.mcVersion}</dt><dd>{meta.source.mcVersion}</dd>
             <dt class="text-muted">{t.modpackPage.loader}</dt><dd>{LOADER_LABELS[meta.source.loader]}</dd>
@@ -140,12 +173,6 @@ const external = 'link inline-flex items-center gap-1';
             </dd>
           </dl>
         </section>
-        {hasOwnText && (
-          <section aria-labelledby="translate-title">
-            <h2 id="translate-title" class="mb-3 text-base">{t.modpackPage.translateTitle}</h2>
-            <a class="link inline-flex min-h-11 items-center gap-2 border-t-2 border-line pt-1" href="/translate/"><Icon name="edit" size={14} />{t.modpackPage.translate}</a>
-          </section>
-        )}
       </aside>
     </div>
   </article>

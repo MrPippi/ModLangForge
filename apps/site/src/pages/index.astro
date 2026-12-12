@@ -1,8 +1,9 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { Icon, type IconName } from '../components/Icon';
+import { Icon } from '../components/Icon';
 import { ModIcon } from '../components/ModIcon';
 import { BuiltinTag } from '../components/BuiltinTag';
+import { ModTile } from '../components/ModTile';
 import { StatusBadge } from '../components/StatusBadge';
 import SearchBox from '../islands/SearchBox';
 import { byUpdatedDesc, getAllSummaries, getCatalog, toSummary } from '../lib/data';
@@ -13,9 +14,8 @@ import { t } from '../i18n/zh-TW';
 
 const RECENT_COUNT = 6;
 const REVIEW_COUNT = 4;
-const SAMPLE_COUNT = 4;
-const SAMPLE_MAX_LENGTH = 22;
-const STEP_ICONS: readonly IconName[] = ['search', 'download', 'upload'];
+const POPULAR_COUNT = 8;
+const HOT_COUNT = 5;
 
 const catalog = await getCatalog();
 const summaries = catalog.map(toSummary);
@@ -26,16 +26,15 @@ const versionCount = sortVersions(allSummaries.flatMap((m) => m.mcVersions)).len
 const recent = [...allSummaries].sort(byUpdatedDesc).slice(0, RECENT_COUNT);
 const toReview = summaries.filter((m) => m.status === 'machine').sort((a, b) => b.total - a.total).slice(0, REVIEW_COUNT);
 
-/** 首頁語言檔預覽：取已校對、條目最多的模組，挑幾條短譯文 */
-const sampleMod = [...catalog]
-  .filter((m) => m.meta.translation.status === 'reviewed')
-  .sort((a, b) => b.stats.translated - a.stats.translated)[0] ?? catalog[0];
-const sample = sampleMod
-  ? Object.entries(sampleMod.en)
-      .filter(([key, en]) => sampleMod.zh[key] && en.length <= SAMPLE_MAX_LENGTH && !en.includes('%'))
-      .slice(0, SAMPLE_COUNT)
-      .map(([key, en]) => ({ en, zh: sampleMod.zh[key] ?? '' }))
-  : [];
+/** 熱門：有下載量的一般條目，依下載量由高到低 */
+const popular = summaries
+  .filter((m) => m.downloads !== null)
+  .sort((a, b) => (b.downloads?.count ?? 0) - (a.downloads?.count ?? 0))
+  .slice(0, POPULAR_COUNT);
+const hot = popular.slice(0, HOT_COUNT);
+// 「最常用」區塊的示意畫面：挑一個完整翻譯的熱門模組
+const showcase = popular.find((m) => m.status !== 'builtin' && m.percent >= 100) ?? null;
+const showcaseVersion = showcase ? sortVersions(showcase.mcVersions)[0] : null;
 const stats = [
   { value: allSummaries.length.toLocaleString('zh-TW'), label: t.home.statMods },
   { value: totalEntries.toLocaleString('zh-TW'), label: t.home.statEntries },
@@ -43,96 +42,113 @@ const stats = [
 ];
 ---
 
-<BaseLayout title={`${SITE_NAME}｜${t.site.tagline}`} description={t.site.description}>
-  <section class="grid items-center gap-10 pt-4 pb-6 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-14">
-    <div class="min-w-0">
-      <h1 class="text-[1.75rem] leading-snug text-balance sm:text-[2.0625rem] lg:text-[2.75rem]">{t.site.tagline}</h1>
-      <p class="mt-4 max-w-[52ch] text-muted">{t.site.description}</p>
-      <div class="mt-6">
-        <SearchBox client:load />
-      </div>
-      <div class="mt-4 flex flex-wrap gap-3">
-        <a class="btn btn-primary" href="/mods/">{t.home.browseMods}<Icon name="arrowRight" size={14} /></a>
-        <a class="btn btn-secondary" href="/pack/">{t.home.buildPack}</a>
-      </div>
-      <dl class="mt-6 flex flex-wrap gap-x-8 gap-y-3">
-        {stats.map((s) => (
-          <div class="flex flex-col-reverse">
-            <dt class="text-sm text-muted">{s.label}</dt>
-            <dd class="font-pixel text-[1.375rem] tabular-nums">{s.value}</dd>
-          </div>
-        ))}
-      </dl>
+<BaseLayout title={`${SITE_NAME}｜${t.site.tagline}`} description={t.site.description} hideHeaderSearch>
+  <section class="bleed hero-glow -mt-8 pt-12 pb-9 text-center">
+    <p class="eyebrow">{t.home.eyebrow}</p>
+    <h1 class="mx-auto mt-2.5 max-w-[16em] text-[clamp(1.875rem,5.4vw,3.25rem)] leading-tight font-black text-balance">{t.site.tagline}</h1>
+    <p class="mx-auto mt-3.5 max-w-[40em] text-muted">{t.site.description}</p>
+    <div class="mx-auto mt-7 max-w-[640px] text-left">
+      <SearchBox client:load />
     </div>
-
-    {sampleMod && sample.length > 0 && (
-      <figure class="card min-w-0 p-0" aria-labelledby="sample-title">
-        <div class="flex items-center justify-between gap-3 border-b-2 border-line px-4 py-3">
-          <span id="sample-title" class="font-pixel text-base">{t.home.sampleTitle}</span>
-          <span class="truncate text-sm text-muted">{sampleMod.meta.name}</span>
-        </div>
-        <ul class="divide-y-2 divide-line">
-          {sample.map((row) => (
-            <li class="px-4 py-3">
-              <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                <span class="text-muted">{row.en}</span>
-                <Icon name="arrowRight" size={12} className="text-muted" />
-                <span class="text-lg font-medium text-link">{row.zh}</span>
-              </div>
-            </li>
-          ))}
-        </ul>
-        <figcaption class="border-t-2 border-line px-4 py-2 text-sm text-muted">
-          <a class="link" href={modUrl(sampleMod.meta.modId)}>{t.home.sampleNote(sampleMod.meta.name)}</a>
-        </figcaption>
-      </figure>
+    {hot.length > 0 && (
+      <div class="mt-3.5 flex flex-wrap items-center justify-center gap-2 text-[13px] text-muted">
+        <span>{t.home.hot}</span>
+        {hot.map((m) => <a class="chip-btn inline-flex items-center" href={modUrl(m.modId)}>{m.name}</a>)}
+      </div>
     )}
-  </section>
-
-  <section class="mt-14" aria-labelledby="steps-title">
-    <h2 id="steps-title" class="text-[1.375rem]">{t.home.stepsTitle}</h2>
-    <p class="mt-1 text-muted">{t.home.stepsLead}</p>
-    <ol class="mt-5 grid gap-0.5 overflow-hidden rounded-sm border-2 border-line bg-line sm:grid-cols-3">
-      {t.home.steps.map((step, i) => (
-        <li class="flex gap-4 bg-surface p-5">
-          <span class="font-pixel text-[2.0625rem] leading-none text-line-strong" aria-hidden="true">{i + 1}</span>
-          <div>
-            <h3 class="flex items-center gap-2 font-semibold">
-              <Icon name={STEP_ICONS[i] ?? 'search'} size={14} className="text-link" />{step.title}
-            </h3>
-            <p class="mt-1 text-muted">{step.body}</p>
-          </div>
-        </li>
+    <dl class="mt-6 flex flex-wrap justify-center gap-x-6 gap-y-1.5 text-sm text-muted">
+      {stats.map((s) => (
+        <div class="flex items-baseline gap-1">
+          <dd class="order-first text-lg font-black text-fg tabular-nums">{s.value}</dd>
+          <dt>{s.label}</dt>
+        </div>
       ))}
-    </ol>
+    </dl>
   </section>
 
-  <div class="mt-14 grid gap-12 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
+  <section class="pt-9" aria-labelledby="ways-title">
+    <h2 id="ways-title" class="text-[22px] font-bold">{t.home.waysTitle}</h2>
+    <p class="mt-1 text-sm text-muted">{t.home.waysLead}</p>
+    <div class="mt-5 grid gap-4 md:grid-cols-[1.35fr_1fr] md:grid-rows-2">
+      <a class="card card-link flex flex-col gap-2.5 bg-linear-to-br from-surface from-55% to-primary-soft p-6 md:row-span-2" href="/mods/">
+        <span class="text-xs font-bold text-subtle">{t.home.wayMainTag}</span>
+        <h3 class="text-xl font-bold">{t.home.wayMainTitle}</h3>
+        <p class="max-w-[40ch] text-muted">{t.home.wayMainBody}</p>
+        {
+          showcase && (
+            <div aria-hidden="true" class="mt-3 grid max-w-[420px] gap-3 rounded-xl bg-surface p-4 shadow-card">
+              <div class="flex items-center gap-3">
+                <ModIcon src={showcase.icon} name={showcase.name} size={40} />
+                <div class="min-w-0 flex-1">
+                  <p class="truncate font-bold">{showcase.name}</p>
+                  <p class="text-xs text-muted">{t.common.complete}・{showcase.total.toLocaleString('zh-TW')} 條</p>
+                </div>
+              </div>
+              <div class="flex gap-2">
+                <span class="inline-flex min-h-11 min-w-24 items-center justify-between gap-2 rounded-lg border border-line-strong px-3 text-sm">{showcaseVersion}<span class="text-subtle">▾</span></span>
+                <span class="btn btn-primary flex-1"><Icon name="download" />{t.download.button}</span>
+              </div>
+            </div>
+          )
+        }
+        <span class="link mt-auto inline-flex min-h-11 items-center gap-1">{t.home.wayMainCta}<Icon name="arrowRight" size={14} /></span>
+      </a>
+      <a class="card card-link flex flex-col gap-2.5 p-6" href="/pack/">
+        <span class="text-xs font-bold text-subtle">{t.home.wayPackTag}</span>
+        <h3 class="text-lg font-bold">{t.home.wayPackTitle}</h3>
+        <p class="max-w-[40ch] text-muted">{t.home.wayPackBody}</p>
+        <span class="link mt-auto inline-flex min-h-11 items-center gap-1">{t.home.wayPackCta}<Icon name="arrowRight" size={14} /></span>
+      </a>
+      <a class="card card-link flex flex-col gap-2.5 p-6" href="/translate/">
+        <span class="text-xs font-bold text-subtle">{t.home.wayOwnTag}</span>
+        <h3 class="text-lg font-bold">{t.home.wayOwnTitle}</h3>
+        <p class="max-w-[40ch] text-muted">{t.home.wayOwnBody}</p>
+        <span class="link mt-auto inline-flex min-h-11 items-center gap-1">{t.home.wayOwnCta}<Icon name="arrowRight" size={14} /></span>
+      </a>
+    </div>
+  </section>
+
+  {popular.length > 0 && (
+    <section class="pt-9" aria-labelledby="popular-title">
+      <div class="flex flex-wrap items-end justify-between gap-2">
+        <div>
+          <h2 id="popular-title" class="text-[22px] font-bold">{t.home.popularTitle}</h2>
+          <p class="mt-1 text-sm text-muted">{t.home.popularLead}</p>
+        </div>
+        <a class="link inline-flex min-h-11 items-center gap-1 text-sm" href="/mods/">{t.home.allMods}<Icon name="arrowRight" size={12} /></a>
+      </div>
+      <ul class="-mx-1 mt-4 grid auto-cols-[minmax(250px,80%)] grid-flow-col gap-4 overflow-x-auto px-1 pt-1 pb-4 snap-x snap-mandatory sm:auto-cols-[minmax(250px,1fr)] lg:auto-cols-[calc((100%-48px)/4)]">
+        {popular.map((mod) => <li class="snap-start"><ModTile mod={mod} /></li>)}
+      </ul>
+    </section>
+  )}
+
+  <div class="grid gap-8 pt-9 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
     <section aria-labelledby="recent-title" class="min-w-0">
       <div class="flex flex-wrap items-end justify-between gap-2">
         <div>
-          <h2 id="recent-title" class="text-[1.375rem]">{t.home.recent}</h2>
-          <p class="mt-1 text-muted">{t.home.recentLead}</p>
+          <h2 id="recent-title" class="text-[22px] font-bold">{t.home.recent}</h2>
+          <p class="mt-1 text-sm text-muted">{t.home.recentLead}</p>
         </div>
-        <a class="link inline-flex min-h-11 items-center gap-1 text-sm" href="/mods/">
-          {t.home.allMods}<Icon name="arrowRight" size={12} />
+        <a class="link inline-flex min-h-11 items-center gap-1 text-sm" href="/changelog/">
+          {t.home.changelogLink}<Icon name="arrowRight" size={12} />
         </a>
       </div>
-      <ul class="card mt-4 divide-y-2 divide-line p-0">
+      <ul class="card mt-4 divide-y divide-line p-0">
         {recent.map((mod) => (
           <li>
-            <a href={modUrl(mod.modId)} class="group grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-3 gap-y-1 px-4 py-3 transition-colors hover:bg-surface-2 sm:grid-cols-[auto_minmax(0,1fr)_auto] sm:gap-x-4">
-              <ModIcon src={mod.icon} name={mod.name} size={36} className="row-span-2 sm:row-span-1" />
+            <a href={modUrl(mod.modId)} class="group grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-3.5 gap-y-1 px-4 py-3 transition-colors hover:bg-surface-2 sm:grid-cols-[auto_minmax(0,1fr)_auto]">
+              <ModIcon src={mod.icon} name={mod.name} size={40} className="row-span-2 sm:row-span-1" />
               <span class="min-w-0">
-                <span class="font-semibold group-hover:text-link">{mod.name}</span>
+                <span class="font-bold group-hover:text-link">{mod.name}</span>
                 {mod.nameZh && <span class="ml-2 text-sm text-muted">{mod.nameZh}</span>}
-                <span class="mt-0.5 block truncate text-sm text-muted">
+                <span class="mt-0.5 block truncate text-[13px] text-muted">
                   Minecraft {versionRange(mod.mcVersions)} · {mod.loaders.map((l) => LOADER_LABELS[l]).join(' / ')}
                 </span>
               </span>
               <span class="col-start-2 flex items-center gap-3 sm:col-start-3 sm:justify-end">
                 {mod.status === 'builtin' ? <BuiltinTag /> : mod.status !== 'machine' && <StatusBadge status={mod.status} />}
-                <span class="text-sm whitespace-nowrap text-muted tabular-nums">{t.home.updated(formatDate(mod.updatedAt))}</span>
+                <span class="text-xs whitespace-nowrap text-muted tabular-nums">{t.home.updated(formatDate(mod.updatedAt))}</span>
               </span>
             </a>
           </li>
@@ -142,15 +158,15 @@ const stats = [
 
     {toReview.length > 0 && (
       <section aria-labelledby="review-title" class="min-w-0">
-        <h2 id="review-title" class="text-[1.375rem]">{t.home.review}</h2>
-        <p class="mt-1 text-muted">{t.home.reviewLead}</p>
+        <h2 id="review-title" class="text-[22px] font-bold">{t.home.review}</h2>
+        <p class="mt-1 text-sm text-muted">{t.home.reviewLead}</p>
         <ul class="mt-4 grid gap-3">
           {toReview.map((mod) => (
             <li>
-              <a href={modUrl(mod.modId)} class="flex items-center justify-between gap-3 rounded-sm border-2 border-line bg-surface px-4 py-3 transition-colors hover:border-line-strong">
+              <a href={modUrl(mod.modId)} class="card card-link flex items-center justify-between gap-3 px-4 py-3">
                 <ModIcon src={mod.icon} name={mod.name} size={32} />
                 <span class="min-w-0 flex-1">
-                  <span class="block truncate font-semibold">{mod.name}</span>
+                  <span class="block truncate font-bold">{mod.name}</span>
                   <span class="block text-sm text-muted tabular-nums">{mod.total.toLocaleString('zh-TW')} 條</span>
                 </span>
                 <Icon name="edit" size={14} className="text-muted" />
@@ -162,13 +178,13 @@ const stats = [
     )}
   </div>
 
-  <section class="mt-14 rounded-sm bg-surface-2 px-5 py-8 sm:px-8" aria-labelledby="cta-title">
-    <div class="flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
+  <section class="mt-9 rounded-2xl bg-primary-soft p-7 md:px-9 md:py-8" aria-labelledby="cta-title">
+    <div class="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
       <div class="max-w-[56ch]">
-        <h2 id="cta-title" class="text-[1.375rem]">{t.home.ctaTitle}</h2>
-        <p class="mt-2 text-muted">{t.home.ctaBody}</p>
+        <h2 id="cta-title" class="text-[22px] font-bold">{t.home.ctaTitle}</h2>
+        <p class="mt-1.5 text-muted">{t.home.ctaBody}</p>
       </div>
-      <div class="flex flex-wrap gap-3">
+      <div class="flex flex-wrap gap-2">
         <a class="btn btn-primary" href="/translate/"><Icon name="upload" />{t.home.ctaUpload}</a>
         <a class="btn btn-secondary" href={githubRequestUrl('')} rel="noopener noreferrer" target="_blank">
           {t.search.requestCta}<Icon name="external" size={12} /><span class="sr-only">{t.common.newWindow}</span>

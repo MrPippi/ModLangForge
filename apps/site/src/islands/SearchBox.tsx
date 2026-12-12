@@ -43,7 +43,7 @@ function EmptyResult({ query }: { readonly query: string }) {
 
 function ResultList({ results }: { readonly results: readonly SearchResult[] }) {
   return (
-    <ul className="card divide-y-2 divide-line p-0 text-left">
+    <ul className="card divide-y divide-line overflow-hidden p-0 text-left">
       {results.map((r) => (
         <li key={r.url}>
           <a href={r.url} className="flex min-h-11 items-center justify-between gap-3 px-4 py-2 hover:bg-surface-2">
@@ -57,7 +57,41 @@ function ResultList({ results }: { readonly results: readonly SearchResult[] }) 
   );
 }
 
-export default function SearchBox({ client }: { readonly client?: SearchClient }) {
+interface SearchBoxProps {
+  readonly client?: SearchClient;
+  /** hero：首頁大搜尋框；compact：頁首的小搜尋框，結果以下拉方式顯示 */
+  readonly variant?: 'hero' | 'compact';
+}
+
+function CompactResults({ state }: { readonly state: SearchState }) {
+  if (state.kind === 'idle') return null;
+  return (
+    <div className="absolute inset-x-0 top-full z-40 mt-2 max-h-[70vh] overflow-y-auto rounded-xl border border-line bg-surface shadow-raise">
+      {state.kind === 'loading' && <p aria-hidden="true" className="px-4 py-3 text-sm text-muted">{t.search.searching}</p>}
+      {state.kind === 'unavailable' && <p className="px-4 py-3 text-sm text-muted">{t.search.unavailableShort}</p>}
+      {state.kind === 'done' && state.results.length === 0 && (
+        <p className="px-4 py-3 text-sm text-muted">
+          {t.search.empty(state.query)}，<a className="link" href="/translate/">{t.search.uploadCta}</a>
+        </p>
+      )}
+      {state.kind === 'done' && state.results.length > 0 && (
+        <ul className="divide-y divide-line">
+          {state.results.map((r) => (
+            <li key={r.url}>
+              <a href={r.url} className="flex min-h-11 items-center justify-between gap-3 px-4 py-2 text-sm hover:bg-surface-2">
+                <span className="truncate">{r.title}</span>
+                {r.builtin && <BuiltinTag />}
+                {!r.builtin && r.percent !== null && <span className="text-xs text-muted tabular-nums">{formatPercent(r.percent)}</span>}
+              </a>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  );
+}
+
+export default function SearchBox({ client, variant = 'hero' }: SearchBoxProps) {
   const search = useMemo(() => client ?? createSearchClient(), [client]);
   const [query, setQuery] = useState('');
   const [state, setState] = useState<SearchState>({ kind: 'idle' });
@@ -87,13 +121,31 @@ export default function SearchBox({ client }: { readonly client?: SearchClient }
     };
   }, [query, search]);
 
+  if (variant === 'compact') {
+    return (
+      <div className="relative" onKeyDown={(e) => e.key === 'Escape' && onChange('')}>
+        <Icon name="search" size={15} className="pointer-events-none absolute top-1/2 left-3.5 -translate-y-1/2 text-subtle" />
+        <input
+          type="search"
+          className="h-10 w-full rounded-lg border border-transparent bg-surface-2 pr-3 pl-10 text-sm text-fg placeholder:text-subtle focus-visible:border-primary focus-visible:bg-surface focus-visible:outline-none"
+          aria-label={t.search.headerLabel}
+          placeholder={t.search.headerPlaceholder}
+          value={query}
+          onChange={(e) => onChange(e.target.value)}
+        />
+        <p aria-live="polite" className="sr-only">{liveMessage(state)}</p>
+        <CompactResults state={state} />
+      </div>
+    );
+  }
+
   return (
     <div className="flex flex-col gap-3">
       <div className="relative">
-        <Icon name="search" size={20} className="pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 text-muted" />
+        <Icon name="search" size={18} className="pointer-events-none absolute top-1/2 left-5 -translate-y-1/2 text-subtle" />
         <input
           type="search"
-          className="input min-h-13 w-full border-line-strong py-3 pr-4 pl-12 text-base"
+          className="input min-h-15 w-full rounded-xl border-line py-3 pr-4 pl-13 text-base shadow-raise"
           aria-label={t.search.label}
           placeholder={t.search.placeholder}
           value={query}

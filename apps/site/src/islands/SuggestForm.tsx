@@ -58,28 +58,38 @@ export default function SuggestForm({ modId, entryKey, source, current, fetchImp
     }
   };
 
-  if (phase === 'done') return <p className="text-link">{t.suggest.thanks}</p>;
+  if (phase === 'done') {
+    return <p className="rounded-xl bg-primary-soft p-4 text-sm font-medium text-fg">{t.suggest.thanks}</p>;
+  }
 
   return (
-    <form className="flex flex-col gap-3" onSubmit={(e) => { e.preventDefault(); void send(); }}>
-      <p className="text-xs text-muted"><code>{entryKey}</code></p>
-      <div><div className="text-xs text-muted">{t.suggest.original}</div><div>{source}</div></div>
-      <div><div className="text-xs text-muted">{t.suggest.current}</div><div>{current ?? t.modPage.untranslated}</div></div>
-      <label className="flex flex-col gap-1 text-sm">
+    <form className="flex flex-col gap-4" onSubmit={(e) => { e.preventDefault(); void send(); }}>
+      <p className="text-xs text-subtle"><code className="break-all">{entryKey}</code></p>
+      <div className="grid gap-1 text-[13px] text-muted">
+        <span>{t.suggest.original}</span>
+        <span className="rounded-lg bg-surface-2 px-3 py-2.5 text-[15px] break-words text-fg">{source}</span>
+      </div>
+      <div className="grid gap-1 text-[13px] text-muted">
+        <span>{t.suggest.current}</span>
+        <span className="rounded-lg bg-surface-2 px-3 py-2.5 text-[15px] break-words text-fg">{current ?? t.modPage.untranslated}</span>
+      </div>
+      <label className="flex flex-col gap-1.5 text-[13px] font-medium">
         <span>{t.suggest.proposed}</span>
-        <textarea autoFocus className="input min-h-20" aria-label={t.suggest.proposed} value={proposed} onChange={(e) => setProposed(e.target.value)} />
+        <textarea autoFocus className="input min-h-24 py-2.5" aria-label={t.suggest.proposed} value={proposed} onChange={(e) => setProposed(e.target.value)} />
       </label>
-      {warning && <p className="text-xs text-warn">{t.suggest.formatWarning(warning)}</p>}
+      {warning && <p className="rounded-lg bg-warn-soft px-3 py-2 text-xs text-fg">{t.suggest.formatWarning(warning)}</p>}
       {!verdict.ok && proposed !== (current ?? '') && <p className="text-xs text-danger">{REJECTION_TEXT[verdict.reason]}</p>}
-      <label className="flex flex-col gap-1 text-sm">
+      <label className="flex flex-col gap-1.5 text-[13px] font-medium">
         <span>{t.suggest.note}</span>
         <input className="input" value={note} onChange={(e) => setNote(e.target.value)} />
       </label>
       <TurnstileWidget key={challenge} onToken={onToken} />
       {error && <p role="alert" className="text-sm text-danger">{error}</p>}
-      <button type="submit" className="btn btn-primary" disabled={!verdict.ok || phase === 'sending'}>
-        {phase === 'sending' ? t.suggest.submitting : t.suggest.submit}
-      </button>
+      <div className="-mx-5 -mb-5 flex justify-end rounded-b-2xl border-t border-line bg-surface-2 px-5 py-3.5">
+        <button type="submit" className="btn btn-primary" disabled={!verdict.ok || phase === 'sending'}>
+          {phase === 'sending' ? t.suggest.submitting : t.suggest.submit}
+        </button>
+      </div>
     </form>
   );
 }

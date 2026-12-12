@@ -17,7 +17,7 @@ function ScopeLine({ user, mods }: { readonly user: AdminUser; readonly mods: re
       {user.reviewMods.map((id) => {
         const mod = byId.get(id);
         return (
-          <span key={id} className="inline-flex items-center gap-1 rounded-sm border border-line bg-surface-2 py-0.5 pr-1.5 pl-0.5">
+          <span key={id} className="inline-flex items-center gap-1 rounded-md bg-surface-2 py-0.5 pr-2 pl-0.5">
             <ModIcon src={mod?.icon ?? null} name={mod?.name ?? id} size={18} />{mod?.name ?? id}
           </span>
         );
@@ -59,17 +59,17 @@ export default function UsersPanel({ api, fetchImpl, selfId }: { readonly api: A
 
   const banButton = (u: AdminUser) => {
     if (u.banned) {
-      return <button type="button" className="btn" disabled={busy} aria-label={`${s.unban} ${u.displayName}`} onClick={() => void act(() => api.setBanned(u.id, false))}>{s.unban}</button>;
+      return <button type="button" className="btn btn-secondary" disabled={busy} aria-label={`${s.unban} ${u.displayName}`} onClick={() => void act(() => api.setBanned(u.id, false))}>{s.unban}</button>;
     }
     if (banning === u.id) {
       return (
         <>
-          <button type="button" className="btn" disabled={busy} aria-label={s.confirmBan(u.displayName)} onClick={() => void act(() => api.setBanned(u.id, true))}>{s.confirmBan(u.displayName)}</button>
-          <button type="button" className="btn" onClick={() => setBanning(null)}>{s.cancel}</button>
+          <button type="button" className="btn btn-secondary" disabled={busy} aria-label={s.confirmBan(u.displayName)} onClick={() => void act(() => api.setBanned(u.id, true))}>{s.confirmBan(u.displayName)}</button>
+          <button type="button" className="btn btn-secondary" onClick={() => setBanning(null)}>{s.cancel}</button>
         </>
       );
     }
-    return <button type="button" className="btn" disabled={busy} aria-label={`${s.ban} ${u.displayName}`} onClick={() => setBanning(u.id)}>{s.ban}</button>;
+    return <button type="button" className="btn btn-secondary" disabled={busy} aria-label={`${s.ban} ${u.displayName}`} onClick={() => setBanning(u.id)}>{s.ban}</button>;
   };
 
   const saveScope = async (u: AdminUser, modIds: readonly string[]) => {
@@ -84,20 +84,20 @@ export default function UsersPanel({ api, fetchImpl, selfId }: { readonly api: A
   };
 
   return (
-    <div className="flex flex-col gap-3">
-      <form onSubmit={(e) => { e.preventDefault(); void search(query.trim()); }}>
+    <div className="flex flex-col gap-4">
+      <form className="max-w-md" onSubmit={(e) => { e.preventDefault(); void search(query.trim()); }}>
         <input className="input" aria-label={s.userSearch} value={query} onChange={(e) => setQuery(e.target.value)} />
       </form>
       {error && <p role="alert" className="text-danger">{error}</p>}
-      {notice && <p role="status" className="rounded-sm bg-primary-soft px-3 py-2 text-sm">{notice}</p>}
+      {notice && <p role="status" className="rounded-lg bg-primary-soft px-3 py-2 text-sm">{notice}</p>}
       {users === 'loading' && <p className="text-muted">{s.loading}</p>}
       {users === 'error' && <p role="alert" className="text-danger">{s.loadFailed}</p>}
       {typeof users !== 'string' && (
-        <ul className="divide-y divide-line">
+        <ul className="card divide-y divide-line p-0">
           {users.map((u) => (
-            <li key={u.id} className="flex flex-wrap items-center gap-3 py-2">
-              <span className="font-semibold">{u.displayName}{u.id === selfId && s.self}</span>
-              <span className="text-xs text-muted">{u.identities.map((i) => `${i.provider}:${i.username ?? '?'}`).join('、')}</span>
+            <li key={u.id} className="flex flex-wrap items-center gap-3 px-4 py-3">
+              <span className="min-w-0 font-bold">{u.displayName}{u.id === selfId && s.self}</span>
+              <span className="min-w-0 flex-1 text-xs break-all text-muted">{u.identities.map((i) => `${i.provider}:${i.username ?? '?'}`).join('、')}</span>
               {u.id === selfId ? <span className="text-sm text-muted">{s.roles[u.role]}</span> : (
                 <>
                   <select className="input" aria-label={s.roleFor(u.displayName)} value={u.role} disabled={busy}
@@ -108,7 +108,7 @@ export default function UsersPanel({ api, fetchImpl, selfId }: { readonly api: A
                 </>
               )}
               {u.role === 'reviewer' && scoping !== u.id && (
-                <div className="flex w-full flex-wrap items-center gap-2 border-t-2 border-line pt-2">
+                <div className="flex w-full flex-wrap items-center gap-2 border-t border-line pt-3">
                   <div className="min-w-0 flex-1"><ScopeLine user={u} mods={mods} /></div>
                   {u.id !== selfId && (
                     <button type="button" className="link text-sm" disabled={busy} aria-label={s.reviewModsEditFor(u.displayName)} onClick={() => setScoping(u.id)}>{s.reviewModsEdit}</button>

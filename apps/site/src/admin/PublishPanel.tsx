@@ -10,7 +10,7 @@ const statusLabel = (status: string): string => (Object.hasOwn(STATUS_LABEL, sta
 function ResultLine({ result }: { readonly result: Result | null }) {
   if (!result) return null;
   const error = result.kind === 'error';
-  return <p role={error ? 'alert' : 'status'} className={error ? 'text-danger' : ''}>{result.text}</p>;
+  return <p role={error ? 'alert' : 'status'} className={error ? 'rounded-lg bg-danger-soft px-3 py-2 text-danger' : 'rounded-lg bg-primary-soft px-3 py-2'}>{result.text}</p>;
 }
 
 export default function PublishPanel({ api }: { readonly api: AdminApi }) {
@@ -66,33 +66,41 @@ export default function PublishPanel({ api }: { readonly api: AdminApi }) {
   }
   const empty = summary.approved === 0 && summary.statusChanges.length === 0;
   return (
-    <div className="flex flex-col gap-3">
-      {empty ? <p className="text-muted">{s.nothing}</p> : <p>{s.approvedCount(summary.approved)}</p>}
-      {summary.mods.length > 0 && <ul className="text-sm">{summary.mods.map((m) => <li key={m.modId}><code>{m.modId}</code>：{m.count}</li>)}</ul>}
+    <div className="flex flex-col gap-4">
+      <div className="card grid gap-4 p-5 sm:p-6 md:grid-cols-[minmax(0,1fr)_auto] md:items-center">
+        <div className="grid gap-1">
+          {empty ? <p className="text-muted">{s.nothing}</p> : <p className="text-[22px] font-bold">{s.approvedCount(summary.approved)}</p>}
+        </div>
+        <div className="flex flex-wrap gap-2">
+          {confirming && !busy ? (
+            <>
+              <button type="button" className="btn btn-primary btn-lg" onClick={() => void publish()}>{s.confirmPublish}</button>
+              <button type="button" className="btn btn-secondary btn-lg" onClick={() => setConfirming(false)}>{s.cancel}</button>
+            </>
+          ) : (
+            <button type="button" className="btn btn-primary btn-lg" disabled={busy || empty} onClick={() => setConfirming(true)}>{busy ? s.publishing : s.publish}</button>
+          )}
+        </div>
+      </div>
+      <ResultLine result={result} />
+      {summary.mods.length > 0 && (
+        <ul className="card grid gap-1 text-sm sm:grid-cols-2 lg:grid-cols-3">
+          {summary.mods.map((m) => <li key={m.modId} className="flex items-center justify-between gap-3 rounded-lg bg-surface-2 px-3 py-2"><code>{m.modId}</code><span className="font-bold tabular-nums">{m.count}</span></li>)}
+        </ul>
+      )}
       {summary.statusChanges.length > 0 && (
-        <div className="text-sm">
-          <p className="text-muted">{s.pendingStatus}</p>
-          <ul>
+        <div className="card text-sm">
+          <p className="mb-2 font-medium text-muted">{s.pendingStatus}</p>
+          <ul className="grid gap-1">
             {summary.statusChanges.map((x) => (
               <li key={x.id} className="flex items-center gap-2">
                 <span>{`${x.modId} → ${statusLabel(x.status)}`}</span>
-                <button type="button" className="link text-xs" disabled={busy} aria-label={s.withdrawFor(x.modId)} onClick={() => void withdraw(x.id)}>{s.withdraw}</button>
+                <button type="button" className="btn btn-quiet btn-sm" disabled={busy} aria-label={s.withdrawFor(x.modId)} onClick={() => void withdraw(x.id)}>{s.withdraw}</button>
               </li>
             ))}
           </ul>
         </div>
       )}
-      <div className="flex gap-2">
-        {confirming && !busy ? (
-          <>
-            <button type="button" className="btn btn-primary" onClick={() => void publish()}>{s.confirmPublish}</button>
-            <button type="button" className="btn" onClick={() => setConfirming(false)}>{s.cancel}</button>
-          </>
-        ) : (
-          <button type="button" className="btn btn-primary" disabled={busy || empty} onClick={() => setConfirming(true)}>{busy ? s.publishing : s.publish}</button>
-        )}
-      </div>
-      <ResultLine result={result} />
     </div>
   );
 }

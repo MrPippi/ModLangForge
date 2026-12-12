@@ -1,0 +1,67 @@
+---
+import CartBadge from '../islands/CartBadge';
+import { Icon, type IconName } from './Icon';
+import { t } from '../i18n/zh-TW';
+
+const path = Astro.url.pathname;
+const tabs: readonly { href: string; label: string; icon: IconName; exact?: boolean; cart?: boolean }[] = [
+  { href: '/', label: t.nav.home, icon: 'home', exact: true },
+  { href: '/mods/', label: t.nav.mods, icon: 'grid' },
+  { href: '/modpacks/', label: t.nav.modpacks, icon: 'layers' },
+  { href: '/pack/', label: t.nav.pack, icon: 'bag', cart: true },
+];
+const more = [
+  { href: '/translate/', label: t.nav.translate },
+  { href: '/contributors/', label: t.nav.contributors },
+  { href: '/changelog/', label: t.nav.changelog },
+  { href: '/about/', label: t.nav.about },
+];
+const isCurrent = (href: string, exact = false) => (exact ? path === href : path.startsWith(href));
+const moreCurrent = more.some((m) => isCurrent(m.href));
+const tabClass =
+  'relative flex min-h-14 flex-col items-center justify-center gap-0.5 text-[11px] text-muted aria-[current=page]:font-bold aria-[current=page]:text-link';
+---
+
+<!-- 手機底部分頁列：桌機改用頁首的導覽列 -->
+<nav aria-label={t.nav.mobileLabel} class="fixed inset-x-0 bottom-0 z-30 grid grid-cols-5 border-t border-line bg-surface/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-md md:hidden">
+  {
+    tabs.map((tab) => (
+      <a href={tab.href} class={tabClass} aria-current={isCurrent(tab.href, tab.exact) ? 'page' : undefined}>
+        <span class="relative grid h-6 w-11 place-items-center">
+          <Icon name={tab.icon} size={19} />
+          {tab.cart && <CartBadge client:idle />}
+        </span>
+        <span>{tab.label}</span>
+      </a>
+    ))
+  }
+  <details id="mobile-more" class="group relative">
+    <summary class:list={[tabClass, 'cursor-pointer list-none [&::-webkit-details-marker]:hidden', moreCurrent && 'font-bold text-link']}>
+      <span class="grid h-6 place-items-center"><Icon name="more" size={19} /></span>
+      <span>{t.nav.more}</span>
+    </summary>
+    <div class="absolute right-2 bottom-full mb-2 grid w-48 gap-0.5 rounded-xl border border-line bg-surface p-2 shadow-raise">
+      {
+        more.map((m) => (
+          <a href={m.href} aria-current={isCurrent(m.href) ? 'page' : undefined} class="flex min-h-11 items-center rounded-lg px-3 text-sm hover:bg-surface-2 aria-[current=page]:bg-primary-soft aria-[current=page]:text-link">
+            {m.label}
+          </a>
+        ))
+      }
+    </div>
+  </details>
+</nav>
+
+<script>
+  // 點選單外面或按 Escape 時收起「更多」
+  const details = document.querySelector<HTMLDetailsElement>("#mobile-more");
+  document.addEventListener('pointerdown', (e) => {
+    if (details?.open && !details.contains(e.target as Node)) details.open = false;
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && details?.open) {
+      details.open = false;
+      details.querySelector('summary')?.focus();
+    }
+  });
+</script>

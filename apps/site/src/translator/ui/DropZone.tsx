@@ -57,12 +57,12 @@ export function DropZone({ compact = false }: DropZoneProps) {
       }}
       onDragLeave={() => setDragging(false)}
       onDrop={onDrop}
-      className={`flex min-h-72 w-full cursor-pointer flex-col items-center justify-center gap-3 rounded-sm border-4 border-dashed bg-surface p-8 text-center transition-colors focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-ring ${
-        dragging ? 'border-primary bg-primary-soft' : 'border-line-strong hover:border-primary'
+      className={`flex min-h-60 w-full cursor-pointer flex-col items-center justify-center gap-3 rounded-2xl border-2 border-dashed bg-surface px-5 py-10 text-center transition-colors focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-ring ${
+        dragging ? 'border-primary bg-primary-soft' : 'border-line-strong hover:border-primary hover:bg-primary-soft'
       }`}
     >
-      <Icon name="box" size={56} className="text-link" />
-      <span className="font-pixel text-[1.375rem]">{loading ? t.dropzone.reading : t.dropzone.hint}</span>
+      <span className="grid size-16 place-items-center rounded-[18px] bg-primary-soft text-link"><Icon name="box" size={30} /></span>
+      <span className="text-[1.375rem] font-bold">{loading ? t.dropzone.reading : t.dropzone.hint}</span>
       <span className="text-sm text-muted">{t.dropzone.sub}</span>
       {input}
     </label>

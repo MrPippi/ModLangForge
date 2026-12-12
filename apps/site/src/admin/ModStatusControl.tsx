@@ -15,15 +15,15 @@ export default function ModStatusControl({ api, modId }: { readonly api: AdminAp
     setMessage(result.ok ? s.statusQueued : result.message);
   };
   return (
-    <div className="flex flex-wrap items-end gap-2">
-      <label className="flex flex-col text-sm">{s.modStatus}
+    <div className="card flex flex-wrap items-end gap-3 py-3">
+      <label className="flex flex-col gap-1 text-sm font-medium">{s.modStatus}
         <select className="input" value={status} onChange={(e) => setStatus(e.target.value as Status)}>
           <option value="reviewed">{s.statusReviewed}</option>
           <option value="partial">{s.statusPartial}</option>
         </select>
       </label>
-      <button type="button" className="btn" disabled={busy} onClick={() => void queue()}>{s.queueStatus}</button>
-      {message && <span role="status" className="text-sm">{message}</span>}
+      <button type="button" className="btn btn-secondary" disabled={busy} onClick={() => void queue()}>{s.queueStatus}</button>
+      {message && <span role="status" className="rounded-lg bg-primary-soft px-3 py-2 text-sm">{message}</span>}
     </div>
   );
 }

@@ -6,6 +6,9 @@ import { SITE_SHORT_NAME } from '../lib/config';
 ---
 
 <BaseLayout title={`${m.title} | ${SITE_SHORT_NAME}`} description={m.description} noindex>
-  <h1 class="mb-6 text-2xl font-bold">{m.title}</h1>
+  <div class="page-head">
+    <h1 class="text-[28px] sm:text-[34px]">{m.title}</h1>
+    <p>{m.description}</p>
+  </div>
   <MeApp client:only="react" />
 </BaseLayout>

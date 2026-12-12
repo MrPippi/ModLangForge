@@ -77,7 +77,7 @@ export function downloadsLabel(n: number): string {
 }
 
 /** 小標籤（載入器、Minecraft 版本等）的共用 class */
-export const CHIP_CLASS = 'inline-flex items-center rounded-sm border border-line bg-surface px-2 py-0.5 text-xs text-muted';
+export const CHIP_CLASS = 'chip';
 
 /** Minecraft 顏色與樣式代碼（§a、§l、§r…）；網頁上看不出效果，只會變成亂碼 */
 const COLOR_CODE = /§[0-9a-fk-orx]/gi;

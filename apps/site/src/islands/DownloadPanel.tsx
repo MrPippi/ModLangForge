@@ -34,7 +34,7 @@ export default function DownloadPanel({ modId, mcVersions }: DownloadPanelProps)
   };
 
   return (
-    <div className="flex flex-col items-start gap-3">
+    <div className="flex flex-wrap items-end gap-2">
       <VersionDownload versions={versions} version={version} disabled={phase === 'working'} onVersionChange={setVersion} onDownload={() => void download()}>
         {phase === 'working' ? t.download.working : <><Icon name="download" />{t.download.button}</>}
       </VersionDownload>

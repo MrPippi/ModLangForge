@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { lookupEntry } from '@mlf/core/review';
+import { Icon } from '../components/Icon';
 import { t } from '../i18n/zh-TW';
 import SuggestForm from './SuggestForm';
 import { useModal } from './useModal';
@@ -49,10 +50,10 @@ function EntrySearch({ en, zh, onPick }: { readonly en: Strings; readonly zh: St
     <div className="flex flex-col gap-2">
       <input autoFocus className="input" aria-label={t.suggest.searchLabel} placeholder={t.suggest.searchPlaceholder} value={query} onChange={(e) => setQuery(e.target.value)} />
       {query.trim() !== '' && hits.length === 0 && <p className="text-sm text-muted">{t.suggest.noMatch}</p>}
-      <ul className="divide-y divide-line">
+      <ul className="divide-y divide-line overflow-hidden rounded-xl bg-surface-2">
         {hits.map((k) => (
           <li key={k}>
-            <button type="button" className="min-h-11 w-full cursor-pointer p-2 text-left hover:bg-surface-2" onClick={() => onPick(k)}>
+            <button type="button" className="min-h-11 w-full cursor-pointer px-3 py-2 text-left hover:bg-surface-3" onClick={() => onPick(k)}>
               <div>{en[k]}</div>
               <div className="text-xs text-muted">{zh[k] ?? t.modPage.untranslated}</div>
             </button>
@@ -75,14 +76,15 @@ export default function SuggestDialog({ modId, fetchImpl = fetch }: Props) {
 
   return (
     <>
-      <button type="button" className="btn btn-secondary mb-2" onClick={() => setSearching(true)}>{t.suggest.searchAll}</button>
+      <button type="button" className="btn btn-secondary btn-sm" onClick={() => setSearching(true)}>{t.suggest.searchAll}</button>
       {open && (
-        <div role="dialog" aria-modal="true" aria-label={t.suggest.title} className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4">
-          <div ref={box} tabIndex={-1} className="card max-h-[90vh] w-full max-w-lg overflow-y-auto">
-            <div className="mb-3 flex items-center justify-between">
-              <h3 className="font-bold">{t.suggest.title}</h3>
-              <button type="button" className="link inline-flex min-h-11 items-center text-sm" onClick={close}>{t.suggest.close}</button>
+        <div role="dialog" aria-modal="true" aria-label={t.suggest.title} className="fixed inset-0 z-50 flex items-end justify-center bg-black/45 p-3 backdrop-blur-[2px] sm:items-center">
+          <div ref={box} tabIndex={-1} className="flex max-h-[90vh] w-full max-w-lg flex-col overflow-y-auto rounded-2xl bg-surface shadow-raise outline-none">
+            <div className="flex items-center justify-between border-b border-line py-2 pr-2 pl-5">
+              <h3 className="text-lg font-bold">{t.suggest.title}</h3>
+              <button type="button" className="icon-btn" aria-label={t.suggest.close} onClick={close}><Icon name="close" size={18} /></button>
             </div>
+            <div className="p-5">
             {entries === null && <p className="text-sm text-muted">{t.suggest.loading}</p>}
             {entries === 'error' && <p role="alert" className="text-danger">{t.suggest.loadFailed}</p>}
             {entries !== null && entries !== 'error' && key === null && <EntrySearch en={entries.en} zh={entries.zh} onPick={setKey} />}
@@ -90,6 +92,7 @@ export default function SuggestDialog({ modId, fetchImpl = fetch }: Props) {
             {entry && key !== null && (
               <SuggestForm key={key} modId={modId} entryKey={key} source={entry.source} current={entry.current} fetchImpl={fetchImpl} />
             )}
+            </div>
           </div>
         </div>
       )}

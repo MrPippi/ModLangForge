@@ -133,10 +133,10 @@ export function TranslationRow({ index, modId, entry, showModId, showReference, 
   };
 
   return (
-    <div data-row={index} className="grid grid-cols-1 gap-2 border-b-2 border-line px-3 py-3 md:grid-cols-2">
+    <div data-row={index} className="grid grid-cols-1 gap-2 border-b border-line px-4 py-3.5 md:grid-cols-2">
       <div className="min-w-0 text-sm">
         <div className="flex items-center gap-2 text-xs text-muted">
-          <span className={`inline-block size-2 shrink-0 rounded-[1px] ${STATUS_DOT[entry.status]}`} title={t.status[entry.status]} />
+          <span className={`inline-block size-2 shrink-0 rounded-full ${STATUS_DOT[entry.status]}`} title={t.status[entry.status]} />
           <span className="truncate font-mono">{showModId ? `${modId} · ${entry.key}` : entry.key}</span>
         </div>
         <div className="mt-1 break-words whitespace-pre-wrap">{entry.source}</div>
@@ -156,11 +156,11 @@ export function TranslationRow({ index, modId, entry, showModId, showReference, 
         />
         <div className="flex items-start justify-between gap-2">
           <WarningText source={entry.source} target={value} check={check} />
-          <button type="button" className="ml-auto min-h-9 cursor-pointer rounded-sm px-2 text-xs text-muted hover:bg-surface-2 hover:text-link" onClick={() => (autoCommit ? commit(entry.source) : setDraft(entry.source))}>
+          <button type="button" className="ml-auto min-h-9 cursor-pointer rounded-lg px-2 text-xs text-muted hover:bg-surface-2 hover:text-link" onClick={() => (autoCommit ? commit(entry.source) : setDraft(entry.source))}>
             {t.table.copySource}
           </button>
           {!autoCommit && (
-            <button type="button" className="min-h-9 cursor-pointer rounded-sm px-2 text-xs text-link hover:bg-surface-2 disabled:cursor-default disabled:text-muted" aria-label={t.table.saveRow(entry.key)} disabled={draft === null || draft === entry.target} onClick={() => draft !== null && commit(draft)}>
+            <button type="button" className="min-h-9 cursor-pointer rounded-lg px-2 text-xs text-link hover:bg-surface-2 disabled:cursor-default disabled:text-muted" aria-label={t.table.saveRow(entry.key)} disabled={draft === null || draft === entry.target} onClick={() => draft !== null && commit(draft)}>
               {t.table.save}
             </button>
           )}

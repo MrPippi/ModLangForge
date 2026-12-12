@@ -12,11 +12,11 @@ function ToastItem({ toast }: { readonly toast: ToastData }) {
     return () => clearTimeout(timer);
   }, [toast.id, dismiss]);
 
-  const color = toast.kind === 'error' ? 'border-danger bg-danger text-on-danger' : 'border-line-strong bg-fg text-bg';
+  const color = toast.kind === 'error' ? 'bg-danger text-on-danger' : 'bg-fg text-bg';
   return (
-    <div role={toast.kind === 'error' ? 'alert' : 'status'} className={`${color} flex items-center gap-3 rounded-sm border-2 py-1 pr-1 pl-4 text-sm shadow-[4px_4px_0_0_var(--color-shadow)]`}>
+    <div role={toast.kind === 'error' ? 'alert' : 'status'} className={`${color} flex items-center gap-3 rounded-xl py-1 pr-1 pl-4 text-sm shadow-raise`}>
       <span className="flex-1">{toast.message}</span>
-      <button type="button" aria-label="關閉" className="flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-sm hover:bg-black/15" onClick={() => dismiss(toast.id)}>
+      <button type="button" aria-label="關閉" className="flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-lg hover:bg-black/15" onClick={() => dismiss(toast.id)}>
         <Icon name="close" size={14} />
       </button>
     </div>

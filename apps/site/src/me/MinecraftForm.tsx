@@ -13,10 +13,10 @@ interface Props {
 function Current({ profile }: { readonly profile: UserProfile }) {
   if (!profile.minecraftName) return null;
   return (
-    <div className="flex items-center gap-3">
+    <div className="flex items-center gap-3 rounded-xl bg-surface-2 p-3">
       <Avatar uuid={profile.minecraftUuid} name={profile.minecraftName} size={48} />
       <span className="font-semibold">{profile.minecraftName}</span>
-      {!profile.minecraftVerified && <span className="rounded-sm border border-line px-1.5 text-xs text-muted">{m.unverified}</span>}
+      {!profile.minecraftVerified && <span className="badge badge-muted">{m.unverified}</span>}
     </div>
   );
 }
@@ -39,16 +39,16 @@ export default function MinecraftForm({ api, profile, onSaved }: Props) {
   };
 
   return (
-    <form className="grid max-w-md gap-2" aria-labelledby="mc-title" onSubmit={(e) => { e.preventDefault(); void run(name.trim() === '' ? null : name.trim()); }}>
-      <h2 id="mc-title" className="text-lg font-bold">{m.mcTitle}</h2>
+    <form className="card grid content-start gap-3 p-5 sm:p-6" aria-labelledby="mc-title" onSubmit={(e) => { e.preventDefault(); void run(name.trim() === '' ? null : name.trim()); }}>
+      <h2 id="mc-title" className="text-base font-bold">{m.mcTitle}</h2>
       <Current profile={profile} />
-      <label className="flex flex-col gap-1 text-sm">{m.mcName}
+      <label className="flex flex-col gap-1.5 text-sm font-medium">{m.mcName}
         <input className="input" value={name} maxLength={16} autoComplete="off" spellCheck={false} onChange={(e) => setName(e.target.value)} />
       </label>
-      <p className="text-xs text-muted">{m.mcHint}</p>
-      <div className="flex gap-2">
+      <p className="text-hint">{m.mcHint}</p>
+      <div className="flex flex-wrap gap-2">
         <button type="submit" className="btn btn-primary" disabled={busy}>{busy ? m.checking : m.mcSave}</button>
-        {profile.minecraftName && <button type="button" className="btn" disabled={busy} onClick={() => void run(null)}>{m.mcClear}</button>}
+        {profile.minecraftName && <button type="button" className="btn btn-secondary" disabled={busy} onClick={() => void run(null)}>{m.mcClear}</button>}
       </div>
       <NoticeLine notice={notice} />
     </form>

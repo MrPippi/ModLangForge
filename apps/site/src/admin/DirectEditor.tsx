@@ -9,27 +9,27 @@ import { useDirectEdit, type Message } from './useDirectEdit';
 function MessageLine({ message }: { readonly message: Message | null }) {
   if (!message) return null;
   const error = message.kind === 'error';
-  return <p role={error ? 'alert' : 'status'} className={error ? 'text-sm text-danger' : 'text-sm'}>{message.text}</p>;
+  return <p role={error ? 'alert' : 'status'} className={error ? 'rounded-lg bg-danger-soft px-3 py-2 text-sm text-danger' : 'rounded-lg bg-primary-soft px-3 py-2 text-sm'}>{message.text}</p>;
 }
 
 export default function DirectEditor({ api, fetchImpl }: { readonly api: AdminApi; readonly fetchImpl: FetchLike }) {
   const [modInput, setModInput] = useState('');
   const edit = useDirectEdit(api, fetchImpl);
   return (
-    <div className="flex flex-col gap-3">
-      <form className="flex flex-wrap items-end gap-2" onSubmit={(e) => { e.preventDefault(); void edit.open(modInput); }}>
-        <label className="flex flex-col text-sm">{s.modIdLabel}
+    <div className="flex flex-col gap-4">
+      <form className="card flex flex-wrap items-end gap-3 py-3" onSubmit={(e) => { e.preventDefault(); void edit.open(modInput); }}>
+        <label className="flex flex-col gap-1 text-sm font-medium">{s.modIdLabel}
           <input className="input" value={modInput} onChange={(e) => setModInput(e.target.value)} />
         </label>
-        <button type="submit" className="btn">{s.open}</button>
+        <button type="submit" className="btn btn-primary">{s.open}</button>
       </form>
       <MessageLine message={edit.message} />
       {edit.loaded && (
         <>
           <ModStatusControl api={api} modId={edit.loaded.modId} />
-          <p className="text-xs text-muted">{s.draftHint}</p>
+          <p className="text-hint">{s.draftHint}</p>
           <input className="input" aria-label={s.search} value={edit.query} onChange={(e) => edit.setQuery(e.target.value)} />
-          <div className="flex h-[70vh] flex-col rounded-sm border-2 border-line">
+          <div className="flex h-[70vh] flex-col overflow-hidden rounded-xl bg-surface shadow-card">
             <TranslationTable hits={edit.hits} showModId={false} showReference={false} autoCommit={false} onCommit={(m, k, v) => void edit.commit(m, k, v)} />
           </div>
         </>

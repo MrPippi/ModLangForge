@@ -29,7 +29,7 @@ interface ExportDialogProps {
 
 function ModChecklist({ mods, selected, onToggle }: { readonly mods: readonly ModProject[]; readonly selected: ReadonlySet<string>; readonly onToggle: (id: string) => void }) {
   return (
-    <ul className="max-h-48 overflow-y-auto rounded-sm border-2 border-line p-2">
+    <ul className="max-h-48 overflow-y-auto rounded-xl border border-line bg-surface-2 p-2">
       {mods.map((m) => (
         <li key={m.id}>
           <label className="flex min-h-9 cursor-pointer items-center gap-2">
@@ -138,7 +138,7 @@ export function ExportDialog({ onClose, exportFn = exportFiles, onSave = saveBlo
         )}
         {hasQuests && <p className="text-xs text-muted">{t.exportDialog.questNote}</p>}
         {warnings > 0 && <p className="text-warn">{t.exportDialog.warnings(warnings)}</p>}
-        <div className="flex flex-wrap justify-end gap-2 border-t-2 border-line pt-4">
+        <div className="flex flex-wrap justify-end gap-2 border-t border-line pt-4">
           <button type="button" className="btn btn-secondary" onClick={onClose}>{t.exportDialog.cancel}</button>
           <button type="button" className="btn btn-primary" disabled={chosen.length === 0 || busy} onClick={() => void submit()}>
             {busy ? t.exportDialog.exporting : t.exportDialog.submit}

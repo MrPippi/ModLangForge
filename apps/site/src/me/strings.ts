@@ -24,6 +24,8 @@ export const m = {
   mcClear: '移除',
   mcCleared: '已移除 Minecraft 名稱。',
   unverified: '未驗證',
+  publicOn: '公開署名中',
+  publicOff: '未公開署名',
   mySuggestions: t.account.mySuggestions,
   anonymousNote: t.account.anonymousNote,
 } as const;

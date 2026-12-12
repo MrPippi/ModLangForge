@@ -12,7 +12,7 @@ import SuggestDialog from '../islands/SuggestDialog';
 import { modBanner, modDownloads, modIcon, type SiteMod } from '../lib/data';
 import { contributorsUrl } from '../lib/config';
 import { splitLatestCoverage, versionCoverage, type VersionCoverage } from '@mlf/core/catalog';
-import { CHIP_CLASS, displayName, downloadsValue, formatDate, formatPercent, formatSourceVersion, LOADER_LABELS, modPageDescription, modPageTitle } from '../lib/format';
+import { CHIP_CLASS, displayName, stripColorCodes, downloadsValue, formatDate, formatPercent, formatSourceVersion, LOADER_LABELS, modPageDescription, modPageTitle } from '../lib/format';
 import { sortVersions, versionRange } from '../islands/pickVersion';
 import { t } from '../i18n/zh-TW';
 
@@ -42,8 +42,9 @@ const external = 'link inline-flex items-center gap-1';
       </ol>
     </nav>
 
-    <div class="grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_380px]">
-      <header class="min-w-0">
+    <!-- 右欄（下載＋模組資訊）跨兩列，避免下載卡片下方留一大塊空白；窄螢幕時依序為標題、下載、預覽、資訊 -->
+    <div class="grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_380px] lg:gap-y-12">
+      <header class="min-w-0 lg:col-start-1 lg:row-start-1">
         {banner && (
           <div class="h-36 overflow-hidden rounded-md border border-line bg-surface-2 sm:h-56">
             <ModBanner src={banner} name={meta.name} fallback="none" eager />
@@ -73,6 +74,7 @@ const external = 'link inline-flex items-center gap-1';
         )}
       </header>
 
+      <div class="contents lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:flex lg:flex-col lg:gap-8">
       <section class="card grid gap-4 p-5" aria-labelledby="download-title" data-pagefind-ignore>
         <h2 id="download-title" class="text-[1.375rem]">{t.modPage.downloadTitle}</h2>
         <div>
@@ -91,31 +93,7 @@ const external = 'link inline-flex items-center gap-1';
           </ol>
         </details>
       </section>
-    </div>
-
-    <div class="mt-12 grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_320px]">
-      <section class="min-w-0" aria-labelledby="preview-title" data-pagefind-ignore>
-        <h2 id="preview-title" class="text-[1.375rem]">{t.modPage.preview}</h2>
-        <p class="mt-1 mb-3 text-hint">{t.modPage.previewNote(preview.length, stats.total)}</p>
-        <SuggestDialog client:idle modId={meta.modId} />
-        <div class="card overflow-x-auto p-0">
-          <table class="w-full text-left text-sm">
-            <thead class="bg-surface-2">
-              <tr><th scope="col" class="p-3 font-semibold">{t.modPage.original}</th><th scope="col" class="p-3 font-semibold">{t.modPage.translation}</th></tr>
-            </thead>
-            <tbody>
-              {preview.map(([key, source]) => (
-                <tr class="border-t-2 border-line">
-                  <td class="p-3 align-top"><div>{source}</div><div class="mt-1 font-mono text-hint break-all" data-pagefind-ignore>{key}</div></td>
-                  <td class="p-3 align-top">{mod.zh[key] ?? <span class="text-muted italic">{t.modPage.untranslated}</span>}<button type="button" class="link ml-2 text-xs" data-suggest-key={key} aria-label={t.suggest.openFor(key)}>{t.suggest.open}</button></td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </section>
-
-      <aside class="grid gap-6 text-sm lg:sticky lg:top-24" data-pagefind-ignore>
+      <aside class="order-last grid gap-6 text-sm lg:order-none" data-pagefind-ignore>
         <section aria-labelledby="info-title">
           <h2 id="info-title" class="mb-3 text-base">{t.modPage.infoTitle}</h2>
           <dl class="grid grid-cols-[auto_1fr] gap-x-4 gap-y-2.5 border-t-2 border-line pt-3">
@@ -152,6 +130,29 @@ const external = 'link inline-flex items-center gap-1';
           </dl>
         </section>
       </aside>
+      </div>
+
+      <section class="min-w-0 lg:col-start-1 lg:row-start-2" aria-labelledby="preview-title" data-pagefind-ignore>
+        <h2 id="preview-title" class="text-[1.375rem]">{t.modPage.preview}</h2>
+        <p class="mt-1 mb-3 text-hint">{t.modPage.previewNote(preview.length, stats.total)}</p>
+        <SuggestDialog client:idle modId={meta.modId} />
+        <div class="card overflow-x-auto p-0">
+          <table class="w-full text-left text-sm">
+            <thead class="bg-surface-2">
+              <tr><th scope="col" class="p-3 font-semibold">{t.modPage.original}</th><th scope="col" class="p-3 font-semibold">{t.modPage.translation}</th></tr>
+            </thead>
+            <tbody>
+              {preview.map(([key, source]) => (
+                <tr class="border-t-2 border-line">
+                  <td class="p-3 align-top">{stripColorCodes(source)}</td>
+                  <td class="p-3 align-top">{mod.zh[key] !== undefined ? stripColorCodes(mod.zh[key]) : <span class="text-muted italic">{t.modPage.untranslated}</span>}<button type="button" class="link ml-2 text-xs" data-suggest-key={key} aria-label={t.suggest.openFor(key)}>{t.suggest.open}</button></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
     </div>
   </article>
 </BaseLayout>

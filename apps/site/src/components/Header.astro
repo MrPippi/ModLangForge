@@ -24,13 +24,14 @@ const nav = [
       <span class="hidden sm:inline">{t.site.name}</span>
       <span class="sm:hidden">{SITE_SHORT_NAME}</span>
     </a>
-    <nav aria-label={t.nav.label} class="order-3 -mx-2 flex w-full flex-wrap text-sm sm:order-none sm:mx-0 sm:w-auto">
+    <!-- 手機上導覽列維持一行，放不下時左右滑動，不再折成兩行 -->
+    <nav aria-label={t.nav.label} class="order-3 -mx-2 flex w-[calc(100%+1rem)] flex-nowrap overflow-x-auto text-[13px] whitespace-nowrap sm:text-sm [scrollbar-width:none] sm:order-none sm:mx-0 sm:w-auto sm:flex-wrap sm:overflow-visible">
       {
         nav.map((item) => (
           <a
             href={item.href}
             aria-current={path.startsWith(item.href) ? 'page' : undefined}
-            class:list={["relative flex min-h-11 items-center rounded-sm px-3 font-medium text-muted transition-colors hover:bg-surface-2 hover:text-fg aria-[current=page]:bg-primary-soft aria-[current=page]:text-link", item.badge && "pr-5"]}
+            class:list={["relative flex min-h-11 shrink-0 items-center rounded-sm px-1.5 font-medium sm:px-3 text-muted transition-colors hover:bg-surface-2 hover:text-fg aria-[current=page]:bg-primary-soft aria-[current=page]:text-link", item.badge && "pr-4 sm:pr-5"]}
           >
             {item.label}
             {item.badge && <CartBadge client:idle />}

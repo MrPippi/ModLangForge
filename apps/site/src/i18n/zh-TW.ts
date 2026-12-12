@@ -49,6 +49,8 @@ export const t = {
     ctaBody: '把模組檔（.jar）拖進網頁，就能直接翻譯並做成資源包；檔案不會上傳，只在你的電腦上處理。',
     updated: (date: string) => `${date}更新`,
     allMods: '查看全部模組',
+    browseMods: '瀏覽模組目錄',
+    buildPack: '製作合併資源包',
     stepsTitle: '三步驟開始',
     steps: [
       { title: '搜尋模組', body: '輸入英文或中文名稱，找到已收錄的繁中翻譯。' },

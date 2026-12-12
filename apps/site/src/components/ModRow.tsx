@@ -1,6 +1,6 @@
 import type { ModSummary } from '../lib/summary';
 import { modUrl } from '../lib/config';
-import { downloadsLabel, LOADER_LABELS } from '../lib/format';
+import { downloadsLabel, LOADER_LABELS, showStatusBadge } from '../lib/format';
 import { versionRange } from '../islands/pickVersion';
 import { t } from '../i18n/zh-TW';
 import { ModIcon } from './ModIcon';
@@ -16,10 +16,10 @@ export function ModRow({ mod }: { readonly mod: ModSummary }) {
         <div className="flex items-center gap-2">
           <h3 className="truncate font-semibold">{mod.name}</h3>
           {mod.nameZh && <span className="truncate text-sm text-muted">{mod.nameZh}</span>}
-          {mod.status !== 'builtin' && <StatusBadge status={mod.status} className="px-1.5 text-xs" />}
+          {showStatusBadge(mod.status) && <StatusBadge status={mod.status} className="px-1.5 text-xs" />}
         </div>
         <p className="truncate text-sm text-muted">{mod.summary}</p>
-        <p className="flex flex-wrap gap-x-2 text-hint">
+        <p className="flex flex-wrap gap-x-2 text-sm text-muted">
           <span>Minecraft {versionRange(mod.mcVersions)}</span>
           <span aria-hidden="true">·</span>
           <span>{mod.loaders.map((l) => LOADER_LABELS[l]).join(' / ')}</span>
@@ -40,7 +40,7 @@ export function ModRow({ mod }: { readonly mod: ModSummary }) {
       <div className="flex shrink-0 flex-col items-start gap-1 sm:items-end">
         <ModTag mod={mod} />
         {mod.downloads !== null && (
-          <span className="text-hint">
+          <span className="text-sm text-muted">
             {downloadsLabel(mod.downloads.count)} <span>{t.common.platformNames[mod.downloads.platform]}</span>
           </span>
         )}

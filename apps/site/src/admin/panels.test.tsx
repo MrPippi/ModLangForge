@@ -25,7 +25,7 @@ describe('PublishPanel', () => {
     });
     render(<PublishPanel api={createAdminApi(fetchImpl as never)} />);
     expect(await screen.findByText('已核准待發佈：2 條')).toBeInTheDocument();
-    expect(screen.getByText(/create → 已校對/)).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: '撤回 create 的狀態變更' }).closest('li')).toHaveTextContent('create改為已校對');
     await userEvent.click(screen.getByRole('button', { name: '發佈到 GitHub' }));
     expect(fetchImpl.mock.calls.some(([, i]) => i?.method === 'POST')).toBe(false);
     await userEvent.click(screen.getByRole('button', { name: '確定發佈' }));
@@ -38,8 +38,8 @@ describe('PublishPanel', () => {
     const statusChanges = [{ id: 1, modId: 'create', status: 'reviewed' }, { id: 2, modId: 'jei', status: 'partial' }];
     const fetchImpl = routeFetch({ 'GET /api/v1/admin/publish': () => ({ approved: 0, mods: [], statusChanges }) });
     render(<PublishPanel api={createAdminApi(fetchImpl as never)} />);
-    expect(await screen.findByText('create → 已校對')).toBeInTheDocument();
-    expect(screen.getByText('jei → 部分完成')).toBeInTheDocument();
+    const items = await screen.findAllByRole('listitem');
+    expect(items.map((li) => li.querySelector('span')?.textContent)).toEqual(['create改為已校對', 'jei改為部分完成']);
   });
 
   it('withdraws a pending status change and reloads the summary', async () => {

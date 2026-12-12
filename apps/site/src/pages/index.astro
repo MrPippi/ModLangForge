@@ -81,11 +81,11 @@ const stats = [
                 <ModIcon src={showcase.icon} name={showcase.name} size={40} />
                 <div class="min-w-0 flex-1">
                   <p class="truncate font-bold">{showcase.name}</p>
-                  <p class="text-xs text-muted">{t.common.complete}・{showcase.total.toLocaleString('zh-TW')} 條</p>
+                  <p class="flex items-center gap-1 text-xs text-muted"><Icon name="check" size={11} className="text-primary" />{t.common.complete}・{showcase.total.toLocaleString('zh-TW')} 條</p>
                 </div>
               </div>
               <div class="flex gap-2">
-                <span class="inline-flex min-h-11 min-w-24 items-center justify-between gap-2 rounded-lg border border-line-strong px-3 text-sm">{showcaseVersion}<span class="text-subtle">▾</span></span>
+                <span class="inline-flex min-h-11 min-w-24 items-center justify-between gap-2 rounded-lg border border-line-strong px-3 text-sm">{showcaseVersion}<Icon name="chevronDown" size={12} className="text-subtle" /></span>
                 <span class="btn btn-primary flex-1"><Icon name="download" />{t.download.button}</span>
               </div>
             </div>

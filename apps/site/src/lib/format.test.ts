@@ -56,8 +56,8 @@ describe('download counts', () => {
   });
 
   it('labels download counts', () => {
-    expect(downloadsLabel(98_400_000)).toBe('⬇ 9,840 萬次下載');
-    expect(downloadsLabel(9999)).toBe('⬇ 9,999 次下載');
+    expect(downloadsLabel(98_400_000)).toBe('9,840 萬次下載');
+    expect(downloadsLabel(9999)).toBe('9,999 次下載');
   });
 });
 

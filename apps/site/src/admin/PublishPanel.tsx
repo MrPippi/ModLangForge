@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import type { AdminApi, PublishSummary } from './adminApi';
 import { s } from './strings';
+import { Icon } from '../components/Icon';
 
 type Result = { readonly kind: 'ok' | 'error'; readonly text: string };
 
@@ -94,7 +95,7 @@ export default function PublishPanel({ api }: { readonly api: AdminApi }) {
           <ul className="grid gap-1">
             {summary.statusChanges.map((x) => (
               <li key={x.id} className="flex items-center gap-2">
-                <span>{`${x.modId} → ${statusLabel(x.status)}`}</span>
+                <span className="inline-flex items-center gap-1.5">{x.modId}<Icon name="arrowRight" size={11} className="text-subtle" /><span className="sr-only">{s.changesTo}</span>{statusLabel(x.status)}</span>
                 <button type="button" className="btn btn-quiet btn-sm" disabled={busy} aria-label={s.withdrawFor(x.modId)} onClick={() => void withdraw(x.id)}>{s.withdraw}</button>
               </li>
             ))}

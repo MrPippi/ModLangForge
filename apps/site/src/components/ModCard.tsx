@@ -4,6 +4,7 @@ import { downloadsLabel, LOADER_LABELS, showStatusBadge } from '../lib/format';
 import { versionRange } from '../islands/pickVersion';
 import { t } from '../i18n/zh-TW';
 import { BuiltinTag } from './BuiltinTag';
+import { Icon } from './Icon';
 import { ModIcon } from './ModIcon';
 import { ProgressRing } from './ProgressRing';
 import { StatusBadge } from './StatusBadge';
@@ -23,7 +24,7 @@ export function ModCard({ mod }: { readonly mod: ModSummary }) {
         <div className="mt-auto flex flex-wrap gap-1.5 pt-1">
           {mod.downloads !== null && (
             <span className="chip">
-              {downloadsLabel(mod.downloads.count)} <span>{t.common.platformNames[mod.downloads.platform]}</span>
+              <Icon name="download" size={11} />{downloadsLabel(mod.downloads.count)} <span>{t.common.platformNames[mod.downloads.platform]}</span>
             </span>
           )}
           <span className="chip">Minecraft {versionRange(mod.mcVersions)}</span>

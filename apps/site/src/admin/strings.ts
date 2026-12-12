@@ -63,6 +63,7 @@ export const s = {
   modNotFound: '找不到這個模組。',
   approvedCount: (n: number) => `已核准待發佈：${n} 條`,
   pendingStatus: '待發佈的模組狀態',
+  changesTo: '改為',
   publish: '發佈到 GitHub',
   publishing: '發佈中…',
   confirmPublish: '確定發佈',

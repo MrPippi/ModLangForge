@@ -73,7 +73,7 @@ export function downloadsValue(n: number): string {
 }
 
 export function downloadsLabel(n: number): string {
-  return `⬇ ${downloadsValue(n)}下載`;
+  return `${downloadsValue(n)}下載`;
 }
 
 /** 小標籤（載入器、Minecraft 版本等）的共用 class */

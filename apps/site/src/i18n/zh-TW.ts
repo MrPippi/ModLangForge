@@ -7,7 +7,7 @@ export const t = {
     cartCount: (n: number) => `，${n} 個模組`,
     hasGuide: '含手冊',
     platformNames: { modrinth: 'Modrinth', curseforge: 'CurseForge' },
-    complete: '✓ 完整翻譯',
+    complete: '完整翻譯',
     translatedPercent: (p: number) => `翻譯 ${p}%`,
     guidePercent: (p: number) => `手冊 ${p}%`,
   },

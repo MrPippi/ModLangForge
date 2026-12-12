@@ -47,25 +47,29 @@ const noteBox = 'flex items-start gap-3 rounded-xl p-4 text-sm text-fg';
         <div class="absolute inset-0 bg-gradient-to-b from-transparent from-40% to-black/25"></div>
       </div>
       <div class="relative pt-16 pb-6">
-        <div class="grid gap-4 lg:grid-cols-[auto_minmax(0,1fr)_auto] lg:items-end">
+        <div class="flex flex-wrap items-end gap-x-5 gap-y-3">
           <div class="size-24 shrink-0 overflow-hidden rounded-3xl bg-surface ring-4 ring-surface">
             <ModIcon src={modIcon(meta.modId)} name={meta.name} size={96} className="size-24! rounded-none! border-0!" eager />
           </div>
           <div class="min-w-0 pb-1">
             <h1 class="text-[28px] leading-tight font-black text-balance sm:text-[34px]" data-pagefind-meta="title">{displayName(meta)}</h1>
           </div>
-          <div class="pb-1" data-pagefind-ignore>
+        </div>
+        <div class="mt-4 grid gap-4 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-start lg:gap-8">
+          <div class="lg:order-last" data-pagefind-ignore>
             <DownloadPanel client:idle modId={meta.modId} mcVersions={meta.mcVersions} />
           </div>
-        </div>
-        <p class="mt-4 max-w-[68ch] text-muted">{meta.summary}</p>
-        <div class="mt-4 flex flex-wrap items-center gap-2">
-          <StatusBadge status={meta.translation.status} />
-          {meta.loaders.map((l) => <span class={CHIP_CLASS}>{LOADER_LABELS[l]}</span>)}
-          <span class={CHIP_CLASS}>Minecraft {versionRange(meta.mcVersions)}</span>
-          {platformLinks.map((p) => (
-            <a class="chip hover:text-fg" href={p.url} rel="noopener noreferrer" target="_blank" data-pagefind-ignore>{p.label}<Icon name="external" size={10} /><span class="sr-only">{t.common.newWindow}</span></a>
-          ))}
+          <div class="min-w-0">
+            <p class="max-w-[68ch] text-muted">{meta.summary}</p>
+            <div class="mt-4 flex flex-wrap items-center gap-2">
+              <StatusBadge status={meta.translation.status} />
+              {meta.loaders.map((l) => <span class={CHIP_CLASS}>{LOADER_LABELS[l]}</span>)}
+              <span class={CHIP_CLASS}>Minecraft {versionRange(meta.mcVersions)}</span>
+              {platformLinks.map((p) => (
+                <a class="chip hover:text-fg" href={p.url} rel="noopener noreferrer" target="_blank" data-pagefind-ignore>{p.label}<Icon name="external" size={10} /><span class="sr-only">{t.common.newWindow}</span></a>
+              ))}
+            </div>
+          </div>
         </div>
         <div hidden data-pagefind-meta="modId">{meta.modId}</div>
         <div hidden data-pagefind-meta="percent">{stats.percent}</div>

@@ -715,6 +715,87 @@
         "config.craftingtweaks.client.disabledAddons",
         "config.craftingtweaks.client.disabledAddons.tooltip"
       ]
+    },
+    {
+      "modVersion": "21.0.1+forge-1.20.6",
+      "mcVersion": "1.20.6",
+      "loader": "forge",
+      "missingKeys": [
+        "craftingtweaks.configuration.common",
+        "craftingtweaks.configuration.common.compressRequiresCraftingGrid",
+        "craftingtweaks.configuration.common.compressRequiresCraftingGrid.tooltip",
+        "craftingtweaks.configuration.common.compressDenylist",
+        "craftingtweaks.configuration.common.compressDenylist.tooltip",
+        "craftingtweaks.configuration.client",
+        "craftingtweaks.configuration.client.rightClickCraftsStack",
+        "craftingtweaks.configuration.client.rightClickCraftsStack.tooltip",
+        "craftingtweaks.configuration.client.hideVanillaCraftingGuide",
+        "craftingtweaks.configuration.client.hideVanillaCraftingGuide.tooltip",
+        "craftingtweaks.configuration.client.vanillaCraftingGuideOffsetX",
+        "craftingtweaks.configuration.client.vanillaCraftingGuideOffsetX.tooltip",
+        "craftingtweaks.configuration.client.vanillaCraftingGuideOffsetY",
+        "craftingtweaks.configuration.client.vanillaCraftingGuideOffsetY.tooltip",
+        "craftingtweaks.configuration.client.mode",
+        "craftingtweaks.configuration.client.mode.tooltip",
+        "craftingtweaks.configuration.client.disabledAddons",
+        "craftingtweaks.configuration.client.disabledAddons.tooltip",
+        "key.categories.craftingtweaks.default",
+        "craftingtweaks.configuration.title"
+      ]
+    },
+    {
+      "modVersion": "21.0.1+neoforge-1.20.6",
+      "mcVersion": "1.20.6",
+      "loader": "neoforge",
+      "missingKeys": [
+        "craftingtweaks.configuration.common",
+        "craftingtweaks.configuration.common.compressRequiresCraftingGrid",
+        "craftingtweaks.configuration.common.compressRequiresCraftingGrid.tooltip",
+        "craftingtweaks.configuration.common.compressDenylist",
+        "craftingtweaks.configuration.common.compressDenylist.tooltip",
+        "craftingtweaks.configuration.client",
+        "craftingtweaks.configuration.client.rightClickCraftsStack",
+        "craftingtweaks.configuration.client.rightClickCraftsStack.tooltip",
+        "craftingtweaks.configuration.client.hideVanillaCraftingGuide",
+        "craftingtweaks.configuration.client.hideVanillaCraftingGuide.tooltip",
+        "craftingtweaks.configuration.client.vanillaCraftingGuideOffsetX",
+        "craftingtweaks.configuration.client.vanillaCraftingGuideOffsetX.tooltip",
+        "craftingtweaks.configuration.client.vanillaCraftingGuideOffsetY",
+        "craftingtweaks.configuration.client.vanillaCraftingGuideOffsetY.tooltip",
+        "craftingtweaks.configuration.client.mode",
+        "craftingtweaks.configuration.client.mode.tooltip",
+        "craftingtweaks.configuration.client.disabledAddons",
+        "craftingtweaks.configuration.client.disabledAddons.tooltip",
+        "key.categories.craftingtweaks.default",
+        "craftingtweaks.configuration.title"
+      ]
+    },
+    {
+      "modVersion": "21.0.1+fabric-1.20.6",
+      "mcVersion": "1.20.6",
+      "loader": "fabric",
+      "missingKeys": [
+        "craftingtweaks.configuration.common",
+        "craftingtweaks.configuration.common.compressRequiresCraftingGrid",
+        "craftingtweaks.configuration.common.compressRequiresCraftingGrid.tooltip",
+        "craftingtweaks.configuration.common.compressDenylist",
+        "craftingtweaks.configuration.common.compressDenylist.tooltip",
+        "craftingtweaks.configuration.client",
+        "craftingtweaks.configuration.client.rightClickCraftsStack",
+        "craftingtweaks.configuration.client.rightClickCraftsStack.tooltip",
+        "craftingtweaks.configuration.client.hideVanillaCraftingGuide",
+        "craftingtweaks.configuration.client.hideVanillaCraftingGuide.tooltip",
+        "craftingtweaks.configuration.client.vanillaCraftingGuideOffsetX",
+        "craftingtweaks.configuration.client.vanillaCraftingGuideOffsetX.tooltip",
+        "craftingtweaks.configuration.client.vanillaCraftingGuideOffsetY",
+        "craftingtweaks.configuration.client.vanillaCraftingGuideOffsetY.tooltip",
+        "craftingtweaks.configuration.client.mode",
+        "craftingtweaks.configuration.client.mode.tooltip",
+        "craftingtweaks.configuration.client.disabledAddons",
+        "craftingtweaks.configuration.client.disabledAddons.tooltip",
+        "key.categories.craftingtweaks.default",
+        "craftingtweaks.configuration.title"
+      ]
     }
   ],
   "mcVersions": [
@@ -751,5 +832,5 @@
     },
     "contributors": []
   },
-  "updatedAt": "2026-11-28"
+  "updatedAt": "2026-12-12"
 }

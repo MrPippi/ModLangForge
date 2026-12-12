@@ -36,7 +36,23 @@
       "mcVersion": "1.21.1",
       "loaders": [
         "neoforge",
-        "forge"
+        "forge",
+        "fabric"
+      ],
+      "missingKeys": [
+        "config.ichunutil.cat.hiddenNotify",
+        "config.ichunutil.cat.hiddenNotify.tooltip",
+        "gui.ichunutil.configs.invalidValue",
+        "gui.ichunutil.element.empty"
+      ]
+    },
+    {
+      "modVersion": "1.0.0",
+      "mcVersion": "1.20.6",
+      "loaders": [
+        "forge",
+        "neoforge",
+        "fabric"
       ],
       "missingKeys": [
         "config.ichunutil.cat.hiddenNotify",
@@ -71,5 +87,5 @@
     },
     "contributors": []
   },
-  "updatedAt": "2026-11-28"
+  "updatedAt": "2026-12-12"
 }

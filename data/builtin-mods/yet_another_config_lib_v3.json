@@ -89,9 +89,9 @@
     }
   ],
   "checkedVersion": {
-    "modVersion": "3.9.7+26.3-neoforge",
+    "modVersion": "3.9.12+26.3-neoforge",
     "mcVersion": "26.3",
     "loader": "neoforge"
   },
-  "updatedAt": "2026-10-26"
+  "updatedAt": "2026-12-12"
 }

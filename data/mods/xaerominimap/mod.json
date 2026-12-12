@@ -15,7 +15,7 @@
   },
   "sourceVersions": [
     {
-      "modVersion": "forge-26.3-26.6.2",
+      "modVersion": "forge-26.3-26.6.3",
       "mcVersion": "26.3",
       "loader": "forge",
       "missingKeys": [
@@ -32,7 +32,7 @@
       ]
     },
     {
-      "modVersion": "neoforge-26.3-26.6.2",
+      "modVersion": "neoforge-26.3-26.6.3",
       "mcVersion": "26.3",
       "loader": "neoforge",
       "missingKeys": [
@@ -49,7 +49,7 @@
       ]
     },
     {
-      "modVersion": "fabric-26.3-26.6.2",
+      "modVersion": "fabric-26.3-26.6.3",
       "mcVersion": "26.3",
       "loader": "fabric",
       "missingKeys": [
@@ -66,7 +66,7 @@
       ]
     },
     {
-      "modVersion": "forge-26.2-26.6.2",
+      "modVersion": "forge-26.2-26.6.3",
       "mcVersion": "26.2",
       "loader": "forge",
       "missingKeys": [
@@ -83,7 +83,7 @@
       ]
     },
     {
-      "modVersion": "neoforge-26.2-26.6.2",
+      "modVersion": "neoforge-26.2-26.6.3",
       "mcVersion": "26.2",
       "loader": "neoforge",
       "missingKeys": [
@@ -100,7 +100,7 @@
       ]
     },
     {
-      "modVersion": "fabric-26.2-26.6.2",
+      "modVersion": "fabric-26.2-26.6.3",
       "mcVersion": "26.2",
       "loader": "fabric",
       "missingKeys": [
@@ -640,6 +640,165 @@
         "gui.xaero_settings_search_placeholder",
         "gui.xaero_settings_not_found"
       ]
+    },
+    {
+      "modVersion": "25.2.12_Forge_1.20.6",
+      "mcVersion": "1.20.6",
+      "loader": "forge",
+      "missingKeys": [
+        "gui.xaero_old_minecraft",
+        "gui.xaero_minimap_redirect_legacy",
+        "gui.xaero_minimap_redirect_item",
+        "gui.xaero_minimap_item",
+        "gui.xaero_box_minimap_item",
+        "gui.xaero_category_editor_read_only",
+        "gui.xaero_entity_category_editor_server_enforced",
+        "gui.xaero_info_display_editor_server_enforced",
+        "gui.xaero_config_redirect_fairplay",
+        "gui.xaero_config_redirect_safe_mode",
+        "gui.xaero_teleport_default_command_rotation",
+        "gui.xaero_box_teleport_default_command_rotation",
+        "gui.xaero_unit_ms",
+        "gui.xaero_unit_s",
+        "gui.xaero_hide_invisible_entities",
+        "gui.xaero_minimap_server_profiles",
+        "gui.xaero_cave_mode_allowed_dimensions",
+        "gui.xaero_box_cave_mode_allowed_dimensions",
+        "gui.xaero_mm_auto_cave_mode",
+        "gui.xaero_mm_box_auto_cave_mode",
+        "gui.xaero_box_cave_mode_allowed",
+        "gui.xaero_reset_config_profile_default",
+        "gui.xaero_reset_config_profile_default_message",
+        "gui.xaero_reset_config_profile_default_message2",
+        "gui.xaero_config_redirect_effect",
+        "gui.xaero_further_zoomout",
+        "gui.xaero_box_further_zoomout",
+        "gui.xaero_minimap_undiscovered_opacity",
+        "gui.xaero_box_minimap_undiscovered_opacity",
+        "gui.xaero_waypoint_filter_box",
+        "gui.xaero_waypoint_filter_box_suggestion",
+        "gui.xaero_default_waystone_name",
+        "gui.xaero_magenta",
+        "gui.xaero_light_blue",
+        "gui.xaero_lime",
+        "gui.xaero_pink",
+        "gui.xaero_brown",
+        "gui.xaero_showing_third_party_deleted_waypoints",
+        "gui.xaero_box_showing_third_party_deleted_waypoints",
+        "gui.xaero_deleted",
+        "gui.xaero_discovered_waystone_waypoints",
+        "gui.xaero_box_discovered_waystone_waypoints",
+        "gui.xaero_other_waystone_waypoints",
+        "gui.xaero_box_other_waystone_waypoints",
+        "gui.xaero_waypoint_distance_in_menu",
+        "key.category.xaerominimap.controls"
+      ]
+    },
+    {
+      "modVersion": "25.2.10_NeoForge_1.20.6",
+      "mcVersion": "1.20.6",
+      "loader": "neoforge",
+      "missingKeys": [
+        "gui.xaero_old_minecraft",
+        "gui.xaero_minimap_redirect_legacy",
+        "gui.xaero_minimap_redirect_item",
+        "gui.xaero_minimap_item",
+        "gui.xaero_box_minimap_item",
+        "gui.xaero_category_editor_read_only",
+        "gui.xaero_entity_category_editor_server_enforced",
+        "gui.xaero_info_display_editor_server_enforced",
+        "gui.xaero_config_redirect_fairplay",
+        "gui.xaero_config_redirect_safe_mode",
+        "gui.xaero_teleport_default_command_rotation",
+        "gui.xaero_box_teleport_default_command_rotation",
+        "gui.xaero_unit_ms",
+        "gui.xaero_unit_s",
+        "gui.xaero_hide_invisible_entities",
+        "gui.xaero_minimap_server_profiles",
+        "gui.xaero_cave_mode_allowed_dimensions",
+        "gui.xaero_box_cave_mode_allowed_dimensions",
+        "gui.xaero_mm_auto_cave_mode",
+        "gui.xaero_mm_box_auto_cave_mode",
+        "gui.xaero_box_cave_mode_allowed",
+        "gui.xaero_reset_config_profile_default",
+        "gui.xaero_reset_config_profile_default_message",
+        "gui.xaero_reset_config_profile_default_message2",
+        "gui.xaero_config_redirect_effect",
+        "gui.xaero_further_zoomout",
+        "gui.xaero_box_further_zoomout",
+        "gui.xaero_minimap_undiscovered_opacity",
+        "gui.xaero_box_minimap_undiscovered_opacity",
+        "gui.xaero_waypoint_filter_box",
+        "gui.xaero_waypoint_filter_box_suggestion",
+        "gui.xaero_default_waystone_name",
+        "gui.xaero_magenta",
+        "gui.xaero_light_blue",
+        "gui.xaero_lime",
+        "gui.xaero_pink",
+        "gui.xaero_brown",
+        "gui.xaero_showing_third_party_deleted_waypoints",
+        "gui.xaero_box_showing_third_party_deleted_waypoints",
+        "gui.xaero_deleted",
+        "gui.xaero_discovered_waystone_waypoints",
+        "gui.xaero_box_discovered_waystone_waypoints",
+        "gui.xaero_other_waystone_waypoints",
+        "gui.xaero_box_other_waystone_waypoints",
+        "gui.xaero_waypoint_distance_in_menu",
+        "key.category.xaerominimap.controls"
+      ]
+    },
+    {
+      "modVersion": "25.2.10_Fabric_1.20.6",
+      "mcVersion": "1.20.6",
+      "loader": "fabric",
+      "missingKeys": [
+        "gui.xaero_old_minecraft",
+        "gui.xaero_minimap_redirect_legacy",
+        "gui.xaero_minimap_redirect_item",
+        "gui.xaero_minimap_item",
+        "gui.xaero_box_minimap_item",
+        "gui.xaero_category_editor_read_only",
+        "gui.xaero_entity_category_editor_server_enforced",
+        "gui.xaero_info_display_editor_server_enforced",
+        "gui.xaero_config_redirect_fairplay",
+        "gui.xaero_config_redirect_safe_mode",
+        "gui.xaero_teleport_default_command_rotation",
+        "gui.xaero_box_teleport_default_command_rotation",
+        "gui.xaero_unit_ms",
+        "gui.xaero_unit_s",
+        "gui.xaero_hide_invisible_entities",
+        "gui.xaero_minimap_server_profiles",
+        "gui.xaero_cave_mode_allowed_dimensions",
+        "gui.xaero_box_cave_mode_allowed_dimensions",
+        "gui.xaero_mm_auto_cave_mode",
+        "gui.xaero_mm_box_auto_cave_mode",
+        "gui.xaero_box_cave_mode_allowed",
+        "gui.xaero_reset_config_profile_default",
+        "gui.xaero_reset_config_profile_default_message",
+        "gui.xaero_reset_config_profile_default_message2",
+        "gui.xaero_config_redirect_effect",
+        "gui.xaero_further_zoomout",
+        "gui.xaero_box_further_zoomout",
+        "gui.xaero_minimap_undiscovered_opacity",
+        "gui.xaero_box_minimap_undiscovered_opacity",
+        "gui.xaero_waypoint_filter_box",
+        "gui.xaero_waypoint_filter_box_suggestion",
+        "gui.xaero_default_waystone_name",
+        "gui.xaero_magenta",
+        "gui.xaero_light_blue",
+        "gui.xaero_lime",
+        "gui.xaero_pink",
+        "gui.xaero_brown",
+        "gui.xaero_showing_third_party_deleted_waypoints",
+        "gui.xaero_box_showing_third_party_deleted_waypoints",
+        "gui.xaero_deleted",
+        "gui.xaero_discovered_waystone_waypoints",
+        "gui.xaero_box_discovered_waystone_waypoints",
+        "gui.xaero_other_waystone_waypoints",
+        "gui.xaero_box_other_waystone_waypoints",
+        "gui.xaero_waypoint_distance_in_menu",
+        "key.category.xaerominimap.controls"
+      ]
     }
   ],
   "mcVersions": [
@@ -676,5 +835,5 @@
     },
     "contributors": []
   },
-  "updatedAt": "2026-11-28"
+  "updatedAt": "2026-12-12"
 }

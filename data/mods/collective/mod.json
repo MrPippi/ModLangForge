@@ -12,7 +12,7 @@
   },
   "sourceVersions": [
     {
-      "modVersion": "26.3.0-8.88-fabric+forge+neo",
+      "modVersion": "26.3.0-8.94-fabric+forge+neo",
       "mcVersion": "26.3",
       "loaders": [
         "forge",
@@ -90,11 +90,17 @@
         "collective.villagespawnpoint.gui.spawninvillage",
         "collective.villagespawnpoint.gui.spawninvillagedescription",
         "collective.guiclock.gui.day",
-        "collective.seaworthyboats.message.crouchhitpickuphint"
+        "collective.seaworthyboats.message.crouchhitpickuphint",
+        "collective.collective.gui.nolimit",
+        "collective.collective.gui.usemyposition",
+        "collective.extendedcreativeinventory.itemgroup.extended",
+        "collective.worldborder.message.near",
+        "collective.worldborder.message.hit",
+        "collective.worldborder.message.loop"
       ]
     },
     {
-      "modVersion": "26.1.2-8.88-fabric+forge+neo",
+      "modVersion": "26.1.2-8.94-fabric+forge+neo",
       "mcVersion": "26.1.2",
       "loaders": [
         "forge",
@@ -337,11 +343,17 @@
         "collective.villagespawnpoint.gui.spawninvillage",
         "collective.villagespawnpoint.gui.spawninvillagedescription",
         "collective.guiclock.gui.day",
-        "collective.seaworthyboats.message.crouchhitpickuphint"
+        "collective.seaworthyboats.message.crouchhitpickuphint",
+        "collective.collective.gui.nolimit",
+        "collective.collective.gui.usemyposition",
+        "collective.extendedcreativeinventory.itemgroup.extended",
+        "collective.worldborder.message.near",
+        "collective.worldborder.message.hit",
+        "collective.worldborder.message.loop"
       ]
     },
     {
-      "modVersion": "1.21.1-8.88-fabric+forge+neo",
+      "modVersion": "1.21.1-8.94-fabric+forge+neo",
       "mcVersion": "1.21.1",
       "loaders": [
         "forge",
@@ -385,5 +397,5 @@
     },
     "contributors": []
   },
-  "updatedAt": "2026-11-28"
+  "updatedAt": "2026-12-12"
 }

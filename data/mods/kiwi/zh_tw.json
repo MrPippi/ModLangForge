@@ -74,5 +74,21 @@
   "kiwi.config.qol.noForceBackup": "不強制備份",
   "kiwi.config.qol.superClearChat": "超級清除聊天",
   "kiwi.builder_mode.debug_entry": "建造模式已開啟。",
-  "kiwi.builder_mode.debug_key_hint": "長按 %s 以退出"
+  "kiwi.builder_mode.debug_key_hint": "長按 %s 以退出",
+  "kiwi.config.customization.disableStonecuttingNamespaces.desc": "從自動產生的切石機配方中排除的命名空間（使用 \"*\" 排除全部）",
+  "kiwi.config.customization.kSwitchAutoStonecuttingRecipes.desc": "自動在同一個 kSwitch 群組的方塊之間產生切石機配方",
+  "kiwi.config.qol.noForceBackup.desc": "略過載入世界前顯示的世界備份提示",
+  "kiwi.config.qol.superClearChat.desc": "清除聊天時，同時清除標題與通知並停止音效（F3+D）",
+  "gui.kiwi.config": "設定",
+  "gui.kiwi.config.invalid": "無效的值。請修正後再儲存。",
+  "gui.kiwi.config.range": "範圍：%s ~ %s",
+  "gui.kiwi.config.subtitle": "%s：%s",
+  "kiwi.config.configUiPreference": "設定介面偏好",
+  "kiwi.config.configUiPreference.auto": "自動",
+  "kiwi.config.configUiPreference.auto.desc": "有 Cloth Config 時優先使用它的設定畫面，否則使用 Jade。",
+  "kiwi.config.configUiPreference.cloth": "Cloth Config",
+  "kiwi.config.configUiPreference.cloth.desc": "優先使用 Cloth Config 的設定畫面。",
+  "kiwi.config.configUiPreference.desc": "要開啟哪個模組的設定畫面。若未安裝偏好的模組，則改用另一個可用的畫面。",
+  "kiwi.config.configUiPreference.jade": "Jade",
+  "kiwi.config.configUiPreference.jade.desc": "優先使用 Jade 的設定畫面。"
 }

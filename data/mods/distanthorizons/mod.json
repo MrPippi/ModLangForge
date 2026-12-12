@@ -15,7 +15,7 @@
   },
   "sourceVersions": [
     {
-      "modVersion": "3.3.4-26.3",
+      "modVersion": "3.4.1-26.3",
       "mcVersion": "26.3",
       "loaders": [
         "neoforge",
@@ -24,7 +24,7 @@
       "missingKeys": []
     },
     {
-      "modVersion": "3.3.3-26.2",
+      "modVersion": "3.4.1-26.2",
       "mcVersion": "26.2",
       "loaders": [
         "neoforge",
@@ -33,7 +33,7 @@
       "missingKeys": []
     },
     {
-      "modVersion": "3.3.3-26.1.2",
+      "modVersion": "3.4.1-26.1.2",
       "mcVersion": "26.1.2",
       "loaders": [
         "neoforge",
@@ -42,7 +42,7 @@
       "missingKeys": []
     },
     {
-      "modVersion": "3.3.3-1.21.11",
+      "modVersion": "3.4.1-1.21.11",
       "mcVersion": "1.21.11",
       "loaders": [
         "neoforge",
@@ -51,7 +51,7 @@
       "missingKeys": []
     },
     {
-      "modVersion": "3.3.3-1.21.10",
+      "modVersion": "3.4.1-1.21.10",
       "mcVersion": "1.21.10",
       "loaders": [
         "neoforge",
@@ -60,7 +60,7 @@
       "missingKeys": []
     },
     {
-      "modVersion": "3.3.3-1.21.9",
+      "modVersion": "3.4.1-1.21.9",
       "mcVersion": "1.21.9",
       "loaders": [
         "neoforge",
@@ -69,7 +69,7 @@
       "missingKeys": []
     },
     {
-      "modVersion": "3.3.3-1.21.8",
+      "modVersion": "3.4.1-1.21.8",
       "mcVersion": "1.21.8",
       "loaders": [
         "neoforge",
@@ -78,7 +78,7 @@
       "missingKeys": []
     },
     {
-      "modVersion": "3.3.3-1.21.5",
+      "modVersion": "3.4.1-1.21.5",
       "mcVersion": "1.21.5",
       "loaders": [
         "neoforge",
@@ -87,7 +87,7 @@
       "missingKeys": []
     },
     {
-      "modVersion": "3.3.3-1.21.4",
+      "modVersion": "3.4.1-1.21.4",
       "mcVersion": "1.21.4",
       "loaders": [
         "neoforge",
@@ -96,8 +96,17 @@
       "missingKeys": []
     },
     {
-      "modVersion": "3.3.3-1.21.1",
+      "modVersion": "3.4.1-1.21.1",
       "mcVersion": "1.21.1",
+      "loaders": [
+        "neoforge",
+        "fabric"
+      ],
+      "missingKeys": []
+    },
+    {
+      "modVersion": "3.4.1-1.20.6",
+      "mcVersion": "1.20.6",
       "loaders": [
         "neoforge",
         "fabric"
@@ -138,5 +147,5 @@
     },
     "contributors": []
   },
-  "updatedAt": "2026-11-28"
+  "updatedAt": "2026-12-12"
 }

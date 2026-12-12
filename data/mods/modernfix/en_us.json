@@ -31,5 +31,18 @@
   "modernfix.option.mixin.perf.faster_loot_loading": "Speeds up loading loot tables when joining a world or running /reload, especially in modpacks with many mods and datapacks.",
   "modernfix.option.mixin.perf.faster_biome_lookups": "Speeds up biome checks on the server, which reduces lag from mob spawning, weather and mods that check biomes often. If biomes seem wrong in loaded areas (for example the wrong mobs spawning or the wrong weather), try disabling this option.",
   "modernfix.option.mixin.perf.architectury_event_dispatch": "Makes events from mods built on Architectury much cheaper to run, which can noticeably reduce lag in packs where such mods react to every mob every tick. If a mod that depends on Architectury stops reacting to things it normally handles, try disabling this option.",
-  "modernfix.option.mixin.perf.background_system_info": "Speeds up game and server startup by collecting hardware information for crash reports in the background, and only once. On some systems this saves a second or more. If startup hangs or crash reports are missing hardware details, try disabling this option."
+  "modernfix.option.mixin.perf.background_system_info": "Speeds up game and server startup by collecting hardware information for crash reports in the background, and only once. On some systems this saves a second or more. If startup hangs or crash reports are missing hardware details, try disabling this option.",
+  "modernfix.option.mixin.perf.cache_profile_texture_url": "Avoids pointlessly creating a URL object and speeds up skull block rendering.",
+  "modernfix.option.mixin.bugfix.entity_pose_stack": "Fixes Forge issue #9118, where mods can cause undebuggable render crashes by pushing the matrix stack without popping it.",
+  "modernfix.option.mixin.bugfix.file_dialog_title": "Fixes a security issue with the worldgen settings file dialog",
+  "modernfix.option.mixin.bugfix.forge_vehicle_packets": "Fixes a bug introduced by a Forge patch that causes excessive amounts of chunk data packets to be sent to the player if they are riding a vehicle on a chunk border.",
+  "modernfix.option.mixin.bugfix.mantle_model_cme": "Fixes a bug in Mantle that can cause random ConcurrentModificationException crashes when rendering Tinkers Construct content.",
+  "modernfix.option.mixin.bugfix.model_data_manager_cme": "Works around design flaws in the Forge ModelDataManager system that can cause unexpected concurrency issues.",
+  "modernfix.option.mixin.bugfix.recipe_book_type_desync": "Fixes Forge clients being disconnected when connecting to a vanilla server if mods add custom recipe book entry types.",
+  "modernfix.option.mixin.bugfix.unsafe_modded_shape_caches": "Fixes various ConcurrentModificationExceptions that can occur in content mods when computing block shapes",
+  "modernfix.option.mixin.feature.stalled_chunk_load_detection": "This option may help to detect the cause of chunkloading freezes. However, leaving it enabled may cause slightly worse performance.",
+  "modernfix.option.mixin.perf.fix_loop_spin_waiting": "Fixes Minecraft's built-in wait function consuming excessive amounts of CPU resources.",
+  "modernfix.option.mixin.perf.forge_cap_retrieval": "Small micro-optimization that makes retrieving custom entity data slightly more efficient on Forge.",
+  "modernfix.option.mixin.perf.forge_registry_lambda": "Fixes oversights in Forge that lead to excessive allocation in hot registry methods.",
+  "modernfix.option.mixin.bugfix.restore_old_dragon_movement": "Fixes MC-272431, which tracks the ender dragon being unable to dive to the portal as it did in 1.13 and older. This causes the dragon to fly quite a bit differently from what modern players are used to and also patches out one-cycling, so it's not enabled by default. Thanks to Jukitsu for identifying the regression in the vanilla code."
 }

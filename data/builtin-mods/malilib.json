@@ -84,9 +84,9 @@
     }
   ],
   "checkedVersion": {
-    "modVersion": "0.30.2",
+    "modVersion": "0.30.3",
     "mcVersion": "26.3",
     "loader": "fabric"
   },
-  "updatedAt": "2026-10-26"
+  "updatedAt": "2026-12-12"
 }

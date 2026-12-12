@@ -2,6 +2,68 @@
   "version": 1,
   "days": [
     {
+      "date": "2026-12-03",
+      "added": [],
+      "removed": [],
+      "translated": [
+        "amendments",
+        "ars_nouveau",
+        "betterend",
+        "betternether",
+        "bigreactors",
+        "collective",
+        "deeperdarker",
+        "dnt",
+        "enhancedblockentities",
+        "ftblibrary",
+        "ftbquests",
+        "ftbteams",
+        "goblintraders",
+        "jade",
+        "mantle",
+        "mcwfences",
+        "modernfix",
+        "nochatreports",
+        "particlerain",
+        "polytone",
+        "presencefootsteps",
+        "quark",
+        "reeses-sodium-options",
+        "repurposed_structures",
+        "sodium-extra",
+        "sophisticatedcore",
+        "sophisticatedstorage",
+        "supplementaries",
+        "tacz",
+        "tombstone",
+        "toolbelt",
+        "twilightforest",
+        "valkyrielib",
+        "waystones"
+      ],
+      "newMc": [
+        {
+          "modId": "nochatreports",
+          "mcVersions": [
+            "26.2",
+            "26.1",
+            "1.21.11"
+          ]
+        }
+      ],
+      "updated": [
+        "ars_nouveau",
+        "bigreactors",
+        "controlling",
+        "entity_model_features",
+        "entity_texture_features",
+        "modmenu",
+        "sophisticatedcore",
+        "sophisticatedstorage",
+        "zerocore"
+      ]
+    },
+    {
       "date": "2026-11-28",
       "added": [],
       "removed": [],
@@ -11,6 +73,7 @@
         "ftbteams",
         "mcwbridges",
         "moonlight",
+        "nochatreports",
         "reliquary",
         "supplementaries",
         "twilightforest",
@@ -257,11 +320,16 @@
         "craftingtweaks",
         "craftpresence",
         "farmingforblockheads",
+        "goblintraders",
         "ichunutil",
+        "mcwfences",
         "modmenu",
         "particlerain",
         "physicsmod",
+        "presencefootsteps",
+        "searchables",
         "sodium-extra",
+        "toolbelt",
         "xaerominimap"
       ],
       "newMc": [

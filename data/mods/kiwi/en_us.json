@@ -84,5 +84,21 @@
   "kiwi.config.qol.noForceBackup": "No Force Backup",
   "kiwi.config.qol.superClearChat": "Super Clear Chat",
   "kiwi.builder_mode.debug_entry": "Builder Mode is ON.",
-  "kiwi.builder_mode.debug_key_hint": "Long press %s to exit"
+  "kiwi.builder_mode.debug_key_hint": "Long press %s to exit",
+  "kiwi.config.customization.disableStonecuttingNamespaces.desc": "Namespaces excluded from auto-generated stonecutting recipes (use \"*\" to exclude all)",
+  "kiwi.config.customization.kSwitchAutoStonecuttingRecipes.desc": "Automatically generates stonecutting recipes between blocks of the same kSwitch group",
+  "kiwi.config.qol.noForceBackup.desc": "Skips the world backup prompt shown before loading a world",
+  "kiwi.config.qol.superClearChat.desc": "Also clears titles, toasts, and stops sounds when clearing the chat (F3+D)",
+  "gui.kiwi.config": "Configuration",
+  "gui.kiwi.config.invalid": "Invalid value. Fix it before saving.",
+  "gui.kiwi.config.range": "Range: %s ~ %s",
+  "gui.kiwi.config.subtitle": "%s: %s",
+  "kiwi.config.configUiPreference": "Config UI Preference",
+  "kiwi.config.configUiPreference.auto": "Auto",
+  "kiwi.config.configUiPreference.auto.desc": "Prefer Cloth Config when available, otherwise use Jade.",
+  "kiwi.config.configUiPreference.cloth": "Cloth Config",
+  "kiwi.config.configUiPreference.cloth.desc": "Prefer Cloth Config's configuration screen.",
+  "kiwi.config.configUiPreference.desc": "Which mod's configuration screen to open. If the preferred mod is not installed, the other available screen is used.",
+  "kiwi.config.configUiPreference.jade": "Jade",
+  "kiwi.config.configUiPreference.jade.desc": "Prefer Jade's configuration screen."
 }

@@ -1232,5 +1232,9 @@
   "axiom.config.blueprint.custom_path": "Custom Path",
   "axiom.config.blueprint.custom_path.description": "Custom path to use for the blueprint browser. Allows you to use the same blueprint folder between multiple instances",
   "axiom.config.blueprint.default_tags": "Default Tags",
-  "axiom.config.blueprint.default_tags.description": "List of comma-separated values for the default tags shown when creating a blueprint"
+  "axiom.config.blueprint.default_tags.description": "List of comma-separated values for the default tags shown when creating a blueprint",
+  "axiom.tool.stamp.random_yz_flip": "Random Y/Z Flip",
+  "axiom.tool.stamp.random_xy_flip": "Random X/Y Flip",
+  "axiom.tool.stamp.random_x_rotation": "Random X Rotation",
+  "axiom.tool.stamp.random_z_rotation": "Random Z Rotation"
 }

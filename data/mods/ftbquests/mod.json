@@ -48,7 +48,24 @@
         "ftbquests.gui.dependency_line_visibility",
         "ftbquests.task.ftbquests.custom.recipe_focus",
         "ftbquests.task.ftbquests.custom.recipe_focus.tooltip",
-        "ftbquests.reward.ftbquests.currency.title"
+        "ftbquests.reward.ftbquests.currency.title",
+        "key.ftbquests.gui_quest_panel.add_item",
+        "ftbquests.dependents",
+        "ftbquests.dependencies.show.all",
+        "ftbquests.dependencies.show.completed",
+        "ftbquests.dependencies.show.uncompleted",
+        "ftbquests.resource.bg_color",
+        "ftbquests.resource.bg_color.tooltip",
+        "ftbquests.resource.text_color",
+        "ftbquests.resource.text_color.tooltip",
+        "ftbquests.resource.recipe_id",
+        "ftbquests.resource.recipe_id.tooltip",
+        "ftbquests.resource.recipe_type",
+        "ftbquests.resource.recipe_type.tooltip",
+        "ftbquests.gui.resource_insertion_hint",
+        "ftbquests.pinned.pinned_quests_scale.tooltip",
+        "ftbquests.pinned.pinned_quests_scale_widget",
+        "ftbquests.pinned.pinned_quests_scale_widget.tooltip"
       ]
     },
     {
@@ -205,11 +222,28 @@
         "ftbquests.gui.dependency_line_visibility",
         "ftbquests.task.ftbquests.custom.recipe_focus",
         "ftbquests.task.ftbquests.custom.recipe_focus.tooltip",
-        "ftbquests.reward.ftbquests.currency.title"
+        "ftbquests.reward.ftbquests.currency.title",
+        "key.ftbquests.gui_quest_panel.add_item",
+        "ftbquests.dependents",
+        "ftbquests.dependencies.show.all",
+        "ftbquests.dependencies.show.completed",
+        "ftbquests.dependencies.show.uncompleted",
+        "ftbquests.resource.bg_color",
+        "ftbquests.resource.bg_color.tooltip",
+        "ftbquests.resource.text_color",
+        "ftbquests.resource.text_color.tooltip",
+        "ftbquests.resource.recipe_id",
+        "ftbquests.resource.recipe_id.tooltip",
+        "ftbquests.resource.recipe_type",
+        "ftbquests.resource.recipe_type.tooltip",
+        "ftbquests.gui.resource_insertion_hint",
+        "ftbquests.pinned.pinned_quests_scale.tooltip",
+        "ftbquests.pinned.pinned_quests_scale_widget",
+        "ftbquests.pinned.pinned_quests_scale_widget.tooltip"
       ]
     },
     {
-      "modVersion": "ftb-quests-neoforge-2101.1.39",
+      "modVersion": "ftb-quests-neoforge-2101.1.41",
       "mcVersion": "1.21.1",
       "loader": "neoforge",
       "missingKeys": [
@@ -221,12 +255,10 @@
         "key.category.ftbquests.gui_quest_panel",
         "key.ftbquests.keys.quests",
         "key.ftbquests.keys.cycle_pinned_tracker",
-        "ftbquests.gui.insert_hover_tooltip",
         "ftbquests.gui.info.ctrl_a_select_all",
         "ftbquests.gui.info.ctrl_d_deselect_all",
         "ftbquests.gui.info.ctrl_arrow_move",
-        "commands.ftbquests.command.feedback.progression_paused",
-        "ftbquests.gui.hover_text"
+        "commands.ftbquests.command.feedback.progression_paused"
       ]
     }
   ],
@@ -257,5 +289,5 @@
     "contributors": [],
     "builtinPercent": 66
   },
-  "updatedAt": "2026-11-28"
+  "updatedAt": "2026-12-12"
 }

@@ -287,5 +287,22 @@
   "ftbquests.gui.dependency_line_visibility": "相依線可見度",
   "ftbquests.task.ftbquests.custom.recipe_focus": "配方焦點物品",
   "ftbquests.task.ftbquests.custom.recipe_focus.tooltip": "若不為空，點擊此任務時會在你使用的配方檢視模組中顯示此物品的配方\n若此自訂任務有相關物品，這可能很有用",
-  "ftbquests.reward.ftbquests.currency.title": "§e⬤§r %s"
+  "ftbquests.reward.ftbquests.currency.title": "§e⬤§r %s",
+  "key.ftbquests.gui_quest_panel.add_item": "插入物品",
+  "ftbquests.dependents": "後續任務",
+  "ftbquests.dependencies.show.all": "全部（%s）",
+  "ftbquests.dependencies.show.completed": "已完成（%s）",
+  "ftbquests.dependencies.show.uncompleted": "未完成（%s）",
+  "ftbquests.resource.bg_color": "背景顏色",
+  "ftbquests.resource.bg_color.tooltip": "區塊資源插入的背景顏色。行內插入時忽略。",
+  "ftbquests.resource.text_color": "文字顏色",
+  "ftbquests.resource.text_color.tooltip": "區塊與行內資源插入共用的文字顏色。",
+  "ftbquests.resource.recipe_id": "配方 ID",
+  "ftbquests.resource.recipe_id.tooltip": "若不為空，只會顯示此配方 ID\n若配方類型為空，則忽略此項",
+  "ftbquests.resource.recipe_type": "配方類型",
+  "ftbquests.resource.recipe_type.tooltip": "若不為空，只會顯示此 JEI 配方類型的配方\n若為空，則顯示所有類型的配方",
+  "ftbquests.gui.resource_insertion_hint": "左鍵：插入行內 | 右鍵：插入區塊",
+  "ftbquests.pinned.pinned_quests_scale.tooltip": "遊戲中釘選任務面板的字型縮放（未開啟任務畫面時）",
+  "ftbquests.pinned.pinned_quests_scale_widget": "釘選任務面板縮放（任務畫面）",
+  "ftbquests.pinned.pinned_quests_scale_widget.tooltip": "開啟任務畫面時釘選任務面板的字型縮放"
 }

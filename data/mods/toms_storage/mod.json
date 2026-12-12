@@ -19,14 +19,6 @@
   },
   "sourceVersions": [
     {
-      "modVersion": "26.3-2.12.3",
-      "mcVersion": "26.3",
-      "loader": "neoforge",
-      "missingKeys": [
-        "tooltip.toms_storage.sorting_by_mod"
-      ]
-    },
-    {
       "modVersion": "26.3-2.12.2-fabric",
       "mcVersion": "26.3",
       "loader": "fabric",
@@ -35,8 +27,8 @@
       ]
     },
     {
-      "modVersion": "26.2-2.11.3",
-      "mcVersion": "26.2",
+      "modVersion": "26.3-2.12.4",
+      "mcVersion": "26.3",
       "loader": "neoforge",
       "missingKeys": [
         "tooltip.toms_storage.sorting_by_mod"
@@ -51,7 +43,15 @@
       ]
     },
     {
-      "modVersion": "26.1-2.10.3",
+      "modVersion": "26.2-2.11.4",
+      "mcVersion": "26.2",
+      "loader": "neoforge",
+      "missingKeys": [
+        "tooltip.toms_storage.sorting_by_mod"
+      ]
+    },
+    {
+      "modVersion": "26.1-2.10.4",
       "mcVersion": "26.1.2",
       "loader": "neoforge",
       "missingKeys": [
@@ -75,19 +75,6 @@
       ]
     },
     {
-      "modVersion": "1.21.11-2.8.1",
-      "mcVersion": "1.21.11",
-      "loader": "neoforge",
-      "missingKeys": [
-        "tooltip.toms_storage.sorting_mod",
-        "tooltip.toms_storage.sorting_space_efficiency",
-        "tooltip.toms_storage.sorting_id",
-        "tooltip.toms_storage.sorting_type",
-        "tooltip.toms_storage.item_sync_error",
-        "tooltip.toms_storage.slots_used"
-      ]
-    },
-    {
       "modVersion": "1.21.11-2.8.0-fabric",
       "mcVersion": "1.21.11",
       "loader": "fabric",
@@ -101,8 +88,8 @@
       ]
     },
     {
-      "modVersion": "1.21.10-2.7.1",
-      "mcVersion": "1.21.10",
+      "modVersion": "1.21.11-2.8.2",
+      "mcVersion": "1.21.11",
       "loader": "neoforge",
       "missingKeys": [
         "tooltip.toms_storage.sorting_mod",
@@ -117,6 +104,19 @@
       "modVersion": "1.21.10-2.7.0-fabric",
       "mcVersion": "1.21.10",
       "loader": "fabric",
+      "missingKeys": [
+        "tooltip.toms_storage.sorting_mod",
+        "tooltip.toms_storage.sorting_space_efficiency",
+        "tooltip.toms_storage.sorting_id",
+        "tooltip.toms_storage.sorting_type",
+        "tooltip.toms_storage.item_sync_error",
+        "tooltip.toms_storage.slots_used"
+      ]
+    },
+    {
+      "modVersion": "1.21.10-2.7.2",
+      "mcVersion": "1.21.10",
+      "loader": "neoforge",
       "missingKeys": [
         "tooltip.toms_storage.sorting_mod",
         "tooltip.toms_storage.sorting_space_efficiency",
@@ -263,5 +263,5 @@
     },
     "contributors": []
   },
-  "updatedAt": "2026-11-28"
+  "updatedAt": "2026-12-12"
 }

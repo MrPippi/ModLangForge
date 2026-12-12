@@ -487,5 +487,13 @@
   "distanthorizons.config.enum.EDhApiGrassSideRendering.AS_DIRT": "視為泥土",
   "distanthorizons.config.enum.EDhApiRenderingEngine.AUTO": "自動",
   "distanthorizons.config.enum.EDhApiRenderingEngine.OPEN_GL": "OpenGL",
-  "distanthorizons.config.enum.EDhApiRenderingEngine.BLAZE_3D": "Blaze3D"
+  "distanthorizons.config.enum.EDhApiRenderingEngine.BLAZE_3D": "Blaze3D",
+  "distanthorizons.config.client.advanced.graphics.model": "LOD 模型",
+  "distanthorizons.config.client.advanced.graphics.model.enableBlockModels": "啟用 LOD 模型",
+  "distanthorizons.config.client.advanced.graphics.model.enableBlockModels.@tooltip": "啟用時，附近的 LOD 會以方塊的真實形狀呈現，\n而不是完整的立方體。\n停用時，所有 LOD 都會以完整立方體呈現。\n\n僅適用於最高細節的 LOD。",
+  "distanthorizons.config.client.advanced.graphics.model.enableNonCollidingBlockModels": "渲染無碰撞模型",
+  "distanthorizons.config.client.advanced.graphics.model.enableNonCollidingBlockModels.@tooltip": "啟用時，沒有碰撞的方塊（植物、花）\n也會以其方塊模型呈現。\n\n關閉 LOD 方塊模型時會一併關閉。",
+  "distanthorizons.config.client.advanced.graphics.model.blocksDontRenderModelCsv": "不渲染模型的方塊",
+  "distanthorizons.config.client.advanced.graphics.model.blocksDontRenderModelCsv.@tooltip": "以逗號分隔的方塊資源位置清單，\nDH 不會以這些方塊的模型渲染。\n部分相符／不完整的資源位置也會視為相符。\n\n範例：\"minecraft:oak_fence,stairs\"\n\n變更後需要重新啟動。",
+  "distanthorizons.config.enum.EDhApiGrassSideRendering.GRASS_TOP_BLOCK": "草方塊頂部"
 }

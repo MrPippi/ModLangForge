@@ -15,5 +15,6 @@
   "advancements.quark.tatami_gaeshi.title": "畳返し！",
   "advancements.quark.tatami_gaeshi.description": "用竹蓆地毯擊中某樣東西",
   "quark.pack.emote_icon_pack": "Quark 表情圖示包",
-  "quark.gui.config.social.github": "Quark 的 GitHub"
+  "quark.gui.config.social.github": "Quark 的 GitHub",
+  "quark.jei.hint.big_stone_clusters": "在下列生態域中，於 Y 座標 %1$s 至 %2$s 之間以大型晶簇生成：\n"
 }

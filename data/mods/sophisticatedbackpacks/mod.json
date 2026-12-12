@@ -17,7 +17,7 @@
   },
   "sourceVersions": [
     {
-      "modVersion": "26.3-3.26.23.2266",
+      "modVersion": "26.3-3.26.29.2294",
       "mcVersion": "26.3",
       "loader": "neoforge",
       "missingKeys": [
@@ -27,7 +27,7 @@
       ]
     },
     {
-      "modVersion": "26.2-3.26.22.2265",
+      "modVersion": "26.2-3.26.27.2291",
       "mcVersion": "26.2",
       "loader": "neoforge",
       "missingKeys": [
@@ -37,7 +37,7 @@
       ]
     },
     {
-      "modVersion": "26.1.2-3.26.23.2262",
+      "modVersion": "26.1.2-3.26.28.2290",
       "mcVersion": "26.1.2",
       "loader": "neoforge",
       "missingKeys": [
@@ -98,7 +98,29 @@
         "sophisticatedbackpacks.configuration.disallowInventoryEntities",
         "sophisticatedbackpacks.configuration.entityBlockList",
         "sophisticatedbackpacks.configuration.hostileOverrides",
-        "sophisticatedbackpacks.configuration.passiveOverrides"
+        "sophisticatedbackpacks.configuration.passiveOverrides",
+        "gui.sophisticatedbackpacks.upgrades.sleeping.tooltip",
+        "item.sophisticatedbackpacks.sleeping_upgrade",
+        "item.sophisticatedbackpacks.sleeping_upgrade.tooltip",
+        "jei.sophisticatedbackpacks.sleeping_upgrade.mixed_wool",
+        "jei.sophisticatedbackpacks.sleeping_upgrade.matching_wool",
+        "item.sophisticatedbackpacks.sleeping_bag_preview",
+        "block.sophisticatedbackpacks.sleeping_bag",
+        "upgrade_group.sophisticatedbackpacks.sleeping",
+        "sleeping.sophisticatedbackpacks.deploy",
+        "sleeping.sophisticatedbackpacks.pick_up",
+        "sleeping.sophisticatedbackpacks.key_enabled",
+        "sleeping.sophisticatedbackpacks.key_disabled",
+        "sleeping.sophisticatedbackpacks.key_detail",
+        "gui.sophisticatedbackpacks.status.sleeping_bag_occupied",
+        "gui.sophisticatedbackpacks.status.sleeping_bag_unsafe_dimension",
+        "gui.sophisticatedbackpacks.status.sleeping_bag_unsafe_space",
+        "gui.sophisticatedbackpacks.status.sleeping_bag_look_at_ground",
+        "gui.sophisticatedbackpacks.status.sleeping_bag_no_space",
+        "gui.sophisticatedbackpacks.status.sleeping_bag_protected",
+        "gui.sophisticatedbackpacks.status.sleeping_bag_physical_backpack_required",
+        "gui.sophisticatedbackpacks.status.sleeping_bag_primary_backpack_required",
+        "sleeping.sophisticatedbackpacks.remove_deployed"
       ]
     },
     {
@@ -112,7 +134,29 @@
         "sophisticatedbackpacks.configuration.noInteractionBlocks.tooltip",
         "sophisticatedbackpacks.configuration.noConnectionBlocks.tooltip",
         "sophisticatedbackpacks.configuration.disallowedItems.tooltip",
-        "sophisticatedbackpacks.configuration.maxUpgradesPerStorage.tooltip"
+        "sophisticatedbackpacks.configuration.maxUpgradesPerStorage.tooltip",
+        "gui.sophisticatedbackpacks.upgrades.sleeping.tooltip",
+        "item.sophisticatedbackpacks.sleeping_upgrade",
+        "item.sophisticatedbackpacks.sleeping_upgrade.tooltip",
+        "jei.sophisticatedbackpacks.sleeping_upgrade.mixed_wool",
+        "jei.sophisticatedbackpacks.sleeping_upgrade.matching_wool",
+        "item.sophisticatedbackpacks.sleeping_bag_preview",
+        "block.sophisticatedbackpacks.sleeping_bag",
+        "upgrade_group.sophisticatedbackpacks.sleeping",
+        "sleeping.sophisticatedbackpacks.deploy",
+        "sleeping.sophisticatedbackpacks.pick_up",
+        "sleeping.sophisticatedbackpacks.key_enabled",
+        "sleeping.sophisticatedbackpacks.key_disabled",
+        "sleeping.sophisticatedbackpacks.key_detail",
+        "gui.sophisticatedbackpacks.status.sleeping_bag_occupied",
+        "gui.sophisticatedbackpacks.status.sleeping_bag_unsafe_dimension",
+        "gui.sophisticatedbackpacks.status.sleeping_bag_unsafe_space",
+        "gui.sophisticatedbackpacks.status.sleeping_bag_look_at_ground",
+        "gui.sophisticatedbackpacks.status.sleeping_bag_no_space",
+        "gui.sophisticatedbackpacks.status.sleeping_bag_protected",
+        "gui.sophisticatedbackpacks.status.sleeping_bag_physical_backpack_required",
+        "gui.sophisticatedbackpacks.status.sleeping_bag_primary_backpack_required",
+        "sleeping.sophisticatedbackpacks.remove_deployed"
       ]
     },
     {
@@ -126,7 +170,29 @@
         "sophisticatedbackpacks.configuration.noInteractionBlocks.tooltip",
         "sophisticatedbackpacks.configuration.noConnectionBlocks.tooltip",
         "sophisticatedbackpacks.configuration.disallowedItems.tooltip",
-        "sophisticatedbackpacks.configuration.maxUpgradesPerStorage.tooltip"
+        "sophisticatedbackpacks.configuration.maxUpgradesPerStorage.tooltip",
+        "gui.sophisticatedbackpacks.upgrades.sleeping.tooltip",
+        "item.sophisticatedbackpacks.sleeping_upgrade",
+        "item.sophisticatedbackpacks.sleeping_upgrade.tooltip",
+        "jei.sophisticatedbackpacks.sleeping_upgrade.mixed_wool",
+        "jei.sophisticatedbackpacks.sleeping_upgrade.matching_wool",
+        "item.sophisticatedbackpacks.sleeping_bag_preview",
+        "block.sophisticatedbackpacks.sleeping_bag",
+        "upgrade_group.sophisticatedbackpacks.sleeping",
+        "sleeping.sophisticatedbackpacks.deploy",
+        "sleeping.sophisticatedbackpacks.pick_up",
+        "sleeping.sophisticatedbackpacks.key_enabled",
+        "sleeping.sophisticatedbackpacks.key_disabled",
+        "sleeping.sophisticatedbackpacks.key_detail",
+        "gui.sophisticatedbackpacks.status.sleeping_bag_occupied",
+        "gui.sophisticatedbackpacks.status.sleeping_bag_unsafe_dimension",
+        "gui.sophisticatedbackpacks.status.sleeping_bag_unsafe_space",
+        "gui.sophisticatedbackpacks.status.sleeping_bag_look_at_ground",
+        "gui.sophisticatedbackpacks.status.sleeping_bag_no_space",
+        "gui.sophisticatedbackpacks.status.sleeping_bag_protected",
+        "gui.sophisticatedbackpacks.status.sleeping_bag_physical_backpack_required",
+        "gui.sophisticatedbackpacks.status.sleeping_bag_primary_backpack_required",
+        "sleeping.sophisticatedbackpacks.remove_deployed"
       ]
     },
     {
@@ -140,7 +206,29 @@
         "sophisticatedbackpacks.configuration.noInteractionBlocks.tooltip",
         "sophisticatedbackpacks.configuration.noConnectionBlocks.tooltip",
         "sophisticatedbackpacks.configuration.disallowedItems.tooltip",
-        "sophisticatedbackpacks.configuration.maxUpgradesPerStorage.tooltip"
+        "sophisticatedbackpacks.configuration.maxUpgradesPerStorage.tooltip",
+        "gui.sophisticatedbackpacks.upgrades.sleeping.tooltip",
+        "item.sophisticatedbackpacks.sleeping_upgrade",
+        "item.sophisticatedbackpacks.sleeping_upgrade.tooltip",
+        "jei.sophisticatedbackpacks.sleeping_upgrade.mixed_wool",
+        "jei.sophisticatedbackpacks.sleeping_upgrade.matching_wool",
+        "item.sophisticatedbackpacks.sleeping_bag_preview",
+        "block.sophisticatedbackpacks.sleeping_bag",
+        "upgrade_group.sophisticatedbackpacks.sleeping",
+        "sleeping.sophisticatedbackpacks.deploy",
+        "sleeping.sophisticatedbackpacks.pick_up",
+        "sleeping.sophisticatedbackpacks.key_enabled",
+        "sleeping.sophisticatedbackpacks.key_disabled",
+        "sleeping.sophisticatedbackpacks.key_detail",
+        "gui.sophisticatedbackpacks.status.sleeping_bag_occupied",
+        "gui.sophisticatedbackpacks.status.sleeping_bag_unsafe_dimension",
+        "gui.sophisticatedbackpacks.status.sleeping_bag_unsafe_space",
+        "gui.sophisticatedbackpacks.status.sleeping_bag_look_at_ground",
+        "gui.sophisticatedbackpacks.status.sleeping_bag_no_space",
+        "gui.sophisticatedbackpacks.status.sleeping_bag_protected",
+        "gui.sophisticatedbackpacks.status.sleeping_bag_physical_backpack_required",
+        "gui.sophisticatedbackpacks.status.sleeping_bag_primary_backpack_required",
+        "sleeping.sophisticatedbackpacks.remove_deployed"
       ]
     },
     {
@@ -154,7 +242,29 @@
         "sophisticatedbackpacks.configuration.noInteractionBlocks.tooltip",
         "sophisticatedbackpacks.configuration.noConnectionBlocks.tooltip",
         "sophisticatedbackpacks.configuration.disallowedItems.tooltip",
-        "sophisticatedbackpacks.configuration.maxUpgradesPerStorage.tooltip"
+        "sophisticatedbackpacks.configuration.maxUpgradesPerStorage.tooltip",
+        "gui.sophisticatedbackpacks.upgrades.sleeping.tooltip",
+        "item.sophisticatedbackpacks.sleeping_upgrade",
+        "item.sophisticatedbackpacks.sleeping_upgrade.tooltip",
+        "jei.sophisticatedbackpacks.sleeping_upgrade.mixed_wool",
+        "jei.sophisticatedbackpacks.sleeping_upgrade.matching_wool",
+        "item.sophisticatedbackpacks.sleeping_bag_preview",
+        "block.sophisticatedbackpacks.sleeping_bag",
+        "upgrade_group.sophisticatedbackpacks.sleeping",
+        "sleeping.sophisticatedbackpacks.deploy",
+        "sleeping.sophisticatedbackpacks.pick_up",
+        "sleeping.sophisticatedbackpacks.key_enabled",
+        "sleeping.sophisticatedbackpacks.key_disabled",
+        "sleeping.sophisticatedbackpacks.key_detail",
+        "gui.sophisticatedbackpacks.status.sleeping_bag_occupied",
+        "gui.sophisticatedbackpacks.status.sleeping_bag_unsafe_dimension",
+        "gui.sophisticatedbackpacks.status.sleeping_bag_unsafe_space",
+        "gui.sophisticatedbackpacks.status.sleeping_bag_look_at_ground",
+        "gui.sophisticatedbackpacks.status.sleeping_bag_no_space",
+        "gui.sophisticatedbackpacks.status.sleeping_bag_protected",
+        "gui.sophisticatedbackpacks.status.sleeping_bag_physical_backpack_required",
+        "gui.sophisticatedbackpacks.status.sleeping_bag_primary_backpack_required",
+        "sleeping.sophisticatedbackpacks.remove_deployed"
       ]
     },
     {
@@ -168,11 +278,33 @@
         "sophisticatedbackpacks.configuration.noInteractionBlocks.tooltip",
         "sophisticatedbackpacks.configuration.noConnectionBlocks.tooltip",
         "sophisticatedbackpacks.configuration.disallowedItems.tooltip",
-        "sophisticatedbackpacks.configuration.maxUpgradesPerStorage.tooltip"
+        "sophisticatedbackpacks.configuration.maxUpgradesPerStorage.tooltip",
+        "gui.sophisticatedbackpacks.upgrades.sleeping.tooltip",
+        "item.sophisticatedbackpacks.sleeping_upgrade",
+        "item.sophisticatedbackpacks.sleeping_upgrade.tooltip",
+        "jei.sophisticatedbackpacks.sleeping_upgrade.mixed_wool",
+        "jei.sophisticatedbackpacks.sleeping_upgrade.matching_wool",
+        "item.sophisticatedbackpacks.sleeping_bag_preview",
+        "block.sophisticatedbackpacks.sleeping_bag",
+        "upgrade_group.sophisticatedbackpacks.sleeping",
+        "sleeping.sophisticatedbackpacks.deploy",
+        "sleeping.sophisticatedbackpacks.pick_up",
+        "sleeping.sophisticatedbackpacks.key_enabled",
+        "sleeping.sophisticatedbackpacks.key_disabled",
+        "sleeping.sophisticatedbackpacks.key_detail",
+        "gui.sophisticatedbackpacks.status.sleeping_bag_occupied",
+        "gui.sophisticatedbackpacks.status.sleeping_bag_unsafe_dimension",
+        "gui.sophisticatedbackpacks.status.sleeping_bag_unsafe_space",
+        "gui.sophisticatedbackpacks.status.sleeping_bag_look_at_ground",
+        "gui.sophisticatedbackpacks.status.sleeping_bag_no_space",
+        "gui.sophisticatedbackpacks.status.sleeping_bag_protected",
+        "gui.sophisticatedbackpacks.status.sleeping_bag_physical_backpack_required",
+        "gui.sophisticatedbackpacks.status.sleeping_bag_primary_backpack_required",
+        "sleeping.sophisticatedbackpacks.remove_deployed"
       ]
     },
     {
-      "modVersion": "1.21.1-3.26.23.2263",
+      "modVersion": "1.21.1-3.26.27.2292",
       "mcVersion": "1.21.1",
       "loader": "neoforge",
       "missingKeys": [
@@ -214,7 +346,7 @@
       "url": null
     },
     "contributors": [],
-    "builtinPercent": 44
+    "builtinPercent": 41
   },
-  "updatedAt": "2026-11-28"
+  "updatedAt": "2026-12-12"
 }

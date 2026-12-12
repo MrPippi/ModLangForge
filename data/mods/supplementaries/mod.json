@@ -92,15 +92,21 @@
         "supplementaries.configuration.slimed_effect.environmental_mud_ball_compat",
         "supplementaries.configuration.slimed_effect.environmental_mud_ball_compat.description",
         "supplementaries.configuration.slimed_effect.mud_ball_duration",
-        "supplementaries.configuration.slimed_effect.mud_ball_duration.description"
+        "supplementaries.configuration.slimed_effect.mud_ball_duration.description",
+        "fluid.supplementaries.rubber",
+        "item.supplementaries.orichalcum",
+        "supplementaries.configuration.orichalcum",
+        "supplementaries.configuration.rope.broken_by_arrows",
+        "supplementaries.configuration.configs_button_position",
+        "supplementaries.configuration.general.configs_button_position"
       ]
     },
     {
-      "modVersion": "1.21.1-4.1.4",
+      "modVersion": "1.21.1-4.1.6",
       "mcVersion": "1.21.1",
       "loaders": [
-        "fabric",
-        "neoforge"
+        "neoforge",
+        "fabric"
       ],
       "missingKeys": [
         "supplementaries.configuration.tools.stasis",
@@ -131,7 +137,7 @@
       "url": null
     },
     "contributors": [],
-    "builtinPercent": 47
+    "builtinPercent": 46
   },
-  "updatedAt": "2026-11-28"
+  "updatedAt": "2026-12-12"
 }

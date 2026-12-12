@@ -15,37 +15,37 @@
   },
   "sourceVersions": [
     {
-      "modVersion": "forge-26.3-1.47.2",
+      "modVersion": "forge-26.3-1.47.3",
       "mcVersion": "26.3",
       "loader": "forge",
       "missingKeys": []
     },
     {
-      "modVersion": "neoforge-26.3-1.47.2",
+      "modVersion": "neoforge-26.3-1.47.3",
       "mcVersion": "26.3",
       "loader": "neoforge",
       "missingKeys": []
     },
     {
-      "modVersion": "fabric-26.3-1.47.2",
+      "modVersion": "fabric-26.3-1.47.3",
       "mcVersion": "26.3",
       "loader": "fabric",
       "missingKeys": []
     },
     {
-      "modVersion": "forge-26.2-1.47.2",
+      "modVersion": "forge-26.2-1.47.3",
       "mcVersion": "26.2",
       "loader": "forge",
       "missingKeys": []
     },
     {
-      "modVersion": "neoforge-26.2-1.47.2",
+      "modVersion": "neoforge-26.2-1.47.3",
       "mcVersion": "26.2",
       "loader": "neoforge",
       "missingKeys": []
     },
     {
-      "modVersion": "fabric-26.2-1.47.2",
+      "modVersion": "fabric-26.2-1.47.3",
       "mcVersion": "26.2",
       "loader": "fabric",
       "missingKeys": []
@@ -215,6 +215,14 @@
       "missingKeys": [
         "key.category.xaeroworldmap.controls"
       ]
+    },
+    {
+      "modVersion": "fabric-1.21.1-1.47.0",
+      "mcVersion": "1.21.1",
+      "loader": "fabric",
+      "missingKeys": [
+        "key.category.xaeroworldmap.controls"
+      ]
     }
   ],
   "mcVersions": [
@@ -250,5 +258,5 @@
     },
     "contributors": []
   },
-  "updatedAt": "2026-11-28"
+  "updatedAt": "2026-12-12"
 }

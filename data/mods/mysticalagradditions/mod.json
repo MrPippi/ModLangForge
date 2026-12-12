@@ -14,7 +14,7 @@
   },
   "sourceVersions": [
     {
-      "modVersion": "9.0.4",
+      "modVersion": "9.0.5",
       "mcVersion": "26.1.2",
       "loader": "neoforge",
       "missingKeys": [
@@ -27,19 +27,13 @@
       ]
     },
     {
-      "modVersion": "8.0.15",
+      "modVersion": "8.0.16",
       "mcVersion": "1.21.1",
       "loader": "neoforge",
       "missingKeys": [
         "block.mysticalagradditions.molten_prosperity",
-        "block.mysticalagradditions.molten_inferium",
-        "block.mysticalagradditions.molten_prudentium",
-        "block.mysticalagradditions.molten_tertium",
-        "block.mysticalagradditions.molten_imperium",
-        "block.mysticalagradditions.molten_supremium",
         "block.mysticalagradditions.molten_awakened_supremium",
         "block.mysticalagradditions.molten_insanium",
-        "block.mysticalagradditions.molten_soulium",
         "item.mysticalagradditions.molten_prosperity_bucket",
         "item.mysticalagradditions.molten_awakened_supremium_bucket",
         "item.mysticalagradditions.molten_insanium_bucket",
@@ -72,5 +66,5 @@
     "contributors": [],
     "builtinPercent": 35
   },
-  "updatedAt": "2026-10-24"
+  "updatedAt": "2026-12-12"
 }

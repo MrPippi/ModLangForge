@@ -2,5 +2,13 @@
   "jm.webmap.automap_dialog_start": "Start Auto-Map",
   "jm.waypoint.settings.override": "Override",
   "jm.waypoint.settings.override.tooltip": "Force this group's value for this row onto all waypoints in the group.",
-  "jm.waypoint.settings.row_icon_color": "Icon Color"
+  "jm.waypoint.settings.row_icon_color": "Icon Color",
+  "jm.advanced.tile_render_type": "Map Tile Render Type",
+  "jm.advanced.tile_render_type.tooltip": "Optimize map tile rendering for your video card if they become blurry. Values adjust texture filter + wrap type: 1=Linear+Mirrored, 2=Linear+Clamped, 3=Nearest+Mirrored, 4=Nearest+Clamped.",
+  "jm.common.grid_style_checkers": "Checkers",
+  "jm.common.grid_style_dots": "Dots",
+  "jm.common.renderdistance_cave_min": "Cave Min Distance",
+  "jm.common.renderdistance_cave_min.tooltip": "Radius of chunks around you that are always mapped when underground or in dimensions with no sky. Lower values can improve performance. Values geater than Minecraft's Render Distance have no effect.\nSet to 0 to mirror video option chunk render range.",
+  "jm.common.renderdistance_surface_min": "Surface Min Distance",
+  "jm.common.renderdistance_surface_min.tooltip": "Radius of chunks around you that are always mapped on the surface in dimensions with a sky. Lower values can improve performance. Values geater than Minecraft's Render Distance have no effect.\nSet to 0 to mirror video option chunk render range."
 }

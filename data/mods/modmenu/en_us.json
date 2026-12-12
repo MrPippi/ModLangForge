@@ -24,5 +24,7 @@
   "option.modmenu.sorting.has_update": "Has Update",
   "modmenu.modrinth.v2_removed.title": "Update check failed",
   "modmenu.modrinth.v2_removed.description": "Cannot check for updates because Modrinth's API v2 is no longer available.",
-  "modmenu.bluesky": "Bluesky"
+  "modmenu.bluesky": "Bluesky",
+  "option.modmenu.game_menu_button_style.below_bugs": "Below Bugs",
+  "option.modmenu.game_menu_button_style.replace_bugs": "Replace Bugs"
 }

@@ -19,109 +19,325 @@
       "modVersion": "0.3.3+fix1+26.2+neoforge",
       "mcVersion": "26.3",
       "loader": "neoforge",
-      "missingKeys": []
+      "missingKeys": [
+        "particle_core.particle_core_config.NONE.desc",
+        "particle_core.particle_core_config.SELF.desc",
+        "particle_core.particle_core_config.PLAYER.desc",
+        "particle_core.particle_core_config.ALL.desc",
+        "particle_core.particle_core_config.turnOffPotionParticles.desc",
+        "particle_core.particle_core_config.reduceAllChance.desc",
+        "particle_core.particle_core_config.reduceDecreasedChance.desc",
+        "particle_core.particle_core_config.disableParticles.desc",
+        "particle_core.particle_core_config.byTypeReductions.desc"
+      ]
     },
     {
       "modVersion": "0.3.3+fix1+26.2",
       "mcVersion": "26.3",
       "loader": "fabric",
-      "missingKeys": []
+      "missingKeys": [
+        "particle_core.particle_core_config.NONE.desc",
+        "particle_core.particle_core_config.SELF.desc",
+        "particle_core.particle_core_config.PLAYER.desc",
+        "particle_core.particle_core_config.ALL.desc",
+        "particle_core.particle_core_config.turnOffPotionParticles.desc",
+        "particle_core.particle_core_config.reduceAllChance.desc",
+        "particle_core.particle_core_config.reduceDecreasedChance.desc",
+        "particle_core.particle_core_config.disableParticles.desc",
+        "particle_core.particle_core_config.byTypeReductions.desc"
+      ]
     },
     {
       "modVersion": "0.3.3+fix1+26.2+neoforge",
       "mcVersion": "26.2",
       "loader": "neoforge",
-      "missingKeys": []
+      "missingKeys": [
+        "particle_core.particle_core_config.NONE.desc",
+        "particle_core.particle_core_config.SELF.desc",
+        "particle_core.particle_core_config.PLAYER.desc",
+        "particle_core.particle_core_config.ALL.desc",
+        "particle_core.particle_core_config.turnOffPotionParticles.desc",
+        "particle_core.particle_core_config.reduceAllChance.desc",
+        "particle_core.particle_core_config.reduceDecreasedChance.desc",
+        "particle_core.particle_core_config.disableParticles.desc",
+        "particle_core.particle_core_config.byTypeReductions.desc"
+      ]
     },
     {
       "modVersion": "0.3.3+fix1+26.2",
       "mcVersion": "26.2",
       "loader": "fabric",
-      "missingKeys": []
+      "missingKeys": [
+        "particle_core.particle_core_config.NONE.desc",
+        "particle_core.particle_core_config.SELF.desc",
+        "particle_core.particle_core_config.PLAYER.desc",
+        "particle_core.particle_core_config.ALL.desc",
+        "particle_core.particle_core_config.turnOffPotionParticles.desc",
+        "particle_core.particle_core_config.reduceAllChance.desc",
+        "particle_core.particle_core_config.reduceDecreasedChance.desc",
+        "particle_core.particle_core_config.disableParticles.desc",
+        "particle_core.particle_core_config.byTypeReductions.desc"
+      ]
     },
     {
       "modVersion": "0.3.2+26.1+neoforge",
       "mcVersion": "26.1",
       "loader": "neoforge",
-      "missingKeys": []
+      "missingKeys": [
+        "particle_core.particle_core_config.NONE.desc",
+        "particle_core.particle_core_config.SELF.desc",
+        "particle_core.particle_core_config.PLAYER.desc",
+        "particle_core.particle_core_config.ALL.desc",
+        "particle_core.particle_core_config.turnOffPotionParticles.desc",
+        "particle_core.particle_core_config.reduceAllChance.desc",
+        "particle_core.particle_core_config.reduceDecreasedChance.desc",
+        "particle_core.particle_core_config.disableParticles.desc",
+        "particle_core.particle_core_config.byTypeReductions.desc"
+      ]
     },
     {
       "modVersion": "0.3.2+26.1",
       "mcVersion": "26.1",
       "loader": "fabric",
-      "missingKeys": []
+      "missingKeys": [
+        "particle_core.particle_core_config.NONE.desc",
+        "particle_core.particle_core_config.SELF.desc",
+        "particle_core.particle_core_config.PLAYER.desc",
+        "particle_core.particle_core_config.ALL.desc",
+        "particle_core.particle_core_config.turnOffPotionParticles.desc",
+        "particle_core.particle_core_config.reduceAllChance.desc",
+        "particle_core.particle_core_config.reduceDecreasedChance.desc",
+        "particle_core.particle_core_config.disableParticles.desc",
+        "particle_core.particle_core_config.byTypeReductions.desc"
+      ]
     },
     {
       "modVersion": "0.3.2+1.21.11+neoforge",
       "mcVersion": "1.21.11",
       "loader": "neoforge",
-      "missingKeys": []
+      "missingKeys": [
+        "particle_core.particle_core_config.NONE.desc",
+        "particle_core.particle_core_config.SELF.desc",
+        "particle_core.particle_core_config.PLAYER.desc",
+        "particle_core.particle_core_config.ALL.desc",
+        "particle_core.particle_core_config.turnOffPotionParticles.desc",
+        "particle_core.particle_core_config.reduceAllChance.desc",
+        "particle_core.particle_core_config.reduceDecreasedChance.desc",
+        "particle_core.particle_core_config.disableParticles.desc",
+        "particle_core.particle_core_config.byTypeReductions.desc"
+      ]
     },
     {
       "modVersion": "0.3.2+1.21.11",
       "mcVersion": "1.21.11",
       "loader": "fabric",
-      "missingKeys": []
+      "missingKeys": [
+        "particle_core.particle_core_config.NONE.desc",
+        "particle_core.particle_core_config.SELF.desc",
+        "particle_core.particle_core_config.PLAYER.desc",
+        "particle_core.particle_core_config.ALL.desc",
+        "particle_core.particle_core_config.turnOffPotionParticles.desc",
+        "particle_core.particle_core_config.reduceAllChance.desc",
+        "particle_core.particle_core_config.reduceDecreasedChance.desc",
+        "particle_core.particle_core_config.disableParticles.desc",
+        "particle_core.particle_core_config.byTypeReductions.desc"
+      ]
     },
     {
       "modVersion": "0.3.2+1.21.9+neoforge",
       "mcVersion": "1.21.9",
       "loader": "neoforge",
-      "missingKeys": []
+      "missingKeys": [
+        "particle_core.particle_core_config.NONE.desc",
+        "particle_core.particle_core_config.SELF.desc",
+        "particle_core.particle_core_config.PLAYER.desc",
+        "particle_core.particle_core_config.ALL.desc",
+        "particle_core.particle_core_config.turnOffPotionParticles.desc",
+        "particle_core.particle_core_config.reduceAllChance.desc",
+        "particle_core.particle_core_config.reduceDecreasedChance.desc",
+        "particle_core.particle_core_config.disableParticles.desc",
+        "particle_core.particle_core_config.byTypeReductions.desc"
+      ]
     },
     {
       "modVersion": "0.3.2+1.21.9",
       "mcVersion": "1.21.9",
       "loader": "fabric",
-      "missingKeys": []
+      "missingKeys": [
+        "particle_core.particle_core_config.NONE.desc",
+        "particle_core.particle_core_config.SELF.desc",
+        "particle_core.particle_core_config.PLAYER.desc",
+        "particle_core.particle_core_config.ALL.desc",
+        "particle_core.particle_core_config.turnOffPotionParticles.desc",
+        "particle_core.particle_core_config.reduceAllChance.desc",
+        "particle_core.particle_core_config.reduceDecreasedChance.desc",
+        "particle_core.particle_core_config.disableParticles.desc",
+        "particle_core.particle_core_config.byTypeReductions.desc"
+      ]
     },
     {
       "modVersion": "0.3.3+1.21.5+neoforge",
       "mcVersion": "1.21.8",
       "loader": "neoforge",
-      "missingKeys": []
+      "missingKeys": [
+        "particle_core.particle_core_config.NONE.desc",
+        "particle_core.particle_core_config.SELF.desc",
+        "particle_core.particle_core_config.PLAYER.desc",
+        "particle_core.particle_core_config.ALL.desc",
+        "particle_core.particle_core_config.turnOffPotionParticles.desc",
+        "particle_core.particle_core_config.reduceAllChance.desc",
+        "particle_core.particle_core_config.reduceDecreasedChance.desc",
+        "particle_core.particle_core_config.disableParticles.desc",
+        "particle_core.particle_core_config.byTypeReductions.desc"
+      ]
     },
     {
       "modVersion": "0.3.3+1.21.6",
       "mcVersion": "1.21.8",
       "loader": "fabric",
-      "missingKeys": []
+      "missingKeys": [
+        "particle_core.particle_core_config.NONE.desc",
+        "particle_core.particle_core_config.SELF.desc",
+        "particle_core.particle_core_config.PLAYER.desc",
+        "particle_core.particle_core_config.ALL.desc",
+        "particle_core.particle_core_config.turnOffPotionParticles.desc",
+        "particle_core.particle_core_config.reduceAllChance.desc",
+        "particle_core.particle_core_config.reduceDecreasedChance.desc",
+        "particle_core.particle_core_config.disableParticles.desc",
+        "particle_core.particle_core_config.byTypeReductions.desc"
+      ]
     },
     {
       "modVersion": "0.3.3+1.21.5+neoforge",
       "mcVersion": "1.21.5",
       "loader": "neoforge",
-      "missingKeys": []
+      "missingKeys": [
+        "particle_core.particle_core_config.NONE.desc",
+        "particle_core.particle_core_config.SELF.desc",
+        "particle_core.particle_core_config.PLAYER.desc",
+        "particle_core.particle_core_config.ALL.desc",
+        "particle_core.particle_core_config.turnOffPotionParticles.desc",
+        "particle_core.particle_core_config.reduceAllChance.desc",
+        "particle_core.particle_core_config.reduceDecreasedChance.desc",
+        "particle_core.particle_core_config.disableParticles.desc",
+        "particle_core.particle_core_config.byTypeReductions.desc"
+      ]
     },
     {
       "modVersion": "0.3.3+1.21.5",
       "mcVersion": "1.21.5",
       "loader": "fabric",
-      "missingKeys": []
+      "missingKeys": [
+        "particle_core.particle_core_config.NONE.desc",
+        "particle_core.particle_core_config.SELF.desc",
+        "particle_core.particle_core_config.PLAYER.desc",
+        "particle_core.particle_core_config.ALL.desc",
+        "particle_core.particle_core_config.turnOffPotionParticles.desc",
+        "particle_core.particle_core_config.reduceAllChance.desc",
+        "particle_core.particle_core_config.reduceDecreasedChance.desc",
+        "particle_core.particle_core_config.disableParticles.desc",
+        "particle_core.particle_core_config.byTypeReductions.desc"
+      ]
     },
     {
       "modVersion": "0.3.3+1.21.4+neoforge",
       "mcVersion": "1.21.4",
       "loader": "neoforge",
-      "missingKeys": []
+      "missingKeys": [
+        "particle_core.particle_core_config.NONE.desc",
+        "particle_core.particle_core_config.SELF.desc",
+        "particle_core.particle_core_config.PLAYER.desc",
+        "particle_core.particle_core_config.ALL.desc",
+        "particle_core.particle_core_config.turnOffPotionParticles.desc",
+        "particle_core.particle_core_config.reduceAllChance.desc",
+        "particle_core.particle_core_config.reduceDecreasedChance.desc",
+        "particle_core.particle_core_config.disableParticles.desc",
+        "particle_core.particle_core_config.byTypeReductions.desc"
+      ]
     },
     {
       "modVersion": "0.3.3+1.21.4",
       "mcVersion": "1.21.4",
       "loader": "fabric",
-      "missingKeys": []
+      "missingKeys": [
+        "particle_core.particle_core_config.NONE.desc",
+        "particle_core.particle_core_config.SELF.desc",
+        "particle_core.particle_core_config.PLAYER.desc",
+        "particle_core.particle_core_config.ALL.desc",
+        "particle_core.particle_core_config.turnOffPotionParticles.desc",
+        "particle_core.particle_core_config.reduceAllChance.desc",
+        "particle_core.particle_core_config.reduceDecreasedChance.desc",
+        "particle_core.particle_core_config.disableParticles.desc",
+        "particle_core.particle_core_config.byTypeReductions.desc"
+      ]
     },
     {
       "modVersion": "0.3.3+1.21",
       "mcVersion": "1.21.1",
       "loader": "fabric",
-      "missingKeys": []
+      "missingKeys": [
+        "particle_core.particle_core_config.NONE.desc",
+        "particle_core.particle_core_config.SELF.desc",
+        "particle_core.particle_core_config.PLAYER.desc",
+        "particle_core.particle_core_config.ALL.desc",
+        "particle_core.particle_core_config.turnOffPotionParticles.desc",
+        "particle_core.particle_core_config.reduceAllChance.desc",
+        "particle_core.particle_core_config.reduceDecreasedChance.desc",
+        "particle_core.particle_core_config.disableParticles.desc",
+        "particle_core.particle_core_config.byTypeReductions.desc"
+      ]
     },
     {
       "modVersion": "0.3.3+1.21+neoforge",
       "mcVersion": "1.21.1",
       "loader": "neoforge",
-      "missingKeys": []
+      "missingKeys": [
+        "particle_core.particle_core_config.NONE.desc",
+        "particle_core.particle_core_config.SELF.desc",
+        "particle_core.particle_core_config.PLAYER.desc",
+        "particle_core.particle_core_config.ALL.desc",
+        "particle_core.particle_core_config.turnOffPotionParticles.desc",
+        "particle_core.particle_core_config.reduceAllChance.desc",
+        "particle_core.particle_core_config.reduceDecreasedChance.desc",
+        "particle_core.particle_core_config.disableParticles.desc",
+        "particle_core.particle_core_config.byTypeReductions.desc"
+      ]
+    },
+    {
+      "modVersion": "0.2.5+1.20.6",
+      "mcVersion": "1.20.6",
+      "loader": "fabric",
+      "missingKeys": [
+        "particle_core.particle_core_config",
+        "particle_core.particle_core_config.NONE",
+        "particle_core.particle_core_config.OTHER_PLAYER",
+        "particle_core.particle_core_config.SELF",
+        "particle_core.particle_core_config.MOBS",
+        "particle_core.particle_core_config.ALL",
+        "particle_core.particle_core_config.NO_CULLING",
+        "particle_core.particle_core_config.AGGRESSIVE",
+        "particle_core.particle_core_config.BOUNDING_BOX",
+        "particle_core.particle_core_config.disableParticles",
+        "particle_core.particle_core_config.byTypeReductions",
+        "particle_core.particle_core_config.maxParticlesPerSheet",
+        "particle_core.particle_core_config.particleRenderDistanceMultiplier",
+        "particle_core.particle_core_config.asynchronousTicking",
+        "particle_core.particle_core_config.cullingBlacklist",
+        "particle_core.particle_core_config.cullingBehavior",
+        "particle_core.particle_core_config.reduceAllChance",
+        "particle_core.particle_core_config.reduceDecreasedChance",
+        "particle_core.particle_core_config.turnOffPotionParticlesV2",
+        "particle_core.particle_core_config.OTHER_PLAYER.desc",
+        "particle_core.particle_core_config.MOBS.desc",
+        "particle_core.particle_core_config.NO_CULLING.desc",
+        "particle_core.particle_core_config.AGGRESSIVE.desc",
+        "particle_core.particle_core_config.BOUNDING_BOX.desc",
+        "particle_core.particle_core_config.maxParticlesPerSheet.desc",
+        "particle_core.particle_core_config.particleRenderDistanceMultiplier.desc",
+        "particle_core.particle_core_config.asynchronousTicking.desc",
+        "particle_core.particle_core_config.cullingBlacklist.desc",
+        "particle_core.particle_core_config.cullingBehavior.desc"
+      ]
     }
   ],
   "mcVersions": [
@@ -155,5 +371,5 @@
     "contributors": [],
     "builtinPercent": 22
   },
-  "updatedAt": "2026-11-28"
+  "updatedAt": "2026-12-12"
 }

@@ -783,5 +783,11 @@
   "supplementaries.configuration.slimed_effect.environmental_mud_ball_compat": "Environmental 泥球相容",
   "supplementaries.configuration.slimed_effect.environmental_mud_ball_compat.description": "讓 Environmental 的泥球施加黏液效果的泥濘版本（僅限 Environmental）",
   "supplementaries.configuration.slimed_effect.mud_ball_duration": "泥球持續時間",
-  "supplementaries.configuration.slimed_effect.mud_ball_duration.description": "泥濘效果的持續時間（以刻為單位）。因為泥球飛行距離較短，所以比黏液效果更長"
+  "supplementaries.configuration.slimed_effect.mud_ball_duration.description": "泥濘效果的持續時間（以刻為單位）。因為泥球飛行距離較短，所以比黏液效果更長",
+  "fluid.supplementaries.rubber": "橡膠",
+  "item.supplementaries.orichalcum": "山銅",
+  "supplementaries.configuration.orichalcum": "山銅",
+  "supplementaries.configuration.rope.broken_by_arrows": "被箭矢破壞",
+  "supplementaries.configuration.configs_button_position": "設定按鈕位置",
+  "supplementaries.configuration.general.configs_button_position": "設定按鈕位置"
 }

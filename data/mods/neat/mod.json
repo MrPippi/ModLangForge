@@ -12,6 +12,18 @@
   },
   "sourceVersions": [
     {
+      "modVersion": "26.3-50-neoforge",
+      "mcVersion": "26.3",
+      "loader": "neoforge",
+      "missingKeys": []
+    },
+    {
+      "modVersion": "26.3-50-fabric",
+      "mcVersion": "26.3",
+      "loader": "fabric",
+      "missingKeys": []
+    },
+    {
       "modVersion": "26.2-49-neoforge",
       "mcVersion": "26.2",
       "loader": "neoforge",
@@ -490,9 +502,16 @@
       "mcVersion": "1.21.1",
       "loader": "neoforge",
       "missingKeys": []
+    },
+    {
+      "modVersion": "1.21.1-47-fabric",
+      "mcVersion": "1.21.1",
+      "loader": "fabric",
+      "missingKeys": []
     }
   ],
   "mcVersions": [
+    "26.3",
     "26.2",
     "26.1.2",
     "26.1.1",
@@ -522,5 +541,5 @@
     "contributors": [],
     "builtinPercent": 1
   },
-  "updatedAt": "2026-11-28"
+  "updatedAt": "2026-12-12"
 }

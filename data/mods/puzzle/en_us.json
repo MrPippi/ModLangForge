@@ -1,3 +1,6 @@
 {
-  "puzzle.action.open_config_screen": "Open config screen"
+  "puzzle.action.open_config_screen": "Open config screen",
+  "puzzle.midnightconfig.category.gui": "GUI",
+  "puzzle.midnightconfig.category.features": "Features",
+  "puzzle.midnightconfig.category.debug": "Debug"
 }

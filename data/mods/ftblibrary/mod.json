@@ -21,7 +21,7 @@
       ]
     },
     {
-      "modVersion": "ftb-library-neoforge-2101.1.40",
+      "modVersion": "ftb-library-neoforge-2101.1.41",
       "mcVersion": "1.21.1",
       "loader": "neoforge",
       "missingKeys": [
@@ -58,5 +58,5 @@
     },
     "contributors": []
   },
-  "updatedAt": "2026-11-28"
+  "updatedAt": "2026-12-12"
 }

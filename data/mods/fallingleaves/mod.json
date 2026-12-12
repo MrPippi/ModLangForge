@@ -15,40 +15,76 @@
   },
   "sourceVersions": [
     {
-      "modVersion": "2.0.8+26.3",
+      "modVersion": "2.0.9+26.3",
       "mcVersion": "26.3",
       "loader": "fabric",
-      "missingKeys": []
+      "missingKeys": [
+        "text.autoconfig.fallingleaves.option.cherrySpawnRate",
+        "text.autoconfig.fallingleaves.option.cherrySpawnRate.@Tooltip",
+        "text.autoconfig.fallingleaves.option.registerParticles",
+        "text.autoconfig.fallingleaves.option.registerParticles.@Tooltip",
+        "config.fallingleaves.spawn_breaking_leaves"
+      ]
     },
     {
-      "modVersion": "2.0.7+26.1",
+      "modVersion": "2.0.9+26.1",
       "mcVersion": "26.1",
       "loader": "fabric",
-      "missingKeys": []
+      "missingKeys": [
+        "text.autoconfig.fallingleaves.option.cherrySpawnRate",
+        "text.autoconfig.fallingleaves.option.cherrySpawnRate.@Tooltip",
+        "text.autoconfig.fallingleaves.option.registerParticles",
+        "text.autoconfig.fallingleaves.option.registerParticles.@Tooltip",
+        "config.fallingleaves.spawn_breaking_leaves"
+      ]
     },
     {
-      "modVersion": "2.0.3+1.21.11",
+      "modVersion": "2.0.9+1.21.11",
       "mcVersion": "1.21.11",
       "loader": "fabric",
-      "missingKeys": []
+      "missingKeys": [
+        "text.autoconfig.fallingleaves.option.cherrySpawnRate",
+        "text.autoconfig.fallingleaves.option.cherrySpawnRate.@Tooltip",
+        "text.autoconfig.fallingleaves.option.registerParticles",
+        "text.autoconfig.fallingleaves.option.registerParticles.@Tooltip",
+        "config.fallingleaves.spawn_breaking_leaves"
+      ]
     },
     {
-      "modVersion": "2.0.2+1.21.9",
+      "modVersion": "2.0.9+1.21.9",
       "mcVersion": "1.21.9",
       "loader": "fabric",
-      "missingKeys": []
+      "missingKeys": [
+        "text.autoconfig.fallingleaves.option.cherrySpawnRate",
+        "text.autoconfig.fallingleaves.option.cherrySpawnRate.@Tooltip",
+        "text.autoconfig.fallingleaves.option.registerParticles",
+        "text.autoconfig.fallingleaves.option.registerParticles.@Tooltip",
+        "config.fallingleaves.spawn_breaking_leaves"
+      ]
     },
     {
       "modVersion": "2.0.1+1.21.5",
       "mcVersion": "1.21.8",
       "loader": "fabric",
-      "missingKeys": []
+      "missingKeys": [
+        "text.autoconfig.fallingleaves.option.cherrySpawnRate",
+        "text.autoconfig.fallingleaves.option.cherrySpawnRate.@Tooltip",
+        "text.autoconfig.fallingleaves.option.registerParticles",
+        "text.autoconfig.fallingleaves.option.registerParticles.@Tooltip",
+        "config.fallingleaves.spawn_breaking_leaves"
+      ]
     },
     {
-      "modVersion": "2.0.1+1.21.5",
+      "modVersion": "2.0.9+1.21.5",
       "mcVersion": "1.21.5",
       "loader": "fabric",
-      "missingKeys": []
+      "missingKeys": [
+        "text.autoconfig.fallingleaves.option.cherrySpawnRate",
+        "text.autoconfig.fallingleaves.option.cherrySpawnRate.@Tooltip",
+        "text.autoconfig.fallingleaves.option.registerParticles",
+        "text.autoconfig.fallingleaves.option.registerParticles.@Tooltip",
+        "config.fallingleaves.spawn_breaking_leaves"
+      ]
     },
     {
       "modVersion": "1.17.0+1.21.4",
@@ -64,12 +100,39 @@
         "config.fallingleaves2.particle_implementation.VANILLA",
         "config.fallingleaves2.particle_implementation.REGULAR",
         "config.fallingleaves2.particle_implementation.CONIFER",
-        "config.fallingleaves2.particle_implementation.CHERRY"
+        "config.fallingleaves2.particle_implementation.CHERRY",
+        "text.autoconfig.fallingleaves.option.cherrySpawnRate",
+        "text.autoconfig.fallingleaves.option.cherrySpawnRate.@Tooltip",
+        "text.autoconfig.fallingleaves.option.registerParticles",
+        "text.autoconfig.fallingleaves.option.registerParticles.@Tooltip",
+        "config.fallingleaves.spawn_breaking_leaves"
       ]
     },
     {
       "modVersion": "1.17.1+1.21.1",
       "mcVersion": "1.21.1",
+      "loader": "fabric",
+      "missingKeys": [
+        "text.autoconfig.fallingleaves2.option.alwaysUseVanillaParticles",
+        "text.autoconfig.fallingleaves2.option.alwaysUseVanillaParticles.@Tooltip",
+        "text.autoconfig.fallingleaves2.option.useVanillaTextures",
+        "text.autoconfig.fallingleaves2.option.useVanillaTextures.@Tooltip",
+        "config.fallingleaves2.particle_implementation",
+        "config.fallingleaves2.particle_implementation.@Tooltip",
+        "config.fallingleaves2.particle_implementation.VANILLA",
+        "config.fallingleaves2.particle_implementation.REGULAR",
+        "config.fallingleaves2.particle_implementation.CONIFER",
+        "config.fallingleaves2.particle_implementation.CHERRY",
+        "text.autoconfig.fallingleaves.option.cherrySpawnRate",
+        "text.autoconfig.fallingleaves.option.cherrySpawnRate.@Tooltip",
+        "text.autoconfig.fallingleaves.option.registerParticles",
+        "text.autoconfig.fallingleaves.option.registerParticles.@Tooltip",
+        "config.fallingleaves.spawn_breaking_leaves"
+      ]
+    },
+    {
+      "modVersion": "1.15.9+1.20.5",
+      "mcVersion": "1.20.6",
       "loader": "fabric",
       "missingKeys": [
         "text.autoconfig.fallingleaves2.option.alwaysUseVanillaParticles",
@@ -115,5 +178,5 @@
     "contributors": [],
     "builtinPercent": 82
   },
-  "updatedAt": "2026-11-28"
+  "updatedAt": "2026-12-12"
 }

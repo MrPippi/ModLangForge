@@ -16,13 +16,13 @@
   },
   "sourceVersions": [
     {
-      "modVersion": "1.11.7+26.3-neoforge",
+      "modVersion": "1.12.3+26.3-neoforge",
       "mcVersion": "26.3",
       "loader": "neoforge",
       "missingKeys": []
     },
     {
-      "modVersion": "1.11.7+26.3-fabric",
+      "modVersion": "1.12.3+26.3-fabric",
       "mcVersion": "26.3",
       "loader": "fabric",
       "missingKeys": []
@@ -160,6 +160,23 @@
       "missingKeys": [
         "key.category.iris.keybinds"
       ]
+    },
+    {
+      "modVersion": "1.8.8+1.21.1-fabric",
+      "mcVersion": "1.21.1",
+      "loader": "fabric",
+      "missingKeys": [
+        "key.category.iris.keybinds"
+      ]
+    },
+    {
+      "modVersion": "1.7.2+1.20.6",
+      "mcVersion": "1.20.6",
+      "loader": "fabric",
+      "missingKeys": [
+        "iris.shaders.debug.restartNoDebug",
+        "key.category.iris.keybinds"
+      ]
     }
   ],
   "mcVersions": [
@@ -198,5 +215,5 @@
     "contributors": [],
     "builtinPercent": 90
   },
-  "updatedAt": "2026-11-28"
+  "updatedAt": "2026-12-12"
 }

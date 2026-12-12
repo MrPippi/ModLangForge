@@ -45,5 +45,6 @@
   "facing.up": "Up",
   "facing.down": "Down",
   "facing.south": "South",
-  "facing.north": "North"
+  "facing.north": "North",
+  "gui.reset": "r"
 }

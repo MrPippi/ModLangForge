@@ -18,43 +18,216 @@
       "modVersion": "3.0.32-neoforge-26.3",
       "mcVersion": "26.3",
       "loader": "neoforge",
-      "missingKeys": []
+      "missingKeys": [
+        "pack_name.tectonic.tectonic",
+        "pack_name.tectonic.terratonic",
+        "pack_name.tectonic.increased_height",
+        "pack_name.tectonic.xl_biomes",
+        "pack_name.tectonic.legacy"
+      ]
     },
     {
       "modVersion": "3.0.32-fabric-26.3",
       "mcVersion": "26.3",
       "loader": "fabric",
-      "missingKeys": []
+      "missingKeys": [
+        "pack_name.tectonic.tectonic",
+        "pack_name.tectonic.terratonic",
+        "pack_name.tectonic.increased_height",
+        "pack_name.tectonic.xl_biomes",
+        "pack_name.tectonic.legacy"
+      ]
     },
     {
       "modVersion": "3.0.28-neoforge-26.2",
       "mcVersion": "26.2",
       "loader": "neoforge",
-      "missingKeys": []
+      "missingKeys": [
+        "pack_name.tectonic.tectonic",
+        "pack_name.tectonic.terratonic",
+        "pack_name.tectonic.increased_height",
+        "pack_name.tectonic.xl_biomes",
+        "pack_name.tectonic.legacy"
+      ]
     },
     {
       "modVersion": "3.0.28-fabric-26.2",
       "mcVersion": "26.2",
       "loader": "fabric",
-      "missingKeys": []
+      "missingKeys": [
+        "pack_name.tectonic.tectonic",
+        "pack_name.tectonic.terratonic",
+        "pack_name.tectonic.increased_height",
+        "pack_name.tectonic.xl_biomes",
+        "pack_name.tectonic.legacy"
+      ]
     },
     {
       "modVersion": "3.0.28-neoforge-26.1",
       "mcVersion": "26.1",
       "loader": "neoforge",
-      "missingKeys": []
+      "missingKeys": [
+        "pack_name.tectonic.tectonic",
+        "pack_name.tectonic.terratonic",
+        "pack_name.tectonic.increased_height",
+        "pack_name.tectonic.xl_biomes",
+        "pack_name.tectonic.legacy"
+      ]
     },
     {
       "modVersion": "3.0.28-fabric-26.1",
       "mcVersion": "26.1",
       "loader": "fabric",
-      "missingKeys": []
+      "missingKeys": [
+        "pack_name.tectonic.tectonic",
+        "pack_name.tectonic.terratonic",
+        "pack_name.tectonic.increased_height",
+        "pack_name.tectonic.xl_biomes",
+        "pack_name.tectonic.legacy"
+      ]
     },
     {
       "modVersion": "3.0.28-neoforge-21.1",
       "mcVersion": "1.21.1",
       "loader": "neoforge",
-      "missingKeys": []
+      "missingKeys": [
+        "pack_name.tectonic.tectonic",
+        "pack_name.tectonic.terratonic",
+        "pack_name.tectonic.increased_height",
+        "pack_name.tectonic.xl_biomes",
+        "pack_name.tectonic.legacy"
+      ]
+    },
+    {
+      "modVersion": "3.0.28-fabric-21.1",
+      "mcVersion": "1.21.1",
+      "loader": "fabric",
+      "missingKeys": [
+        "pack_name.tectonic.tectonic",
+        "pack_name.tectonic.terratonic",
+        "pack_name.tectonic.increased_height",
+        "pack_name.tectonic.xl_biomes",
+        "pack_name.tectonic.legacy"
+      ]
+    },
+    {
+      "modVersion": "2.3.5",
+      "mcVersion": "1.20.6",
+      "loaders": [
+        "neoforge",
+        "fabric"
+      ],
+      "missingKeys": [
+        "config.tectonic.title",
+        "config.tectonic.default",
+        "config.tectonic.option.multiplier",
+        "config.tectonic.option.scale",
+        "config.tectonic.option.offset",
+        "config.tectonic.view_presets",
+        "config.tectonic.general",
+        "config.tectonic.option.mod_enabled",
+        "config.tectonic.option.mod_enabled.tooltip",
+        "config.tectonic.option.snow_start_offset",
+        "config.tectonic.option.snow_start_offset.tooltip",
+        "config.tectonic.global_terrain",
+        "config.tectonic.option.vertical_scale",
+        "config.tectonic.option.vertical_scale.tooltip",
+        "config.tectonic.option.elevation_boost",
+        "config.tectonic.option.elevation_boost.tooltip",
+        "config.tectonic.option.min_y",
+        "config.tectonic.option.min_y.tooltip",
+        "config.tectonic.option.max_y",
+        "config.tectonic.option.max_y.tooltip",
+        "config.tectonic.option.ultrasmooth",
+        "config.tectonic.option.ultrasmooth.tooltip",
+        "config.tectonic.option.ocean_offset",
+        "config.tectonic.option.ocean_offset.tooltip",
+        "config.tectonic.option.continents_scale",
+        "config.tectonic.option.continents_scale.tooltip",
+        "config.tectonic.option.erosion_scale",
+        "config.tectonic.option.erosion_scale.tooltip",
+        "config.tectonic.option.ridge_scale",
+        "config.tectonic.option.ridge_scale.tooltip",
+        "config.tectonic.option.underground_rivers",
+        "config.tectonic.option.underground_rivers.tooltip",
+        "config.tectonic.option.river_lanterns",
+        "config.tectonic.option.river_lanterns.tooltip",
+        "config.tectonic.option.river_ice",
+        "config.tectonic.option.river_ice.tooltip",
+        "config.tectonic.option.flat_terrain_skew",
+        "config.tectonic.option.flat_terrain_skew.tooltip",
+        "config.tectonic.option.rolling_hills",
+        "config.tectonic.option.rolling_hills.tooltip",
+        "config.tectonic.option.jungle_pillars",
+        "config.tectonic.option.jungle_pillars.tooltip",
+        "config.tectonic.islands",
+        "config.tectonic.option.islands_enabled",
+        "config.tectonic.option.islands_enabled.tooltip",
+        "config.tectonic.option.noise_scale",
+        "config.tectonic.option.noise_scale.tooltip",
+        "config.tectonic.option.noise_multiplier",
+        "config.tectonic.option.noise_multiplier.tooltip",
+        "config.tectonic.option.noise_offset",
+        "config.tectonic.option.noise_offset.tooltip",
+        "config.tectonic.oceans",
+        "config.tectonic.option.ocean_depth",
+        "config.tectonic.option.ocean_depth.tooltip",
+        "config.tectonic.option.deep_ocean_depth",
+        "config.tectonic.option.deep_ocean_depth.tooltip",
+        "config.tectonic.option.monument_offset",
+        "config.tectonic.option.monument_offset.tooltip",
+        "config.tectonic.option.remove_frozen_ocean_ice",
+        "config.tectonic.option.remove_frozen_ocean_ice.tooltip",
+        "config.tectonic.biome_noises",
+        "config.tectonic.temperature",
+        "config.tectonic.option.temperature_multiplier.tooltip",
+        "config.tectonic.option.temperature_scale.tooltip",
+        "config.tectonic.option.temperature_offset.tooltip",
+        "config.tectonic.vegetation",
+        "config.tectonic.option.vegetation_multiplier.tooltip",
+        "config.tectonic.option.vegetation_scale.tooltip",
+        "config.tectonic.option.vegetation_offset.tooltip",
+        "config.tectonic.continents",
+        "config.tectonic.erosion",
+        "config.tectonic.ridges",
+        "config.tectonic.caves",
+        "config.tectonic.option.depth_cutoff_start",
+        "config.tectonic.option.depth_cutoff_start.tooltip",
+        "config.tectonic.option.depth_cutoff_size",
+        "config.tectonic.option.depth_cutoff_size.tooltip",
+        "config.tectonic.option.cheese_enabled",
+        "config.tectonic.option.cheese_enabled.tooltip",
+        "config.tectonic.option.cheese_additive",
+        "config.tectonic.option.cheese_additive.tooltip",
+        "config.tectonic.option.noodle_enabled",
+        "config.tectonic.option.noodle_enabled.tooltip",
+        "config.tectonic.option.noodle_additive",
+        "config.tectonic.option.noodle_additive.tooltip",
+        "config.tectonic.option.spaghetti_enabled",
+        "config.tectonic.option.spaghetti_enabled.tooltip",
+        "config.tectonic.option.carvers_enabled",
+        "config.tectonic.option.carvers_enabled.tooltip",
+        "config.tectonic.option.lava_tunnels",
+        "config.tectonic.option.lava_tunnels.tooltip",
+        "config.tectonic.option.ore_fix",
+        "config.tectonic.option.ore_fix.tooltip",
+        "config.tectonic.experimental",
+        "config.tectonic.alternate_noise_scaling",
+        "config.tectonic.alternate_noise_scaling.tooltip",
+        "config.tectonic.option.alternate_erosion_scaling",
+        "config.tectonic.option.alternate_continents_scaling",
+        "config.tectonic.terrain_changes",
+        "config.tectonic.option.improved_jungle_pillars",
+        "config.tectonic.option.improved_jungle_pillars.tooltip",
+        "preset.tectonic.title",
+        "preset.tectonic.default",
+        "preset.tectonic.large_biomes",
+        "preset.tectonic.deserted",
+        "preset.tectonic.frozen_wasteland",
+        "preset.tectonic.overkill",
+        "preset.tectonic.overkill.dh",
+        "preset.tectonic.overkill.voxy"
+      ]
     }
   ],
   "mcVersions": [
@@ -87,5 +260,5 @@
     },
     "contributors": []
   },
-  "updatedAt": "2026-10-26"
+  "updatedAt": "2026-12-12"
 }

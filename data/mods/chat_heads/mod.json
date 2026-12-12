@@ -108,6 +108,28 @@
         "text.autoconfig.chat_heads.option.rightPadding",
         "text.autoconfig.chat_heads.option.rightPadding.@Tooltip"
       ]
+    },
+    {
+      "modVersion": "0.15.6",
+      "mcVersion": "1.20.6",
+      "loaders": [
+        "forge",
+        "neoforge",
+        "fabric"
+      ],
+      "missingKeys": [
+        "text.autoconfig.chat_heads.option.rightPadding",
+        "text.autoconfig.chat_heads.option.rightPadding.@Tooltip"
+      ]
+    },
+    {
+      "modVersion": "0.15.6",
+      "mcVersion": "1.20.4",
+      "loader": "forge",
+      "missingKeys": [
+        "text.autoconfig.chat_heads.option.rightPadding",
+        "text.autoconfig.chat_heads.option.rightPadding.@Tooltip"
+      ]
     }
   ],
   "mcVersions": [
@@ -143,5 +165,5 @@
     "contributors": [],
     "builtinPercent": 84
   },
-  "updatedAt": "2026-11-28"
+  "updatedAt": "2026-12-12"
 }

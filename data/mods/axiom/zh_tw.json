@@ -1232,5 +1232,9 @@
   "axiom.config.blueprint.custom_path": "自訂路徑",
   "axiom.config.blueprint.custom_path.description": "藍圖瀏覽器使用的自訂路徑，讓你能在多個遊戲實例間共用同一個藍圖資料夾",
   "axiom.config.blueprint.default_tags": "預設標籤",
-  "axiom.config.blueprint.default_tags.description": "建立藍圖時預設顯示的標籤清單，以逗號分隔"
+  "axiom.config.blueprint.default_tags.description": "建立藍圖時預設顯示的標籤清單，以逗號分隔",
+  "axiom.tool.stamp.random_yz_flip": "隨機 Y/Z 翻轉",
+  "axiom.tool.stamp.random_xy_flip": "隨機 X/Y 翻轉",
+  "axiom.tool.stamp.random_x_rotation": "隨機 X 旋轉",
+  "axiom.tool.stamp.random_z_rotation": "隨機 Z 旋轉"
 }

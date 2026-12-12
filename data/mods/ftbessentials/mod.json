@@ -31,6 +31,14 @@
       "missingKeys": [
         "ftbessentials.rtp.on_global_cooldown"
       ]
+    },
+    {
+      "modVersion": "ftb-essentials-fabric-2101.1.10",
+      "mcVersion": "1.21.1",
+      "loader": "fabric",
+      "missingKeys": [
+        "ftbessentials.rtp.on_global_cooldown"
+      ]
     }
   ],
   "mcVersions": [
@@ -59,5 +67,5 @@
     },
     "contributors": []
   },
-  "updatedAt": "2026-10-24"
+  "updatedAt": "2026-12-12"
 }

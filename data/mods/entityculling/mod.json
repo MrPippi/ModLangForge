@@ -12,7 +12,7 @@
   },
   "sourceVersions": [
     {
-      "modVersion": "1.12.2",
+      "modVersion": "1.12.3",
       "mcVersion": "26.3",
       "loaders": [
         "neoforge",
@@ -21,7 +21,7 @@
       "missingKeys": []
     },
     {
-      "modVersion": "1.12.2",
+      "modVersion": "1.12.3",
       "mcVersion": "26.2",
       "loaders": [
         "neoforge",
@@ -30,19 +30,19 @@
       "missingKeys": []
     },
     {
-      "modVersion": "1.12.2",
+      "modVersion": "1.12.3",
       "mcVersion": "26.1.2",
       "loader": "neoforge",
       "missingKeys": []
     },
     {
-      "modVersion": "1.12.2",
+      "modVersion": "1.12.3",
       "mcVersion": "26.1",
       "loader": "fabric",
       "missingKeys": []
     },
     {
-      "modVersion": "1.12.2",
+      "modVersion": "1.12.3",
       "mcVersion": "1.21.11",
       "loaders": [
         "neoforge",
@@ -51,7 +51,7 @@
       "missingKeys": []
     },
     {
-      "modVersion": "1.12.2",
+      "modVersion": "1.12.3",
       "mcVersion": "1.21.10",
       "loaders": [
         "forge",
@@ -61,7 +61,7 @@
       "missingKeys": []
     },
     {
-      "modVersion": "1.12.2",
+      "modVersion": "1.12.3",
       "mcVersion": "1.21.8",
       "loaders": [
         "forge",
@@ -71,7 +71,7 @@
       "missingKeys": []
     },
     {
-      "modVersion": "1.12.2",
+      "modVersion": "1.12.3",
       "mcVersion": "1.21.5",
       "loaders": [
         "forge",
@@ -81,7 +81,7 @@
       "missingKeys": []
     },
     {
-      "modVersion": "1.12.2",
+      "modVersion": "1.12.3",
       "mcVersion": "1.21.4",
       "loaders": [
         "forge",
@@ -91,11 +91,22 @@
       "missingKeys": []
     },
     {
-      "modVersion": "1.12.2",
+      "modVersion": "1.12.3",
       "mcVersion": "1.21.1",
       "loaders": [
+        "forge",
         "neoforge",
-        "forge"
+        "fabric"
+      ],
+      "missingKeys": []
+    },
+    {
+      "modVersion": "1.12.3",
+      "mcVersion": "1.20.6",
+      "loaders": [
+        "forge",
+        "neoforge",
+        "fabric"
       ],
       "missingKeys": []
     }
@@ -137,5 +148,5 @@
     "contributors": [],
     "builtinPercent": 85
   },
-  "updatedAt": "2026-11-28"
+  "updatedAt": "2026-12-12"
 }

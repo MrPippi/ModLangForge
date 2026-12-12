@@ -525,5 +525,21 @@
   "jei.config.client.ingredientList.hideIngredientsWhenNotSearching": "Hide Ingredients When Not Searching",
   "jei.config.client.ingredientList.hideIngredientsWhenNotSearching.description": "Hide ingredients when the search is empty.",
   "jei.config.client.ingredientList.hideIngredientsWhenNotSearching.value.true.description": "Hide ingredients when not searching.",
-  "jei.config.client.ingredientList.hideIngredientsWhenNotSearching.value.false.description": "Always show ingredients."
+  "jei.config.client.ingredientList.hideIngredientsWhenNotSearching.value.false.description": "Always show ingredients.",
+  "jei.tooltip.config.open.quick": "Click for the JEI Quick Config Menu.",
+  "jei.tooltip.config.open.full": "Click again to open the config screen.",
+  "jei.tooltip.config.open.full.direct": "Click to open the config screen.",
+  "jei.config.client.quickMenu": "JEI Quick Menu",
+  "jei.config.client.bookmarkList.bookmarkPreviewMode": "Recipe Bookmark Previews",
+  "jei.config.client.bookmarkList.bookmarkPreviewMode.description": "Choose when recipe previews and extra details appear on recipe bookmarks. The Shift option uses the configured bookmark details key.",
+  "jei.config.client.bookmarkList.bookmarkPreviewMode.value.DISABLED": "Disabled",
+  "jei.config.client.bookmarkList.bookmarkPreviewMode.value.DISABLED.description": "Hide recipe previews on recipe bookmarks.",
+  "jei.config.client.bookmarkList.bookmarkPreviewMode.value.SHIFT": "Visible with Shift",
+  "jei.config.client.bookmarkList.bookmarkPreviewMode.value.SHIFT.description": "Show recipe previews and extra details while holding the bookmark details key (Shift by default).",
+  "jei.config.client.bookmarkList.bookmarkPreviewMode.value.ALWAYS": "Always Visible",
+  "jei.config.client.bookmarkList.bookmarkPreviewMode.value.ALWAYS.description": "Show recipe previews and extra details without holding a key.",
+  "jei.config.client.recipes.showTagBadges": "Show Tag Badges",
+  "jei.config.client.recipes.showTagBadges.description": "Show a badge on recipe slots that accept ingredients from a tag.",
+  "jei.config.client.recipes.showListBadges": "Show List Badges",
+  "jei.config.client.recipes.showListBadges.description": "Show a badge on recipe slots that accept a list of alternative ingredients."
 }

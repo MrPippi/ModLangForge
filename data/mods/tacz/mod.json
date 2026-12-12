@@ -16,16 +16,63 @@
   },
   "sourceVersions": [
     {
-      "modVersion": "1.2.0-hotfix",
+      "modVersion": "1.2.0-hotfix2",
       "mcVersion": "1.21.1",
       "loader": "neoforge",
-      "missingKeys": []
+      "missingKeys": [
+        "config.tacz.client.render.ocular_inflate_enable",
+        "config.tacz.client.render.ocular_inflate_enable.desc",
+        "config.tacz.client.render.ocular_inflate",
+        "config.tacz.client.render.ocular_inflate.desc"
+      ]
     },
     {
       "modVersion": "1.2.0-hotfix",
       "mcVersion": "1.20.1",
       "loader": "forge",
       "missingKeys": [
+        "config.tacz.common.ammo.sable_compat",
+        "config.tacz.common.ammo.sable_compat.desc",
+        "config.tacz.common.other.hide_gun_pack_compatibility_warning",
+        "message.tacz.pack_compatibility.warning",
+        "message.tacz.pack_compatibility.guide",
+        "message.tacz.pack_compatibility.guide.hover",
+        "message.tacz.pack_compatibility.dismiss",
+        "message.tacz.pack_compatibility.dismissed",
+        "message.tacz.pack_compatibility.help",
+        "message.tacz.pack_compatibility.command.hover",
+        "message.tacz.converter.universal.busy",
+        "message.tacz.converter.universal.batch_empty",
+        "message.tacz.converter.universal.batch_queued",
+        "message.tacz.converter.universal.batch_export_queued",
+        "message.tacz.converter.universal.batch_checked",
+        "message.tacz.converter.universal.batch_exported",
+        "message.tacz.converter.universal.reports_directory",
+        "message.tacz.converter.universal.exported",
+        "message.tacz.converter.universal.rejected",
+        "message.tacz.converter.universal.check_rejected",
+        "message.tacz.converter.universal.checked",
+        "message.tacz.converter.universal.skipped",
+        "message.tacz.converter.universal.queued",
+        "message.tacz.converter.universal.export_queued",
+        "message.tacz.converter.universal.failed",
+        "message.tacz.converter.universal.pack_failed",
+        "message.tacz.converter.universal.partial_exported",
+        "message.tacz.converter.universal.partial_checked",
+        "message.tacz.converter.universal.deferred_items",
+        "message.tacz.converter.universal.export_hint",
+        "message.tacz.converter.universal.install_hint"
+      ]
+    },
+    {
+      "modVersion": "1.2.0-hotfix2",
+      "mcVersion": "1.20.1",
+      "loader": "forge",
+      "missingKeys": [
+        "config.tacz.client.render.ocular_inflate_enable",
+        "config.tacz.client.render.ocular_inflate_enable.desc",
+        "config.tacz.client.render.ocular_inflate",
+        "config.tacz.client.render.ocular_inflate.desc",
         "config.tacz.common.ammo.sable_compat",
         "config.tacz.common.ammo.sable_compat.desc",
         "config.tacz.common.other.hide_gun_pack_compatibility_warning",
@@ -163,7 +210,7 @@
       "url": null
     },
     "contributors": [],
-    "builtinPercent": 93
+    "builtinPercent": 94
   },
-  "updatedAt": "2026-11-28"
+  "updatedAt": "2026-12-12"
 }

@@ -752,5 +752,11 @@
   "collective.villagespawnpoint.gui.spawninvillage": "在村莊出生",
   "collective.villagespawnpoint.gui.spawninvillagedescription": "將世界出生點移至最近的村莊。",
   "collective.guiclock.gui.day": "第 %s 天",
-  "collective.seaworthyboats.message.crouchhitpickuphint": "蹲下並空手攻擊船即可將其撿起。"
+  "collective.seaworthyboats.message.crouchhitpickuphint": "蹲下並空手攻擊船即可將其撿起。",
+  "collective.collective.gui.nolimit": "無限制",
+  "collective.collective.gui.usemyposition": "使用我的位置",
+  "collective.extendedcreativeinventory.itemgroup.extended": "擴充",
+  "collective.worldborder.message.near": "你正在接近世界邊界！",
+  "collective.worldborder.message.hit": "你碰到了世界邊界，並被傳送回邊界內！",
+  "collective.worldborder.message.loop": "你碰到了世界邊界，並繞到了世界的另一端！"
 }

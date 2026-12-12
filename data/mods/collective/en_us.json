@@ -752,5 +752,11 @@
   "collective.villagespawnpoint.gui.spawninvillage": "Spawn in Village",
   "collective.villagespawnpoint.gui.spawninvillagedescription": "Moves the world spawn point to the nearest village.",
   "collective.guiclock.gui.day": "Day %s",
-  "collective.seaworthyboats.message.crouchhitpickuphint": "Crouch and hit the boat with an empty hand to pick it up."
+  "collective.seaworthyboats.message.crouchhitpickuphint": "Crouch and hit the boat with an empty hand to pick it up.",
+  "collective.collective.gui.nolimit": "No limit",
+  "collective.collective.gui.usemyposition": "Use my position",
+  "collective.extendedcreativeinventory.itemgroup.extended": "Extended",
+  "collective.worldborder.message.near": "You're getting close to the world border!",
+  "collective.worldborder.message.hit": "You've hit the world border, and were teleported inside!",
+  "collective.worldborder.message.loop": "You've hit the world border, and have looped around the world!"
 }

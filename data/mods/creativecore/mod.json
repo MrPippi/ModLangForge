@@ -18,7 +18,9 @@
         "neoforge",
         "fabric"
       ],
-      "missingKeys": []
+      "missingKeys": [
+        "gui.reset"
+      ]
     },
     {
       "modVersion": "2.14.16",
@@ -27,7 +29,9 @@
         "neoforge",
         "fabric"
       ],
-      "missingKeys": []
+      "missingKeys": [
+        "gui.reset"
+      ]
     },
     {
       "modVersion": "2.14.16",
@@ -36,38 +40,49 @@
         "neoforge",
         "fabric"
       ],
-      "missingKeys": []
+      "missingKeys": [
+        "gui.reset"
+      ]
     },
     {
       "modVersion": "2.14.11",
       "mcVersion": "26.1",
       "loader": "neoforge",
-      "missingKeys": []
+      "missingKeys": [
+        "gui.reset"
+      ]
     },
     {
       "modVersion": "2.14.13",
       "mcVersion": "26.1",
       "loader": "fabric",
-      "missingKeys": []
+      "missingKeys": [
+        "gui.reset"
+      ]
     },
     {
       "modVersion": "2.14.10",
       "mcVersion": "1.21.11",
       "loader": "neoforge",
-      "missingKeys": []
+      "missingKeys": [
+        "gui.reset"
+      ]
     },
     {
       "modVersion": "2.14.11",
       "mcVersion": "1.21.11",
       "loader": "fabric",
-      "missingKeys": []
+      "missingKeys": [
+        "gui.reset"
+      ]
     },
     {
       "modVersion": "2.14.8",
       "mcVersion": "1.21.9",
       "loader": "neoforge",
       "missingKeys": [
-        "gui.play"
+        "gui.play",
+        "gui.reset"
       ]
     },
     {
@@ -75,7 +90,8 @@
       "mcVersion": "1.21.9",
       "loader": "fabric",
       "missingKeys": [
-        "gui.play"
+        "gui.play",
+        "gui.reset"
       ]
     },
     {
@@ -86,7 +102,8 @@
         "fabric"
       ],
       "missingKeys": [
-        "gui.play"
+        "gui.play",
+        "gui.reset"
       ]
     },
     {
@@ -97,7 +114,8 @@
         "fabric"
       ],
       "missingKeys": [
-        "gui.play"
+        "gui.play",
+        "gui.reset"
       ]
     },
     {
@@ -110,20 +128,40 @@
       "missingKeys": [
         "gui.true",
         "gui.false",
-        "gui.play"
+        "gui.play",
+        "gui.reset"
       ]
-    },
-    {
-      "modVersion": "2.13.56",
-      "mcVersion": "1.21.1",
-      "loader": "neoforge",
-      "missingKeys": []
     },
     {
       "modVersion": "2.13.54",
       "mcVersion": "1.21.1",
       "loader": "fabric",
-      "missingKeys": []
+      "missingKeys": [
+        "gui.reset"
+      ]
+    },
+    {
+      "modVersion": "2.13.58",
+      "mcVersion": "1.21.1",
+      "loader": "neoforge",
+      "missingKeys": [
+        "gui.reset"
+      ]
+    },
+    {
+      "modVersion": "2.11.33",
+      "mcVersion": "1.20.6",
+      "loaders": [
+        "neoforge",
+        "fabric"
+      ],
+      "missingKeys": [
+        "gui.true",
+        "gui.false",
+        "gui.config.reset",
+        "gui.play",
+        "gui.ingredient.latest"
+      ]
     }
   ],
   "mcVersions": [
@@ -159,5 +197,5 @@
     },
     "contributors": []
   },
-  "updatedAt": "2026-11-28"
+  "updatedAt": "2026-12-12"
 }

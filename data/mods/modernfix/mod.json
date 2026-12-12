@@ -25,7 +25,20 @@
         "modernfix.option.mixin.perf.faster_loot_loading",
         "modernfix.option.mixin.perf.faster_biome_lookups",
         "modernfix.option.mixin.perf.architectury_event_dispatch",
-        "modernfix.option.mixin.perf.background_system_info"
+        "modernfix.option.mixin.perf.background_system_info",
+        "modernfix.option.mixin.perf.cache_profile_texture_url",
+        "modernfix.option.mixin.bugfix.entity_pose_stack",
+        "modernfix.option.mixin.bugfix.file_dialog_title",
+        "modernfix.option.mixin.bugfix.forge_vehicle_packets",
+        "modernfix.option.mixin.bugfix.mantle_model_cme",
+        "modernfix.option.mixin.bugfix.model_data_manager_cme",
+        "modernfix.option.mixin.bugfix.recipe_book_type_desync",
+        "modernfix.option.mixin.bugfix.unsafe_modded_shape_caches",
+        "modernfix.option.mixin.feature.stalled_chunk_load_detection",
+        "modernfix.option.mixin.perf.fix_loop_spin_waiting",
+        "modernfix.option.mixin.perf.forge_cap_retrieval",
+        "modernfix.option.mixin.perf.forge_registry_lambda",
+        "modernfix.option.mixin.bugfix.restore_old_dragon_movement"
       ]
     },
     {
@@ -42,7 +55,20 @@
         "modernfix.option.mixin.perf.faster_loot_loading",
         "modernfix.option.mixin.perf.faster_biome_lookups",
         "modernfix.option.mixin.perf.architectury_event_dispatch",
-        "modernfix.option.mixin.perf.background_system_info"
+        "modernfix.option.mixin.perf.background_system_info",
+        "modernfix.option.mixin.perf.cache_profile_texture_url",
+        "modernfix.option.mixin.bugfix.entity_pose_stack",
+        "modernfix.option.mixin.bugfix.file_dialog_title",
+        "modernfix.option.mixin.bugfix.forge_vehicle_packets",
+        "modernfix.option.mixin.bugfix.mantle_model_cme",
+        "modernfix.option.mixin.bugfix.model_data_manager_cme",
+        "modernfix.option.mixin.bugfix.recipe_book_type_desync",
+        "modernfix.option.mixin.bugfix.unsafe_modded_shape_caches",
+        "modernfix.option.mixin.feature.stalled_chunk_load_detection",
+        "modernfix.option.mixin.perf.fix_loop_spin_waiting",
+        "modernfix.option.mixin.perf.forge_cap_retrieval",
+        "modernfix.option.mixin.perf.forge_registry_lambda",
+        "modernfix.option.mixin.bugfix.restore_old_dragon_movement"
       ]
     },
     {
@@ -81,14 +107,112 @@
         "modernfix.option.mixin.perf.faster_loot_loading",
         "modernfix.option.mixin.perf.faster_biome_lookups",
         "modernfix.option.mixin.perf.architectury_event_dispatch",
-        "modernfix.option.mixin.perf.background_system_info"
+        "modernfix.option.mixin.perf.background_system_info",
+        "modernfix.option.mixin.perf.cache_profile_texture_url",
+        "modernfix.option.mixin.bugfix.entity_pose_stack",
+        "modernfix.option.mixin.bugfix.file_dialog_title",
+        "modernfix.option.mixin.bugfix.forge_vehicle_packets",
+        "modernfix.option.mixin.bugfix.mantle_model_cme",
+        "modernfix.option.mixin.bugfix.model_data_manager_cme",
+        "modernfix.option.mixin.bugfix.recipe_book_type_desync",
+        "modernfix.option.mixin.bugfix.unsafe_modded_shape_caches",
+        "modernfix.option.mixin.feature.stalled_chunk_load_detection",
+        "modernfix.option.mixin.perf.fix_loop_spin_waiting",
+        "modernfix.option.mixin.perf.forge_cap_retrieval",
+        "modernfix.option.mixin.perf.forge_registry_lambda",
+        "modernfix.option.mixin.bugfix.restore_old_dragon_movement"
       ]
     },
     {
       "modVersion": "5.28.0+mc1.21.1",
       "mcVersion": "1.21.1",
       "loader": "neoforge",
-      "missingKeys": []
+      "missingKeys": [
+        "modernfix.option.mixin.perf.cache_profile_texture_url",
+        "modernfix.option.mixin.bugfix.entity_pose_stack",
+        "modernfix.option.mixin.bugfix.file_dialog_title",
+        "modernfix.option.mixin.bugfix.forge_vehicle_packets",
+        "modernfix.option.mixin.bugfix.mantle_model_cme",
+        "modernfix.option.mixin.bugfix.model_data_manager_cme",
+        "modernfix.option.mixin.bugfix.recipe_book_type_desync",
+        "modernfix.option.mixin.bugfix.unsafe_modded_shape_caches",
+        "modernfix.option.mixin.feature.stalled_chunk_load_detection",
+        "modernfix.option.mixin.perf.fix_loop_spin_waiting",
+        "modernfix.option.mixin.perf.forge_cap_retrieval",
+        "modernfix.option.mixin.perf.forge_registry_lambda",
+        "modernfix.option.mixin.bugfix.restore_old_dragon_movement"
+      ]
+    },
+    {
+      "modVersion": "5.25.1+mc1.21.1",
+      "mcVersion": "1.21.1",
+      "loader": "fabric",
+      "missingKeys": [
+        "modernfix.option.mixin.perf.climate_column_cache",
+        "modernfix.option.mixin.perf.flat_climate_search",
+        "modernfix.option.mixin.perf.compact_entity_models",
+        "modernfix.option.mixin.perf.faster_capabilities",
+        "modernfix.option.mixin.perf.faster_capabilities.bytecode_analysis",
+        "modernfix.option.mixin.perf.ingredient_item_deduplication",
+        "modernfix.option.mixin.perf.faster_loot_loading",
+        "modernfix.option.mixin.perf.faster_biome_lookups",
+        "modernfix.option.mixin.perf.architectury_event_dispatch",
+        "modernfix.option.mixin.perf.background_system_info",
+        "modernfix.option.mixin.perf.cache_profile_texture_url",
+        "modernfix.option.mixin.bugfix.entity_pose_stack",
+        "modernfix.option.mixin.bugfix.file_dialog_title",
+        "modernfix.option.mixin.bugfix.forge_vehicle_packets",
+        "modernfix.option.mixin.bugfix.mantle_model_cme",
+        "modernfix.option.mixin.bugfix.model_data_manager_cme",
+        "modernfix.option.mixin.bugfix.recipe_book_type_desync",
+        "modernfix.option.mixin.bugfix.unsafe_modded_shape_caches",
+        "modernfix.option.mixin.feature.stalled_chunk_load_detection",
+        "modernfix.option.mixin.perf.fix_loop_spin_waiting",
+        "modernfix.option.mixin.perf.forge_cap_retrieval",
+        "modernfix.option.mixin.perf.forge_registry_lambda",
+        "modernfix.option.mixin.bugfix.restore_old_dragon_movement"
+      ]
+    },
+    {
+      "modVersion": "5.18.0+mc1.20.6",
+      "mcVersion": "1.20.6",
+      "loaders": [
+        "neoforge",
+        "fabric"
+      ],
+      "missingKeys": [
+        "modernfix.redirector_installed",
+        "modernfix.option.mixin.perf.dynamic_resources.ldlib",
+        "modernfix.option.mixin.perf.compress_unihex_font",
+        "modernfix.option.mixin.bugfix.missing_block_entities",
+        "modernfix.option.mixin.bugfix.buffer_builder_leak",
+        "modernfix.option.mixin.bugfix.extra_experimental_screen",
+        "modernfix.option.mixin.bugfix.forge_at_inject_error",
+        "modernfix.option.mixin.bugfix.world_screen_skipped",
+        "modernfix.option.mixin.feature.blockentity_incorrect_thread",
+        "modernfix.option.mixin.feature.cause_lag_by_disabling_threads",
+        "modernfix.option.mixin.feature.registry_event_progress",
+        "modernfix.option.mixin.feature.remove_chat_signing",
+        "modernfix.option.mixin.feature.remove_telemetry",
+        "modernfix.option.mixin.perf.chunk_meshing",
+        "modernfix.option.mixin.perf.faster_structure_location",
+        "modernfix.option.mixin.perf.forge_registry_alloc",
+        "modernfix.option.mixin.perf.memoize_creative_tab_build",
+        "modernfix.option.mixin.perf.potential_spawns_alloc",
+        "modernfix.option.mixin.perf.ticking_chunk_alloc",
+        "modernfix.option.mixin.perf.worldgen_allocation",
+        "modernfix.option.mixin.feature.suppress_narrator_stacktrace",
+        "modernfix.option.mixin.perf.climate_column_cache",
+        "modernfix.option.mixin.perf.flat_climate_search",
+        "modernfix.option.mixin.perf.compact_entity_models",
+        "modernfix.option.mixin.perf.faster_capabilities",
+        "modernfix.option.mixin.perf.faster_capabilities.bytecode_analysis",
+        "modernfix.option.mixin.perf.ingredient_item_deduplication",
+        "modernfix.option.mixin.perf.faster_loot_loading",
+        "modernfix.option.mixin.perf.faster_biome_lookups",
+        "modernfix.option.mixin.perf.architectury_event_dispatch",
+        "modernfix.option.mixin.perf.background_system_info"
+      ]
     }
   ],
   "mcVersions": [
@@ -119,5 +243,5 @@
     "contributors": [],
     "builtinPercent": 85
   },
-  "updatedAt": "2026-11-28"
+  "updatedAt": "2026-12-12"
 }

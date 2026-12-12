@@ -25,7 +25,10 @@
     {
       "modVersion": "1.21-2.1.2",
       "mcVersion": "1.21.1",
-      "loader": "neoforge",
+      "loaders": [
+        "neoforge",
+        "fabric"
+      ],
       "missingKeys": []
     }
   ],
@@ -52,5 +55,5 @@
     "contributors": [],
     "builtinPercent": 13
   },
-  "updatedAt": "2026-10-24"
+  "updatedAt": "2026-12-12"
 }

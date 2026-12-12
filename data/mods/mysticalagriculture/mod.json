@@ -14,7 +14,7 @@
   },
   "sourceVersions": [
     {
-      "modVersion": "9.0.11",
+      "modVersion": "9.0.12",
       "mcVersion": "26.1.2",
       "loader": "neoforge",
       "missingKeys": [
@@ -23,7 +23,7 @@
       ]
     },
     {
-      "modVersion": "8.0.29",
+      "modVersion": "8.0.30",
       "mcVersion": "1.21.1",
       "loader": "neoforge",
       "missingKeys": [
@@ -79,5 +79,5 @@
     "contributors": [],
     "builtinPercent": 56
   },
-  "updatedAt": "2026-10-24"
+  "updatedAt": "2026-12-12"
 }

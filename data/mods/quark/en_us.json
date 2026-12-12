@@ -15,5 +15,6 @@
   "advancements.quark.tatami_gaeshi.title": "TATAMI GAESHI!",
   "advancements.quark.tatami_gaeshi.description": "Hit something with a Bamboo Mat",
   "quark.pack.emote_icon_pack": "Quark Emote Icon Pack",
-  "quark.gui.config.social.github": "Quark's GitHub"
+  "quark.gui.config.social.github": "Quark's GitHub",
+  "quark.jei.hint.big_stone_clusters": "Generates in large clusters between y-levels %1$s and %2$s in the following biomes:\n"
 }

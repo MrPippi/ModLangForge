@@ -107,5 +107,10 @@
   "preset.tectonic.frozen_wasteland": "Frozen Wasteland",
   "preset.tectonic.overkill": "Overkill",
   "preset.tectonic.overkill.dh": "i use distant horizons btw",
-  "preset.tectonic.overkill.voxy": "i use voxy btw"
+  "preset.tectonic.overkill.voxy": "i use voxy btw",
+  "pack_name.tectonic.tectonic": "Tectonic",
+  "pack_name.tectonic.terratonic": "Terratonic",
+  "pack_name.tectonic.increased_height": "Increased Build Limit",
+  "pack_name.tectonic.xl_biomes": "XL Biomes",
+  "pack_name.tectonic.legacy": "Tectonic Legacy"
 }

@@ -52,6 +52,13 @@ describe('ModCard', () => {
     expect(screen.queryByText(/%/)).not.toBeInTheDocument();
   });
 
+  it('only badges mods that someone has reviewed', () => {
+    const { rerender } = render(<ModCard mod={{ ...mod(false), status: 'machine' }} />);
+    expect(screen.queryByText('機器翻譯・待校對')).not.toBeInTheDocument();
+    rerender(<ModCard mod={{ ...mod(false), status: 'partial' }} />);
+    expect(screen.getByText('部分校對')).toBeInTheDocument();
+  });
+
   it('adds the built-in percentage for regular mods that partly ship zh_tw', () => {
     render(<ModCard mod={{ ...mod(false), status: 'machine', builtinPercent: 99 }} />);
     expect(screen.getByText('內建繁中 99%')).toBeInTheDocument();

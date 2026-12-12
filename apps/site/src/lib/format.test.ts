@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { displayName, downloadsLabel, downloadsValue, formatDate, formatDownloads, formatPercent, formatSourceVersion, formatLoaders, modPageDescription, modPageTitle, builtinPageTitle } from './format';
+import { displayName, downloadsLabel, downloadsValue, formatDate, formatDownloads, formatPercent, formatSourceVersion, formatLoaders, modPageDescription, modPageTitle, builtinPageTitle, stripColorCodes } from './format';
 
 describe('format helpers', () => {
   it('builds display name with optional Chinese name', () => {
@@ -58,5 +58,12 @@ describe('download counts', () => {
   it('labels download counts', () => {
     expect(downloadsLabel(98_400_000)).toBe('⬇ 9,840 萬次下載');
     expect(downloadsLabel(9999)).toBe('⬇ 9,999 次下載');
+  });
+});
+
+describe('stripColorCodes', () => {
+  it('removes Minecraft color and style codes but keeps other text', () => {
+    expect(stripColorCodes('§fdisplays information§r about §lwhat§R you see')).toBe('displays information about what you see');
+    expect(stripColorCodes('50% §z kept')).toBe('50% §z kept');
   });
 });

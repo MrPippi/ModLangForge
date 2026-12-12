@@ -2,6 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { BuiltinTag } from '../../components/BuiltinTag';
 import { StatusBadge } from '../../components/StatusBadge';
+import { showStatusBadge } from '../../lib/format';
 import ModsBrowser from '../../islands/ModsBrowser';
 import { sortMods } from '../../islands/filterMods';
 import { getAllSummaries } from '../../lib/data';
@@ -11,6 +12,8 @@ import { t } from '../../i18n/zh-TW';
 
 const all = sortMods(await getAllSummaries(), 'name');
 const initial = all.slice(0, INITIAL_COUNT);
+// 圖例只說明卡片上會出現的標籤（機器翻譯不另外標示）
+const legend = SUMMARY_STATUSES.filter((s) => s === 'builtin' || showStatusBadge(s));
 ---
 
 <BaseLayout title={`${t.mods.title} | ${SITE_SHORT_NAME}`} description={t.mods.description}>
@@ -20,10 +23,10 @@ const initial = all.slice(0, INITIAL_COUNT);
       <p class="mt-2 max-w-[60ch] text-muted">{t.mods.description}</p>
     </div>
     <dl aria-label={t.mods.legendLabel} class="grid gap-2 text-sm sm:grid-cols-2 lg:grid-cols-1">
-      {SUMMARY_STATUSES.map((s) => (
+      {legend.map((s) => (
         <div class="flex items-center gap-2">
           <dt>{s === 'builtin' ? <BuiltinTag /> : <StatusBadge status={s} />}</dt>
-          <dd class="text-xs text-muted">{t.mods.legend[s]}</dd>
+          <dd class="text-sm text-muted">{t.mods.legend[s]}</dd>
         </div>
       ))}
     </dl>

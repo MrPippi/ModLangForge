@@ -51,6 +51,10 @@ const stats = [
       <div class="mt-6">
         <SearchBox client:load />
       </div>
+      <div class="mt-4 flex flex-wrap gap-3">
+        <a class="btn btn-primary" href="/mods/">{t.home.browseMods}<Icon name="arrowRight" size={14} /></a>
+        <a class="btn btn-secondary" href="/pack/">{t.home.buildPack}</a>
+      </div>
       <dl class="mt-6 flex flex-wrap gap-x-8 gap-y-3">
         {stats.map((s) => (
           <div class="flex flex-col-reverse">

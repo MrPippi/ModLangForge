@@ -1,6 +1,6 @@
 import type { ModSummary } from '../lib/summary';
 import { modUrl } from '../lib/config';
-import { downloadsLabel, LOADER_LABELS } from '../lib/format';
+import { downloadsLabel, LOADER_LABELS, showStatusBadge } from '../lib/format';
 import { versionRange } from '../islands/pickVersion';
 import { t } from '../i18n/zh-TW';
 import { ModBanner } from './ModBanner';
@@ -26,16 +26,16 @@ export function ModCard({ mod }: { readonly mod: ModSummary }) {
             <h3 className="truncate font-semibold">{mod.name}</h3>
             {mod.nameZh && <p className="truncate text-sm text-muted">{mod.nameZh}</p>}
           </div>
-          {mod.status !== 'builtin' && <StatusBadge status={mod.status} className="px-1.5 text-xs" />}
+          {showStatusBadge(mod.status) && <StatusBadge status={mod.status} className="px-1.5 text-xs" />}
         </div>
         <p className="line-clamp-2 text-sm text-muted">{mod.summary}</p>
         <div className="mt-auto grid gap-1 pt-1">
           {mod.downloads !== null && (
-            <p className="text-hint">
+            <p className="text-sm text-muted">
               {downloadsLabel(mod.downloads.count)} <span>{t.common.platformNames[mod.downloads.platform]}</span>
             </p>
           )}
-          <p className="flex flex-wrap gap-x-2 text-hint">
+          <p className="flex flex-wrap gap-x-2 text-sm text-muted">
             <span>Minecraft {versionRange(mod.mcVersions)}</span>
             <span aria-hidden="true">·</span>
             <span>{mod.loaders.map((l) => LOADER_LABELS[l]).join(' / ')}</span>

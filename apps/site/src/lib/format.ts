@@ -78,3 +78,16 @@ export function downloadsLabel(n: number): string {
 
 /** 小標籤（載入器、Minecraft 版本等）的共用 class */
 export const CHIP_CLASS = 'inline-flex items-center rounded-sm border border-line bg-surface px-2 py-0.5 text-xs text-muted';
+
+/** Minecraft 顏色與樣式代碼（§a、§l、§r…）；網頁上看不出效果，只會變成亂碼 */
+const COLOR_CODE = /§[0-9a-fk-orx]/gi;
+
+/** 譯文預覽顯示用：拿掉顏色代碼，只留下玩家在遊戲中會看到的文字 */
+export function stripColorCodes(text: string): string {
+  return text.replace(COLOR_CODE, '');
+}
+
+/** 機器翻譯是大多數模組的預設狀態、內建繁中另有標籤，列表上只標出有人校對過的模組 */
+export function showStatusBadge(status: SummaryStatus): boolean {
+  return status === 'partial' || status === 'reviewed';
+}

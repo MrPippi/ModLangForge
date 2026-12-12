@@ -49,16 +49,16 @@ test.describe('search', () => {
 test.describe('mods catalog', () => {
   test('filters by status and sorts by recent update', async ({ page }) => {
     await gotoHydrated(page, '/mods/');
-    const status = page.getByLabel('翻譯狀態');
-    await expect(status).toBeEnabled();
+    const reviewed = page.getByRole('checkbox', { name: /^已校對/ });
+    await expect(reviewed).toBeEnabled();
     const items = page.getByRole('list', { name: '模組清單' }).getByRole('listitem');
 
-    await status.selectOption('reviewed');
+    await reviewed.check();
     await expect(page.getByText('共 1 個模組')).toBeVisible();
     await expect(items).toHaveCount(1);
     await expect(items.first()).toContainText('Create');
 
-    await status.selectOption('');
+    await reviewed.uncheck();
     await page.getByLabel('排序').selectOption('updated');
     // 清單分批載入，捲到底直到全部項目都出現，才檢查最舊的模組
     const total = Number((await page.getByText(/共 \d+ 個模組/).textContent())?.match(/\d+/)?.[0]);

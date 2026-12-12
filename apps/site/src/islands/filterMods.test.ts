@@ -1,34 +1,36 @@
 import { describe, expect, it } from 'vitest';
 import type { ModSummary } from '../lib/summary';
-import { ALL, filterMods, sortMods } from './filterMods';
+import { filterMods, isFiltering, NO_FILTER, sortMods, toggleValue } from './filterMods';
 
 const mod = (modId: string, over: Partial<ModSummary> = {}): ModSummary => ({
   modId, name: modId, nameZh: null, summary: '', mcVersions: ['1.20.1'], loaders: ['forge'],
   status: 'partial', percent: 50, total: 2, updatedAt: '2026-10-01', icon: null, hasGuide: false, translated: 1, banner: null, downloads: null, builtinPercent: null, ...over,
 });
 
-const NONE = { loader: ALL, version: ALL, status: ALL };
+const NONE = NO_FILTER;
+const ids = (list: readonly ModSummary[]) => list.map((m) => m.modId);
 
 describe('filterMods', () => {
   const mods = [
-    mod('alpha', { loaders: ['fabric'], status: 'reviewed' }),
-    mod('beta', { mcVersions: ['1.21.1', '1.20.1'] }),
-    mod('gamma', { mcVersions: ['1.12.2'], status: 'machine' }),
+    mod('alpha', { loaders: ['fabric'], status: 'reviewed', summary: 'Adds shiny ores' }),
+    mod('beta', { mcVersions: ['1.21.1', '1.20.1'], nameZh: '貝塔', hasGuide: true }),
+    mod('gamma', { mcVersions: ['1.12.2'], status: 'machine', loaders: ['quilt'] }),
   ];
 
   it('returns all mods with no filter', () => {
-    expect(filterMods(mods, NONE).map((m) => m.modId)).toEqual(['alpha', 'beta', 'gamma']);
+    expect(ids(filterMods(mods, NONE))).toEqual(['alpha', 'beta', 'gamma']);
   });
 
-  it('filters by loader and version', () => {
-    expect(filterMods(mods, { ...NONE, loader: 'forge' }).map((m) => m.modId)).toEqual(['beta', 'gamma']);
-    expect(filterMods(mods, { ...NONE, loader: 'forge', version: '1.20.1' }).map((m) => m.modId)).toEqual(['beta']);
+  it('filters by any of several loaders and by version', () => {
+    expect(ids(filterMods(mods, { ...NONE, loaders: ['forge'] }))).toEqual(['beta']);
+    expect(ids(filterMods(mods, { ...NONE, loaders: ['fabric', 'quilt'] }))).toEqual(['alpha', 'gamma']);
+    expect(ids(filterMods(mods, { ...NONE, version: '1.20.1' }))).toEqual(['alpha', 'beta']);
   });
 
-  it('filters built-in mods by status', () => {
-    const list = [mod('m', { status: 'machine' }), mod('b', { status: 'builtin' })];
-    expect(filterMods(list, { ...NONE, status: 'machine' }).map((x) => x.modId)).toEqual(['m']);
-    expect(filterMods(list, { ...NONE, status: 'builtin' }).map((x) => x.modId)).toEqual(['b']);
+  it('filters by any of several statuses, built-in included', () => {
+    const list = [mod('m', { status: 'machine' }), mod('b', { status: 'builtin' }), mod('r', { status: 'reviewed' })];
+    expect(ids(filterMods(list, { ...NONE, statuses: ['machine'] }))).toEqual(['m']);
+    expect(ids(filterMods(list, { ...NONE, statuses: ['builtin', 'reviewed'] }))).toEqual(['b', 'r']);
   });
 
   it('matches built-in mods only on Minecraft version and loader pairs that have a jar', () => {
@@ -36,14 +38,47 @@ describe('filterMods', () => {
       status: 'builtin', mcVersions: ['26.3', '1.20.1'], loaders: ['forge', 'neoforge'],
       versions: [{ mcVersion: '26.3', loaders: ['neoforge'] }, { mcVersion: '1.20.1', loaders: ['forge'] }],
     });
-    expect(filterMods([rrls], { ...NONE, loader: 'forge', version: '26.3' })).toEqual([]);
-    expect(filterMods([rrls], { ...NONE, loader: 'neoforge', version: '26.3' }).map((m) => m.modId)).toEqual(['rrls']);
-    expect(filterMods([rrls], { ...NONE, loader: 'forge' }).map((m) => m.modId)).toEqual(['rrls']);
-    expect(filterMods([rrls], { ...NONE, version: '1.20.1' }).map((m) => m.modId)).toEqual(['rrls']);
+    expect(filterMods([rrls], { ...NONE, loaders: ['forge'], version: '26.3' })).toEqual([]);
+    expect(ids(filterMods([rrls], { ...NONE, loaders: ['neoforge'], version: '26.3' }))).toEqual(['rrls']);
+    expect(ids(filterMods([rrls], { ...NONE, loaders: ['forge', 'neoforge'], version: '26.3' }))).toEqual(['rrls']);
+    expect(ids(filterMods([rrls], { ...NONE, loaders: ['forge'] }))).toEqual(['rrls']);
+    expect(ids(filterMods([rrls], { ...NONE, version: '1.20.1' }))).toEqual(['rrls']);
   });
 
-  it('filters by status', () => {
-    expect(filterMods(mods, { ...NONE, status: 'machine' }).map((m) => m.modId)).toEqual(['gamma']);
+  it('searches name, Chinese name, summary and id, ignoring case and spaces around', () => {
+    expect(ids(filterMods(mods, { ...NONE, query: '  ALPHA ' }))).toEqual(['alpha']);
+    expect(ids(filterMods(mods, { ...NONE, query: '貝塔' }))).toEqual(['beta']);
+    expect(ids(filterMods(mods, { ...NONE, query: 'shiny' }))).toEqual(['alpha']);
+    expect(filterMods(mods, { ...NONE, query: 'nothing' })).toEqual([]);
+  });
+
+  it('keeps only mods with a guide when asked', () => {
+    expect(ids(filterMods(mods, { ...NONE, guideOnly: true }))).toEqual(['beta']);
+  });
+
+  it('combines conditions', () => {
+    expect(ids(filterMods(mods, { ...NONE, loaders: ['forge', 'fabric'], statuses: ['reviewed'] }))).toEqual(['alpha']);
+  });
+});
+
+describe('isFiltering', () => {
+  it('is false only for the empty filter', () => {
+    expect(isFiltering(NONE)).toBe(false);
+    expect(isFiltering({ ...NONE, query: '  ' })).toBe(false);
+    expect(isFiltering({ ...NONE, query: 'a' })).toBe(true);
+    expect(isFiltering({ ...NONE, loaders: ['forge'] })).toBe(true);
+    expect(isFiltering({ ...NONE, version: '1.20.1' })).toBe(true);
+    expect(isFiltering({ ...NONE, statuses: ['machine'] })).toBe(true);
+    expect(isFiltering({ ...NONE, guideOnly: true })).toBe(true);
+  });
+});
+
+describe('toggleValue', () => {
+  it('adds or removes a value without mutating the input', () => {
+    const before = ['a'];
+    expect(toggleValue(before, 'b')).toEqual(['a', 'b']);
+    expect(toggleValue(before, 'a')).toEqual([]);
+    expect(before).toEqual(['a']);
   });
 });
 

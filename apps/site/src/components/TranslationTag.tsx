@@ -1,4 +1,5 @@
 import { progressTagText, progressTier, TIER_CLASS } from '../lib/progress';
+import { Icon } from './Icon';
 
 interface TranslationTagProps {
   readonly translated: number;
@@ -12,7 +13,8 @@ interface TranslationTagProps {
 export function TranslationTag({ translated, total, percent, percentText, className = '' }: TranslationTagProps) {
   const tier = progressTier(translated, total, percent);
   return (
-    <span className={`inline-flex items-center rounded-md px-2 py-0.5 text-xs font-medium ${TIER_CLASS[tier]} ${className}`.trim()}>
+    <span className={`inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-xs font-medium ${TIER_CLASS[tier]} ${className}`.trim()}>
+      {tier === 'complete' && <Icon name="check" size={11} />}
       {progressTagText(translated, total, percent, percentText)}
     </span>
   );

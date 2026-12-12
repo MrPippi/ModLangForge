@@ -5,6 +5,7 @@ import { t } from '../i18n/zh-TW';
 import { BuiltinTag } from './BuiltinTag';
 import { ModBanner } from './ModBanner';
 import { ModIcon } from './ModIcon';
+import { Icon } from './Icon';
 import { StatusBadge } from './StatusBadge';
 
 function progressText(mod: ModSummary): string {
@@ -27,8 +28,8 @@ export function ModTile({ mod }: { readonly mod: ModSummary }) {
         </div>
         <p className="line-clamp-2 text-[13px] text-muted">{mod.summary}</p>
         <div className="mt-auto flex items-center justify-between gap-2 pt-2 text-xs text-muted">
-          <span className="tabular-nums">{mod.downloads ? downloadsLabel(mod.downloads.count) : ''}</span>
-          {mod.status === 'builtin' ? <BuiltinTag /> : <span>{progressText(mod)}</span>}
+          <span className="inline-flex items-center gap-1 tabular-nums">{mod.downloads && <><Icon name="download" size={11} />{downloadsLabel(mod.downloads.count)}</>}</span>
+          {mod.status === 'builtin' ? <BuiltinTag /> : <span className="inline-flex items-center gap-1">{mod.percent >= 100 && <Icon name="check" size={11} className="text-primary" />}{progressText(mod)}</span>}
         </div>
       </div>
     </a>

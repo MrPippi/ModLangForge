@@ -12,7 +12,7 @@ describe('ProgressLine', () => {
 
   it('shows the complete text when fully translated', () => {
     render(<ProgressLine translated={5} total={5} percent={100} detail="d" label="l" />);
-    expect(screen.getByText('✓ 完整翻譯')).toBeInTheDocument();
+    expect(screen.getByText('完整翻譯')).toBeInTheDocument();
   });
 
   it('uses the same capped value for the tag and the bar when not fully translated', () => {

@@ -5,7 +5,7 @@ import { TranslationTag } from './TranslationTag';
 describe('TranslationTag', () => {
   it('shows complete tag in primary tier', () => {
     render(<TranslationTag translated={10} total={10} percent={100} />);
-    expect(screen.getByText('✓ 完整翻譯')).toHaveClass('bg-primary-soft');
+    expect(screen.getByText('完整翻譯')).toHaveClass('bg-primary-soft');
   });
 
   it('caps nearly-complete at 99% in info tier', () => {

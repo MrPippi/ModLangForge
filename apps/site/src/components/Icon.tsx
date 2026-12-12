@@ -1,6 +1,6 @@
 import type { IconDefinition } from '@fortawesome/free-solid-svg-icons';
 import {
-  faArrowRight, faArrowUpRightFromSquare, faBagShopping, faBoxOpen, faBug, faCheck, faCircleCheck, faDownload,
+  faArrowRight, faArrowUpRightFromSquare, faBagShopping, faBoxOpen, faBug, faCheck, faChevronDown, faCircleCheck, faDownload,
   faEllipsis, faFile, faHouse, faLayerGroup, faLink, faList, faMagnifyingGlass, faMoon, faPen, faPenToSquare, faPlus,
   faRightFromBracket, faShieldHalved, faSliders, faSun, faTableCellsLarge, faTriangleExclamation, faUpload, faUser, faXmark,
 } from '@fortawesome/free-solid-svg-icons';
@@ -37,6 +37,7 @@ const ICONS = {
   warning: faTriangleExclamation,
   file: faFile,
   checkCircle: faCircleCheck,
+  chevronDown: faChevronDown,
 } as const satisfies Record<string, IconDefinition>;
 
 export type IconName = keyof typeof ICONS;

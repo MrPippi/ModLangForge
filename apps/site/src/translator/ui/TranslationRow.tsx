@@ -4,6 +4,7 @@ import type { FormatCheck } from '@mlf/core/ftbquests';
 import { checkGlossary, findTerms, type GlossaryTerm } from '@mlf/core/glossary';
 import type { TranslationEntry } from '@mlf/core';
 import { t } from '../i18n/zh-TW';
+import { Icon } from '../../components/Icon';
 
 /** 格式碼檢查；手冊條目傳 checkGuideFormat（型別定義在 core） */
 export type { FormatCheck };
@@ -55,7 +56,7 @@ function GlossaryHints({ source, target, terms }: { readonly source: string; rea
       {matched.map((term) =>
         missing.has(term) ? (
           <span key={term.en} data-missing title={t.glossary.missing} aria-label={`${term.en}→${term.zh}（${t.glossary.missing}）`} className="text-warn">
-            <span aria-hidden="true">⚠</span>{term.en}→{term.zh}
+            <Icon name="warning" size={11} className="mr-0.5 inline align-[-1px]" />{term.en}→{term.zh}
           </span>
         ) : (
           <span key={term.en}>{term.en}→{term.zh}</span>

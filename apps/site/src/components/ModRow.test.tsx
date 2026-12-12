@@ -15,7 +15,7 @@ describe('ModRow', () => {
     expect(screen.getByText('Demo')).toBeInTheDocument();
     expect(screen.getByText('示範')).toBeInTheDocument();
     expect(screen.getByText('一句話簡介')).toBeInTheDocument();
-    expect(screen.getByText('✓ 完整翻譯')).toBeInTheDocument();
+    expect(screen.getByRole('img', { name: '翻譯完成度 完整翻譯' })).toBeInTheDocument();
     expect(screen.getByText('⬇ 1 萬次下載')).toBeInTheDocument();
     expect(screen.getByText('CurseForge')).toBeInTheDocument();
     expect(container.querySelector('img[src^="/mod-banners/"]')).toBeNull();

@@ -7,28 +7,45 @@ import { SITE_SHORT_NAME } from '../lib/config';
 import { t } from '../i18n/zh-TW';
 
 const days = await getChangelog();
-const tag = 'inline-flex items-center rounded-sm border-2 px-2 py-0.5 text-xs font-medium';
+const FILTERS = [
+  { key: 'all', label: t.home.filterAll },
+  { key: 'site', label: t.changelog.siteTag },
+  { key: 'tr', label: t.changelog.translationTag },
+] as const;
 ---
 
 <BaseLayout title={`${t.changelog.title} | ${SITE_SHORT_NAME}`} description={t.changelog.description}>
-  <h1 class="text-[1.75rem] sm:text-[2.0625rem]">{t.changelog.title}</h1>
-  <p class="mt-2 text-muted">{t.changelog.intro}</p>
+  <div class="page-head">
+    <h1 class="text-[28px] font-black sm:text-[34px]">{t.changelog.title}</h1>
+    <p class="mt-2 text-muted">{t.changelog.intro}</p>
+  </div>
 
   {days.length === 0 && <p class="mt-8">{t.changelog.empty}</p>}
 
-  <ol class="mt-8 grid max-w-[68ch] gap-10">
+  {days.length > 0 && (
+    <div class="mt-6 flex flex-wrap gap-2" role="group" aria-label={t.home.changelogFilter}>
+      {FILTERS.map((f) => (
+        <button type="button" class="chip-btn" data-log-filter={f.key} aria-pressed={f.key === 'all' ? 'true' : 'false'}>{f.label}</button>
+      ))}
+    </div>
+  )}
+
+  <ol class="relative mt-6 grid max-w-[760px] gap-6 pl-7 before:absolute before:top-2 before:bottom-2 before:left-[7px] before:w-0.5 before:rounded-sm before:bg-line before:content-['']">
     {days.map((day) => (
-      <li class="grid gap-4" aria-labelledby={`d-${day.date}`}>
-        <h2 id={`d-${day.date}`} class="border-b-2 border-line pb-2 text-[1.375rem]">
+      <li class="relative grid gap-3" data-log-day aria-labelledby={`d-${day.date}`}>
+        <span class="absolute top-1.5 -left-7 size-4 rounded-full border-[3px] border-primary bg-surface" aria-hidden="true"></span>
+        <h2 id={`d-${day.date}`} class="text-base font-bold">
           <time datetime={day.date}>{formatChangelogDate(day.date)}</time>
         </h2>
 
         {day.site.map((entry) => (
-          <section class="grid gap-2 rounded-sm border-2 border-line bg-surface p-4">
-            <p><span class={`${tag} border-primary text-primary`}>{t.changelog.siteTag}</span></p>
-            <h3 class="text-lg font-semibold">{entry.title}</h3>
+          <section class="card grid gap-2 px-[18px] py-4" data-log-kind="site">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="badge badge-info">{t.changelog.siteTag}</span>
+              <h3 class="text-[15px] font-bold">{entry.title}</h3>
+            </div>
             {entry.items.length > 0 && (
-              <ul class="list-disc space-y-1 pl-5 leading-relaxed">
+              <ul class="list-disc space-y-1 pl-5 text-sm leading-relaxed text-muted">
                 {entry.items.map((item) => <li>{item}</li>)}
               </ul>
             )}
@@ -36,8 +53,8 @@ const tag = 'inline-flex items-center rounded-sm border-2 px-2 py-0.5 text-xs fo
         ))}
 
         {day.translation && (
-          <section class="grid gap-3 rounded-sm border-2 border-line bg-surface p-4">
-            <p><span class={`${tag} border-line-strong text-muted`}>{t.changelog.translationTag}</span></p>
+          <section class="card grid gap-3 px-[18px] py-4" data-log-kind="tr">
+            <p><span class="badge badge-ok">{t.changelog.translationTag}</span></p>
             <ul class="grid gap-3 text-sm leading-relaxed">
               {day.translation.added.length > 0 && <ChangelogMods label={t.changelog.added(day.translation.added.length)} mods={day.translation.added} />}
               {day.translation.translated.length > 0 && <ChangelogMods label={t.changelog.translated(day.translation.translated.length)} mods={day.translation.translated} />}
@@ -51,3 +68,24 @@ const tag = 'inline-flex items-center rounded-sm border-2 px-2 py-0.5 text-xs fo
     ))}
   </ol>
 </BaseLayout>
+
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>('[data-log-filter]');
+  const days = document.querySelectorAll<HTMLElement>('[data-log-day]');
+  buttons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const kind = btn.dataset.logFilter ?? 'all';
+      buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+      days.forEach((day) => {
+        const items = day.querySelectorAll<HTMLElement>('[data-log-kind]');
+        let visible = 0;
+        items.forEach((el) => {
+          const show = kind === 'all' || el.dataset.logKind === kind;
+          el.hidden = !show;
+          if (show) visible += 1;
+        });
+        day.hidden = visible === 0;
+      });
+    });
+  });
+</script>

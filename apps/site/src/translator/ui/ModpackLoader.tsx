@@ -45,7 +45,7 @@ export function ModpackLoader({ loadIndex = defaultLoadIndex, loadModpack = defa
 
   if (listFailed && options.length === 0) {
     return (
-      <div role="status" className="flex flex-wrap items-center gap-x-3 rounded-sm border-2 border-line bg-surface p-3 text-sm text-muted">
+      <div role="status" className="flex flex-wrap items-center gap-x-3 rounded-xl bg-surface p-3 text-sm text-muted shadow-card">
         {t.modpack.listFailed}
         <button type="button" className="link inline-flex min-h-11 items-center" onClick={() => setAttempt((n) => n + 1)}>{t.modpack.retryList}</button>
       </div>
@@ -67,7 +67,7 @@ export function ModpackLoader({ loadIndex = defaultLoadIndex, loadModpack = defa
   };
 
   return (
-    <section aria-labelledby={`${id}-title`} className="flex flex-col gap-2 rounded-sm border-2 border-line bg-surface p-3 text-sm">
+    <section aria-labelledby={`${id}-title`} className="flex flex-col gap-2 rounded-xl bg-surface p-4 text-sm shadow-card">
       <h2 id={`${id}-title`} className="text-base font-semibold">{t.modpack.title}</h2>
       <p className="text-xs text-muted">{t.modpack.hint}</p>
       <label htmlFor={`${id}-select`} className="font-medium">{t.modpack.select}</label>

@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Icon } from '../components/Icon';
 import type { ApiResult } from '../islands/api';
 import type { AdminApi, AdminSuggestion } from './adminApi';
 import { EditForm, RejectForm } from './SuggestionForms';
@@ -16,14 +17,31 @@ const REJECTABLE: readonly AdminSuggestion['status'][] = ['pending', 'approved',
 
 function Details({ item }: { readonly item: AdminSuggestion }) {
   return (
-    <>
-      <p className="whitespace-pre-wrap">{item.proposed}</p>
-      {item.formatWarning && <p className="text-xs text-warn">{s.formatWarning}</p>}
-      {item.note && <p className="text-xs text-muted">{s.note}：{item.note}</p>}
-      <p className="text-xs text-muted">{s.base}：{item.baseTarget ?? '—'}</p>
-      <p className="text-xs text-muted">{item.authorName ?? s.anonymous} · {item.createdAt.slice(0, 10)} · {s.status[item.status]}</p>
-      {item.reviewNote && <p className="text-xs text-muted">{item.reviewNote}</p>}
-    </>
+    <div className="grid gap-3 px-4 py-4 sm:px-[18px]">
+      <div className="grid gap-2.5 md:grid-cols-2">
+        <div className="grid gap-1 text-[13px] text-muted">
+          <span>{s.base}</span>
+          <div className="min-h-11 rounded-lg bg-surface-2 px-3 py-2.5 text-[15px] whitespace-pre-wrap text-fg">{item.baseTarget ?? '—'}</div>
+        </div>
+        <div className="grid gap-1 text-[13px] text-muted">
+          <span>{s.proposedLabel}</span>
+          <p className="min-h-11 rounded-lg bg-primary-soft px-3 py-2.5 text-[15px] whitespace-pre-wrap text-fg">{item.proposed}</p>
+        </div>
+      </div>
+      {item.note && <div className="text-sm text-muted">{s.note}：{item.note}</div>}
+      {item.reviewNote && <div className="text-sm text-muted">{item.reviewNote}</div>}
+    </div>
+  );
+}
+
+function MetaRow({ item }: { readonly item: AdminSuggestion }) {
+  return (
+    <div className="flex flex-wrap items-center gap-2 border-b border-line px-4 py-3 text-[13px] text-muted sm:px-[18px]">
+      <span className="font-bold text-fg">#{item.id}</span>
+      <span>{item.authorName ?? s.anonymous} · {item.createdAt.slice(0, 10)}</span>
+      <span className={item.status === 'pending' ? 'badge badge-warn' : 'badge badge-muted'}>{s.status[item.status]}</span>
+      {item.formatWarning && <span className="badge badge-danger gap-1"><Icon name="warning" size={12} />{s.formatWarning}</span>}
+    </div>
   );
 }
 
@@ -49,23 +67,24 @@ export default function SuggestionCard({ item, api, isAdmin, onDone }: Props) {
   const pending = item.status === 'pending';
 
   return (
-    <article aria-label={s.cardLabel(item.id)} className="flex flex-col gap-1 rounded-sm border-2 border-line bg-surface p-3">
+    <article aria-label={s.cardLabel(item.id)} className="card overflow-hidden p-0">
+      <MetaRow item={item} />
       <Details item={item} />
-      {error && <p role="alert" className="text-sm text-danger">{error}</p>}
+      {error && <p role="alert" className="mx-4 mb-3 rounded-lg bg-danger-soft px-3 py-2 text-sm text-danger sm:mx-[18px]">{error}</p>}
       {mode === 'view' && (
-        <div className="mt-2 flex flex-wrap gap-2">
+        <div className="flex flex-wrap gap-2 border-t border-line bg-surface-2 px-4 py-3 sm:px-[18px]">
           {pending && <button type="button" className="btn btn-primary" onClick={() => void run(() => api.approve(item.id), s.approved)}>{s.approve}</button>}
-          {pending && <button type="button" className="btn" onClick={() => setMode('edit')}>{s.editApprove}</button>}
-          {REJECTABLE.includes(item.status) && <button type="button" className="btn" onClick={() => setMode('reject')}>{s.reject}</button>}
-          {isAdmin && <button type="button" className="btn" onClick={() => setMode('block')}>{s.blockAuthor}</button>}
+          {pending && <button type="button" className="btn btn-secondary" onClick={() => setMode('edit')}>{s.editApprove}</button>}
+          {REJECTABLE.includes(item.status) && <button type="button" className="btn btn-secondary" onClick={() => setMode('reject')}>{s.reject}</button>}
+          {isAdmin && <button type="button" className="btn btn-quiet ml-auto text-danger hover:bg-danger-soft" onClick={() => setMode('block')}>{s.blockAuthor}</button>}
         </div>
       )}
       {mode === 'edit' && <EditForm initial={item.proposed} onCancel={back} onConfirm={(text) => void run(() => api.approve(item.id, text), s.approved)} />}
       {mode === 'reject' && <RejectForm onCancel={back} onConfirm={(reason) => void run(() => api.reject(item.id, reason), s.rejected)} />}
       {mode === 'block' && (
-        <div className="mt-2 flex flex-wrap gap-2">
-          <button type="button" className="btn btn-primary" disabled={busy} onClick={() => void confirmBlock()}>{s.confirmBlock}</button>
-          <button type="button" className="btn" disabled={busy} onClick={back}>{s.cancel}</button>
+        <div className="flex flex-wrap gap-2 border-t border-line bg-surface-2 px-4 py-3 sm:px-[18px]">
+          <button type="button" className="btn btn-danger" disabled={busy} onClick={() => void confirmBlock()}>{s.confirmBlock}</button>
+          <button type="button" className="btn btn-secondary" disabled={busy} onClick={back}>{s.cancel}</button>
         </div>
       )}
     </article>

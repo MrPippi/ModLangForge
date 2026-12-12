@@ -12,6 +12,7 @@ import { useHydrated } from './useHydrated';
 import { useIncrementalList } from './useIncrementalList';
 import { useViewMode } from './useViewMode';
 import { ViewToggle } from './ViewToggle';
+import { Icon } from '../components/Icon';
 
 interface Option {
   readonly value: string;
@@ -26,8 +27,8 @@ function SelectField(props: {
   readonly onChange: (value: string) => void;
 }) {
   return (
-    <label className="flex min-w-36 flex-1 flex-col gap-1 sm:flex-none">
-      <span className="font-medium text-muted">{props.label}</span>
+    <label className="flex flex-col gap-1.5">
+      <span className="text-xs font-bold text-subtle">{props.label}</span>
       <select className="input" value={props.value} disabled={props.disabled} onChange={(e) => props.onChange(e.target.value)}>
         {props.options.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
       </select>
@@ -74,31 +75,79 @@ export default function ModsBrowser({ initial, total }: { readonly initial: read
     retry();
   };
 
+  const [filtersOpen, setFiltersOpen] = useState(false);
+  const filtered = loader !== ALL || version !== ALL || status !== ALL;
+  const clearFilters = () => {
+    setLoader(ALL);
+    setVersion(ALL);
+    setStatus(ALL);
+  };
+  const listClass = view === 'list' ? 'grid grid-cols-1 gap-2.5' : 'grid grid-cols-1 gap-4 xl:grid-cols-2';
+
   return (
     <div>
-      <div className="mb-6 flex flex-wrap items-end gap-4 rounded-sm border-2 border-line bg-surface p-4 text-sm">
+      <div className="mb-4 flex flex-wrap items-center gap-3">
         {hydrated && (
           <>
-            <SelectField label={t.mods.filterLoader} value={loader} options={LOADER_OPTIONS} disabled={!ready} onChange={setLoader} />
-            <SelectField label={t.mods.filterVersion} value={version} options={versionOptions} disabled={!ready} onChange={setVersion} />
-            <SelectField label={t.mods.filterStatus} value={status} options={STATUS_OPTIONS} disabled={!ready} onChange={setStatus} />
-            <SelectField label={t.mods.sort} value={sort} options={SORT_OPTIONS} disabled={!ready} onChange={(v) => setSort(v as SortKey)} />
-            <span ref={statusRef} tabIndex={-1} aria-live="polite" className="outline-none">
+            <button
+              type="button"
+              className="btn btn-secondary lg:hidden"
+              aria-expanded={filtersOpen}
+              aria-controls="catalog-filters"
+              onClick={() => setFiltersOpen((o) => !o)}
+            >
+              <Icon name="filter" size={14} />
+              {t.mods.filterToggle}
+            </button>
+            <label className="flex items-center gap-2">
+              <span className="sr-only">{t.mods.sort}</span>
+              <select className="input" value={sort} disabled={!ready} aria-label={t.mods.sort} onChange={(e) => setSort(e.target.value as SortKey)}>
+                {SORT_OPTIONS.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
+              </select>
+            </label>
+            <span ref={statusRef} tabIndex={-1} aria-live="polite" className="text-sm outline-none">
               {state.kind !== 'ready' && <LoadState kind={state.kind} onRetry={handleRetry} />}
             </span>
           </>
         )}
-        <span aria-live="polite" className="ml-auto flex min-h-11 items-center font-medium text-muted">{t.mods.count(ready ? shown.length : total)}</span>
+        <span aria-live="polite" className="ml-auto flex min-h-11 items-center text-[13px] font-medium text-muted">{t.mods.count(ready ? shown.length : total)}</span>
         {hydrated && <ViewToggle mode={view} onChange={setView} />}
       </div>
-      {shown.length === 0 ? (
-        <p className="py-16 text-center text-muted">{t.mods.none}</p>
-      ) : (
-        <ul aria-label={t.mods.listLabel} className={view === 'list' ? 'grid grid-cols-1 gap-3' : 'grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3'}>
-          {visible.map((m) => <li key={m.modId} className="min-w-0">{view === 'list' ? <ModRow mod={m} /> : <ModCard mod={m} />}</li>)}
-        </ul>
-      )}
-      {hasMore && <div ref={sentinelRef} aria-hidden="true" className="h-px" />}
+      <div className={hydrated ? 'grid items-start gap-6 lg:grid-cols-[240px_minmax(0,1fr)]' : ''}>
+        {hydrated && (
+          <aside
+            id="catalog-filters"
+            aria-label={t.mods.filtersLabel}
+            className={`${filtersOpen ? 'card grid' : 'hidden'} gap-4 lg:sticky lg:top-20 lg:grid lg:p-0 lg:shadow-none lg:[background:transparent]`}
+          >
+            <SelectField label={t.mods.filterLoader} value={loader} options={LOADER_OPTIONS} disabled={!ready} onChange={setLoader} />
+            <SelectField label={t.mods.filterVersion} value={version} options={versionOptions} disabled={!ready} onChange={setVersion} />
+            <SelectField label={t.mods.filterStatus} value={status} options={STATUS_OPTIONS} disabled={!ready} onChange={setStatus} />
+            {filtered && (
+              <button type="button" className="btn btn-quiet btn-sm justify-self-start" onClick={clearFilters}>{t.mods.clearFilters}</button>
+            )}
+          </aside>
+        )}
+        <div className="min-w-0">
+          {shown.length === 0 ? (
+            <div className="card grid place-items-center gap-2 py-14 text-center">
+              <span className="grid size-12 place-items-center rounded-full bg-surface-2 text-muted"><Icon name="search" size={20} /></span>
+              <p className="font-bold">{t.mods.none}</p>
+              {filtered && (
+                <>
+                  <p className="text-hint">{t.mods.noneHint}</p>
+                  <button type="button" className="btn btn-secondary btn-sm" onClick={clearFilters}>{t.mods.clearFilters}</button>
+                </>
+              )}
+            </div>
+          ) : (
+            <ul aria-label={t.mods.listLabel} className={listClass}>
+              {visible.map((m) => <li key={m.modId} className="min-w-0">{view === 'list' ? <ModRow mod={m} /> : <ModCard mod={m} />}</li>)}
+            </ul>
+          )}
+          {hasMore && <div ref={sentinelRef} aria-hidden="true" className="h-px" />}
+        </div>
+      </div>
     </div>
   );
 }

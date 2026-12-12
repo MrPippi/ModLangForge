@@ -1,13 +1,13 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { type CSSProperties, useCallback, useEffect, useId, useRef, useState } from 'react';
 import { PACK_FORMATS } from '@mlf/core/export';
 import type { ExportResult } from '@mlf/core/export';
 import { Icon } from '../components/Icon';
 import { t } from '../i18n/zh-TW';
+import { formatLoaders } from '../lib/format';
 import { modUrl } from '../lib/config';
 import { useHydratedCart } from './cartStore';
 import { buildPack, fetchModData, type ModPayload, saveBlob } from './downloadPack';
-import { pickCommonVersion } from './pickVersion';
-import { VersionDownload } from './VersionDownload';
+import { pickCommonVersion, sortVersions } from './pickVersion';
 
 const PACK_VERSIONS = PACK_FORMATS.map((f) => f.mcVersion);
 
@@ -52,6 +52,29 @@ function useModPayloads(ids: readonly string[], fetchImpl: FetchImpl): ModPayloa
   return { loaded, retry };
 }
 
+function percentOf(payload: ModPayload): number {
+  const keys = Object.keys(payload.en_us);
+  if (keys.length === 0) return 0;
+  const done = keys.filter((k) => (payload.zh_tw[k] ?? '') !== '').length;
+  return Math.round((done / keys.length) * 100);
+}
+
+function versionRange(versions: readonly string[]): string {
+  const sorted = sortVersions(versions);
+  const [newest] = sorted;
+  const oldest = sorted[sorted.length - 1];
+  if (newest === undefined || oldest === undefined) return '';
+  return newest === oldest ? newest : `${oldest} – ${newest}`;
+}
+
+function Tile({ name }: { readonly name: string }) {
+  return (
+    <span aria-hidden="true" className="inline-grid size-11 shrink-0 place-items-center rounded-xl bg-primary-soft text-lg font-black text-link">
+      {name.trim().charAt(0).toUpperCase() || '?'}
+    </span>
+  );
+}
+
 interface ItemRowProps {
   readonly id: string;
   readonly state: LoadState | undefined;
@@ -60,20 +83,54 @@ interface ItemRowProps {
 }
 
 function ItemRow({ id, state, onRemove, onRetry }: ItemRowProps) {
-  const label = state?.kind === 'ok' ? state.payload.meta.name : id;
+  const ok = state?.kind === 'ok' ? state.payload : null;
+  const label = ok ? ok.meta.name : id;
   return (
-    <li className="flex flex-wrap items-center justify-between gap-3 px-4 py-3">
-      <div className="min-w-0">
-        {state?.kind === 'ok' ? <a className="link font-medium" href={modUrl(id)}>{label}</a> : <span className="font-medium">{label}</span>}
+    <li className="flex items-center gap-3.5 px-4 py-3.5">
+      <Tile name={label} />
+      <div className="min-w-0 flex-1">
+        {ok ? <a className="font-bold text-fg hover:text-link hover:underline" href={modUrl(id)}>{label}</a> : <span className="font-bold">{label}</span>}
+        {ok && <p className="text-hint">Minecraft {versionRange(ok.meta.mcVersions)}・{formatLoaders(ok.meta.loaders)}</p>}
         {state === undefined && <span className="ml-2 text-xs text-muted">{t.pack.loading}</span>}
         {state?.kind === 'gone' && <span className="ml-2 text-xs text-warn">{t.pack.gone}</span>}
         {state?.kind === 'error' && <span className="ml-2 text-xs text-danger">{t.download.failed}</span>}
       </div>
-      <div className="flex shrink-0 gap-2">
-        {state?.kind === 'error' && <button type="button" className="btn btn-secondary btn-sm" onClick={onRetry}>{t.download.retry}</button>}
-        <button type="button" className="btn btn-secondary btn-sm" onClick={onRemove}><Icon name="close" size={12} />{t.pack.remove}</button>
-      </div>
+      {state?.kind === 'error' && <button type="button" className="btn btn-secondary btn-sm" onClick={onRetry}>{t.download.retry}</button>}
+      {ok && (
+        <span className="relative hidden size-10 shrink-0 place-items-center sm:grid" aria-hidden="true">
+          <span className="ring-progress absolute inset-0 rounded-full" style={{ '--p': percentOf(ok) } as CSSProperties} />
+          <span className="text-[11px] font-bold tabular-nums">{percentOf(ok)}</span>
+        </span>
+      )}
+      <button type="button" className="icon-btn" aria-label={t.pack.remove} title={t.pack.remove} onClick={onRemove}><Icon name="close" size={16} /></button>
     </li>
+  );
+}
+
+function EmptyState() {
+  return (
+    <div className="card flex flex-col items-center gap-4 px-5 py-16 text-center">
+      <span className="inline-grid size-16 place-items-center rounded-full bg-primary-soft text-link"><Icon name="bag" size={32} /></span>
+      <p className="font-medium">{t.pack.empty}</p>
+      <a className="btn btn-primary" href="/mods/">{t.pack.browse}<Icon name="arrowRight" size={14} /></a>
+    </div>
+  );
+}
+
+function Steps() {
+  return (
+    <>
+      <h3 className="sr-only">{t.pack.howTitle}</h3>
+      <ol className="grid gap-3 text-sm text-muted">
+        {t.pack.howSteps.map((step, i) => (
+          <li key={step} className="grid grid-cols-[28px_1fr] gap-3">
+            <span aria-hidden="true" className="grid size-7 place-items-center rounded-full bg-primary-soft text-[13px] font-bold text-link">{i + 1}</span>
+            <span>{step}</span>
+          </li>
+        ))}
+      </ol>
+      <p className="text-hint">{t.pack.howNote}</p>
+    </>
   );
 }
 
@@ -82,6 +139,7 @@ export default function PackPage({ fetchImpl = fetch, onSave = saveBlob }: PackP
   const { loaded, retry } = useModPayloads(cart.items, fetchImpl);
   const [chosen, setChosen] = useState<string | null>(null);
   const [phase, setPhase] = useState<'idle' | 'working' | 'error'>('idle');
+  const versionId = useId();
 
   const payloads = cart.items.flatMap((id) => {
     const s = loaded[id];
@@ -92,17 +150,11 @@ export default function PackPage({ fetchImpl = fetch, onSave = saveBlob }: PackP
   const pending = cart.items.filter((id) => loaded[id] === undefined).length;
   const failed = cart.items.filter((id) => loaded[id]?.kind === 'error').length;
   const canDownload = payloads.length > 0 && pending === 0 && failed === 0 && phase !== 'working';
+  const totalTexts = payloads.reduce((sum, p) => sum + Object.values(p.zh_tw).filter((v) => v !== '').length, 0);
+  const allSupport = payloads.every((p) => p.meta.mcVersions.includes(version));
 
   if (!cart.hydrated) return null;
-  if (cart.items.length === 0) {
-    return (
-      <div className="card flex flex-col items-center gap-4 py-12 text-center">
-        <Icon name="box" size={48} className="text-line-strong" />
-        <p>{t.pack.empty}</p>
-        <a className="btn btn-primary" href="/mods/">{t.pack.browse}<Icon name="arrowRight" size={14} /></a>
-      </div>
-    );
-  }
+  if (cart.items.length === 0) return <EmptyState />;
 
   const download = async () => {
     setPhase('working');
@@ -116,22 +168,39 @@ export default function PackPage({ fetchImpl = fetch, onSave = saveBlob }: PackP
   };
 
   return (
-    <div className="flex flex-col gap-5">
-      <h2 className="text-base font-semibold">{t.pack.selected(cart.items.length)}</h2>
-      <ul className="card divide-y-2 divide-line p-0">
-        {cart.items.map((id) => <ItemRow key={id} id={id} state={loaded[id]} onRemove={() => cart.remove(id)} onRetry={() => retry(id)} />)}
-      </ul>
-      <section className="card grid gap-4" aria-labelledby="pack-settings">
-      <h2 id="pack-settings" className="text-base font-semibold">{t.pack.settings}</h2>
-      {pick.fallback && chosen === null && <p className="rounded-sm border-l-4 border-warn bg-warn-soft p-3 text-sm text-fg">{t.pack.noCommonVersion}</p>}
-      <div className="flex flex-col items-start gap-3">
-        <VersionDownload versions={PACK_VERSIONS} version={version} disabled={!canDownload} onVersionChange={setChosen} onDownload={() => void download()}>
-          {phase === 'working' ? t.download.working : <><Icon name="download" />{t.pack.download(payloads.length)}</>}
-        </VersionDownload>
-        <button type="button" className="btn btn-secondary" onClick={() => cart.clear()}>{t.pack.clear}</button>
+    <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_360px]">
+      <div className="min-w-0">
+        <div className="mb-2.5 flex items-center justify-between gap-3">
+          <h2 className="text-base font-bold">{t.pack.selected(cart.items.length)}</h2>
+          <button type="button" className="btn btn-quiet btn-sm" onClick={() => cart.clear()}>{t.pack.clear}</button>
+        </div>
+        <ul className="card divide-y divide-line p-0">
+          {cart.items.map((id) => <ItemRow key={id} id={id} state={loaded[id]} onRemove={() => cart.remove(id)} onRetry={() => retry(id)} />)}
+        </ul>
+        <a className="btn btn-secondary mt-3" href="/mods/"><Icon name="plus" size={14} />{t.pack.addMore}</a>
       </div>
-      {failed > 0 && <p className="text-sm text-danger">{t.pack.unloaded(failed)}</p>}
-      {phase === 'error' && <p role="alert" className="text-sm text-danger">{t.download.failed}</p>}
+      <section className="card grid gap-4 p-5 lg:sticky lg:top-24" aria-labelledby="pack-settings">
+        <h2 id="pack-settings" className="text-lg font-bold">{t.pack.settings}</h2>
+        {pick.fallback && chosen === null && <p className="rounded-lg bg-warn-soft p-3 text-sm text-fg">{t.pack.noCommonVersion}</p>}
+        <div className="grid gap-1.5 text-sm">
+          <label htmlFor={versionId} className="font-medium text-muted">{t.download.version}</label>
+          <select id={versionId} className="input cursor-pointer" value={version} onChange={(e) => setChosen(e.target.value)}>
+            {PACK_VERSIONS.map((v) => <option key={v} value={v}>{v}</option>)}
+          </select>
+        </div>
+        {payloads.length > 0 && (
+          <dl className="grid gap-1.5 text-sm">
+            <div className="flex justify-between"><dt className="text-muted">{t.pack.totalTexts}</dt><dd className="font-bold tabular-nums">{t.pack.textsCount(totalTexts)}</dd></div>
+            <div className="flex justify-between"><dt className="text-muted">{t.pack.allSupport}</dt><dd className="font-bold">{allSupport ? t.pack.yes : t.pack.no}</dd></div>
+          </dl>
+        )}
+        <button type="button" className="btn btn-primary btn-lg w-full" disabled={!canDownload} onClick={() => void download()}>
+          {phase === 'working' ? t.download.working : <><Icon name="download" />{t.pack.download(payloads.length)}</>}
+        </button>
+        {failed > 0 && <p className="text-sm text-danger">{t.pack.unloaded(failed)}</p>}
+        {phase === 'error' && <p role="alert" className="text-sm text-danger">{t.download.failed}</p>}
+        <hr className="border-line" />
+        <Steps />
       </section>
     </div>
   );

@@ -35,7 +35,7 @@ export default function SuggestionList({ fetchImpl = fetch }: { readonly fetchIm
   return (
     <ul className="divide-y divide-line">
       {state.map((s) => (
-        <li key={s.id} className="py-2">
+        <li key={s.id} className="py-3">
           <div className="text-xs text-muted"><code>{s.modId}</code> · <code>{s.key}</code></div>
           <div>{s.proposed}</div>
           <div className="text-xs">{statusText(s)}</div>

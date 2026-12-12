@@ -11,6 +11,7 @@ import DownloadPanel from '../islands/DownloadPanel';
 import SuggestDialog from '../islands/SuggestDialog';
 import { modBanner, modDownloads, modIcon, type SiteMod } from '../lib/data';
 import { contributorsUrl } from '../lib/config';
+import { cappedPercent, progressTier } from '../lib/progress';
 import { splitLatestCoverage, versionCoverage, type VersionCoverage } from '@mlf/core/catalog';
 import { CHIP_CLASS, displayName, stripColorCodes, downloadsValue, formatDate, formatPercent, formatSourceVersion, LOADER_LABELS, modPageDescription, modPageTitle } from '../lib/format';
 import { sortVersions, versionRange } from '../islands/pickVersion';
@@ -30,11 +31,50 @@ const versions = sortVersions(meta.mcVersions);
 const banner = modBanner(meta.modId);
 const downloads = modDownloads(meta.modId);
 const external = 'link inline-flex items-center gap-1';
+const shownPercent = progressTier(stats.translated, stats.total, stats.percent) === 'complete' ? stats.percent : cappedPercent(stats.percent);
+const platformLinks = (['modrinth', 'curseforge'] as const).flatMap((kind) => {
+  const url = meta.links[kind];
+  return url ? [{ kind, url, label: kind === 'modrinth' ? 'Modrinth' : 'CurseForge' }] : [];
+});
+const noteBox = 'flex items-start gap-3 rounded-xl p-4 text-sm text-fg';
 ---
 
 <BaseLayout title={modPageTitle(meta)} description={modPageDescription(meta, stats.percent)}>
   <article data-pagefind-body>
-    <nav aria-label={t.modPage.breadcrumb} class="mb-4 text-sm" data-pagefind-ignore>
+    <section class="bleed relative -mt-8 overflow-hidden border-b border-line bg-surface">
+      <div class="absolute inset-x-0 top-0 h-28" aria-hidden="true">
+        <ModBanner src={banner} name={meta.name} fallback="pattern" eager />
+        <div class="absolute inset-0 bg-gradient-to-b from-transparent from-40% to-black/25"></div>
+      </div>
+      <div class="relative pt-16 pb-6">
+        <div class="grid gap-4 lg:grid-cols-[auto_minmax(0,1fr)_auto] lg:items-end">
+          <div class="size-24 shrink-0 overflow-hidden rounded-3xl bg-surface ring-4 ring-surface">
+            <ModIcon src={modIcon(meta.modId)} name={meta.name} size={96} className="size-24! rounded-none! border-0!" eager />
+          </div>
+          <div class="min-w-0 pb-1">
+            <h1 class="text-[28px] leading-tight font-black text-balance sm:text-[34px]" data-pagefind-meta="title">{displayName(meta)}</h1>
+          </div>
+          <div class="pb-1" data-pagefind-ignore>
+            <DownloadPanel client:idle modId={meta.modId} mcVersions={meta.mcVersions} />
+          </div>
+        </div>
+        <p class="mt-4 max-w-[68ch] text-muted">{meta.summary}</p>
+        <div class="mt-4 flex flex-wrap items-center gap-2">
+          <StatusBadge status={meta.translation.status} />
+          {meta.loaders.map((l) => <span class={CHIP_CLASS}>{LOADER_LABELS[l]}</span>)}
+          <span class={CHIP_CLASS}>Minecraft {versionRange(meta.mcVersions)}</span>
+          {platformLinks.map((p) => (
+            <a class="chip hover:text-fg" href={p.url} rel="noopener noreferrer" target="_blank" data-pagefind-ignore>{p.label}<Icon name="external" size={10} /><span class="sr-only">{t.common.newWindow}</span></a>
+          ))}
+        </div>
+        <div hidden data-pagefind-meta="modId">{meta.modId}</div>
+        <div hidden data-pagefind-meta="percent">{stats.percent}</div>
+        <div hidden data-pagefind-meta="nameZh">{meta.nameZh ?? ''}</div>
+        <div hidden>{meta.aliases.join(' ')}</div>
+      </div>
+    </section>
+
+    <nav aria-label={t.modPage.breadcrumb} class="pt-4 text-sm" data-pagefind-ignore>
       <ol class="flex flex-wrap items-center gap-1 text-muted">
         <li><a class="link inline-flex min-h-11 items-center" href="/mods/">{t.mods.title}</a></li>
         <li aria-hidden="true" class="px-1">/</li>
@@ -42,63 +82,37 @@ const external = 'link inline-flex items-center gap-1';
       </ol>
     </nav>
 
-    <!-- 右欄（下載＋模組資訊）跨兩列，避免下載卡片下方留一大塊空白；窄螢幕時依序為標題、下載、預覽、資訊 -->
-    <div class="grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_380px] lg:gap-y-12">
-      <header class="min-w-0 lg:col-start-1 lg:row-start-1">
-        {banner && (
-          <div class="h-36 overflow-hidden rounded-md border border-line bg-surface-2 sm:h-56">
-            <ModBanner src={banner} name={meta.name} fallback="none" eager />
+    <div class="grid items-start gap-6 pt-2 lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-8">
+      <aside class="card order-first grid gap-4 p-5 lg:sticky lg:top-20 lg:order-last lg:max-h-[calc(100vh-6rem)] lg:overflow-y-auto" data-pagefind-ignore>
+        <section class="grid gap-4" aria-labelledby="download-title">
+          <h2 id="download-title" class="sr-only">{t.modPage.downloadTitle}</h2>
+          <div class="flex items-center gap-4">
+            <div class="relative size-20 shrink-0" aria-hidden="true">
+              <div class="ring-progress absolute inset-0 rounded-full" style={`--p:${shownPercent}`}></div>
+              <span class="absolute inset-0 grid place-items-center text-lg font-black tabular-nums">{shownPercent}%</span>
+            </div>
+            <div class="min-w-0 flex-1">
+              <ProgressLine translated={stats.translated} total={stats.total} percent={stats.percent} detail={t.modPage.progress(stats.translated, stats.total)} label={t.common.progressLabel} />
+            </div>
           </div>
-        )}
-        <div class:list={['flex gap-4', banner ? 'items-start px-4' : 'items-center']}>
-          <ModIcon src={modIcon(meta.modId)} name={meta.name} size={64} className={banner ? 'relative z-10 -mt-8 ring-4 ring-surface' : ''} eager />
-          <h1 class:list={['min-w-0 font-sans text-[1.75rem] leading-tight font-bold tracking-normal text-balance sm:text-[2.25rem]', banner && 'mt-2']} data-pagefind-meta="title">{displayName(meta)}</h1>
-        </div>
-        <p class="mt-3 max-w-[60ch] text-muted">{meta.summary}</p>
-        <div class="mt-4 flex flex-wrap items-center gap-2">
-          <StatusBadge status={meta.translation.status} />
-          {meta.loaders.map((l) => <span class={CHIP_CLASS}>{LOADER_LABELS[l]}</span>)}
-          <span class={CHIP_CLASS}>Minecraft {versionRange(meta.mcVersions)}</span>
-        </div>
-        <p class="mt-3 text-hint">{t.modPage.updatedAt} {formatDate(meta.updatedAt)}</p>
-        <div hidden data-pagefind-meta="modId">{meta.modId}</div>
-        <div hidden data-pagefind-meta="percent">{stats.percent}</div>
-        <div hidden data-pagefind-meta="nameZh">{meta.nameZh ?? ''}</div>
-        <div hidden>{meta.aliases.join(' ')}</div>
-
-        {meta.translation.builtinPercent !== undefined && (
-          <p class="mt-5 max-w-[65ch] rounded-sm border-l-4 border-info bg-info-soft p-3 text-sm text-fg">{t.modPage.builtinNote(meta.translation.builtinPercent, stats.total)}</p>
-        )}
-        {meta.translation.status === 'machine' && (
-          <p class="mt-5 max-w-[65ch] rounded-sm border-l-4 border-warn bg-warn-soft p-3 text-sm text-fg">{t.modPage.machineNote}</p>
-        )}
-      </header>
-
-      <div class="contents lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:flex lg:flex-col lg:gap-8">
-      <section class="card grid gap-4 p-5" aria-labelledby="download-title" data-pagefind-ignore>
-        <h2 id="download-title" class="text-[1.375rem]">{t.modPage.downloadTitle}</h2>
-        <div>
-          <ProgressLine translated={stats.translated} total={stats.total} percent={stats.percent} detail={t.modPage.progress(stats.translated, stats.total)} label={t.common.progressLabel} />
-          {stats.warnings > 0 && <p class="mt-2 text-xs text-warn">{t.modPage.warnings(stats.warnings)}</p>}
-        </div>
-        {mod.guideStats && <GuideProgress stats={mod.guideStats} />}
-        <DownloadPanel client:visible modId={meta.modId} mcVersions={meta.mcVersions} />
-        <details class="group border-t-2 border-line pt-3 text-sm">
-          <summary class="flex min-h-11 cursor-pointer items-center justify-between font-medium marker:content-none">
-            {t.modPage.installTitle}
-            <Icon name="plus" size={12} className="text-muted transition-transform group-open:rotate-45" />
-          </summary>
-          <ol class="mt-1 list-decimal space-y-1 pl-5 text-muted">
-            {t.modPage.installSteps.map((step) => <li>{step}</li>)}
-          </ol>
-        </details>
-      </section>
-      <aside class="order-last grid gap-6 text-sm lg:order-none" data-pagefind-ignore>
-        <section aria-labelledby="info-title">
-          <h2 id="info-title" class="mb-3 text-base">{t.modPage.infoTitle}</h2>
-          <dl class="grid grid-cols-[auto_1fr] gap-x-4 gap-y-2.5 border-t-2 border-line pt-3">
-            <dt class="text-muted">{t.modPage.authors}</dt><dd>{meta.authors.join('、')}</dd>
+          {stats.warnings > 0 && <p class="rounded-lg bg-warn-soft px-3 py-2 text-xs text-fg">{t.modPage.warnings(stats.warnings)}</p>}
+          {mod.guideStats && <GuideProgress stats={mod.guideStats} />}
+        </section>
+        <section class="grid gap-3 border-t border-line pt-4 text-sm" aria-labelledby="info-title">
+          <h2 id="info-title" class="text-base font-bold">{t.modPage.infoTitle}</h2>
+          <dl class="grid grid-cols-[auto_1fr] gap-x-4 gap-y-2.5 text-[13px]">
             {downloads !== null && (<><dt class="text-muted">{t.modPage.downloads[downloads.platform]}</dt><dd>{downloadsValue(downloads.count)}</dd></>)}
+            <dt class="text-muted">{t.modPage.updatedAt}</dt><dd>{formatDate(meta.updatedAt)}</dd>
+            <dt class="text-muted">{t.modPage.license}</dt><dd>{meta.translation.license}</dd>
+            <dt class="text-muted">{t.modPage.source}</dt>
+            <dd>
+              {meta.translation.source.url
+                ? <a class={external} href={meta.translation.source.url} rel="noopener noreferrer" target="_blank">{meta.translation.source.name}<span class="sr-only">{t.common.newWindow}</span></a>
+                : meta.translation.source.name}
+            </dd>
+            {meta.translation.contributors.length > 0 && (<><dt class="text-muted">{t.modPage.contributors}</dt><dd>{meta.translation.contributors.join('、')}</dd></>)}
+            <dt class="text-muted">{t.modPage.community}</dt><dd><a class="link" href={contributorsUrl(meta.modId)}>{t.modPage.communityContributors}</a></dd>
+            <dt class="text-muted">{t.modPage.authors}</dt><dd>{meta.authors.join('、')}</dd>
             <dt class="text-muted">{t.modPage.mcVersions}</dt><dd>{versions.join('、')}</dd>
             <dt class="text-muted">{t.modPage.sourceVersions}</dt>
             <dd>
@@ -117,42 +131,56 @@ const external = 'link inline-flex items-center gap-1';
                 </details>
               )}
             </dd>
-            <dt class="text-muted">{t.modPage.license}</dt><dd>{meta.translation.license}</dd>
-            <dt class="text-muted">{t.modPage.source}</dt>
-            <dd>
-              {meta.translation.source.url
-                ? <a class={external} href={meta.translation.source.url} rel="noopener noreferrer" target="_blank">{meta.translation.source.name}<span class="sr-only">{t.common.newWindow}</span></a>
-                : meta.translation.source.name}
-            </dd>
-            {meta.translation.contributors.length > 0 && (<><dt class="text-muted">{t.modPage.contributors}</dt><dd>{meta.translation.contributors.join('、')}</dd></>)}
-            <dt class="text-muted">{t.modPage.community}</dt><dd><a class="link" href={contributorsUrl(meta.modId)}>{t.modPage.communityContributors}</a></dd>
             <ModLinks links={meta.links} />
           </dl>
         </section>
+        <details class="group border-t border-line pt-3 text-sm">
+          <summary class="flex min-h-11 cursor-pointer items-center justify-between font-medium marker:content-none">
+            {t.modPage.installTitle}
+            <Icon name="plus" size={12} className="text-muted transition-transform group-open:rotate-45" />
+          </summary>
+          <ol class="mt-1 list-decimal space-y-1 pl-5 text-muted">
+            {t.modPage.installSteps.map((step) => <li>{step}</li>)}
+          </ol>
+        </details>
       </aside>
-      </div>
 
-      <section class="min-w-0 lg:col-start-1 lg:row-start-2" aria-labelledby="preview-title" data-pagefind-ignore>
-        <h2 id="preview-title" class="text-[1.375rem]">{t.modPage.preview}</h2>
-        <p class="mt-1 mb-3 text-hint">{t.modPage.previewNote(preview.length, stats.total)}</p>
-        <SuggestDialog client:idle modId={meta.modId} />
+      <section class="grid min-w-0 gap-4" aria-labelledby="preview-title" data-pagefind-ignore>
+        {meta.translation.builtinPercent !== undefined && (
+          <p class:list={[noteBox, 'bg-info-soft']}><Icon name="checkCircle" size={16} className="mt-0.5 shrink-0 text-info" />{t.modPage.builtinNote(meta.translation.builtinPercent, stats.total)}</p>
+        )}
+        {meta.translation.status === 'machine' && (
+          <p class:list={[noteBox, 'bg-warn-soft']}><Icon name="warning" size={16} className="mt-0.5 shrink-0 text-warn" />{t.modPage.machineNote}</p>
+        )}
+        <div class="flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <h2 id="preview-title" class="text-[22px] font-bold">{t.modPage.preview}</h2>
+            <p class="mt-1 text-hint">{t.modPage.previewNote(preview.length, stats.total)}</p>
+          </div>
+          <SuggestDialog client:idle modId={meta.modId} />
+        </div>
         <div class="card overflow-x-auto p-0">
           <table class="w-full text-left text-sm">
-            <thead class="bg-surface-2">
-              <tr><th scope="col" class="p-3 font-semibold">{t.modPage.original}</th><th scope="col" class="p-3 font-semibold">{t.modPage.translation}</th></tr>
+            <thead>
+              <tr class="border-b border-line">
+                <th scope="col" class="w-[45%] px-4 py-2.5 text-xs font-bold text-subtle">{t.modPage.original}</th>
+                <th scope="col" class="px-4 py-2.5 text-xs font-bold text-subtle">{t.modPage.translation}</th>
+              </tr>
             </thead>
             <tbody>
               {preview.map(([key, source]) => (
-                <tr class="border-t-2 border-line">
-                  <td class="p-3 align-top">{stripColorCodes(source)}</td>
-                  <td class="p-3 align-top">{mod.zh[key] !== undefined ? stripColorCodes(mod.zh[key]) : <span class="text-muted italic">{t.modPage.untranslated}</span>}<button type="button" class="link ml-2 text-xs" data-suggest-key={key} aria-label={t.suggest.openFor(key)}>{t.suggest.open}</button></td>
+                <tr class="group/row border-b border-line last:border-b-0 hover:bg-surface-2">
+                  <td class="px-4 py-3 align-top break-words text-muted">{stripColorCodes(source)}</td>
+                  <td class="px-4 py-3 align-top break-words">
+                    {mod.zh[key] !== undefined ? stripColorCodes(mod.zh[key]) : <span class="text-muted italic">{t.modPage.untranslated}</span>}
+                    <button type="button" class="btn btn-quiet btn-sm ml-1 focus-visible:opacity-100 [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover/row:opacity-100" data-suggest-key={key} aria-label={t.suggest.openFor(key)}>{t.suggest.open}</button>
+                  </td>
                 </tr>
               ))}
             </tbody>
           </table>
         </div>
       </section>
-
     </div>
   </article>
 </BaseLayout>

@@ -4,6 +4,9 @@ import type { MeApi, UserProfile } from './meApi';
 import NoticeLine, { type Notice } from './NoticeLine';
 import { m } from './strings';
 
+/** 開關樣式：checkbox 外觀改為滑動開關，鍵盤與讀屏行為不變 */
+const SWITCH = "relative m-0 h-[26px] w-11 shrink-0 cursor-pointer appearance-none rounded-full bg-surface-3 transition-colors after:absolute after:top-[3px] after:left-[3px] after:size-5 after:rounded-full after:bg-white after:shadow-hair after:transition-transform checked:bg-primary checked:after:translate-x-[18px]";
+
 interface Props {
   readonly api: MeApi;
   readonly profile: UserProfile;
@@ -33,16 +36,16 @@ export default function ProfileForm({ api, profile, onSaved }: Props) {
   };
 
   return (
-    <form className="grid max-w-md gap-2" aria-labelledby="profile-title" onSubmit={(e) => { e.preventDefault(); void submit(); }}>
-      <h2 id="profile-title" className="text-lg font-bold">{m.profileTitle}</h2>
-      <label className="flex flex-col gap-1 text-sm">{m.displayName}
+    <form className="card grid content-start gap-3 p-5 sm:p-6" aria-labelledby="profile-title" onSubmit={(e) => { e.preventDefault(); void submit(); }}>
+      <h2 id="profile-title" className="text-base font-bold">{m.profileTitle}</h2>
+      <label className="flex flex-col gap-1.5 text-sm font-medium">{m.displayName}
         <input className="input" value={name} onChange={(e) => setName(e.target.value)} />
       </label>
-      <p className="text-xs text-muted">{m.displayNameHint}</p>
-      <label className="flex items-center gap-2 text-sm">
-        <input type="checkbox" checked={isPublic} onChange={(e) => setIsPublic(e.target.checked)} />{m.isPublic}
+      <p className="text-hint">{m.displayNameHint}</p>
+      <label className="flex min-h-11 cursor-pointer items-center gap-3 text-sm font-medium">
+        <input type="checkbox" role="switch" className={SWITCH} checked={isPublic} onChange={(e) => setIsPublic(e.target.checked)} />{m.isPublic}
       </label>
-      <p className="text-xs text-muted">{m.isPublicHint}</p>
+      <p className="text-hint">{m.isPublicHint}</p>
       <div><button type="submit" className="btn btn-primary" disabled={busy}>{busy ? m.saving : m.save}</button></div>
       <NoticeLine notice={notice} />
     </form>

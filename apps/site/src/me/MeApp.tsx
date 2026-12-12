@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { Avatar } from '../components/Avatar';
 import type { FetchLike } from '../islands/api';
 import SuggestionList from '../islands/SuggestionList';
 import { createMeApi, ME_CHANGED_EVENT, type UserProfile } from './meApi';
@@ -7,6 +8,18 @@ import ProfileForm from './ProfileForm';
 import { m } from './strings';
 
 type State = UserProfile | 'loading' | 'anonymous' | 'error';
+
+function HeaderCard({ profile }: { readonly profile: UserProfile }) {
+  return (
+    <div className="card flex items-center gap-4 p-5 sm:p-6">
+      <Avatar uuid={profile.minecraftUuid} name={profile.displayName} size={48} />
+      <div className="min-w-0">
+        <p className="truncate text-xl font-black">{profile.displayName}</p>
+        <p className="mt-1"><span className={profile.isPublic ? 'badge badge-ok' : 'badge badge-muted'}>{profile.isPublic ? m.publicOn : m.publicOff}</span></p>
+      </div>
+    </div>
+  );
+}
 
 export default function MeApp({ fetchImpl = fetch }: { readonly fetchImpl?: FetchLike }) {
   const api = useMemo(() => createMeApi(fetchImpl), [fetchImpl]);
@@ -30,16 +43,19 @@ export default function MeApp({ fetchImpl = fetch }: { readonly fetchImpl?: Fetc
   if (state === 'loading') return <p className="text-muted">{m.loading}</p>;
   if (state === 'error') return <p role="alert" className="text-danger">{m.loadFailed}</p>;
   return (
-    <div className="grid gap-10">
-      {state === 'anonymous' ? <p>{m.needLogin}</p> : (
+    <div className="grid gap-6">
+      {state === 'anonymous' ? <p className="card">{m.needLogin}</p> : (
         <>
-          <ProfileForm api={api} profile={state} onSaved={setState} />
-          <MinecraftForm api={api} profile={state} onSaved={setState} />
+          <HeaderCard profile={state} />
+          <div className="grid items-start gap-4 lg:grid-cols-2">
+            <ProfileForm api={api} profile={state} onSaved={setState} />
+            <MinecraftForm api={api} profile={state} onSaved={setState} />
+          </div>
         </>
       )}
-      <section aria-labelledby="my-suggestions-title">
-        <h2 id="my-suggestions-title" className="mb-2 text-lg font-bold">{m.mySuggestions}</h2>
-        {state === 'anonymous' && <p className="mb-2 text-xs text-muted">{m.anonymousNote}</p>}
+      <section aria-labelledby="my-suggestions-title" className="card p-5 sm:p-6">
+        <h2 id="my-suggestions-title" className="mb-3 text-[22px] font-bold">{m.mySuggestions}</h2>
+        {state === 'anonymous' && <p className="mb-3 text-hint">{m.anonymousNote}</p>}
         <SuggestionList fetchImpl={fetchImpl} />
       </section>
     </div>

@@ -24,7 +24,7 @@ export default function ReviewModsEditor({ userName, mods, initial, busy, onSave
     return next;
   });
   return (
-    <fieldset className="grid w-full gap-3 rounded-sm border-2 border-line bg-surface-2 p-3">
+    <fieldset className="grid w-full gap-3 rounded-xl bg-surface-2 p-4">
       <legend className="px-1 text-sm font-semibold">{s.reviewModsFor(userName)}</legend>
       <p className="text-sm text-muted">{s.reviewModsHint}</p>
       <div className="flex flex-wrap items-center gap-2">
@@ -34,7 +34,7 @@ export default function ReviewModsEditor({ userName, mods, initial, busy, onSave
       <ul aria-label={s.modPickerList} className="grid max-h-72 gap-1 overflow-y-auto pr-1 sm:grid-cols-2">
         {shown.map((m) => (
           <li key={m.modId}>
-            <label className="flex cursor-pointer items-center gap-2 rounded-sm px-2 py-1 hover:bg-surface has-checked:bg-primary-soft">
+            <label className="flex cursor-pointer items-center gap-2 rounded-lg px-2 py-1.5 hover:bg-surface has-checked:bg-primary-soft">
               <input type="checkbox" checked={picked.has(m.modId)} onChange={() => toggle(m.modId)} />
               <ModIcon src={m.icon} name={m.name} size={24} />
               <span className="min-w-0 flex-1 truncate">{m.name}</span>
@@ -46,8 +46,8 @@ export default function ReviewModsEditor({ userName, mods, initial, busy, onSave
       </ul>
       <div className="flex flex-wrap gap-2">
         <button type="button" className="btn btn-primary" disabled={busy} onClick={() => onSave([...picked].sort())}>{s.save}</button>
-        {picked.size > 0 && <button type="button" className="btn" disabled={busy} onClick={() => setPicked(new Set())}>{s.reviewModsClear}</button>}
-        <button type="button" className="btn" disabled={busy} onClick={onCancel}>{s.cancel}</button>
+        {picked.size > 0 && <button type="button" className="btn btn-secondary" disabled={busy} onClick={() => setPicked(new Set())}>{s.reviewModsClear}</button>}
+        <button type="button" className="btn btn-secondary" disabled={busy} onClick={onCancel}>{s.cancel}</button>
       </div>
     </fieldset>
   );

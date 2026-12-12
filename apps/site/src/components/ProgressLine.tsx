@@ -25,7 +25,7 @@ export function ProgressLine({ translated, total, percent, detail, label, percen
         <span>· {detail}</span>
       </p>
       <div
-        className="h-[3px] overflow-hidden rounded-full bg-surface-2"
+        className="h-1.5 overflow-hidden rounded-full bg-surface-3"
         role="progressbar"
         aria-valuemin={0}
         aria-valuemax={100}

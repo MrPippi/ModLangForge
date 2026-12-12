@@ -12,7 +12,7 @@ interface TranslationTagProps {
 export function TranslationTag({ translated, total, percent, percentText, className = '' }: TranslationTagProps) {
   const tier = progressTier(translated, total, percent);
   return (
-    <span className={`inline-flex items-center rounded-sm px-1.5 py-0.5 text-xs font-medium ${TIER_CLASS[tier]} ${className}`.trim()}>
+    <span className={`inline-flex items-center rounded-md px-2 py-0.5 text-xs font-medium ${TIER_CLASS[tier]} ${className}`.trim()}>
       {progressTagText(translated, total, percent, percentText)}
     </span>
   );

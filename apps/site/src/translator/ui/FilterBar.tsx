@@ -24,7 +24,7 @@ export function FilterBar({ value, count, showSection, onChange }: FilterBarProp
   const set = <K extends keyof FilterState>(key: K, v: FilterState[K]) => onChange({ ...value, [key]: v });
 
   return (
-    <div className="flex flex-wrap items-center gap-3 border-b-2 border-line p-3 text-sm">
+    <div className="flex flex-wrap items-center gap-3 border-b border-line p-3 text-sm">
       <input
         type="search"
         className="input min-w-48 flex-1"

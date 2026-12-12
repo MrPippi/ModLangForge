@@ -9,12 +9,12 @@ export default function MySuggestions({ fetchImpl = fetch, loggedIn, onClose }: 
   // 掛到 body：Header 的 backdrop-blur 會讓 fixed 子層以 Header 為定位基準
   return createPortal(
     <div role="dialog" aria-modal="true" aria-label={t.account.mySuggestions} className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4">
-      <div ref={box} tabIndex={-1} className="card max-h-[90vh] w-full max-w-lg overflow-y-auto">
-        <div className="mb-3 flex items-center justify-between">
-          <h3 className="font-bold">{t.account.mySuggestions}</h3>
-          <button type="button" className="link inline-flex min-h-11 items-center text-sm" onClick={onClose}>{t.account.close}</button>
+      <div ref={box} tabIndex={-1} className="max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-2xl bg-surface p-5 shadow-raise">
+        <div className="mb-3 flex items-center justify-between gap-3">
+          <h3 className="text-base font-bold">{t.account.mySuggestions}</h3>
+          <button type="button" className="btn btn-quiet" onClick={onClose}>{t.account.close}</button>
         </div>
-        {!loggedIn && <p className="mb-2 text-xs text-muted">{t.account.anonymousNote}</p>}
+        {!loggedIn && <p className="mb-3 rounded-lg bg-surface-2 px-3 py-2 text-xs text-muted">{t.account.anonymousNote}</p>}
         <SuggestionList fetchImpl={fetchImpl} />
       </div>
     </div>,

@@ -1,4 +1,7 @@
 import { useCallback, useEffect, useRef, useState, type RefObject } from 'react';
+import { Avatar } from '../components/Avatar';
+import { Icon } from '../components/Icon';
+import { s as adminStrings } from '../admin/strings';
 import { t } from '../i18n/zh-TW';
 import { ME_CHANGED_EVENT } from '../me/meApi';
 import { apiSend, loadMe, resetMe, type ApiResult, type FetchLike, type Me } from './api';
@@ -33,7 +36,7 @@ function AuthError() {
     if (code !== null) removeAuthErrorParam();
   }, [code]);
   if (!code) return null;
-  return <p role="alert" className="absolute right-0 mt-1 w-56 text-xs text-danger">{Object.hasOwn(ERRORS, code) ? ERRORS[code] : ERRORS.default}</p>;
+  return <p role="alert" className="absolute top-full right-0 z-40 mt-2 w-56 rounded-lg bg-danger-soft px-3 py-2 text-xs text-danger shadow-raise">{Object.hasOwn(ERRORS, code) ? ERRORS[code] : ERRORS.default}</p>;
 }
 
 /** CSRF cookie 過期（bad_csrf）時重新取得 token 再試一次 */
@@ -93,17 +96,38 @@ interface PanelProps {
   readonly onLogout: () => void;
 }
 
+const ITEM = 'flex min-h-11 w-full cursor-pointer items-center gap-3 rounded-lg px-3 text-left text-sm text-fg hover:bg-surface-2';
+
+/** 名稱以 CSS 內容顯示：summary 已有同名文字，避免同一段文字在 DOM 內出現兩次 */
+function WhoRow({ user }: { readonly user: NonNullable<Me['user']> }) {
+  return (
+    <div className="mb-1 flex items-center gap-3 border-b border-line px-3 pt-2 pb-3">
+      <Avatar uuid={null} name={user.displayName} size={40} />
+      <div className="min-w-0">
+        <p data-name={user.displayName} className="truncate font-bold before:content-[attr(data-name)]" />
+        <p className="text-xs text-muted">{`身分：${adminStrings.roles[user.role]}`}</p>
+      </div>
+    </div>
+  );
+}
+
 function MenuPanel({ user, logoutError, onOpenMine, onLogout }: PanelProps) {
   const linked = new Set(user?.identities.map((i) => i.provider) ?? []);
   return (
-    <div className="absolute right-0 z-40 mt-1 flex w-56 flex-col gap-2 rounded-sm border-2 border-line-strong bg-surface p-3">
-      {!user && PROVIDERS.map((p) => <a key={p.id} className="link" href={startUrl(p.id, false)}>{t.account.loginWith(p.label)}</a>)}
-      {user && <a className="link" href="/me/">{t.account.profile}</a>}
-      <button type="button" className="link text-left" onClick={onOpenMine}>{t.account.mySuggestions}</button>
-      {user && PROVIDERS.filter((p) => !linked.has(p.id)).map((p) => <a key={p.id} className="link" href={startUrl(p.id, true)}>{t.account.linkWith(p.label)}</a>)}
-      {user && user.role !== 'contributor' && <a className="link" href="/admin/">{t.account.admin}</a>}
-      {user && <button type="button" className="link text-left" onClick={onLogout}>{t.account.logout}</button>}
-      {logoutError && <p role="alert" className="text-xs text-danger">{logoutError}</p>}
+    <div className="absolute top-full right-0 z-40 mt-2 flex w-72 max-w-[calc(100vw-2rem)] flex-col gap-0.5 rounded-xl bg-surface p-2 shadow-raise ring-1 ring-line">
+      {user && <WhoRow user={user} />}
+      {!user && PROVIDERS.map((p) => (
+        <a key={p.id} className={ITEM} href={startUrl(p.id, false)}><Icon name={p.id === 'github' ? 'github' : 'user'} className="text-muted" />{t.account.loginWith(p.label)}</a>
+      ))}
+      {user && <a className={ITEM} href="/me/"><Icon name="user" className="text-muted" />{t.account.profile}</a>}
+      <button type="button" className={ITEM} onClick={onOpenMine}><Icon name="list" className="text-muted" />{t.account.mySuggestions}</button>
+      {user && user.role !== 'contributor' && <a className={ITEM} href="/admin/"><Icon name="shield" className="text-muted" />{t.account.admin}</a>}
+      {user && PROVIDERS.filter((p) => !linked.has(p.id)).map((p) => (
+        <a key={p.id} className={ITEM} href={startUrl(p.id, true)}><Icon name="link" className="text-muted" />{t.account.linkWith(p.label)}</a>
+      ))}
+      {user && <button type="button" className={`${ITEM} border-t border-line`} onClick={onLogout}><Icon name="logout" className="text-muted" />{t.account.logout}</button>}
+      {!user && <p className="mt-1 border-t border-line px-3 pt-2 pb-1 text-xs text-muted">{t.account.anonymousNote}</p>}
+      {logoutError && <p role="alert" className="px-3 py-1 text-xs text-danger">{logoutError}</p>}
     </div>
   );
 }
@@ -139,8 +163,19 @@ export default function AccountMenu({ fetchImpl = fetch }: { readonly fetchImpl?
   return (
     <div ref={root} className="relative text-sm">
       <details open={open} onToggle={(e) => setOpen(e.currentTarget.open)}>
-        <summary ref={summary} className="flex min-h-11 cursor-pointer items-center rounded-sm px-3 text-muted hover:bg-surface-2 hover:text-fg">
-          {user ? user.displayName : t.account.login}
+        <summary ref={summary} className={`flex min-h-11 cursor-pointer list-none items-center [&::-webkit-details-marker]:hidden ${user ? 'min-w-11 justify-center gap-2 rounded-lg px-1 hover:bg-surface-2 lg:px-2' : 'btn btn-secondary px-3'}`}>
+          {user ? (
+            <>
+              <Avatar uuid={null} name={user.displayName} size={32} />
+              {/* 大螢幕顯示名稱，小螢幕只留頭像 */}
+              <span className="sr-only lg:not-sr-only lg:max-w-32 lg:truncate lg:font-medium lg:text-fg">{user.displayName}</span>
+            </>
+          ) : (
+            <>
+              <Icon name="user" />
+              <span className="sr-only md:not-sr-only">{t.account.login}</span>
+            </>
+          )}
         </summary>
         <MenuPanel user={user} logoutError={logoutError} onOpenMine={openMine} onLogout={() => void logout()} />
       </details>

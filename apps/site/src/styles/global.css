@@ -141,6 +141,12 @@
 }
 
 @layer base {
+  /* .bleed 用 100vw 撐滿；有傳統捲軸時 100vw 會比可視寬度寬，裁掉多出的部分 */
+  html,
+  body {
+    overflow-x: clip;
+  }
+
   body {
     @apply bg-bg font-sans text-[15px] leading-relaxed text-fg antialiased;
   }

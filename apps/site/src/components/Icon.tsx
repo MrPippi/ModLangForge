@@ -1,7 +1,8 @@
 import type { IconDefinition } from '@fortawesome/free-solid-svg-icons';
 import {
-  faArrowRight, faArrowUpRightFromSquare, faBoxOpen, faBug, faCheck, faDownload, faMagnifyingGlass,
-  faMoon, faPenToSquare, faPlus, faSun, faUpload, faXmark,
+  faArrowRight, faArrowUpRightFromSquare, faBagShopping, faBoxOpen, faBug, faCheck, faCircleCheck, faDownload,
+  faEllipsis, faFile, faHouse, faLayerGroup, faLink, faList, faMagnifyingGlass, faMoon, faPen, faPenToSquare, faPlus,
+  faRightFromBracket, faShieldHalved, faSliders, faSun, faTableCellsLarge, faTriangleExclamation, faUpload, faUser, faXmark,
 } from '@fortawesome/free-solid-svg-icons';
 import { faGithub } from '@fortawesome/free-brands-svg-icons';
 
@@ -21,6 +22,21 @@ const ICONS = {
   sun: faSun,
   moon: faMoon,
   github: faGithub,
+  home: faHouse,
+  grid: faTableCellsLarge,
+  layers: faLayerGroup,
+  bag: faBagShopping,
+  pen: faPen,
+  more: faEllipsis,
+  user: faUser,
+  list: faList,
+  shield: faShieldHalved,
+  link: faLink,
+  logout: faRightFromBracket,
+  filter: faSliders,
+  warning: faTriangleExclamation,
+  file: faFile,
+  checkCircle: faCircleCheck,
 } as const satisfies Record<string, IconDefinition>;
 
 export type IconName = keyof typeof ICONS;

@@ -1,25 +1,32 @@
 ---
 import { Icon } from './Icon';
+import { Logo } from './Logo';
 import { REPO } from '../lib/config';
 import { t } from '../i18n/zh-TW';
 
-const linkClass = 'inline-flex min-h-11 items-center gap-1 px-2 text-fg underline decoration-line-strong decoration-2 underline-offset-4 hover:decoration-primary';
+const linkClass = 'inline-flex min-h-11 items-center gap-1 px-2 text-fg transition-colors hover:text-link';
 ---
 
-<footer class="mt-12 bg-surface-2">
-  <div class="pixel-ground" aria-hidden="true"></div>
-  <div class="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-6 text-sm text-muted sm:flex-row sm:items-start sm:justify-between">
-    <div class="max-w-xl space-y-1">
+<footer class="mt-16 border-t border-line bg-surface text-[13px] text-muted">
+  <div class="mx-auto grid max-w-[1180px] gap-4 px-4 pt-6 pb-8 sm:px-5">
+    <div class="flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
+      <a href="/" class="flex min-h-11 items-center gap-2 text-[15px] font-black tracking-tight text-fg">
+        <span class="grid size-7 place-items-center rounded-lg bg-primary text-on-primary"><Logo size={15} /></span>
+        ModLangForge
+      </a>
+      <nav aria-label={t.footer.navLabel} class="-mx-2 flex flex-wrap">
+        <a class={linkClass} href="/about/">{t.nav.about}</a>
+        <a class={linkClass} href="/changelog/">{t.nav.changelog}</a>
+        <a class={linkClass} href="/contributors/">{t.nav.contributors}</a>
+        <a class={linkClass} href="/api/v1/index.json">API</a>
+        <a class={linkClass} href={`https://github.com/${REPO}`} rel="noopener noreferrer" target="_blank">
+          <Icon name="github" />GitHub<Icon name="external" size={11} /><span class="sr-only">{t.common.newWindow}</span>
+        </a>
+      </nav>
+    </div>
+    <div class="grid max-w-3xl gap-1">
       <p>{t.footer.license}</p>
       <p>{t.footer.disclaimer}</p>
     </div>
-    <nav aria-label={t.footer.navLabel} class="-mx-2 flex flex-wrap">
-      <a class={linkClass} href={`https://github.com/${REPO}`} rel="noopener noreferrer" target="_blank">
-        <Icon name="github" />GitHub<Icon name="external" size={11} /><span class="sr-only">{t.common.newWindow}</span>
-      </a>
-      <a class={linkClass} href="/about/">{t.nav.about}</a>
-      <a class={linkClass} href="/changelog/">{t.nav.changelog}</a>
-      <a class={linkClass} href="/api/v1/index.json">API</a>
-    </nav>
   </div>
 </footer>

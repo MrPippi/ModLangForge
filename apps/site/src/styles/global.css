@@ -12,117 +12,137 @@
   }
 }
 
-@font-face {
-  font-family: 'Cubic 11';
-  src: url('/fonts/cubic-11-subset.woff2') format('woff2');
-  font-display: swap;
-}
-
 @theme {
-  --font-sans: system-ui, 'PingFang TC', 'Microsoft JhengHei', 'Noto Sans TC', sans-serif;
-  --font-pixel: 'Cubic 11', var(--font-sans);
+  --font-sans: system-ui, -apple-system, 'Segoe UI', 'PingFang TC', 'Microsoft JhengHei', 'Noto Sans TC', sans-serif;
+  --font-mono: ui-monospace, 'Cascadia Code', Consolas, monospace;
   --color-bg: var(--mlf-bg);
   --color-surface: var(--mlf-surface);
   --color-surface-2: var(--mlf-surface-2);
+  --color-surface-3: var(--mlf-surface-3);
   --color-line: var(--mlf-line);
   --color-line-strong: var(--mlf-line-strong);
   --color-fg: var(--mlf-fg);
   --color-muted: var(--mlf-muted);
+  --color-subtle: var(--mlf-subtle);
   --color-primary: var(--mlf-primary);
   --color-primary-hover: var(--mlf-primary-hover);
   --color-on-primary: var(--mlf-on-primary);
   --color-primary-soft: var(--mlf-primary-soft);
+  --color-primary-line: var(--mlf-primary-line);
   --color-link: var(--mlf-link);
   --color-danger: var(--mlf-danger);
+  --color-danger-soft: var(--mlf-danger-soft);
   --color-on-danger: var(--mlf-on-danger);
   --color-warn: var(--mlf-warn);
   --color-warn-soft: var(--mlf-warn-soft);
   --color-info: var(--mlf-info);
   --color-info-soft: var(--mlf-info-soft);
   --color-ring: var(--mlf-ring);
-  --color-shadow: var(--mlf-shadow);
-  --color-grass: #5d9e3a;
-  --color-dirt: #8a5a33;
+  --shadow-card: var(--mlf-shadow-card);
+  --shadow-raise: var(--mlf-shadow-raise);
+  --shadow-hair: var(--mlf-shadow-hair);
 }
 
+/* 色彩與陰影 token：淺色 */
 :root {
   color-scheme: light;
-  --mlf-bg: #f6f4ee;
-  --mlf-surface: #fffefb;
-  --mlf-surface-2: #eeebe2;
-  --mlf-line: #d9d4c7;
-  --mlf-line-strong: #4a4740;
-  --mlf-fg: #1f1d1a;
-  --mlf-muted: #5c574e;
-  --mlf-primary: #3b7a2a;
-  --mlf-primary-hover: #2f6421;
+  --mlf-bg: #f4f5f3;
+  --mlf-surface: #ffffff;
+  --mlf-surface-2: #f2f4f1;
+  --mlf-surface-3: #e6e9e5;
+  --mlf-line: #e3e6e2;
+  --mlf-line-strong: #cfd5ce;
+  --mlf-fg: #15181a;
+  --mlf-muted: #5b6268;
+  --mlf-subtle: #737a80;
+  --mlf-primary: #1d7f45;
+  --mlf-primary-hover: #176b39;
   --mlf-on-primary: #ffffff;
-  --mlf-primary-soft: #e3f1da;
-  --mlf-link: #2f6421;
+  --mlf-primary-soft: #e5f3ea;
+  --mlf-primary-line: #b9dcc6;
+  --mlf-link: #1a7040;
   --mlf-danger: #b42318;
+  --mlf-danger-soft: #fde8e6;
   --mlf-on-danger: #ffffff;
-  --mlf-warn: #8a5a00;
-  --mlf-warn-soft: #fbefd5;
-  --mlf-info: #1d5f8a;
-  --mlf-info-soft: #e1effa;
-  --mlf-ring: #3b7a2a;
-  --mlf-shadow: #cdc7b8;
+  --mlf-warn: #8f5600;
+  --mlf-warn-soft: #fdf1dc;
+  --mlf-info: #2560a0;
+  --mlf-info-soft: #e6eef8;
+  --mlf-ring: #1d7f45;
+  --mlf-shadow-hair: 0 1px 2px rgb(20 48 30 / 0.06);
+  --mlf-shadow-card: 0 1px 2px rgb(20 48 30 / 0.05), 0 10px 28px -16px rgb(20 48 30 / 0.28);
+  --mlf-shadow-raise: 0 2px 4px rgb(20 48 30 / 0.06), 0 22px 44px -22px rgb(20 48 30 / 0.38);
+  --mlf-hero-glow: radial-gradient(900px 360px at 85% -10%, #dcefe3, transparent 70%);
 }
 
 /* 深色 token 需同時寫在手動與系統兩處，修改時兩邊保持一致 */
 :root[data-theme='dark'] {
   color-scheme: dark;
-  --mlf-bg: #1a1c19;
-  --mlf-surface: #232622;
-  --mlf-surface-2: #2c302b;
-  --mlf-line: #3a3f38;
-  --mlf-line-strong: #646b60;
-  --mlf-fg: #ecebe4;
-  --mlf-muted: #a8a69c;
-  --mlf-primary: #6fbf4a;
-  --mlf-primary-hover: #84cc62;
-  --mlf-on-primary: #0f1a0b;
-  --mlf-primary-soft: #1f3518;
-  --mlf-link: #8fd16a;
-  --mlf-danger: #f87171;
+  --mlf-bg: #0e1110;
+  --mlf-surface: #161a18;
+  --mlf-surface-2: #1c211f;
+  --mlf-surface-3: #262c29;
+  --mlf-line: #262d29;
+  --mlf-line-strong: #36403b;
+  --mlf-fg: #e8ecea;
+  --mlf-muted: #a0a8a3;
+  --mlf-subtle: #858e89;
+  --mlf-primary: #4cc27e;
+  --mlf-primary-hover: #63d08f;
+  --mlf-on-primary: #07140c;
+  --mlf-primary-soft: #163222;
+  --mlf-primary-line: #24563a;
+  --mlf-link: #6fd39a;
+  --mlf-danger: #f2877c;
+  --mlf-danger-soft: #3a1714;
   --mlf-on-danger: #1a0b0b;
-  --mlf-warn: #f0b84a;
-  --mlf-warn-soft: #3a2f17;
-  --mlf-info: #7cc4f0;
-  --mlf-info-soft: #16303f;
-  --mlf-ring: #8fd16a;
-  --mlf-shadow: #0d0e0c;
+  --mlf-warn: #f0b45c;
+  --mlf-warn-soft: #33260f;
+  --mlf-info: #7fb2ec;
+  --mlf-info-soft: #172739;
+  --mlf-ring: #6fd39a;
+  --mlf-shadow-hair: 0 1px 2px rgb(0 0 0 / 0.4);
+  --mlf-shadow-card: 0 1px 2px rgb(0 0 0 / 0.4), 0 12px 30px -16px rgb(0 0 0 / 0.7);
+  --mlf-shadow-raise: 0 2px 4px rgb(0 0 0 / 0.4), 0 24px 48px -22px rgb(0 0 0 / 0.8);
+  --mlf-hero-glow: radial-gradient(900px 360px at 85% -10%, #15301f, transparent 70%);
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
     color-scheme: dark;
-    --mlf-bg: #1a1c19;
-    --mlf-surface: #232622;
-    --mlf-surface-2: #2c302b;
-    --mlf-line: #3a3f38;
-    --mlf-line-strong: #646b60;
-    --mlf-fg: #ecebe4;
-    --mlf-muted: #a8a69c;
-    --mlf-primary: #6fbf4a;
-    --mlf-primary-hover: #84cc62;
-    --mlf-on-primary: #0f1a0b;
-    --mlf-primary-soft: #1f3518;
-    --mlf-link: #8fd16a;
-    --mlf-danger: #f87171;
+    --mlf-bg: #0e1110;
+    --mlf-surface: #161a18;
+    --mlf-surface-2: #1c211f;
+    --mlf-surface-3: #262c29;
+    --mlf-line: #262d29;
+    --mlf-line-strong: #36403b;
+    --mlf-fg: #e8ecea;
+    --mlf-muted: #a0a8a3;
+    --mlf-subtle: #858e89;
+    --mlf-primary: #4cc27e;
+    --mlf-primary-hover: #63d08f;
+    --mlf-on-primary: #07140c;
+    --mlf-primary-soft: #163222;
+    --mlf-primary-line: #24563a;
+    --mlf-link: #6fd39a;
+    --mlf-danger: #f2877c;
+    --mlf-danger-soft: #3a1714;
     --mlf-on-danger: #1a0b0b;
-    --mlf-warn: #f0b84a;
-    --mlf-warn-soft: #3a2f17;
-    --mlf-info: #7cc4f0;
-    --mlf-info-soft: #16303f;
-    --mlf-ring: #8fd16a;
-    --mlf-shadow: #0d0e0c;
+    --mlf-warn: #f0b45c;
+    --mlf-warn-soft: #33260f;
+    --mlf-info: #7fb2ec;
+    --mlf-info-soft: #172739;
+    --mlf-ring: #6fd39a;
+    --mlf-shadow-hair: 0 1px 2px rgb(0 0 0 / 0.4);
+    --mlf-shadow-card: 0 1px 2px rgb(0 0 0 / 0.4), 0 12px 30px -16px rgb(0 0 0 / 0.7);
+    --mlf-shadow-raise: 0 2px 4px rgb(0 0 0 / 0.4), 0 24px 48px -22px rgb(0 0 0 / 0.8);
+    --mlf-hero-glow: radial-gradient(900px 360px at 85% -10%, #15301f, transparent 70%);
   }
 }
 
 @layer base {
   body {
-    @apply bg-bg font-sans text-fg antialiased;
+    @apply bg-bg font-sans text-[15px] leading-relaxed text-fg antialiased;
   }
 
   :focus-visible {
@@ -130,8 +150,13 @@
   }
 
   h1,
-  h2 {
-    @apply font-pixel font-normal tracking-wide;
+  h2,
+  h3 {
+    @apply font-bold tracking-tight text-balance;
+  }
+
+  h1 {
+    @apply font-black;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -146,69 +171,117 @@
 
 @layer components {
   .btn {
-    @apply inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-sm border-2 px-4 text-sm font-medium transition-[background-color,box-shadow,transform] duration-150;
-    box-shadow: inset 0 -3px 0 rgb(0 0 0 / 0.22);
+    @apply inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-lg border border-transparent px-4 text-sm font-medium whitespace-nowrap transition-[background-color,border-color,box-shadow,transform] duration-150;
   }
   .btn:active:not(:disabled) {
     transform: translateY(1px);
-    box-shadow: inset 0 -1px 0 rgb(0 0 0 / 0.22);
   }
   .btn:disabled {
     @apply cursor-not-allowed opacity-50;
   }
   .btn-sm {
-    @apply min-h-9 px-3 text-xs;
+    @apply min-h-9 px-3 text-[13px];
+  }
+  .btn-lg {
+    @apply min-h-13 px-6 text-[15px];
   }
   .btn-primary {
-    @apply border-primary-hover bg-primary text-on-primary hover:bg-primary-hover;
+    @apply bg-primary text-on-primary shadow-hair hover:bg-primary-hover;
   }
   .btn-secondary {
     @apply border-line-strong bg-surface text-fg hover:bg-surface-2;
   }
+  .btn-quiet {
+    @apply px-2.5 text-link hover:bg-primary-soft;
+  }
   .btn-danger {
-    @apply border-danger bg-danger text-on-danger hover:brightness-95;
+    @apply bg-danger text-on-danger hover:brightness-95;
+  }
+  .icon-btn {
+    @apply inline-grid size-11 shrink-0 cursor-pointer place-items-center rounded-lg text-muted transition-colors hover:bg-surface-2 hover:text-fg;
   }
   .input {
-    @apply min-h-11 rounded-sm border-2 border-line bg-surface px-3 text-sm text-fg placeholder:text-muted focus-visible:border-primary;
+    @apply min-h-11 rounded-lg border border-line-strong bg-surface px-3 text-[15px] text-fg transition-[border-color,box-shadow] placeholder:text-subtle focus-visible:border-primary focus-visible:outline-none;
   }
-  /* 版本選單＋下載按鈕連體：共用主色外框、高度與底部立體陰影 */
+  .input:focus-visible {
+    box-shadow: 0 0 0 3px var(--color-primary-soft);
+  }
+  /* 版本選單＋下載按鈕連體 */
   .dl-group {
     @apply flex w-full items-stretch sm:inline-flex sm:w-auto;
   }
   .dl-group-select {
-    @apply h-11 cursor-pointer rounded-l-sm rounded-r-none border-2 border-r-0 border-primary-hover bg-surface px-3 text-sm text-fg;
-    box-shadow: inset 0 -3px 0 rgb(0 0 0 / 0.22);
+    @apply h-11 cursor-pointer rounded-l-lg rounded-r-none border border-r-0 border-line-strong bg-surface px-3 text-sm text-fg;
   }
   .dl-group-button {
     @apply h-11 flex-1 rounded-l-none sm:flex-none;
   }
   .card {
-    @apply rounded-sm border-2 border-line-strong bg-surface p-4;
-    box-shadow: 4px 4px 0 0 var(--color-shadow);
+    @apply rounded-xl bg-surface p-4 shadow-card;
   }
   .card-link {
-    @apply transition-[transform,box-shadow] duration-150 hover:-translate-x-0.5 hover:-translate-y-0.5;
-  }
-  .card-link:hover {
-    box-shadow: 6px 6px 0 0 var(--color-shadow);
+    @apply transition-[transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:shadow-raise;
   }
   .link {
-    @apply cursor-pointer text-link underline decoration-2 underline-offset-4 hover:decoration-transparent;
+    @apply cursor-pointer font-medium text-link underline decoration-[1.5px] underline-offset-4 hover:decoration-transparent;
   }
   .text-hint {
-    @apply text-xs text-muted;
+    @apply text-[13px] text-muted;
   }
-  /* 沒有橫幅圖時的像素斜紋底 */
-  /* 沒有橫幅時的斜條紋底；兩個相近的底色，低調不搶眼 */
+  .eyebrow {
+    @apply text-[13px] font-bold text-link;
+  }
+  .chip {
+    @apply inline-flex max-w-full min-h-6.5 items-center gap-1 rounded-md bg-surface-2 px-2.5 text-xs text-muted;
+  }
+  .chip-btn {
+    @apply inline-flex min-h-9 cursor-pointer items-center gap-1 rounded-full border border-line-strong bg-surface px-3 text-[13px] text-fg transition-colors hover:bg-surface-2 aria-pressed:border-primary-line aria-pressed:bg-primary-soft aria-pressed:font-medium aria-pressed:text-link;
+  }
+  .badge {
+    @apply inline-flex h-5.5 items-center rounded-md px-2 text-xs font-medium whitespace-nowrap;
+  }
+  .badge-ok {
+    @apply bg-primary-soft text-link;
+  }
+  .badge-info {
+    @apply bg-info-soft text-info;
+  }
+  .badge-warn {
+    @apply bg-warn-soft text-warn;
+  }
+  .badge-danger {
+    @apply bg-danger-soft text-danger;
+  }
+  .badge-muted {
+    @apply bg-surface-2 text-muted;
+  }
+  /* 頁面標題區：h1＋說明 */
+  .page-head {
+    @apply pt-2 pb-6;
+  }
+  .page-head > p {
+    @apply mt-2 max-w-[60ch] text-muted;
+  }
+  /* 突破 main 的寬度限制，滿版顯示（首頁主視覺、模組頁頂部） */
+  .bleed {
+    margin-inline: calc(50% - 50vw);
+    padding-inline: calc(50vw - 50%);
+  }
+  .hero-glow {
+    background: var(--mlf-hero-glow);
+  }
+  /* 沒有橫幅圖時的底色 */
   .banner-fallback {
-    background-color: var(--color-surface-2);
-    background-image: repeating-linear-gradient(45deg, var(--color-surface) 0 10px, var(--color-surface-2) 10px 20px);
+    background-color: var(--color-surface-3);
+    background-image:
+      repeating-linear-gradient(90deg, rgb(255 255 255 / 0.06) 0 14px, transparent 14px 28px),
+      repeating-linear-gradient(0deg, rgb(0 0 0 / 0.04) 0 14px, transparent 14px 28px),
+      linear-gradient(135deg, var(--color-primary-soft), var(--color-surface-3));
   }
-  .pixel-ground {
-    height: 16px;
-    background:
-      linear-gradient(var(--color-grass) 0 6px, transparent 6px),
-      repeating-linear-gradient(90deg, var(--color-dirt) 0 8px, #6f4527 8px 16px);
-    image-rendering: pixelated;
+  /* 進度環：--p 為 0–100 */
+  .ring-progress {
+    --p: 100;
+    background: conic-gradient(var(--color-primary) calc(var(--p) * 1%), var(--color-surface-3) 0);
+    mask: radial-gradient(farthest-side, transparent calc(100% - 5px), #000 calc(100% - 5px));
   }
 }

@@ -18,6 +18,9 @@ export const t = {
   },
   nav: {
     label: '主要導覽',
+    home: '首頁',
+    more: '更多',
+    mobileLabel: '手機導覽',
     mods: '模組目錄',
     modpacks: '整合包',
     pack: '合併資源包',
@@ -60,6 +63,8 @@ export const t = {
   },
   search: {
     label: '搜尋模組',
+    headerLabel: '全站搜尋',
+    headerPlaceholder: '搜尋模組…',
     placeholder: '輸入模組名稱，例如 Create、機械動力、JEI',
     searching: '搜尋中…',
     empty: (q: string) => `找不到「${q}」的翻譯`,

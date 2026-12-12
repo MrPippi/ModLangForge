@@ -1,55 +1,83 @@
 ---
 import AccountMenu from '../islands/AccountMenu';
 import CartBadge from '../islands/CartBadge';
+import SearchBox from '../islands/SearchBox';
 import { Icon } from './Icon';
 import { Logo } from './Logo';
-import { SITE_SHORT_NAME } from '../lib/config';
 import { t } from '../i18n/zh-TW';
 
+interface Props {
+  /** 首頁已有大搜尋框，頁首不再放一個 */
+  hideSearch?: boolean;
+}
+
+const { hideSearch = false } = Astro.props;
 const path = Astro.url.pathname;
 const nav = [
+  { href: '/', label: t.nav.home, exact: true },
   { href: '/mods/', label: t.nav.mods },
   { href: '/modpacks/', label: t.nav.modpacks },
-  { href: '/pack/', label: t.nav.pack, badge: true },
+  { href: '/pack/', label: t.nav.pack },
   { href: '/translate/', label: t.nav.translate },
   { href: '/contributors/', label: t.nav.contributors },
+  { href: '/changelog/', label: t.nav.changelog },
   { href: '/about/', label: t.nav.about },
 ];
+const isCurrent = (item: { href: string; exact?: boolean }) => (item.exact ? path === item.href : path.startsWith(item.href));
 ---
 
-<header class="sticky top-0 z-30 border-b-2 border-line-strong bg-surface/95 backdrop-blur">
-  <div class="mx-auto flex max-w-6xl flex-wrap items-center gap-x-4 gap-y-1 px-4 py-2">
-    <a href="/" class="flex min-h-11 items-center gap-2 font-pixel text-lg text-fg">
-      <Logo size={22} />
-      <span class="hidden sm:inline">{t.site.name}</span>
-      <span class="sm:hidden">{SITE_SHORT_NAME}</span>
-    </a>
-    <!-- 手機上導覽列維持一行，放不下時左右滑動，不再折成兩行 -->
-    <nav aria-label={t.nav.label} class="order-3 -mx-2 flex w-[calc(100%+1rem)] flex-nowrap overflow-x-auto text-[13px] whitespace-nowrap sm:text-sm [scrollbar-width:none] sm:order-none sm:mx-0 sm:w-auto sm:flex-wrap sm:overflow-visible">
+<header class="sticky top-0 z-30 border-b border-line bg-surface/92 backdrop-blur-md">
+  <div class="mx-auto max-w-[1180px] px-4 sm:px-5">
+    <div class="flex min-h-16 items-center gap-2 sm:gap-3">
+      <a href="/" class="flex min-h-11 shrink-0 items-center gap-2.5 font-black tracking-tight text-fg">
+        <span class="grid size-8.5 place-items-center rounded-[10px] bg-primary text-on-primary"><Logo size={18} /></span>
+        <span class="text-base max-[359px]:sr-only sm:text-[17px]">ModLangForge</span>
+        <span class="hidden text-xs font-medium tracking-normal text-muted lg:inline">繁中模組翻譯站</span>
+      </a>
+      {
+        !hideSearch && (
+          <div role="search" class="mx-auto hidden w-full max-w-[520px] md:block">
+            <SearchBox client:idle variant="compact" />
+          </div>
+        )
+      }
+      <div class="ml-auto flex items-center gap-0.5 sm:gap-1">
+        {
+          !hideSearch && (
+            <a href="/mods/" class="icon-btn md:hidden" aria-label={t.search.headerLabel}>
+              <Icon name="search" size={17} />
+            </a>
+          )
+        }
+        <a
+          href="/pack/"
+          class="icon-btn relative lg:inline-flex lg:w-auto lg:gap-2 lg:px-3 lg:text-sm lg:font-medium lg:text-fg"
+          aria-current={path.startsWith('/pack/') ? 'page' : undefined}
+        >
+          <Icon name="bag" size={17} />
+          <span class="sr-only lg:not-sr-only">{t.nav.pack}</span>
+          <CartBadge client:idle />
+        </a>
+        <button type="button" id="theme-toggle" class="icon-btn" aria-label={t.common.themeToggle} aria-pressed="false">
+          <Icon name="moon" size={17} className="dark:hidden" />
+          <Icon name="sun" size={17} className="hidden dark:block" />
+        </button>
+        <AccountMenu client:idle />
+      </div>
+    </div>
+    <nav aria-label={t.nav.label} class="-mb-px hidden gap-1 md:flex">
       {
         nav.map((item) => (
           <a
             href={item.href}
-            aria-current={path.startsWith(item.href) ? 'page' : undefined}
-            class:list={["relative flex min-h-11 shrink-0 items-center rounded-sm px-1.5 font-medium sm:px-3 text-muted transition-colors hover:bg-surface-2 hover:text-fg aria-[current=page]:bg-primary-soft aria-[current=page]:text-link", item.badge && "pr-4 sm:pr-5"]}
+            aria-current={isCurrent(item) ? 'page' : undefined}
+            class="inline-flex min-h-11 items-center border-b-2 border-transparent px-3 text-sm font-medium text-muted transition-colors hover:text-fg aria-[current=page]:border-primary aria-[current=page]:text-fg"
           >
             {item.label}
-            {item.badge && <CartBadge client:idle />}
           </a>
         ))
       }
     </nav>
-    <button
-      type="button"
-      id="theme-toggle"
-      class="ml-auto flex size-11 cursor-pointer items-center justify-center rounded-sm text-muted transition-colors hover:bg-surface-2 hover:text-fg"
-      aria-label={t.common.themeToggle}
-      aria-pressed="false"
-    >
-      <Icon name="moon" size={20} className="dark:hidden" />
-      <Icon name="sun" size={20} className="hidden dark:block" />
-    </button>
-    <AccountMenu client:idle />
   </div>
 </header>
 

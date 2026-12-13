@@ -36,7 +36,7 @@ function Ranking({ list }: { readonly list: readonly ContributorSummary[] }) {
 
 function HowToAppear() {
   return (
-    <aside className="card grid content-start gap-3 p-5 lg:sticky lg:top-24">
+    <aside className="card grid content-start gap-3 p-5 lg:sticky lg:top-32">
       <h2 className="text-lg font-bold">{cs.joinTitle}</h2>
       <p className="text-sm text-muted">{cs.joinBody}</p>
       <div><a className="btn btn-primary" href="/mods/">{cs.joinCta}</a></div>

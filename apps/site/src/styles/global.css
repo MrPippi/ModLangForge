@@ -165,6 +165,17 @@
     @apply font-black;
   }
 
+  /* 避免段落最後一行只剩一兩個字 */
+  p {
+    text-wrap: pretty;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     *,
     *::before,
@@ -266,7 +277,7 @@
     @apply pt-2 pb-6;
   }
   .page-head > p {
-    @apply mt-2 max-w-[60ch] text-muted;
+    @apply mt-2 max-w-[40em] text-muted;
   }
   /* 突破 main 的寬度限制，滿版顯示（首頁主視覺、模組頁頂部） */
   .bleed {

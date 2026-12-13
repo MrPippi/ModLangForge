@@ -179,7 +179,7 @@ export default function PackPage({ fetchImpl = fetch, onSave = saveBlob }: PackP
         </ul>
         <a className="btn btn-secondary mt-3" href="/mods/"><Icon name="plus" size={14} />{t.pack.addMore}</a>
       </div>
-      <section className="card grid gap-4 p-5 lg:sticky lg:top-24" aria-labelledby="pack-settings">
+      <section className="card grid gap-4 p-5 lg:sticky lg:top-32" aria-labelledby="pack-settings">
         <h2 id="pack-settings" className="text-lg font-bold">{t.pack.settings}</h2>
         {pick.fallback && chosen === null && <p className="rounded-lg bg-warn-soft p-3 text-sm text-fg">{t.pack.noCommonVersion}</p>}
         <div className="grid gap-1.5 text-sm">

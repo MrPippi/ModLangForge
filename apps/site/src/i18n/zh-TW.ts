@@ -173,7 +173,7 @@ export const t = {
     submitting: '送出中…',
     needTurnstile: '請先完成人機驗證。',
     formatWarning: (parts: string) => `特殊符號跟原文對不上：${parts}。仍可送出，審核時會再確認。`,
-    thanks: '感謝你的建議！審核通過後會出現在網站上。',
+    thanks: '感謝你的建議。審核通過後會出現在網站上。',
     close: '關閉',
     loadFailed: '載入譯文失敗，請稍後再試。',
     loading: '載入中…',

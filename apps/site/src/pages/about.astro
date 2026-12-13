@@ -23,7 +23,7 @@ const sec = 'card grid gap-3 scroll-mt-24 p-6';
     <h1 class="text-[28px] font-black sm:text-[34px]">{t.about.title}</h1>
   </div>
   <div class="mt-6 grid items-start gap-7 lg:grid-cols-[220px_minmax(0,1fr)]">
-    <nav aria-label={t.about.toc} class="text-sm lg:sticky lg:top-24">
+    <nav aria-label={t.about.toc} class="text-sm lg:sticky lg:top-32">
       <ol class="flex flex-wrap gap-1 lg:flex-col">
         {SECTIONS.map((s) => <li><a class="inline-flex min-h-11 items-center rounded-lg px-3 text-muted hover:bg-surface hover:text-fg lg:min-h-10" href={`#${s.id}`}>{s.title}</a></li>)}
       </ol>

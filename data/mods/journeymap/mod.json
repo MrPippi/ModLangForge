@@ -304,6 +304,17 @@
         "jm.waypoint.settings.override.tooltip",
         "jm.waypoint.settings.row_icon_color"
       ]
+    },
+    {
+      "modVersion": "1.20.4-5.10.0-forge",
+      "mcVersion": "1.20.4",
+      "loader": "forge",
+      "missingKeys": [
+        "jm.webmap.automap_dialog_start",
+        "jm.waypoint.settings.override",
+        "jm.waypoint.settings.override.tooltip",
+        "jm.waypoint.settings.row_icon_color"
+      ]
     }
   ],
   "mcVersions": [
@@ -343,5 +354,5 @@
     "contributors": [],
     "builtinPercent": 100
   },
-  "updatedAt": "2026-12-12"
+  "updatedAt": "2026-12-14"
 }

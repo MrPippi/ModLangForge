@@ -1,0 +1,174 @@
+{
+  "modId": "cloth-config2",
+  "name": "Cloth Config API",
+  "aliases": [
+    "Cloth Config API 設定函式庫",
+    "Cloth Config",
+    "Cloth Config API",
+    "cloth-config"
+  ],
+  "summary": "Cloth Config API 是供模組使用的設定介面函式庫，提供美觀易用的設定畫面與多種設定項目。",
+  "authors": [
+    "shedaniel"
+  ],
+  "links": {
+    "modrinth": "https://modrinth.com/mod/cloth-config"
+  },
+  "sourceVersions": [
+    {
+      "mcVersion": "26.3",
+      "loader": "fabric",
+      "missingKeys": []
+    },
+    {
+      "mcVersion": "1.21.8",
+      "loaders": [
+        "neoforge",
+        "fabric"
+      ],
+      "missingKeys": [
+        "text.cloth-config.search",
+        "text.cloth-config.value"
+      ]
+    },
+    {
+      "mcVersion": "1.21.5",
+      "loaders": [
+        "neoforge",
+        "fabric"
+      ],
+      "missingKeys": [
+        "text.cloth-config.search",
+        "text.cloth-config.value"
+      ]
+    },
+    {
+      "mcVersion": "1.21.4",
+      "loaders": [
+        "neoforge",
+        "fabric"
+      ],
+      "missingKeys": [
+        "text.cloth-config.search",
+        "text.cloth-config.value"
+      ]
+    },
+    {
+      "mcVersion": "1.21.1",
+      "loaders": [
+        "forge",
+        "neoforge",
+        "fabric"
+      ],
+      "missingKeys": [
+        "text.cloth-config.search",
+        "text.cloth-config.value"
+      ]
+    },
+    {
+      "mcVersion": "1.20.6",
+      "loaders": [
+        "forge",
+        "neoforge",
+        "fabric"
+      ],
+      "missingKeys": [
+        "text.cloth-config.search",
+        "text.cloth-config.value"
+      ]
+    },
+    {
+      "mcVersion": "1.20.4",
+      "loaders": [
+        "forge",
+        "neoforge",
+        "fabric"
+      ],
+      "missingKeys": [
+        "text.cloth-config.search",
+        "text.cloth-config.value"
+      ]
+    },
+    {
+      "mcVersion": "1.20.1",
+      "loaders": [
+        "forge",
+        "neoforge",
+        "fabric"
+      ],
+      "missingKeys": [
+        "text.cloth-config.search",
+        "text.cloth-config.value"
+      ]
+    },
+    {
+      "mcVersion": "1.19.2",
+      "loaders": [
+        "forge",
+        "fabric"
+      ],
+      "missingKeys": [
+        "text.cloth-config.search",
+        "text.cloth-config.value"
+      ]
+    },
+    {
+      "mcVersion": "1.18.2",
+      "loaders": [
+        "forge",
+        "fabric"
+      ],
+      "missingKeys": [
+        "text.cloth-config.search",
+        "text.cloth-config.value"
+      ]
+    },
+    {
+      "mcVersion": "1.16.5",
+      "loaders": [
+        "forge",
+        "fabric"
+      ],
+      "missingKeys": [
+        "text.cloth-config.search",
+        "text.cloth-config.value"
+      ]
+    },
+    {
+      "modVersion": "26.3.172+neoforge",
+      "mcVersion": "26.3",
+      "loader": "neoforge",
+      "missingKeys": []
+    }
+  ],
+  "mcVersions": [
+    "26.3",
+    "1.21.8",
+    "1.21.5",
+    "1.21.4",
+    "1.21.1",
+    "1.20.6",
+    "1.20.4",
+    "1.20.1",
+    "1.19.2",
+    "1.18.2",
+    "1.16.5"
+  ],
+  "loaders": [
+    "forge",
+    "neoforge",
+    "fabric"
+  ],
+  "format": "json",
+  "translation": {
+    "status": "machine",
+    "license": "CC-BY-SA-4.0",
+    "source": {
+      "name": "Claude 機器翻譯",
+      "url": null
+    },
+    "contributors": [],
+    "builtinPercent": 96
+  },
+  "updatedAt": "2026-12-14"
+}

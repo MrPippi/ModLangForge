@@ -60,6 +60,17 @@
         "gui.ichunutil.configs.invalidValue",
         "gui.ichunutil.element.empty"
       ]
+    },
+    {
+      "modVersion": "1.0.3",
+      "mcVersion": "1.20.4",
+      "loader": "forge",
+      "missingKeys": [
+        "config.ichunutil.cat.hiddenNotify",
+        "config.ichunutil.cat.hiddenNotify.tooltip",
+        "gui.ichunutil.configs.invalidValue",
+        "gui.ichunutil.element.empty"
+      ]
     }
   ],
   "mcVersions": [
@@ -87,5 +98,5 @@
     },
     "contributors": []
   },
-  "updatedAt": "2026-12-12"
+  "updatedAt": "2026-12-14"
 }

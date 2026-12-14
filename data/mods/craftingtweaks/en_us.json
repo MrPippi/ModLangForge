@@ -55,5 +55,15 @@
   "config.craftingtweaks.client.mode": "Mode",
   "config.craftingtweaks.client.mode.tooltip": "Set to 'DEFAULT' to enable both buttons and hotkeys. Set to 'BUTTONS' to enable buttons only. Set to 'HOTKEYS' to enable hotkeys only. Set to 'DISABLED' to disable completely.",
   "config.craftingtweaks.client.disabledAddons": "Disabled Addons",
-  "config.craftingtweaks.client.disabledAddons.tooltip": "Add mod ids here of mods that you wish to disable Crafting Tweaks support for."
+  "config.craftingtweaks.client.disabledAddons.tooltip": "Add mod ids here of mods that you wish to disable Crafting Tweaks support for.",
+  "key.craftingtweaks.toggleButtons": "Toggle Buttons",
+  "key.craftingtweaks.compressOne": "Compress Item",
+  "key.craftingtweaks.compressOne_modifier": "Compress Item (Hold)",
+  "key.craftingtweaks.compressStack": "Compress Stack",
+  "key.craftingtweaks.compressAll": "Compress All",
+  "key.craftingtweaks.compressAll_modifier": "Compress All (Hold)",
+  "key.craftingtweaks.decompressOne": "Decompress Item",
+  "key.craftingtweaks.decompressStack": "Decompress Stack",
+  "key.craftingtweaks.decompressAll": "Decompress All",
+  "key.craftingtweaks.refill_last_modifier": "Refill Last (Hold)"
 }

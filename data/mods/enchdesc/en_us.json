@@ -138,5 +138,10 @@
   "enchantment.improved_exp.werewolf.desc": "Grants the wearer buffs based on the current moon phase.",
   "enchantment.improved_exp.fear_of_height.desc": "The wearer will take damage if they are too high.",
   "enchantment.minecraft.sweeping_edge.desc": "Increases the damage of sweeping attacks.",
-  "enchantment.minecraft.lunge.desc": "The user lunges forward when using the spear."
+  "enchantment.minecraft.lunge.desc": "The user lunges forward when using the spear.",
+  "enchantment.shieldsplus.perfect_parry.desc": "Blocking at the same time as taking damage completely negates the damage and stuns the attacker.",
+  "enchantment.shieldsplus.celestial_guardian.desc": "Getting killed while blocking will give an absorption effect and keep you alive.",
+  "enchantment.butcher.butcherenchantment.desc": "Killing eligible mobs drops their corpse.",
+  "enchantment.blockswapper.excavating.desc": "Allows replacing of blocks with air.",
+  "enchantment.cardiac.lifesteal.desc": "Killing mobs drops more healing orbs."
 }

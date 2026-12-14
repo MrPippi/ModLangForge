@@ -179,5 +179,10 @@
   "tag.item.darkutils.plate_base": "踏板材料",
   "tag.item.bookshelf.creative_tab.darkutils.tab": "DarkUtils 分頁",
   "tag.item.darkutils.dark_stones": "Derk 石頭",
-  "tag.item.darkutils.charm_gluttony": "暴食護符"
+  "tag.item.darkutils.charm_gluttony": "暴食護符",
+  "itemGroup.darkutils.creative_tab": "Dark Utilities",
+  "item.darkutils.charm_sleep": "睡眠護符",
+  "item.darkutils.charm_warding": "守護護符",
+  "tooltip.darkutils.charm_sleep": "抵禦失眠的影響。",
+  "tooltip.darkutils.charm_warding": "抵禦負面狀態效果。"
 }

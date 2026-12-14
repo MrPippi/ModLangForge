@@ -16,7 +16,7 @@
   },
   "sourceVersions": [
     {
-      "modVersion": "NEOFORGE-mc26.3-v2.0.2",
+      "modVersion": "NEOFORGE-mc26.3-v2.0.3",
       "mcVersion": "26.3",
       "loader": "neoforge",
       "missingKeys": [
@@ -49,7 +49,7 @@
       ]
     },
     {
-      "modVersion": "FABRIC-mc26.3-v2.0.2",
+      "modVersion": "FABRIC-mc26.3-v2.0.3",
       "mcVersion": "26.3",
       "loader": "fabric",
       "missingKeys": [
@@ -88,7 +88,7 @@
       "missingKeys": []
     },
     {
-      "modVersion": "NEOFORGE-mc26.2-v2.0.2",
+      "modVersion": "NEOFORGE-mc26.2-v2.0.3",
       "mcVersion": "26.2",
       "loader": "neoforge",
       "missingKeys": [
@@ -121,7 +121,7 @@
       ]
     },
     {
-      "modVersion": "FABRIC-mc26.2-v2.0.2",
+      "modVersion": "FABRIC-mc26.2-v2.0.3",
       "mcVersion": "26.2",
       "loader": "fabric",
       "missingKeys": [
@@ -154,7 +154,7 @@
       ]
     },
     {
-      "modVersion": "NEOFORGE-mc26.1.2-v2.0.2",
+      "modVersion": "NEOFORGE-mc26.1.2-v2.0.3",
       "mcVersion": "26.1.2",
       "loader": "neoforge",
       "missingKeys": [
@@ -187,7 +187,7 @@
       ]
     },
     {
-      "modVersion": "FABRIC-mc26.1.2-v2.0.2",
+      "modVersion": "FABRIC-mc26.1.2-v2.0.3",
       "mcVersion": "26.1.2",
       "loader": "fabric",
       "missingKeys": [
@@ -220,7 +220,7 @@
       ]
     },
     {
-      "modVersion": "NEOFORGE-mc1.21.11-v2.0.2",
+      "modVersion": "NEOFORGE-mc1.21.11-v2.0.3",
       "mcVersion": "1.21.11",
       "loader": "neoforge",
       "missingKeys": [
@@ -253,7 +253,7 @@
       ]
     },
     {
-      "modVersion": "FABRIC-mc1.21.11-v2.0.2",
+      "modVersion": "FABRIC-mc1.21.11-v2.0.3",
       "mcVersion": "1.21.11",
       "loader": "fabric",
       "missingKeys": [
@@ -307,7 +307,7 @@
       ]
     },
     {
-      "modVersion": "NEOFORGE-mc1.21.1-v2.0.2",
+      "modVersion": "NEOFORGE-mc1.21.1-v2.0.3",
       "mcVersion": "1.21.1",
       "loader": "neoforge",
       "missingKeys": [
@@ -340,7 +340,7 @@
       ]
     },
     {
-      "modVersion": "FABRIC-mc1.21.1-v2.0.2",
+      "modVersion": "FABRIC-mc1.21.1-v2.0.3",
       "mcVersion": "1.21.1",
       "loader": "fabric",
       "missingKeys": [
@@ -401,5 +401,5 @@
     "contributors": [],
     "builtinPercent": 100
   },
-  "updatedAt": "2026-12-12"
+  "updatedAt": "2026-12-14"
 }

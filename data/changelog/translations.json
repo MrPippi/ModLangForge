@@ -2,6 +2,179 @@
   "version": 1,
   "days": [
     {
+      "date": "2026-12-12",
+      "added": [],
+      "removed": [],
+      "translated": [
+        "amendments",
+        "axiom",
+        "betterdungeons",
+        "bettermineshafts",
+        "bookshelf",
+        "collective",
+        "controlify",
+        "creativecore",
+        "distanthorizons",
+        "drippyloadingscreen",
+        "dungeons_arise",
+        "emi",
+        "entity_model_features",
+        "fallingleaves",
+        "ftbquests",
+        "ftbultimine",
+        "jade",
+        "jei",
+        "journeymap",
+        "kiwi",
+        "modernfix",
+        "modmenu",
+        "moonlight",
+        "notenoughanimations",
+        "particle_core",
+        "particlerain",
+        "puzzle",
+        "quark",
+        "sophisticatedbackpacks",
+        "supplementaries",
+        "tectonic",
+        "trashslot",
+        "twilightforest",
+        "waystones"
+      ],
+      "newMc": [
+        {
+          "modId": "chloride",
+          "mcVersions": [
+            "26.3"
+          ]
+        },
+        {
+          "modId": "controlify",
+          "mcVersions": [
+            "26.1.2"
+          ]
+        },
+        {
+          "modId": "kiwi",
+          "mcVersions": [
+            "26.3"
+          ]
+        },
+        {
+          "modId": "moonlight",
+          "mcVersions": [
+            "26.1.2"
+          ]
+        },
+        {
+          "modId": "neat",
+          "mcVersions": [
+            "26.3"
+          ]
+        },
+        {
+          "modId": "nochatreports",
+          "mcVersions": [
+            "1.21.10"
+          ]
+        },
+        {
+          "modId": "twilightforest",
+          "mcVersions": [
+            "26.3"
+          ]
+        }
+      ],
+      "updated": [
+        "amendments",
+        "axiom",
+        "balm",
+        "betterdungeons",
+        "betterf3",
+        "bettermineshafts",
+        "bhmenu",
+        "biomesoplenty",
+        "bookshelf",
+        "buildinggadgets2",
+        "chat_heads",
+        "collective",
+        "comforts",
+        "controlling",
+        "cookingforblockheads",
+        "craftingtweaks",
+        "craftpresence",
+        "crafttweaker",
+        "creativecore",
+        "curios",
+        "debugify",
+        "distanthorizons",
+        "drippyloadingscreen",
+        "dungeons_arise",
+        "easyanvils",
+        "embeddium",
+        "emi",
+        "enhancedblockentities",
+        "entity_model_features",
+        "entity_texture_features",
+        "entityculling",
+        "fallingleaves",
+        "farmingforblockheads",
+        "ftbchunks",
+        "ftbessentials",
+        "ftblibrary",
+        "ftbquests",
+        "ftbultimine",
+        "fzzy_config",
+        "guardvillagers",
+        "ichunutil",
+        "inventoryprofilesnext",
+        "invmove",
+        "iris",
+        "jade",
+        "jei",
+        "journeymap",
+        "make_bubbles_pop",
+        "mcwbridges",
+        "mcwdoors",
+        "mcwfurnitures",
+        "mcwlights",
+        "mcwroofs",
+        "mcwtrpdoors",
+        "mcwwindows",
+        "modernfix",
+        "modmenu",
+        "mysticalagradditions",
+        "mysticalagriculture",
+        "notenoughanimations",
+        "particle_core",
+        "particlerain",
+        "patchouli",
+        "physicsmod",
+        "pingwheel",
+        "presencefootsteps",
+        "puzzle",
+        "quark",
+        "reeses-sodium-options",
+        "roughlyenoughitems",
+        "shulkerboxtooltip",
+        "sodium-extra",
+        "sophisticatedbackpacks",
+        "sophisticatedcore",
+        "sophisticatedstorage",
+        "supplementaries",
+        "tacz",
+        "tcdcommons",
+        "tectonic",
+        "toms_storage",
+        "trashcans",
+        "trashslot",
+        "waystones",
+        "xaerominimap",
+        "xaeroworldmap",
+        "yes_steve_model"
+      ]
+    },
+    {
       "date": "2026-12-03",
       "added": [],
       "removed": [],

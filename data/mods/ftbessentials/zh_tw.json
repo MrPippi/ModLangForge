@@ -93,5 +93,6 @@
   "ftbessentials.teleport.on_cooldown": "還不能傳送！冷卻時間：%s",
   "ftbessentials.teleport.interrupted": "傳送已被中斷！",
   "ftbessentials.teleport.notify": "%ss 後傳送",
-  "ftbessentials.rtp.on_global_cooldown": "/rtp 指令正處於全域冷卻中，還需 %s！"
+  "ftbessentials.rtp.on_global_cooldown": "/rtp 指令正處於全域冷卻中，還需 %s！",
+  "ftbessentials.feedback.players_within": "%s 名玩家在 %sm 內"
 }

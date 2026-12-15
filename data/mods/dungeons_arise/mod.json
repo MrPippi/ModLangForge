@@ -49,6 +49,29 @@
         "enchantment.dungeons_arise.ensnaring",
         "enchantment.dungeons_arise.ensnaring.desc"
       ]
+    },
+    {
+      "modVersion": "2.1.58-1.20.x",
+      "mcVersion": "1.20.4",
+      "loader": "forge",
+      "missingKeys": [
+        "advancement.dungeons_arise.find_monastery.title",
+        "advancement.dungeons_arise.find_monastery.desc",
+        "advancement.dungeons_arise.find_kisegi_sanctuary.title",
+        "advancement.dungeons_arise.find_kisegi_sanctuary.desc",
+        "advancement.dungeons_arise.find_mining_complex.title",
+        "advancement.dungeons_arise.find_mining_complex.desc",
+        "enchantment.dungeons_arise.purification",
+        "enchantment.dungeons_arise.purification.desc",
+        "enchantment.dungeons_arise.voltaic_shot",
+        "enchantment.dungeons_arise.voltaic_shot.desc",
+        "enchantment.dungeons_arise.discharge",
+        "enchantment.dungeons_arise.discharge.desc",
+        "enchantment.dungeons_arise.lolths_curse",
+        "enchantment.dungeons_arise.lolths_curse.desc",
+        "enchantment.dungeons_arise.ensnaring",
+        "enchantment.dungeons_arise.ensnaring.desc"
+      ]
     }
   ],
   "mcVersions": [
@@ -75,5 +98,5 @@
     },
     "contributors": []
   },
-  "updatedAt": "2026-12-12"
+  "updatedAt": "2026-12-14"
 }

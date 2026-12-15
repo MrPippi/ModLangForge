@@ -93,5 +93,6 @@
   "ftbessentials.teleport.on_cooldown": "Can't teleport yet! Cooldown: %s",
   "ftbessentials.teleport.interrupted": "Teleportation interrupted!",
   "ftbessentials.teleport.notify": "Teleporting in %ss",
-  "ftbessentials.rtp.on_global_cooldown": "The /rtp commmand is on global cooldown for %s !"
+  "ftbessentials.rtp.on_global_cooldown": "The /rtp commmand is on global cooldown for %s !",
+  "ftbessentials.feedback.players_within": "%s player(s) within %sm"
 }

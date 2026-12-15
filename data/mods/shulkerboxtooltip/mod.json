@@ -16,13 +16,13 @@
   },
   "sourceVersions": [
     {
-      "modVersion": "5.4.4+26.4-neoforge",
+      "modVersion": "5.4.3+26.3-neoforge",
       "mcVersion": "26.3",
       "loader": "neoforge",
       "missingKeys": []
     },
     {
-      "modVersion": "5.4.4+26.4-fabric",
+      "modVersion": "5.4.3+26.3-fabric",
       "mcVersion": "26.3",
       "loader": "fabric",
       "missingKeys": []
@@ -416,6 +416,21 @@
         "shulkerboxtooltip.config.compact_preview_order.stack_size",
         "shulkerboxtooltip.config.compact_preview_order.preview_order"
       ]
+    },
+    {
+      "modVersion": "4.1.0+1.20.4-forge",
+      "mcVersion": "1.20.4",
+      "loader": "forge",
+      "missingKeys": [
+        "shulkerboxtooltip.colors.shulkerboxtooltip.default.generic_container",
+        "shulkerboxtooltip.config.option.preview.generic_container_preview",
+        "shulkerboxtooltip.config.option.preview.generic_container_preview.tooltip",
+        "shulkerboxtooltip.colors.shulkerboxtooltip.bundles",
+        "shulkerboxtooltip.config.option.preview.compact_preview_order",
+        "shulkerboxtooltip.config.option.preview.compact_preview_order.tooltip",
+        "shulkerboxtooltip.config.compact_preview_order.stack_size",
+        "shulkerboxtooltip.config.compact_preview_order.preview_order"
+      ]
     }
   ],
   "mcVersions": [
@@ -453,5 +468,5 @@
     "contributors": [],
     "builtinPercent": 92
   },
-  "updatedAt": "2026-12-12"
+  "updatedAt": "2026-12-14"
 }

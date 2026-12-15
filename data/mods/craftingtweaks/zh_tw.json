@@ -55,5 +55,15 @@
   "config.craftingtweaks.client.mode": "模式",
   "config.craftingtweaks.client.mode.tooltip": "設為 'DEFAULT' 同時啟用按鈕與快捷鍵；'BUTTONS' 僅啟用按鈕；'HOTKEYS' 僅啟用快捷鍵；'DISABLED' 完全停用。",
   "config.craftingtweaks.client.disabledAddons": "停用的附加支援",
-  "config.craftingtweaks.client.disabledAddons.tooltip": "在此加入你想停用 Crafting Tweaks 支援的模組 ID。"
+  "config.craftingtweaks.client.disabledAddons.tooltip": "在此加入你想停用 Crafting Tweaks 支援的模組 ID。",
+  "key.craftingtweaks.compressOne": "壓縮單個物品",
+  "key.craftingtweaks.compressStack": "壓縮整組",
+  "key.craftingtweaks.compressAll": "全部壓縮",
+  "key.craftingtweaks.decompressOne": "解壓單個物品",
+  "key.craftingtweaks.decompressStack": "解壓整組",
+  "key.craftingtweaks.decompressAll": "全部解壓",
+  "key.craftingtweaks.toggleButtons": "切換按鈕顯示",
+  "key.craftingtweaks.compressOne_modifier": "壓縮物品（按住）",
+  "key.craftingtweaks.compressAll_modifier": "全部壓縮（按住）",
+  "key.craftingtweaks.refill_last_modifier": "補充上次物品（按住）"
 }

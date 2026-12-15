@@ -1,0 +1,5 @@
+{
+  "text.cloth-config.search": "Search...",
+  "text.cloth-config.value": "Value: %s",
+  "text.cloth-config.disabled_tooltip": "Disabled (requirements not met)"
+}

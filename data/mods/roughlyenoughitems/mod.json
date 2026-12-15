@@ -22,7 +22,7 @@
       "missingKeys": []
     },
     {
-      "modVersion": "26.3.824+fabric",
+      "modVersion": "26.3.825+fabric",
       "mcVersion": "26.3",
       "loader": "fabric",
       "missingKeys": []
@@ -226,5 +226,5 @@
     "contributors": [],
     "builtinPercent": 96
   },
-  "updatedAt": "2026-12-12"
+  "updatedAt": "2026-12-14"
 }

@@ -758,5 +758,20 @@
   "collective.extendedcreativeinventory.itemgroup.extended": "Extended",
   "collective.worldborder.message.near": "You're getting close to the world border!",
   "collective.worldborder.message.hit": "You've hit the world border, and were teleported inside!",
-  "collective.worldborder.message.loop": "You've hit the world border, and have looped around the world!"
+  "collective.worldborder.message.loop": "You've hit the world border, and have looped around the world!",
+  "collective.deathbackup.gui.viewtitle": "Backup of %s, %s",
+  "collective.deathbackup.message.backuploadedforyou": "Your inventory was restored from your death backup from %s.",
+  "collective.deathbackup.message.beforeloadlabel": "(inventory before a load)",
+  "collective.deathbackup.message.lastdeathbackupsof": "Last Death Backups of %s: (<index>: <date>)",
+  "collective.deathbackup.message.loadbackupdeathbackupof": "Load a backup into their inventory with '/deathbackup load <index> %s'.",
+  "collective.deathbackup.message.loadwarning": "Loading the backup from %s replaces the current inventory of %s. That inventory is saved as a new backup first.",
+  "collective.deathbackup.message.nobackups": "%s has no death backups yet.",
+  "collective.deathbackup.message.successfullyloadeddeathof": "Successfully loaded the death backup from %s into the inventory of %s.",
+  "collective.deathbackup.message.undoload": "The inventory from before the load was saved as backup 0. Run '%s' to undo it.",
+  "collective.deathbackup.message.usagelist": "Lists the last death backups of yourself, or of another player.",
+  "collective.deathbackup.message.usageload": "Loads a backup from the list into your inventory, or into another player's. Index 0 is the most recent.",
+  "collective.deathbackup.message.usageview": "Opens a chest with copies of a backup's items, to take single items from it.",
+  "collective.saveandloadinventories.message.deletedinventory": "Successfully deleted the saved inventory '%s'.",
+  "collective.saveandloadinventories.message.savedinventoryofplayer": "Successfully saved the inventory of '%1$s' as '%2$s'.",
+  "collective.saveandloadinventories.message.unablefindinventory": "Unable to find a saved inventory with the name '%s'."
 }

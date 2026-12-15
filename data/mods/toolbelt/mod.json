@@ -13,6 +13,26 @@
   },
   "sourceVersions": [
     {
+      "modVersion": "ToolBelt-26.3-2.11.0",
+      "mcVersion": "26.3",
+      "loader": "neoforge",
+      "missingKeys": [
+        "item.toolbelt.belt",
+        "item.toolbelt.pouch",
+        "key.toolbelt.open",
+        "key.toolbelt.category",
+        "key.toolbelt.slot",
+        "key.toolbelt.cycle.left",
+        "key.toolbelt.cycle.right",
+        "text.toolbelt.empty",
+        "text.toolbelt.swap",
+        "text.toolbelt.insert",
+        "text.toolbelt.extract",
+        "text.toolbelt.tooltip",
+        "text.toolbelt"
+      ]
+    },
+    {
       "modVersion": "ToolBelt-26.2-2.10.0",
       "mcVersion": "26.2",
       "loader": "neoforge",
@@ -473,6 +493,7 @@
     }
   ],
   "mcVersions": [
+    "26.3",
     "26.2",
     "26.1.2",
     "26.1.1",
@@ -505,5 +526,5 @@
     "contributors": [],
     "builtinPercent": 48
   },
-  "updatedAt": "2026-11-28"
+  "updatedAt": "2026-12-14"
 }

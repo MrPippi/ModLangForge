@@ -17,7 +17,7 @@
   },
   "sourceVersions": [
     {
-      "modVersion": "3.2.0-26.3-neoforge",
+      "modVersion": "3.2.1-26.3-neoforge",
       "mcVersion": "26.3",
       "loader": "neoforge",
       "missingKeys": [
@@ -51,7 +51,7 @@
       ]
     },
     {
-      "modVersion": "3.2.0-26.3-fabric",
+      "modVersion": "3.2.1-26.3-fabric",
       "mcVersion": "26.3",
       "loader": "fabric",
       "missingKeys": [
@@ -85,7 +85,7 @@
       ]
     },
     {
-      "modVersion": "3.2.0-26.2-neoforge",
+      "modVersion": "3.2.1-26.2-neoforge",
       "mcVersion": "26.2",
       "loader": "neoforge",
       "missingKeys": [
@@ -119,7 +119,7 @@
       ]
     },
     {
-      "modVersion": "3.2.0-26.2-fabric",
+      "modVersion": "3.2.1-26.2-fabric",
       "mcVersion": "26.2",
       "loader": "fabric",
       "missingKeys": [
@@ -153,7 +153,7 @@
       ]
     },
     {
-      "modVersion": "3.2.0-26.1.2-neoforge",
+      "modVersion": "3.2.1-26.1.2-neoforge",
       "mcVersion": "26.1.2",
       "loader": "neoforge",
       "missingKeys": [
@@ -187,7 +187,7 @@
       ]
     },
     {
-      "modVersion": "3.2.0-26.1.2-fabric",
+      "modVersion": "3.2.1-26.1.2-fabric",
       "mcVersion": "26.1.2",
       "loader": "fabric",
       "missingKeys": [
@@ -355,7 +355,7 @@
       ]
     },
     {
-      "modVersion": "3.2.0-1.21.11-neoforge",
+      "modVersion": "3.2.1-1.21.11-neoforge",
       "mcVersion": "1.21.11",
       "loader": "neoforge",
       "missingKeys": [
@@ -389,7 +389,7 @@
       ]
     },
     {
-      "modVersion": "3.2.0-1.21.11-fabric",
+      "modVersion": "3.2.1-1.21.11-fabric",
       "mcVersion": "1.21.11",
       "loader": "fabric",
       "missingKeys": [
@@ -1267,7 +1267,7 @@
       ]
     },
     {
-      "modVersion": "3.2.0-1.21.1-neoforge",
+      "modVersion": "3.2.1-1.21.1-neoforge",
       "mcVersion": "1.21.1",
       "loader": "neoforge",
       "missingKeys": [
@@ -1301,7 +1301,7 @@
       ]
     },
     {
-      "modVersion": "3.2.0-1.21.1-fabric",
+      "modVersion": "3.2.1-1.21.1-fabric",
       "mcVersion": "1.21.1",
       "loader": "fabric",
       "missingKeys": [
@@ -1546,6 +1546,77 @@
         "drippyloadingscreen.early_loading.context.usage_indicator.text.desc.cpu",
         "drippyloadingscreen.early_loading.context.usage_indicator.text.desc.memory"
       ]
+    },
+    {
+      "modVersion": "3.0.9-1.20.4-forge",
+      "mcVersion": "1.20.4",
+      "loader": "forge",
+      "missingKeys": [
+        "drippyloadingscreen.early_loading.context.background.hide_logger",
+        "drippyloadingscreen.early_loading.context.background.preserve_aspect_ratio",
+        "drippyloadingscreen.early_loading.context.background.set_image",
+        "drippyloadingscreen.early_loading.context.background.window_size",
+        "drippyloadingscreen.early_loading.context.background.window_title",
+        "drippyloadingscreen.early_loading.context.common.height",
+        "drippyloadingscreen.early_loading.context.common.hide_element",
+        "drippyloadingscreen.early_loading.context.common.offset_x",
+        "drippyloadingscreen.early_loading.context.common.offset_y",
+        "drippyloadingscreen.early_loading.context.common.restore_aspect_ratio",
+        "drippyloadingscreen.early_loading.context.common.width",
+        "drippyloadingscreen.early_loading.context.logo.offset",
+        "drippyloadingscreen.early_loading.context.logo.set_image",
+        "drippyloadingscreen.early_loading.context.logo.size",
+        "drippyloadingscreen.early_loading.context.progress.offset",
+        "drippyloadingscreen.early_loading.context.progress.set_background",
+        "drippyloadingscreen.early_loading.context.progress.set_progress",
+        "drippyloadingscreen.early_loading.context.progress.size",
+        "drippyloadingscreen.early_loading.context.watermark.offset",
+        "drippyloadingscreen.early_loading.context.watermark.set_image",
+        "drippyloadingscreen.early_loading.context.watermark.size",
+        "drippyloadingscreen.screen.early_loading_preview",
+        "drippyloadingscreen.settings.customize_early_loading_screen",
+        "drippyloadingscreen.settings.customize_early_loading_screen.desc",
+        "drippyloadingscreen.settings.customize_early_loading_screen.module_missing",
+        "drippyloadingscreen.overlay.customization_hint",
+        "drippyloadingscreen.early_loading.context.background.color",
+        "drippyloadingscreen.early_loading.context.background.color.desc",
+        "drippyloadingscreen.early_loading.context.common.color.automatic",
+        "drippyloadingscreen.early_loading.context.common.colors",
+        "drippyloadingscreen.early_loading.context.common.frame_color",
+        "drippyloadingscreen.early_loading.context.common.frame_color.desc",
+        "drippyloadingscreen.early_loading.context.common.vanilla_size",
+        "drippyloadingscreen.early_loading.context.common.vanilla_size.desc",
+        "drippyloadingscreen.early_loading.context.common.reset_placement",
+        "drippyloadingscreen.early_loading.context.common.reset_position",
+        "drippyloadingscreen.early_loading.context.background.reset_all",
+        "drippyloadingscreen.early_loading.context.background.reset_all.confirm",
+        "drippyloadingscreen.early_loading.editor.move_hint",
+        "drippyloadingscreen.early_loading.editor.resize_hint",
+        "drippyloadingscreen.early_loading.editor.undo_shortcut",
+        "drippyloadingscreen.early_loading.editor.undo_shortcut.macos",
+        "drippyloadingscreen.early_loading.context.common.text",
+        "drippyloadingscreen.early_loading.context.common.text_color",
+        "drippyloadingscreen.early_loading.context.common.text_scale",
+        "drippyloadingscreen.early_loading.context.common.text_scale.slider_label",
+        "drippyloadingscreen.early_loading.context.logger.offset",
+        "drippyloadingscreen.early_loading.context.progress.fill_color",
+        "drippyloadingscreen.early_loading.context.progress.fill_color.desc",
+        "drippyloadingscreen.early_loading.context.progress.show_text",
+        "drippyloadingscreen.early_loading.context.progress.show_text.desc",
+        "drippyloadingscreen.early_loading.context.progress.text.desc",
+        "drippyloadingscreen.early_loading.context.usage_indicator.high_usage_color",
+        "drippyloadingscreen.early_loading.context.usage_indicator.high_usage_color.desc",
+        "drippyloadingscreen.early_loading.context.usage_indicator.low_usage_color",
+        "drippyloadingscreen.early_loading.context.usage_indicator.low_usage_color.desc",
+        "drippyloadingscreen.requirements.is_game_startup_loading",
+        "drippyloadingscreen.requirements.is_game_startup_loading.desc",
+        "drippyloadingscreen.early_loading.context.usage_indicator.offset",
+        "drippyloadingscreen.early_loading.context.usage_indicator.set_background",
+        "drippyloadingscreen.early_loading.context.usage_indicator.set_fill",
+        "drippyloadingscreen.early_loading.context.usage_indicator.size",
+        "drippyloadingscreen.early_loading.context.usage_indicator.text.desc.cpu",
+        "drippyloadingscreen.early_loading.context.usage_indicator.text.desc.memory"
+      ]
     }
   ],
   "mcVersions": [
@@ -1581,5 +1652,5 @@
     },
     "contributors": []
   },
-  "updatedAt": "2026-12-12"
+  "updatedAt": "2026-12-14"
 }

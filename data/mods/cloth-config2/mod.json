@@ -1,0 +1,270 @@
+{
+  "modId": "cloth-config2",
+  "name": "Cloth Config API",
+  "aliases": [
+    "Cloth Config API 設定函式庫",
+    "Cloth Config",
+    "Cloth Config API",
+    "cloth-config"
+  ],
+  "summary": "Cloth Config API 是供模組使用的設定介面函式庫，提供美觀易用的設定畫面與多種設定項目。",
+  "authors": [
+    "shedaniel"
+  ],
+  "links": {
+    "modrinth": "https://modrinth.com/mod/cloth-config"
+  },
+  "sourceVersions": [
+    {
+      "modVersion": "26.3.172+neoforge",
+      "mcVersion": "26.3",
+      "loader": "neoforge",
+      "missingKeys": [
+        "text.cloth-config.disabled_tooltip"
+      ]
+    },
+    {
+      "modVersion": "26.3.172+fabric",
+      "mcVersion": "26.3",
+      "loader": "fabric",
+      "missingKeys": [
+        "text.cloth-config.disabled_tooltip"
+      ]
+    },
+    {
+      "modVersion": "19.0.167+neoforge",
+      "mcVersion": "1.21.8",
+      "loader": "neoforge",
+      "missingKeys": [
+        "text.cloth-config.disabled_tooltip"
+      ]
+    },
+    {
+      "modVersion": "19.0.167+fabric",
+      "mcVersion": "1.21.8",
+      "loader": "fabric",
+      "missingKeys": [
+        "text.cloth-config.disabled_tooltip"
+      ]
+    },
+    {
+      "modVersion": "18.0.145+neoforge",
+      "mcVersion": "1.21.5",
+      "loader": "neoforge",
+      "missingKeys": [
+        "text.cloth-config.search",
+        "text.cloth-config.value",
+        "text.cloth-config.disabled_tooltip"
+      ]
+    },
+    {
+      "modVersion": "18.0.145+fabric",
+      "mcVersion": "1.21.5",
+      "loader": "fabric",
+      "missingKeys": [
+        "text.cloth-config.search",
+        "text.cloth-config.value",
+        "text.cloth-config.disabled_tooltip"
+      ]
+    },
+    {
+      "modVersion": "17.0.144+neoforge",
+      "mcVersion": "1.21.4",
+      "loader": "neoforge",
+      "missingKeys": [
+        "text.cloth-config.search",
+        "text.cloth-config.value",
+        "text.cloth-config.disabled_tooltip"
+      ]
+    },
+    {
+      "modVersion": "17.0.144+fabric",
+      "mcVersion": "1.21.4",
+      "loader": "fabric",
+      "missingKeys": [
+        "text.cloth-config.search",
+        "text.cloth-config.value",
+        "text.cloth-config.disabled_tooltip"
+      ]
+    },
+    {
+      "modVersion": "15.0.166+forge",
+      "mcVersion": "1.21.1",
+      "loader": "forge",
+      "missingKeys": [
+        "text.cloth-config.disabled_tooltip"
+      ]
+    },
+    {
+      "modVersion": "15.0.166+neoforge",
+      "mcVersion": "1.21.1",
+      "loader": "neoforge",
+      "missingKeys": [
+        "text.cloth-config.disabled_tooltip"
+      ]
+    },
+    {
+      "modVersion": "15.0.166+fabric",
+      "mcVersion": "1.21.1",
+      "loader": "fabric",
+      "missingKeys": [
+        "text.cloth-config.disabled_tooltip"
+      ]
+    },
+    {
+      "modVersion": "14.0.139+forge",
+      "mcVersion": "1.20.6",
+      "loader": "forge",
+      "missingKeys": [
+        "text.cloth-config.search",
+        "text.cloth-config.value",
+        "text.cloth-config.disabled_tooltip"
+      ]
+    },
+    {
+      "modVersion": "14.0.139+neoforge",
+      "mcVersion": "1.20.6",
+      "loader": "neoforge",
+      "missingKeys": [
+        "text.cloth-config.search",
+        "text.cloth-config.value",
+        "text.cloth-config.disabled_tooltip"
+      ]
+    },
+    {
+      "modVersion": "14.0.139+fabric",
+      "mcVersion": "1.20.6",
+      "loader": "fabric",
+      "missingKeys": [
+        "text.cloth-config.search",
+        "text.cloth-config.value",
+        "text.cloth-config.disabled_tooltip"
+      ]
+    },
+    {
+      "modVersion": "13.0.138+forge",
+      "mcVersion": "1.20.4",
+      "loader": "forge",
+      "missingKeys": [
+        "text.cloth-config.search",
+        "text.cloth-config.value",
+        "text.cloth-config.disabled_tooltip"
+      ]
+    },
+    {
+      "modVersion": "13.0.138+neoforge",
+      "mcVersion": "1.20.4",
+      "loader": "neoforge",
+      "missingKeys": [
+        "text.cloth-config.search",
+        "text.cloth-config.value",
+        "text.cloth-config.disabled_tooltip"
+      ]
+    },
+    {
+      "modVersion": "13.0.138+fabric",
+      "mcVersion": "1.20.4",
+      "loader": "fabric",
+      "missingKeys": [
+        "text.cloth-config.search",
+        "text.cloth-config.value",
+        "text.cloth-config.disabled_tooltip"
+      ]
+    },
+    {
+      "mcVersion": "1.20.1",
+      "loader": "neoforge",
+      "missingKeys": [
+        "text.cloth-config.search",
+        "text.cloth-config.value",
+        "text.cloth-config.disabled_tooltip"
+      ]
+    },
+    {
+      "modVersion": "11.1.165+forge",
+      "mcVersion": "1.20.1",
+      "loader": "forge",
+      "missingKeys": [
+        "text.cloth-config.disabled_tooltip"
+      ]
+    },
+    {
+      "modVersion": "11.1.165+fabric",
+      "mcVersion": "1.20.1",
+      "loader": "fabric",
+      "missingKeys": [
+        "text.cloth-config.disabled_tooltip"
+      ]
+    },
+    {
+      "modVersion": "8.3.164+forge",
+      "mcVersion": "1.19.2",
+      "loader": "forge",
+      "missingKeys": [
+        "text.cloth-config.disabled_tooltip"
+      ]
+    },
+    {
+      "modVersion": "8.3.164+fabric",
+      "mcVersion": "1.19.2",
+      "loader": "fabric",
+      "missingKeys": [
+        "text.cloth-config.disabled_tooltip"
+      ]
+    },
+    {
+      "modVersion": "6.5.102",
+      "mcVersion": "1.18.2",
+      "loaders": [
+        "forge",
+        "fabric"
+      ],
+      "missingKeys": [
+        "text.cloth-config.search",
+        "text.cloth-config.value"
+      ]
+    },
+    {
+      "modVersion": "4.17.101",
+      "mcVersion": "1.16.5",
+      "loaders": [
+        "forge",
+        "fabric"
+      ],
+      "missingKeys": [
+        "text.cloth-config.search",
+        "text.cloth-config.value"
+      ]
+    }
+  ],
+  "mcVersions": [
+    "26.3",
+    "1.21.8",
+    "1.21.5",
+    "1.21.4",
+    "1.21.1",
+    "1.20.6",
+    "1.20.4",
+    "1.20.1",
+    "1.19.2",
+    "1.18.2",
+    "1.16.5"
+  ],
+  "loaders": [
+    "forge",
+    "neoforge",
+    "fabric"
+  ],
+  "format": "json",
+  "translation": {
+    "status": "machine",
+    "license": "CC-BY-SA-4.0",
+    "source": {
+      "name": "Claude 機器翻譯",
+      "url": null
+    },
+    "contributors": [],
+    "builtinPercent": 96
+  },
+  "updatedAt": "2026-12-15"
+}

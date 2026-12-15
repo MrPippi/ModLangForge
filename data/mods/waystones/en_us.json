@@ -468,5 +468,6 @@
   "tooltip.waystones.visibility.green_sharestone": "Green Sharestones",
   "tooltip.waystones.visibility.red_sharestone": "Red Sharestones",
   "tooltip.waystones.visibility.black_sharestone": "Black Sharestones",
-  "tooltip.waystones.network": "Part of the %s network."
+  "tooltip.waystones.network": "Part of the %s network.",
+  "tooltip.waystones.visibility.white_sharestone": "White Sharestones"
 }

@@ -28,6 +28,12 @@
         "fabric"
       ],
       "missingKeys": []
+    },
+    {
+      "modVersion": "17.0.20",
+      "mcVersion": "1.20.4",
+      "loader": "forge",
+      "missingKeys": []
     }
   ],
   "mcVersions": [
@@ -54,5 +60,5 @@
     },
     "contributors": []
   },
-  "updatedAt": "2026-12-12"
+  "updatedAt": "2026-12-14"
 }

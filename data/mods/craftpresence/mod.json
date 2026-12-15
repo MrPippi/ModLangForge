@@ -321,6 +321,14 @@
         "gui.config.message.hover.presence.status_display_type",
         "key.craftpresence.category"
       ]
+    },
+    {
+      "modVersion": "2.7.1+1.20.4-forge",
+      "mcVersion": "1.20.4",
+      "loader": "forge",
+      "missingKeys": [
+        "key.craftpresence.category"
+      ]
     }
   ],
   "mcVersions": [
@@ -358,5 +366,5 @@
     },
     "contributors": []
   },
-  "updatedAt": "2026-12-12"
+  "updatedAt": "2026-12-14"
 }

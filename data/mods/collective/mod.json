@@ -12,7 +12,7 @@
   },
   "sourceVersions": [
     {
-      "modVersion": "26.3.0-8.94-fabric+forge+neo",
+      "modVersion": "26.3.0-8.98-fabric+forge+neo",
       "mcVersion": "26.3",
       "loaders": [
         "forge",
@@ -96,11 +96,26 @@
         "collective.extendedcreativeinventory.itemgroup.extended",
         "collective.worldborder.message.near",
         "collective.worldborder.message.hit",
-        "collective.worldborder.message.loop"
+        "collective.worldborder.message.loop",
+        "collective.deathbackup.gui.viewtitle",
+        "collective.deathbackup.message.backuploadedforyou",
+        "collective.deathbackup.message.beforeloadlabel",
+        "collective.deathbackup.message.lastdeathbackupsof",
+        "collective.deathbackup.message.loadbackupdeathbackupof",
+        "collective.deathbackup.message.loadwarning",
+        "collective.deathbackup.message.nobackups",
+        "collective.deathbackup.message.successfullyloadeddeathof",
+        "collective.deathbackup.message.undoload",
+        "collective.deathbackup.message.usagelist",
+        "collective.deathbackup.message.usageload",
+        "collective.deathbackup.message.usageview",
+        "collective.saveandloadinventories.message.deletedinventory",
+        "collective.saveandloadinventories.message.savedinventoryofplayer",
+        "collective.saveandloadinventories.message.unablefindinventory"
       ]
     },
     {
-      "modVersion": "26.1.2-8.94-fabric+forge+neo",
+      "modVersion": "26.1.2-8.98-fabric+forge+neo",
       "mcVersion": "26.1.2",
       "loaders": [
         "forge",
@@ -349,11 +364,26 @@
         "collective.extendedcreativeinventory.itemgroup.extended",
         "collective.worldborder.message.near",
         "collective.worldborder.message.hit",
-        "collective.worldborder.message.loop"
+        "collective.worldborder.message.loop",
+        "collective.deathbackup.gui.viewtitle",
+        "collective.deathbackup.message.backuploadedforyou",
+        "collective.deathbackup.message.beforeloadlabel",
+        "collective.deathbackup.message.lastdeathbackupsof",
+        "collective.deathbackup.message.loadbackupdeathbackupof",
+        "collective.deathbackup.message.loadwarning",
+        "collective.deathbackup.message.nobackups",
+        "collective.deathbackup.message.successfullyloadeddeathof",
+        "collective.deathbackup.message.undoload",
+        "collective.deathbackup.message.usagelist",
+        "collective.deathbackup.message.usageload",
+        "collective.deathbackup.message.usageview",
+        "collective.saveandloadinventories.message.deletedinventory",
+        "collective.saveandloadinventories.message.savedinventoryofplayer",
+        "collective.saveandloadinventories.message.unablefindinventory"
       ]
     },
     {
-      "modVersion": "1.21.1-8.94-fabric+forge+neo",
+      "modVersion": "1.21.1-8.98-fabric+forge+neo",
       "mcVersion": "1.21.1",
       "loaders": [
         "forge",
@@ -397,5 +427,5 @@
     },
     "contributors": []
   },
-  "updatedAt": "2026-12-12"
+  "updatedAt": "2026-12-14"
 }

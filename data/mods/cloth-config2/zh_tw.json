@@ -1,0 +1,5 @@
+{
+  "text.cloth-config.search": "搜尋…",
+  "text.cloth-config.value": "值：%s",
+  "text.cloth-config.disabled_tooltip": "已停用（未符合條件）"
+}

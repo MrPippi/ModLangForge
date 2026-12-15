@@ -115,5 +115,8 @@
   "ftblibrary.select_entity.hostiles": "Hostile Mobs",
   "ftblibrary.select_entity.neutrals": "Neutral Mobs",
   "ftblibrary.select_entity.animals": "Animals",
-  "ftblibrary.gui.loading": "Loading..."
+  "ftblibrary.gui.loading": "Loading...",
+  "sidebar_group.ftblibrary.info": "FTB Library — Info",
+  "sidebar_group.ftblibrary.cheat": "FTB Library — Cheats",
+  "sidebar_group.ftblibrary.util": "FTB Library — Utilities"
 }

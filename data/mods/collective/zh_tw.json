@@ -758,5 +758,20 @@
   "collective.extendedcreativeinventory.itemgroup.extended": "擴充",
   "collective.worldborder.message.near": "你正在接近世界邊界！",
   "collective.worldborder.message.hit": "你碰到了世界邊界，並被傳送回邊界內！",
-  "collective.worldborder.message.loop": "你碰到了世界邊界，並繞到了世界的另一端！"
+  "collective.worldborder.message.loop": "你碰到了世界邊界，並繞到了世界的另一端！",
+  "collective.deathbackup.gui.viewtitle": "%s 的備份，%s",
+  "collective.deathbackup.message.backuploadedforyou": "你的物品欄已從 %s 的死亡備份還原。",
+  "collective.deathbackup.message.beforeloadlabel": "（載入前的物品欄）",
+  "collective.deathbackup.message.lastdeathbackupsof": "%s 最近的死亡備份：（<索引>：<日期>）",
+  "collective.deathbackup.message.loadbackupdeathbackupof": "使用 '/deathbackup load <index> %s' 將備份載入該玩家的物品欄。",
+  "collective.deathbackup.message.loadwarning": "載入 %s 的備份會取代 %s 目前的物品欄。目前的物品欄會先存成新的備份。",
+  "collective.deathbackup.message.nobackups": "%s 還沒有死亡備份。",
+  "collective.deathbackup.message.successfullyloadeddeathof": "已成功將 %s 的死亡備份載入 %s 的物品欄。",
+  "collective.deathbackup.message.undoload": "載入前的物品欄已存為備份 0。執行 '%s' 即可復原。",
+  "collective.deathbackup.message.usagelist": "列出你自己或其他玩家最近的死亡備份。",
+  "collective.deathbackup.message.usageload": "將清單中的備份載入你或其他玩家的物品欄。索引 0 是最近的一筆。",
+  "collective.deathbackup.message.usageview": "開啟一個放有備份物品複本的箱子，可從中取出個別物品。",
+  "collective.saveandloadinventories.message.deletedinventory": "已成功刪除儲存的物品欄「%s」。",
+  "collective.saveandloadinventories.message.savedinventoryofplayer": "已成功將「%1$s」的物品欄儲存為「%2$s」。",
+  "collective.saveandloadinventories.message.unablefindinventory": "找不到名為「%s」的已儲存物品欄。"
 }

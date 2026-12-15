@@ -468,5 +468,6 @@
   "tooltip.waystones.visibility.green_sharestone": "綠色共享石",
   "tooltip.waystones.visibility.red_sharestone": "紅色共享石",
   "tooltip.waystones.visibility.black_sharestone": "黑色共享石",
-  "tooltip.waystones.network": "屬於 %s 網路的一部分。"
+  "tooltip.waystones.network": "屬於 %s 網路的一部分。",
+  "tooltip.waystones.visibility.white_sharestone": "白色共享石"
 }

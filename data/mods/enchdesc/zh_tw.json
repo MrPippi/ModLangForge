@@ -138,5 +138,10 @@
   "enchantment.improved_exp.werewolf.desc": "依目前的月相給予穿戴者增益效果。",
   "enchantment.improved_exp.fear_of_height.desc": "穿戴者在過高的位置會受到傷害。",
   "enchantment.minecraft.sweeping_edge.desc": "增加橫掃攻擊的傷害。",
-  "enchantment.minecraft.lunge.desc": "使用者使用長矛時會向前突進。"
+  "enchantment.minecraft.lunge.desc": "使用者使用長矛時會向前突進。",
+  "enchantment.shieldsplus.perfect_parry.desc": "在受到傷害的同時格擋，可完全抵銷傷害並擊暈攻擊者。",
+  "enchantment.shieldsplus.celestial_guardian.desc": "格擋時受到致命傷害會給予吸收效果並讓你存活。",
+  "enchantment.butcher.butcherenchantment.desc": "擊殺符合條件的生物會掉落其屍體。",
+  "enchantment.blockswapper.excavating.desc": "可將方塊替換為空氣。",
+  "enchantment.cardiac.lifesteal.desc": "擊殺生物會掉落更多治療球。"
 }

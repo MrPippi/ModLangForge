@@ -475,5 +475,6 @@
   "ftbchunks.location_mode_override": "覆寫團隊「位置可見度」",
   "ftbchunks.location_mode_override.tooltip": "若為 true，團隊的「位置可見度」設定將被忽略，所有玩家在地圖上任何位置都能看到彼此",
   "ftbchunks.max_prevented_log_age": "假玩家遭阻擋存取紀錄保留天數",
-  "ftbchunks.max_prevented_log_age.tooltip": "保留假玩家遭阻擋存取紀錄的天數\n注意：此功能尚未完整實作；日後將用於顯示並控制假玩家對你領地的存取"
+  "ftbchunks.max_prevented_log_age.tooltip": "保留假玩家遭阻擋存取紀錄的天數\n注意：此功能尚未完整實作；日後將用於顯示並控制假玩家對你領地的存取",
+  "ftbchunks.force_load_mode": "強制載入模式"
 }

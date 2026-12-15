@@ -115,5 +115,8 @@
   "ftblibrary.select_entity.hostiles": "敵對生物",
   "ftblibrary.select_entity.neutrals": "中立生物",
   "ftblibrary.select_entity.animals": "動物",
-  "ftblibrary.gui.loading": "載入中……"
+  "ftblibrary.gui.loading": "載入中……",
+  "sidebar_group.ftblibrary.info": "FTB Library — 資訊",
+  "sidebar_group.ftblibrary.cheat": "FTB Library — 作弊",
+  "sidebar_group.ftblibrary.util": "FTB Library — 工具"
 }

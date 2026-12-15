@@ -60,7 +60,10 @@ npm run migrate:source-versions           # 把舊版 mod.json 的 modVersion �
 
 `.github/workflows/track-versions.yml` 會在每週一 02:00（UTC）執行 `track:versions`，有變動時會開立或更新 `auto/track-versions` 分支的 Pull Request。你也可以在 GitHub 的 Actions 頁面手動執行，並指定這次最多處理幾個版本。Pull Request 的摘要會列出有新增文字、需要補翻譯的模組。
 
-每次執行也會重新檢查內建繁中條目（`data/builtin-mods`）：下載最新 Minecraft 版本的最新正式版 jar，只往較新的版本檢查。內建繁中仍然完整時，更新條目的檢查版本；缺少任何條目時，把它改成一般模組（`data/mods/<modId>`），只收錄內建缺少的文字。原本涵蓋的 Minecraft 版本與載入器都保留：較舊 Minecraft 版本的資源包不放任何文字，繼續使用模組內建的繁中；新版本所在 Minecraft 版本的其他載入器則先當成同樣需要補翻譯。轉換結果會列在 Pull Request 摘要的「內建繁中條目重新檢查」，等待補翻譯。
+- 同一個模組在同一個 Minecraft 版本的各個載入器會一次處理完，因此實際處理的數量可能略多於指定的上限。
+- 某個 Minecraft 版本已收錄部分載入器時，平台上有、但這次沒能讀到檔案的其他載入器（下載失敗、有衝突、作者不開放下載，或留到下次處理），會先記為需要全部文字，並在下次執行時優先再試。這樣資源包不會漏掉只有該載入器才需要的譯文。
+
+每次執行也會重新檢查內建繁中條目（`data/builtin-mods`）：下載最新 Minecraft 版本的最新正式版 jar，只往較新的版本檢查。內建繁中仍然完整時，更新條目的檢查版本；缺少任何條目時，把它改成一般模組（`data/mods/<modId>`），只收錄內建缺少的文字。原本涵蓋的 Minecraft 版本與載入器都保留，並立刻下載平台上各個版本的 jar，確認每個版本實際缺少哪些文字（不計入處理上限）。讀不到檔案的版本先當成需要全部文字；平台上已沒有正式版檔案的舊版本則視為內建繁中完整，資源包不放任何文字。轉換結果會列在 Pull Request 摘要的「內建繁中條目重新檢查」，等待補翻譯。
 
 - 建議在 repo 的 secrets 設定 `TRACKER_TOKEN`：使用只授權本 repo 的 fine-grained token（Contents 與 Pull requests 讀寫權限），不要使用 classic PAT。用這個 token 開出的 Pull Request 會照常觸發 CI。
 - 沒有設定 `TRACKER_TOKEN` 時，workflow 會改用 `GITHUB_TOKEN`。這時需要在 repo 設定中開啟「Settings → Actions → General → Allow GitHub Actions to create and approve pull requests」，否則無法開立 Pull Request；而且受 GitHub 限制，這樣開出的 Pull Request 不會自動觸發 CI，因此 workflow 會事先執行 `validate:data`。

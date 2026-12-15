@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { catalogModSchema, type CatalogMod } from '../catalog/schema';
-import { fromModrinthVersion, type ModTarget, type PlatformBuild, planTracking, selectTargets, splitBlocked, TRACKED_MC_VERSIONS, type TrackTarget } from './index';
+import { fromModrinthVersion, type ModTarget, type PlatformBuild, planTracking, selectTargets, sortTargets, splitBlocked, TRACKED_MC_VERSIONS, type TrackTarget } from './index';
 
 const metaWith = (over: Partial<Record<string, unknown>> = {}): CatalogMod => catalogModSchema.parse({
   modId: 'demo', name: 'Demo', summary: '示範', authors: ['x'], links: { modrinth: 'https://modrinth.com/mod/demo' },
@@ -145,6 +145,18 @@ describe('selectTargets', () => {
     const items = [{ modId: 'b', target: t('add', '1.21.4') }, { modId: 'a', target: t('update', '1.21.1') }];
     selectTargets(items, 1);
     expect(items.map((i) => i.modId)).toEqual(['b', 'a']);
+  });
+});
+
+describe('sortTargets', () => {
+  it('keeps every loader of one mod and Minecraft version together', () => {
+    const item = (modId: string, loader: TrackTarget['loader'], mcVersion = '1.20.4'): ModTarget => ({
+      modId, target: { kind: 'add', mcVersion, loader, version: v('x', '1', [mcVersion], [loader], '2026-01-01') },
+    });
+    const sorted = sortTargets([item('b', 'forge'), item('a', 'fabric'), item('a', 'forge'), item('b', 'fabric'), item('a', 'forge', '1.21.1')]);
+    expect(sorted.map((i) => `${i.target.mcVersion}:${i.modId}:${i.target.loader}`)).toEqual([
+      '1.21.1:a:forge', '1.20.4:a:forge', '1.20.4:a:fabric', '1.20.4:b:forge', '1.20.4:b:fabric',
+    ]);
   });
 });
 

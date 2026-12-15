@@ -66,11 +66,11 @@ function compareTargets(a: ModTarget, b: ModTarget): number {
   const kind = (a.target.kind === 'update' ? 0 : 1) - (b.target.kind === 'update' ? 0 : 1);
   return kind
     || mcRank(a.target.mcVersion) - mcRank(b.target.mcVersion)
-    || loaderRank(a.target.loader) - loaderRank(b.target.loader)
-    || a.modId.localeCompare(b.modId);
+    || a.modId.localeCompare(b.modId)
+    || loaderRank(a.target.loader) - loaderRank(b.target.loader);
 }
 
-/** 依處理順序排序（更新在前、新增依 MC 新到舊與載入器順序）；回傳新陣列，不修改輸入 */
+/** 依處理順序排序（更新在前，再依 MC 新到舊、模組、載入器，同一模組同一 MC 版本的載入器相鄰）；回傳新陣列，不修改輸入 */
 export function sortTargets(items: readonly ModTarget[]): ModTarget[] {
   return [...items].sort(compareTargets);
 }

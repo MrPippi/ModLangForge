@@ -23,6 +23,8 @@ export interface TrackReport {
   readonly entries: readonly TrackEntry[];
   readonly skipped: readonly { readonly modId: string; readonly reason: string }[];
   readonly deferred: number;
+  /** 還沒讀到 jar、先當成需要全部 key 的組合數（見 withUnreadRows） */
+  readonly unread?: number;
   readonly builtin?: readonly BuiltinRecheckEntry[];
 }
 
@@ -73,6 +75,7 @@ export function renderTrackSummary(report: TrackReport): string {
     `- 衝突未寫入：${conflicts.length} 組`,
     `- 錯誤：${errors.length} 組`,
     `- 超過上限、留到下次：${report.deferred} 組`,
+    ...(report.unread ? [`- 尚未讀到 jar、先當成需要全部文字：${report.unread} 組`] : []),
   ];
   return [
     '## 摘要', '', ...counts, '',

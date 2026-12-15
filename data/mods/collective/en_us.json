@@ -773,5 +773,8 @@
   "collective.deathbackup.message.usageview": "Opens a chest with copies of a backup's items, to take single items from it.",
   "collective.saveandloadinventories.message.deletedinventory": "Successfully deleted the saved inventory '%s'.",
   "collective.saveandloadinventories.message.savedinventoryofplayer": "Successfully saved the inventory of '%1$s' as '%2$s'.",
-  "collective.saveandloadinventories.message.unablefindinventory": "Unable to find a saved inventory with the name '%s'."
+  "collective.saveandloadinventories.message.unablefindinventory": "Unable to find a saved inventory with the name '%s'.",
+  "collective.areas.message.maplink": "[Map]",
+  "collective.areas.message.maplinkhover": "Add %s as a waypoint to your map.",
+  "collective.areas.message.mapnosign": "That area sign can't be found anymore."
 }

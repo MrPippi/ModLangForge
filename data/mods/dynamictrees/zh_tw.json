@@ -122,5 +122,6 @@
   "tooltip.dynamictrees.jo_code": "JoCode：%s",
   "tooltip.dynamictrees.roots_jo_code": "根部 JoCode：%s",
   "tooltip.dynamictrees.seed_life_span": "種子壽命：%s",
-  "tooltip.dynamictrees.species": "樹種：%s"
+  "tooltip.dynamictrees.species": "樹種：%s",
+  "potion.gigas.description": "讓樹木能長成巨大尺寸"
 }

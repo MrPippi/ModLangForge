@@ -469,5 +469,13 @@
   "tooltip.waystones.visibility.red_sharestone": "紅色共享石",
   "tooltip.waystones.visibility.black_sharestone": "黑色共享石",
   "tooltip.waystones.network": "屬於 %s 網路的一部分。",
-  "tooltip.waystones.visibility.white_sharestone": "白色共享石"
+  "tooltip.waystones.visibility.white_sharestone": "白色共享石",
+  "config.waystones.cooldowns.warpStoneUseTime.tooltip": "使用傳送寶石所需的時間（以刻為單位），即按住右鍵時的蓄力時間。",
+  "config.waystones.cooldowns.scrollUseTime.tooltip": "使用卷軸所需的時間（以刻為單位），即按住右鍵時的蓄力時間。",
+  "config.waystones.cooldowns.warpPlateUseTime.tooltip": "使用傳送板所需的時間（以刻為單位），即玩家需要站在上方的時間。",
+  "config.waystones.worldGen.worldGenStyle.tooltip": "設為 'DEFAULT' 時，僅生成一般材質的傳送石。設為 'MOSSY' 或 'SANDY' 時，全部生成為該變體。設為 'BIOME' 時，樣式取決於生成處的生態域。",
+  "config.waystones.worldGen.customWaystoneNames.tooltip": "這些名稱將用於 PRESET 名稱生成模式。詳情請參閱 nameGenerationMode 選項。",
+  "config.waystones.compatibility.displayWaystonesOnJourneyMap.tooltip": "啟用後，會為每座已啟用的傳送石建立 JourneyMap 路徑點。",
+  "config.waystones.compatibility.preferJourneyMapIntegration": "優先使用「JourneyMap Integration」模組",
+  "config.waystones.compatibility.preferJourneyMapIntegration.tooltip": "啟用後，僅在未安裝「JourneyMap Integration」模組時才會建立 JourneyMap 路徑點。"
 }

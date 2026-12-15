@@ -27,6 +27,46 @@
       "missingKeys": [
         "main_screen.btn.anchors.customskinloader"
       ]
+    },
+    {
+      "mcVersion": "1.21.1",
+      "loader": "forge",
+      "missingKeys": []
+    },
+    {
+      "modVersion": "ExtremeSoundMuffler-3.51-forge-1.20.1",
+      "mcVersion": "1.20.1",
+      "loader": "forge",
+      "missingKeys": [
+        "slider.title.everything",
+        "forbiddenSounds.button",
+        "general.button",
+        "Anchors.button",
+        "inventory_button.button",
+        "extremesoundmuffler.configuration.inventory_button",
+        "extremesoundmuffler.configuration.Anchors",
+        "extremesoundmuffler.configuration.general",
+        "extremesoundmuffler.configuration.forbiddenSounds",
+        "extremesoundmuffler.configuration.modsMuffled",
+        "extremesoundmuffler.configuration.useDarkTheme",
+        "extremesoundmuffler.configuration.leftButtons",
+        "extremesoundmuffler.configuration.lawfulAllList",
+        "extremesoundmuffler.configuration.defaultMuteVolume",
+        "extremesoundmuffler.configuration.showTip",
+        "extremesoundmuffler.configuration.disableInventoryButton",
+        "extremesoundmuffler.configuration.invButtonX",
+        "extremesoundmuffler.configuration.invButtonY",
+        "extremesoundmuffler.configuration.disableCreativeInventoryButton",
+        "extremesoundmuffler.configuration.creativeInvButtonX",
+        "extremesoundmuffler.configuration.creativeInvButtonY",
+        "extremesoundmuffler.configuration.disableAnchors",
+        "main_screen.btn.anchors.customskinloader"
+      ]
+    },
+    {
+      "mcVersion": "1.20.1",
+      "loader": "neoforge",
+      "missingKeys": []
     }
   ],
   "mcVersions": [
@@ -63,5 +103,5 @@
     },
     "contributors": []
   },
-  "updatedAt": "2026-10-24"
+  "updatedAt": "2026-12-15"
 }

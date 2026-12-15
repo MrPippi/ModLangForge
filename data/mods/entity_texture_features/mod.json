@@ -224,6 +224,51 @@
         "config.entity_texture_features.property_explanation.resourcepack",
         "config.entity_texture_features.property_explanation.usingShaders"
       ]
+    },
+    {
+      "modVersion": "7.0.13-neoforge-1.20.4",
+      "mcVersion": "1.20.4",
+      "loader": "neoforge",
+      "missingKeys": [
+        "config.entity_texture_features.skin_editor.overlays.-2_extra_space_for_other_lang",
+        "config.entity_texture_features.skin_editor.overlays.-1_extra_space_for_other_lang",
+        "config.entity_texture_features.skin_editor.overlays.0_extra_space_for_other_lang",
+        "config.entity_texture_features.property_explanation.resourcepack",
+        "config.entity_texture_features.property_explanation.usingShaders"
+      ]
+    },
+    {
+      "modVersion": "7.0.13-fabric-1.20.4",
+      "mcVersion": "1.20.4",
+      "loader": "fabric",
+      "missingKeys": [
+        "config.entity_texture_features.skin_editor.overlays.-2_extra_space_for_other_lang",
+        "config.entity_texture_features.skin_editor.overlays.-1_extra_space_for_other_lang",
+        "config.entity_texture_features.skin_editor.overlays.0_extra_space_for_other_lang",
+        "config.entity_texture_features.property_explanation.resourcepack",
+        "config.entity_texture_features.property_explanation.usingShaders"
+      ]
+    },
+    {
+      "modVersion": "7.2.9-forge-1.20.1",
+      "mcVersion": "1.20.1",
+      "loader": "forge",
+      "missingKeys": []
+    },
+    {
+      "modVersion": "7.1-forge-1.20.1",
+      "mcVersion": "1.20.1",
+      "loader": "neoforge",
+      "missingKeys": [
+        "config.entity_texture_features.property_explanation.resourcepack",
+        "config.entity_texture_features.property_explanation.usingShaders"
+      ]
+    },
+    {
+      "modVersion": "7.2.9-fabric-1.20.1",
+      "mcVersion": "1.20.1",
+      "loader": "fabric",
+      "missingKeys": []
     }
   ],
   "mcVersions": [
@@ -260,5 +305,5 @@
     "contributors": [],
     "builtinPercent": 96
   },
-  "updatedAt": "2026-12-14"
+  "updatedAt": "2026-12-15"
 }

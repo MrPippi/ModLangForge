@@ -1073,6 +1073,45 @@
         "physicsmod.menu.smoke.cudasmoke.error",
         "key.category.physicsmod.general"
       ]
+    },
+    {
+      "modVersion": "3.0.14",
+      "mcVersion": "1.20.4",
+      "loader": "fabric",
+      "missingKeys": [
+        "physicsmod.menu.liquid.size",
+        "physicsmod.menu.liquid.size.info",
+        "physicsmod.menu.liquid.reset",
+        "physicsmod.menu.liquid.amount",
+        "physicsmod.menu.liquid.maxpersource",
+        "// Quick Setup",
+        "physicsmod.keybinding.grabobject",
+        "physicsmod.menu.smoke.cudasmoke",
+        "physicsmod.menu.smoke.cudasmoke.info",
+        "physicsmod.menu.smoke.cudasmoke.error",
+        "key.category.physicsmod.general"
+      ]
+    },
+    {
+      "modVersion": "3.0.20",
+      "mcVersion": "1.20.1",
+      "loaders": [
+        "forge",
+        "neoforge",
+        "fabric"
+      ],
+      "missingKeys": [
+        "physicsmod.menu.liquid.size",
+        "physicsmod.menu.liquid.size.info",
+        "physicsmod.menu.liquid.reset",
+        "physicsmod.menu.liquid.amount",
+        "physicsmod.menu.liquid.maxpersource",
+        "// Quick Setup",
+        "physicsmod.menu.smoke.cudasmoke",
+        "physicsmod.menu.smoke.cudasmoke.info",
+        "physicsmod.menu.smoke.cudasmoke.error",
+        "key.category.physicsmod.general"
+      ]
     }
   ],
   "mcVersions": [
@@ -1110,5 +1149,5 @@
     "contributors": [],
     "builtinPercent": 92
   },
-  "updatedAt": "2026-12-14"
+  "updatedAt": "2026-12-15"
 }

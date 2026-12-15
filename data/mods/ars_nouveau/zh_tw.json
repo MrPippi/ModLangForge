@@ -528,5 +528,6 @@
   "ars_nouveau.solid_mode": "單色模式",
   "ars_nouveau.spell_book_gui.no_timelines": "在這個欄位建立法術後，即可編輯它的粒子、顏色、音效與材質。\n可設定的符文會顯示法術樣式圖示：",
   "ars_nouveau.tooltip.can_be_styled": "可設定樣式",
-  "ars_nouveau.transparency": "透明度"
+  "ars_nouveau.transparency": "透明度",
+  "ars_nouveau.page1.redstone_relay": "可與其他紅石中繼器連接，以無線方式傳送紅石訊號。從一側接收輸入，並向其餘所有方向輸出。可連接 30 格內的其他中繼器，也可同時連接多個中繼器。"
 }

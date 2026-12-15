@@ -301,5 +301,6 @@
   "waila.ae2.NetworkBooting": "網路啟動中",
   "waila.ae2.P2PMECarriedChannels": "承載頻道：%d",
   "waila.ae2.Stored": "已儲存：%s / %s",
-  "waila.ae2.Suppressed": "已抑制"
+  "waila.ae2.Suppressed": "已抑制",
+  "entity.minecraft.villager.fluix_researcher": "福魯伊克斯研究員"
 }

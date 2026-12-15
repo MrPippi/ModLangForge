@@ -16,7 +16,10 @@
     {
       "modVersion": "2.16.2",
       "mcVersion": "1.20.1",
-      "loader": "forge",
+      "loaders": [
+        "forge",
+        "neoforge"
+      ],
       "missingKeys": []
     }
   ],
@@ -43,5 +46,5 @@
     },
     "contributors": []
   },
-  "updatedAt": "2026-10-20"
+  "updatedAt": "2026-12-15"
 }

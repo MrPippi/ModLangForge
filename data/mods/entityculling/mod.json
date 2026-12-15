@@ -113,7 +113,20 @@
     {
       "modVersion": "1.12.3",
       "mcVersion": "1.20.4",
-      "loader": "forge",
+      "loaders": [
+        "forge",
+        "neoforge",
+        "fabric"
+      ],
+      "missingKeys": []
+    },
+    {
+      "modVersion": "1.12.3",
+      "mcVersion": "1.20.1",
+      "loaders": [
+        "forge",
+        "fabric"
+      ],
       "missingKeys": []
     }
   ],
@@ -154,5 +167,5 @@
     "contributors": [],
     "builtinPercent": 85
   },
-  "updatedAt": "2026-12-14"
+  "updatedAt": "2026-12-15"
 }

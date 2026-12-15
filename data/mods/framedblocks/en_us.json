@@ -703,5 +703,12 @@
   "value.framedblocks.state_cycling.property.front.front": "Front",
   "value.framedblocks.state_cycling.property.front.rear": "Rear",
   "value.framedblocks.state_cycling.property.slope_slab.orientation.upright": "Upright",
-  "value.framedblocks.state_cycling.property.slope_slab.orientation.upside_down": "Upside Down"
+  "value.framedblocks.state_cycling.property.slope_slab.orientation.upside_down": "Upside Down",
+  "block.framedblocks.framed_double_prism": "Framed Double Prism",
+  "block.framedblocks.framed_double_sloped_prism": "Framed Double Sloped Prism",
+  "block.framedblocks.framed_inner_prism": "Framed Inner Prism",
+  "block.framedblocks.framed_inner_sloped_prism": "Framed Inner Sloped Prism",
+  "config.framedblocks.common.fireproofBlocks": "Fireproof blocks",
+  "config.framedblocks.server.intangibleMarkerItem": "Intangibility marker item",
+  "title.framedblocks.sign.edit": "Edit sign"
 }

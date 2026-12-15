@@ -42,6 +42,24 @@
         "fabric"
       ],
       "missingKeys": []
+    },
+    {
+      "modVersion": "1.20.4-1.19.3",
+      "mcVersion": "1.20.4",
+      "loader": "neoforge",
+      "missingKeys": []
+    },
+    {
+      "modVersion": "1.20.1-1.22.5",
+      "mcVersion": "1.20.1",
+      "loader": "forge",
+      "missingKeys": []
+    },
+    {
+      "modVersion": "1.19.2-1.20.1",
+      "mcVersion": "1.19.2",
+      "loader": "forge",
+      "missingKeys": []
     }
   ],
   "mcVersions": [
@@ -77,5 +95,5 @@
     "contributors": [],
     "builtinPercent": 0
   },
-  "updatedAt": "2026-12-14"
+  "updatedAt": "2026-12-15"
 }

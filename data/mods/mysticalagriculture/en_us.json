@@ -335,5 +335,7 @@
   "book.mysticalagriculture.entry.furnace": "Furnace",
   "book.mysticalagriculture.entry.furnace.page.1": "The basic furnace can be upgraded to take advantage of $(l:machines/machine_upgrades)Machine Upgrades$() for increased cooking speed. They run off of solid fuels and have an internal power storage buffer.",
   "book.mysticalagriculture.entry.ore_infuser": "Ore Infuser",
-  "book.mysticalagriculture.entry.ore_infuser.page.1": "Ore Infusers are used to combine stone blocks with Essences to create ores. They run off of solid fuels and have an internal power storage buffer. $(br2)Each operation will take a certain amount of items and power to create a result."
+  "book.mysticalagriculture.entry.ore_infuser.page.1": "Ore Infusers are used to combine stone blocks with Essences to create ores. They run off of solid fuels and have an internal power storage buffer. $(br2)Each operation will take a certain amount of items and power to create a result.",
+  "block.mysticalagriculture.awakened_supremium_furnace": "Awakened Supremium Furnace",
+  "container.mysticalagriculture.awakened_supremium_furnace": "Awakened Supremium Furnace"
 }

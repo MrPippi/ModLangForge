@@ -125,7 +125,35 @@
     {
       "modVersion": "0.15.6",
       "mcVersion": "1.20.4",
-      "loader": "forge",
+      "loaders": [
+        "forge",
+        "neoforge",
+        "fabric"
+      ],
+      "missingKeys": [
+        "text.autoconfig.chat_heads.option.rightPadding",
+        "text.autoconfig.chat_heads.option.rightPadding.@Tooltip"
+      ]
+    },
+    {
+      "modVersion": "0.15.7",
+      "mcVersion": "1.20.1",
+      "loaders": [
+        "forge",
+        "fabric"
+      ],
+      "missingKeys": [
+        "text.autoconfig.chat_heads.option.rightPadding",
+        "text.autoconfig.chat_heads.option.rightPadding.@Tooltip"
+      ]
+    },
+    {
+      "modVersion": "0.15.6",
+      "mcVersion": "1.19.2",
+      "loaders": [
+        "forge",
+        "fabric"
+      ],
       "missingKeys": [
         "text.autoconfig.chat_heads.option.rightPadding",
         "text.autoconfig.chat_heads.option.rightPadding.@Tooltip"
@@ -165,5 +193,5 @@
     "contributors": [],
     "builtinPercent": 84
   },
-  "updatedAt": "2026-12-12"
+  "updatedAt": "2026-12-15"
 }

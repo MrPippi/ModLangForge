@@ -90,5 +90,7 @@
   "kiwi.config.configUiPreference.cloth.desc": "優先使用 Cloth Config 的設定畫面。",
   "kiwi.config.configUiPreference.desc": "要開啟哪個模組的設定畫面。若未安裝偏好的模組，則改用另一個可用的畫面。",
   "kiwi.config.configUiPreference.jade": "Jade",
-  "kiwi.config.configUiPreference.jade.desc": "優先使用 Jade 的設定畫面。"
+  "kiwi.config.configUiPreference.jade.desc": "優先使用 Jade 的設定畫面。",
+  "kiwi.config.suppressExperimentalSettingsWarning": "略過實驗性設定警告",
+  "kiwi.config.suppressExperimentalSettingsWarning.desc": "加入世界時略過實驗性設定警告畫面"
 }

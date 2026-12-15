@@ -19,6 +19,18 @@
       "mcVersion": "1.21.1",
       "loader": "fabric",
       "missingKeys": []
+    },
+    {
+      "modVersion": "1.1.1",
+      "mcVersion": "1.20.4",
+      "loader": "fabric",
+      "missingKeys": []
+    },
+    {
+      "modVersion": "1.1.1",
+      "mcVersion": "1.20.1",
+      "loader": "fabric",
+      "missingKeys": []
     }
   ],
   "mcVersions": [
@@ -40,5 +52,5 @@
     },
     "contributors": []
   },
-  "updatedAt": "2026-10-16"
+  "updatedAt": "2026-12-15"
 }

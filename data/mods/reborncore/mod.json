@@ -64,6 +64,25 @@
       "mcVersion": "1.21.1",
       "loader": "fabric",
       "missingKeys": []
+    },
+    {
+      "modVersion": "5.10.4",
+      "mcVersion": "1.20.4",
+      "loader": "fabric",
+      "missingKeys": [
+        "reborncore.gui.slotconfig.NONE",
+        "reborncore.gui.slotconfig.INPUT",
+        "reborncore.gui.slotconfig.OUTPUT",
+        "reborncore.gui.slotconfig.FIRST",
+        "reborncore.gui.slotconfig.LAST",
+        "reborncore.gui.slotconfig.ALL"
+      ]
+    },
+    {
+      "modVersion": "5.8.15",
+      "mcVersion": "1.20.1",
+      "loader": "fabric",
+      "missingKeys": []
     }
   ],
   "mcVersions": [
@@ -97,5 +116,5 @@
     },
     "contributors": []
   },
-  "updatedAt": "2026-11-28"
+  "updatedAt": "2026-12-15"
 }

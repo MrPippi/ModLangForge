@@ -39,6 +39,29 @@
         "item.ironfurnaces.vibranium_furnace",
         "item.ironfurnaces.unobtainium_furnace"
       ]
+    },
+    {
+      "modVersion": "4.1.6",
+      "mcVersion": "1.20.1",
+      "loader": "forge",
+      "missingKeys": [
+        "tooltip.ironfurnaces.cooktime",
+        "tooltip.ironfurnaces.rainbow_blowup",
+        "item.ironfurnaces.heater",
+        "item.ironfurnaces.iron_furnace",
+        "item.ironfurnaces.gold_furnace",
+        "item.ironfurnaces.diamond_furnace",
+        "item.ironfurnaces.emerald_furnace",
+        "item.ironfurnaces.obsidian_furnace",
+        "item.ironfurnaces.crystal_furnace",
+        "item.ironfurnaces.netherite_furnace",
+        "item.ironfurnaces.copper_furnace",
+        "item.ironfurnaces.silver_furnace",
+        "item.ironfurnaces.million_furnace",
+        "item.ironfurnaces.allthemodium_furnace",
+        "item.ironfurnaces.vibranium_furnace",
+        "item.ironfurnaces.unobtainium_furnace"
+      ]
     }
   ],
   "mcVersions": [
@@ -62,5 +85,5 @@
     },
     "contributors": []
   },
-  "updatedAt": "2026-10-24"
+  "updatedAt": "2026-12-15"
 }

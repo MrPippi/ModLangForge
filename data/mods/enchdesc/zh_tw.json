@@ -143,5 +143,6 @@
   "enchantment.shieldsplus.celestial_guardian.desc": "格擋時受到致命傷害會給予吸收效果並讓你存活。",
   "enchantment.butcher.butcherenchantment.desc": "擊殺符合條件的生物會掉落其屍體。",
   "enchantment.blockswapper.excavating.desc": "可將方塊替換為空氣。",
-  "enchantment.cardiac.lifesteal.desc": "擊殺生物會掉落更多治療球。"
+  "enchantment.cardiac.lifesteal.desc": "擊殺生物會掉落更多治療球。",
+  "enchantment.endlessbiomes.shared_pain.desc": "擊殺生物時，溢出的傷害會轉移到附近的生物身上。"
 }

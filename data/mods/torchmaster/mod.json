@@ -18,7 +18,50 @@
         "neoforge",
         "fabric"
       ],
-      "missingKeys": []
+      "missingKeys": [
+        "torchmaster.torch_volume.on_show",
+        "torchmaster.torch_volume.on_hide"
+      ]
+    },
+    {
+      "modVersion": "20.1.9",
+      "mcVersion": "1.20.1",
+      "loaders": [
+        "forge",
+        "neoforge"
+      ],
+      "missingKeys": [
+        "text.config.torchmaster-config.option.feralFlareLanternTickRate",
+        "text.config.torchmaster-config.option.feralFlareLanternTickRate.tooltip",
+        "text.config.torchmaster-config.option.feralFlareLanternLightHardcap",
+        "text.config.torchmaster-config.option.feralFlareLanternLightHardcap.tooltip",
+        "text.config.torchmaster-config.option.feralFlareLanternRadius",
+        "text.config.torchmaster-config.option.feralFlareLanternRadius.tooltip",
+        "text.config.torchmaster-config.option.feralFlareLanternMinLightLevel",
+        "text.config.torchmaster-config.option.feralFlareLanternMinLightLevel.tooltip",
+        "text.config.torchmaster-config.option.dreadLampRadius",
+        "text.config.torchmaster-config.option.dreadLampRadius.tooltip",
+        "text.config.torchmaster-config.option.megaTorchRadius",
+        "text.config.torchmaster-config.option.megaTorchRadius.tooltip",
+        "text.config.torchmaster-config.option.blockOnlyNaturalSpawns",
+        "text.config.torchmaster-config.option.blockOnlyNaturalSpawns.tooltip",
+        "text.config.torchmaster-config.option.blockVillageSieges",
+        "text.config.torchmaster-config.option.blockVillageSieges.tooltip",
+        "text.config.torchmaster-config.option.megaTorchEntityBlockListOverrides",
+        "text.config.torchmaster-config.option.megaTorchEntityBlockListOverrides.tooltip",
+        "text.config.torchmaster-config.option.dreadLampEntityBlockListOverrides",
+        "text.config.torchmaster-config.option.dreadLampEntityBlockListOverrides.tooltip",
+        "screen.torchmaster.volume_gui.title",
+        "screen.torchmaster.volume_gui.toggle_on",
+        "screen.torchmaster.volume_gui.toggle_off",
+        "screen.torchmaster.volume_gui.range",
+        "screen.torchmaster.feral_flare_lantern.title",
+        "screen.torchmaster.feral_flare_lantern.description",
+        "screen.torchmaster.feral_flare_lantern.line_of_sight.enabled",
+        "screen.torchmaster.feral_flare_lantern.line_of_sight.enabled.description",
+        "screen.torchmaster.feral_flare_lantern.line_of_sight.disabled",
+        "screen.torchmaster.feral_flare_lantern.line_of_sight.disabled.description"
+      ]
     }
   ],
   "mcVersions": [
@@ -49,5 +92,5 @@
     "contributors": [],
     "builtinPercent": 29
   },
-  "updatedAt": "2026-12-12"
+  "updatedAt": "2026-12-15"
 }

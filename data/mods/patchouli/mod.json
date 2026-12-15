@@ -38,6 +38,24 @@
       "mcVersion": "1.20.6",
       "loader": "fabric",
       "missingKeys": []
+    },
+    {
+      "modVersion": "1.20.1-85-forge",
+      "mcVersion": "1.20.1",
+      "loader": "forge",
+      "missingKeys": [
+        "patchouli.networking.open_book.failed",
+        "patchouli.networking.reload_contents.failed"
+      ]
+    },
+    {
+      "modVersion": "1.20.1-85-fabric",
+      "mcVersion": "1.20.1",
+      "loader": "fabric",
+      "missingKeys": [
+        "patchouli.networking.open_book.failed",
+        "patchouli.networking.reload_contents.failed"
+      ]
     }
   ],
   "mcVersions": [
@@ -65,5 +83,5 @@
     },
     "contributors": []
   },
-  "updatedAt": "2026-12-12"
+  "updatedAt": "2026-12-15"
 }

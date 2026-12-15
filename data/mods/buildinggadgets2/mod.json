@@ -38,6 +38,36 @@
         "item.buildinggadgets2.template_manager",
         "key.category.buildinggadgets2.main"
       ]
+    },
+    {
+      "modVersion": "buildinggadgets2-1.1.1",
+      "mcVersion": "1.20.4",
+      "loader": "neoforge",
+      "missingKeys": [
+        "buildinggadgets2.messages.redprintgivefail",
+        "item.buildinggadgets2.template_manager",
+        "key.category.buildinggadgets2.main"
+      ]
+    },
+    {
+      "modVersion": "buildinggadgets2-1.0.8",
+      "mcVersion": "1.20.1",
+      "loader": "forge",
+      "missingKeys": [
+        "buildinggadgets2.messages.axistoolarge",
+        "item.buildinggadgets2.template_manager",
+        "key.category.buildinggadgets2.main"
+      ]
+    },
+    {
+      "modVersion": "buildinggadgets2-1.0.7",
+      "mcVersion": "1.20.1",
+      "loader": "neoforge",
+      "missingKeys": [
+        "buildinggadgets2.messages.axistoolarge",
+        "item.buildinggadgets2.template_manager",
+        "key.category.buildinggadgets2.main"
+      ]
     }
   ],
   "mcVersions": [
@@ -64,5 +94,5 @@
     },
     "contributors": []
   },
-  "updatedAt": "2026-12-12"
+  "updatedAt": "2026-12-15"
 }

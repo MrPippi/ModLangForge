@@ -44,5 +44,8 @@
   "dummmmmmy.configuration.mobs_damage_numbers.damage_mode": "Damage Mode",
   "dummmmmmy.configuration.mobs_damage_numbers.damage_mode.description": "Show damage taken by regular mobs too, not just by dummies",
   "dummmmmmy.configuration.mobs_damage_numbers.healing_mode": "Healing Mode",
-  "dummmmmmy.configuration.mobs_damage_numbers.healing_mode.description": "Show healing received by regular mobs"
+  "dummmmmmy.configuration.mobs_damage_numbers.healing_mode.description": "Show healing received by regular mobs",
+  "item.dummmmmmy.target_dummy": "Target Dummy",
+  "entity.dummmmmmy.target_dummy": "Target Dummy",
+  "message.dummmmmmy.dps": "%1$s: %2$s DPS"
 }

@@ -92,5 +92,8 @@
   "config.farmingforblockheads.fertilizerRegressionChance": "肥料退化機率",
   "config.farmingforblockheads.fertilizerRegressionChance.tooltip": "肥沃耕地變回一般耕地的機率（每提供一次加成計算一次）。",
   "config.farmingforblockheads.treatMerchantsLikeBabies": "將商人視為幼體",
-  "config.farmingforblockheads.treatMerchantsLikeBabies.tooltip": "啟用後，商人會被視為幼體（僅限技術層面），可能解決利用商人死亡戰利品（如血液）的漏洞"
+  "config.farmingforblockheads.treatMerchantsLikeBabies.tooltip": "啟用後，商人會被視為幼體（僅限技術層面），可能解決利用商人死亡戰利品（如血液）的漏洞",
+  "tooltip.farmingforblockheads:trait_stable": "防止踩踏",
+  "tooltip.farmingforblockheads:trait_healthy": "加速農作物生長",
+  "tooltip.farmingforblockheads:trait_rich": "提高農作物產量"
 }

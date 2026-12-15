@@ -100,5 +100,19 @@
   "kiwi.config.configUiPreference.cloth.desc": "Prefer Cloth Config's configuration screen.",
   "kiwi.config.configUiPreference.desc": "Which mod's configuration screen to open. If the preferred mod is not installed, the other available screen is used.",
   "kiwi.config.configUiPreference.jade": "Jade",
-  "kiwi.config.configUiPreference.jade.desc": "Prefer Jade's configuration screen."
+  "kiwi.config.configUiPreference.jade.desc": "Prefer Jade's configuration screen.",
+  "kiwi.config.debug.NBTTooltip": "NBT Tooltip",
+  "kiwi.config.suppressExperimentalSettingsWarning": "Suppress Experimental Settings Warning",
+  "kiwi.config.suppressExperimentalSettingsWarning.desc": "Skips the experimental settings warning screen when joining a world",
+  "block.kiwi.first_block": "First Block",
+  "block.kiwi.tex_block": "Tex Block",
+  "effect.kiwi.first_effect": "First Effect",
+  "item.kiwi.first_item": "First Item",
+  "item.kiwi.item2": "Item2",
+  "item.kiwi.item3": "Item3",
+  "item.kiwi.item4": "Item4",
+  "item.kiwi.test_item": "Test Item",
+  "itemGroup.my_mod.items": "Tab",
+  "kiwi.config.modules.test": "Test",
+  "kiwi.config.modules.test2": "Test2"
 }

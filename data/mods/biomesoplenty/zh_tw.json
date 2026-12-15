@@ -330,5 +330,11 @@
   "block.biomesoplenty.pine_shelf": "松木展示架",
   "block.biomesoplenty.redwood_shelf": "紅杉木展示架",
   "block.biomesoplenty.umbran_shelf": "暗影木展示架",
-  "block.biomesoplenty.willow_shelf": "柳木展示架"
+  "block.biomesoplenty.willow_shelf": "柳木展示架",
+  "death.attack.bramble": "%1$s 被刺死了",
+  "death.attack.fumarole": "%1$s 被活活蒸熟了",
+  "death.attack.fumarole.player": "%1$s 因 %2$s 洗了一場致命的蒸氣浴",
+  "subtitles.block.flesh_tendon.drip": "血液滴落",
+  "subtitles.block.pus_bubble.pop": "膿泡破裂",
+  "subtitles.block.spider_egg.break": "蜘蛛卵破裂"
 }

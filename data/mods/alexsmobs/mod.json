@@ -19,8 +19,32 @@
     {
       "modVersion": "1.22.9",
       "mcVersion": "1.20.1",
-      "loader": "forge",
+      "loaders": [
+        "forge",
+        "neoforge"
+      ],
       "missingKeys": []
+    },
+    {
+      "modVersion": "1.21.1",
+      "mcVersion": "1.19.2",
+      "loader": "forge",
+      "missingKeys": [
+        "item.alexsmobs.spawn_egg_caiman",
+        "item.alexsmobs.spawn_egg_triops",
+        "item.alexsmobs.mosquito_repellent_stew",
+        "item.alexsmobs.triops_bucket",
+        "block.alexsmobs.platypus_egg",
+        "block.alexsmobs.caiman_egg",
+        "block.alexsmobs.triops_eggs",
+        "alexsmobs.potion.mosquito_repellent",
+        "effect.alexsmobs.mosquito_repellent.description",
+        "entity.alexsmobs.caiman",
+        "entity.alexsmobs.triops",
+        "alexsmobs.sound.subtitle.caiman_idle",
+        "alexsmobs.sound.subtitle.caiman_hurt",
+        "alexsmobs.sound.subtitle.caiman_splash"
+      ]
     }
   ],
   "mcVersions": [
@@ -44,5 +68,5 @@
     "contributors": [],
     "builtinPercent": 23
   },
-  "updatedAt": "2026-10-16"
+  "updatedAt": "2026-12-15"
 }

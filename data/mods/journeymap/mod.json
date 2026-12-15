@@ -315,6 +315,75 @@
         "jm.waypoint.settings.override.tooltip",
         "jm.waypoint.settings.row_icon_color"
       ]
+    },
+    {
+      "modVersion": "1.20.4-5.10.0-neoforge",
+      "mcVersion": "1.20.4",
+      "loader": "neoforge",
+      "missingKeys": [
+        "jm.webmap.automap_dialog_start",
+        "jm.waypoint.settings.override",
+        "jm.waypoint.settings.override.tooltip",
+        "jm.waypoint.settings.row_icon_color"
+      ]
+    },
+    {
+      "modVersion": "1.20.4-5.10.0-fabric",
+      "mcVersion": "1.20.4",
+      "loader": "fabric",
+      "missingKeys": [
+        "jm.webmap.automap_dialog_start",
+        "jm.waypoint.settings.override",
+        "jm.waypoint.settings.override.tooltip",
+        "jm.waypoint.settings.row_icon_color"
+      ]
+    },
+    {
+      "modVersion": "1.20.1-6.0.9+forge",
+      "mcVersion": "1.20.1",
+      "loader": "forge",
+      "missingKeys": [
+        "jm.waypoint.settings.override",
+        "jm.waypoint.settings.override.tooltip",
+        "jm.waypoint.settings.row_icon_color",
+        "jm.advanced.tile_render_type",
+        "jm.advanced.tile_render_type.tooltip",
+        "jm.common.grid_style_checkers",
+        "jm.common.grid_style_dots",
+        "jm.common.renderdistance_cave_min",
+        "jm.common.renderdistance_cave_min.tooltip",
+        "jm.common.renderdistance_surface_min",
+        "jm.common.renderdistance_surface_min.tooltip"
+      ]
+    },
+    {
+      "modVersion": "1.20.1-5.9.18-neoforge",
+      "mcVersion": "1.20.1",
+      "loader": "neoforge",
+      "missingKeys": [
+        "jm.webmap.automap_dialog_start",
+        "jm.waypoint.settings.override",
+        "jm.waypoint.settings.override.tooltip",
+        "jm.waypoint.settings.row_icon_color"
+      ]
+    },
+    {
+      "modVersion": "1.20.1-6.0.9+fabric",
+      "mcVersion": "1.20.1",
+      "loader": "fabric",
+      "missingKeys": [
+        "jm.waypoint.settings.override",
+        "jm.waypoint.settings.override.tooltip",
+        "jm.waypoint.settings.row_icon_color",
+        "jm.advanced.tile_render_type",
+        "jm.advanced.tile_render_type.tooltip",
+        "jm.common.grid_style_checkers",
+        "jm.common.grid_style_dots",
+        "jm.common.renderdistance_cave_min",
+        "jm.common.renderdistance_cave_min.tooltip",
+        "jm.common.renderdistance_surface_min",
+        "jm.common.renderdistance_surface_min.tooltip"
+      ]
     }
   ],
   "mcVersions": [
@@ -354,5 +423,5 @@
     "contributors": [],
     "builtinPercent": 100
   },
-  "updatedAt": "2026-12-14"
+  "updatedAt": "2026-12-15"
 }

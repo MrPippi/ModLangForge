@@ -62,6 +62,61 @@
         "ftblibrary.select_entity.animals",
         "ftblibrary.gui.loading"
       ]
+    },
+    {
+      "modVersion": "ftb-library-neoforge-2004.2.5",
+      "mcVersion": "1.20.4",
+      "loader": "neoforge",
+      "missingKeys": [
+        "ftblibrary.select_entity.all_entities",
+        "sidebar_button.ftblibrary.config",
+        "sidebar_button.ftblibrary.config.tooltip",
+        "sidebar_button.ftblibrary.config.enter_edit_mode",
+        "ftblibrary.read_only",
+        "ftblibrary.gui.search",
+        "ftblibrary.gui.enabled",
+        "ftblibrary.gui.disabled",
+        "ftblibrary.client_settings.tooltips",
+        "ftblibrary.client_settings.tooltips.entity_modname",
+        "ftblibrary.client_settings.sidebar",
+        "ftblibrary.client_settings.sidebar.enabled",
+        "ftblibrary.client_settings.sidebar.position",
+        "ftblibrary.server_settings",
+        "itemGroup.ftbsuite.creative_tab",
+        "item.ftblibrary.icon_item",
+        "ftblibrary.select_entity.hostiles",
+        "ftblibrary.select_entity.neutrals",
+        "ftblibrary.select_entity.animals",
+        "ftblibrary.gui.loading"
+      ]
+    },
+    {
+      "modVersion": "ftb-library-forge-2001.2.13",
+      "mcVersion": "1.20.1",
+      "loader": "forge",
+      "missingKeys": [
+        "ftblibrary.select_item.list_mode.emi",
+        "ftblibrary.select_entity.all_entities",
+        "sidebar_button.ftblibrary.config",
+        "sidebar_button.ftblibrary.config.tooltip",
+        "sidebar_button.ftblibrary.config.enter_edit_mode",
+        "ftblibrary.read_only",
+        "ftblibrary.gui.search",
+        "ftblibrary.gui.enabled",
+        "ftblibrary.gui.disabled",
+        "ftblibrary.client_settings.tooltips",
+        "ftblibrary.client_settings.tooltips.entity_modname",
+        "ftblibrary.client_settings.sidebar",
+        "ftblibrary.client_settings.sidebar.enabled",
+        "ftblibrary.client_settings.sidebar.position",
+        "ftblibrary.server_settings",
+        "itemGroup.ftbsuite.creative_tab",
+        "item.ftblibrary.icon_item",
+        "ftblibrary.select_entity.hostiles",
+        "ftblibrary.select_entity.neutrals",
+        "ftblibrary.select_entity.animals",
+        "ftblibrary.gui.loading"
+      ]
     }
   ],
   "mcVersions": [
@@ -91,5 +146,5 @@
     },
     "contributors": []
   },
-  "updatedAt": "2026-12-14"
+  "updatedAt": "2026-12-15"
 }

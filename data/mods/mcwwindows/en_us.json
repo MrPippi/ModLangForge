@@ -515,5 +515,6 @@
   "item.mcwwindows.poplar_pane_window": "Poplar Pane Window",
   "item.mcwwindows.stripped_poplar_pane_window": "Stripped Poplar Pane Window",
   "item.mcwwindows.poplar_plank_pane_window": "Poplar Planks Pane Window",
-  "item.mcwwindows.poplar_curtain_rod": "Poplar Curtain Rod"
+  "item.mcwwindows.poplar_curtain_rod": "Poplar Curtain Rod",
+  "itemGroup.windows": "Macaw's Windows"
 }

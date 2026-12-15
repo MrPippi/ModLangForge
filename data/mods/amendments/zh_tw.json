@@ -311,5 +311,7 @@
   "item.amendments.dye_bottle.magenta": "洋紅色",
   "item.amendments.dye_bottle.pink": "粉紅色",
   "item.amendments.dye_bottle.cyan": "青色",
-  "fluid.amendments.dye": "染料"
+  "fluid.amendments.dye": "染料",
+  "entity.amendments.medium_fireball": "火球",
+  "entity.amendments.medium_dragon_fireball": "終界龍火球"
 }

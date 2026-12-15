@@ -106,6 +106,31 @@
         "item.aquaculture.largemouth_bass_bucket",
         "entity.aquaculture.largemouth_bass"
       ]
+    },
+    {
+      "modVersion": "2.5.7",
+      "mcVersion": "1.20.1",
+      "loaders": [
+        "forge",
+        "neoforge"
+      ],
+      "missingKeys": [
+        "tag.item.aquaculture.bobber",
+        "tag.item.aquaculture.fish_mount",
+        "tag.item.aquaculture.fishing_line",
+        "tag.item.aquaculture.hook",
+        "tag.item.aquaculture.tackle_box",
+        "tag.item.aquaculture.tackle_box_green",
+        "tag.item.aquaculture.turtle",
+        "tag.item.aquaculture.turtle_edible",
+        "tag.item.c.ingots.neptunium",
+        "tag.item.c.nuggets.neptunium",
+        "tag.item.c.storage_blocks.neptunium",
+        "tag.item.c.tools.knife",
+        "item.aquaculture.largemouth_bass",
+        "item.aquaculture.largemouth_bass_bucket",
+        "entity.aquaculture.largemouth_bass"
+      ]
     }
   ],
   "mcVersions": [
@@ -137,5 +162,5 @@
     "contributors": [],
     "builtinPercent": 88
   },
-  "updatedAt": "2026-12-14"
+  "updatedAt": "2026-12-15"
 }

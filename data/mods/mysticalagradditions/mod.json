@@ -23,7 +23,8 @@
         "fluid.mysticalagradditions.molten_tertium",
         "fluid.mysticalagradditions.molten_imperium",
         "fluid.mysticalagradditions.molten_supremium",
-        "fluid.mysticalagradditions.molten_soulium"
+        "fluid.mysticalagradditions.molten_soulium",
+        "tooltip.mysticalagradditions.buff_line"
       ]
     },
     {
@@ -34,6 +35,29 @@
         "block.mysticalagradditions.molten_prosperity",
         "block.mysticalagradditions.molten_awakened_supremium",
         "block.mysticalagradditions.molten_insanium",
+        "item.mysticalagradditions.molten_prosperity_bucket",
+        "item.mysticalagradditions.molten_awakened_supremium_bucket",
+        "item.mysticalagradditions.molten_insanium_bucket",
+        "fluid_type.mysticalagradditions.molten_prosperity",
+        "fluid_type.mysticalagradditions.molten_awakened_supremium",
+        "fluid_type.mysticalagradditions.molten_insanium",
+        "tooltip.mysticalagradditions.buff_line"
+      ]
+    },
+    {
+      "modVersion": "7.0.12",
+      "mcVersion": "1.20.1",
+      "loader": "forge",
+      "missingKeys": [
+        "block.mysticalagradditions.molten_prosperity",
+        "block.mysticalagradditions.molten_inferium",
+        "block.mysticalagradditions.molten_prudentium",
+        "block.mysticalagradditions.molten_tertium",
+        "block.mysticalagradditions.molten_imperium",
+        "block.mysticalagradditions.molten_supremium",
+        "block.mysticalagradditions.molten_awakened_supremium",
+        "block.mysticalagradditions.molten_insanium",
+        "block.mysticalagradditions.molten_soulium",
         "item.mysticalagradditions.molten_prosperity_bucket",
         "item.mysticalagradditions.molten_awakened_supremium_bucket",
         "item.mysticalagradditions.molten_insanium_bucket",
@@ -66,5 +90,5 @@
     "contributors": [],
     "builtinPercent": 35
   },
-  "updatedAt": "2026-12-12"
+  "updatedAt": "2026-12-15"
 }

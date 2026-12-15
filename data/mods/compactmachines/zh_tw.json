@@ -56,5 +56,21 @@
   "rooms.compactmachines.player_room_info": "玩家「%1$s」位於房間 %2$s 內。",
   "rooms.compactmachines.spawnpoint_set": "已設定新的重生點。",
   "rooms.errors.compactmachines.cannot_enter": "你笨手笨腳地擺弄縮小裝置，卻毫無作用，它拒絕運作。",
-  "rooms.errors.compactmachines.room_not_found": "找不到房間 [%s]。"
+  "rooms.errors.compactmachines.room_not_found": "找不到房間 [%s]。",
+  "command.compactmachines.cannot_give_machine_item": "無法給予玩家新機器。",
+  "command.compactmachines.machine_given_successfully": "已建立新機器物品並給予 %s。",
+  "command.compactmachines.room_not_found": "找不到房間 [%s]。",
+  "command.compactmachines.room_reg_count": "已登記的房間數量：%s",
+  "compactmachines.psd.pages.machines.title": "Compact Machines",
+  "message.compactmachines.cannot_enter": "你笨手笨腳地擺弄縮小裝置，卻毫無作用，它拒絕運作。",
+  "message.compactmachines.how_did_you_get_here": "你怎麼進來的？！",
+  "message.compactmachines.machine_room_info": "位於 %1$s 的機器綁定至位於 %3$s、尺寸為 %2$s 的房間",
+  "message.compactmachines.new_machine": "新機器",
+  "message.compactmachines.spawnpoint_set": "已設定新的重生點。",
+  "message.compactmachines.teleport_oob": "一股異世界的力量阻止了你的傳送。",
+  "tooltip.compactmachines.details.solid_wall": "警告！非創造模式玩家無法破壞！",
+  "tooltip.compactmachines.hint.hold_shift": "按住 Shift 查看詳情。",
+  "tooltip.compactmachines.machine.bound_to": "綁定至：%1$s",
+  "tooltip.compactmachines.machine.owner": "擁有者：%s",
+  "itemGroup.compactmachines": "Compact Machines"
 }

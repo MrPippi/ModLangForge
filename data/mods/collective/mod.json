@@ -12,7 +12,7 @@
   },
   "sourceVersions": [
     {
-      "modVersion": "26.3.0-8.98-fabric+forge+neo",
+      "modVersion": "26.3.0-8.99-fabric+forge+neo",
       "mcVersion": "26.3",
       "loaders": [
         "forge",
@@ -111,11 +111,14 @@
         "collective.deathbackup.message.usageview",
         "collective.saveandloadinventories.message.deletedinventory",
         "collective.saveandloadinventories.message.savedinventoryofplayer",
-        "collective.saveandloadinventories.message.unablefindinventory"
+        "collective.saveandloadinventories.message.unablefindinventory",
+        "collective.areas.message.maplink",
+        "collective.areas.message.maplinkhover",
+        "collective.areas.message.mapnosign"
       ]
     },
     {
-      "modVersion": "26.1.2-8.98-fabric+forge+neo",
+      "modVersion": "26.1.2-8.99-fabric+forge+neo",
       "mcVersion": "26.1.2",
       "loaders": [
         "forge",
@@ -379,12 +382,27 @@
         "collective.deathbackup.message.usageview",
         "collective.saveandloadinventories.message.deletedinventory",
         "collective.saveandloadinventories.message.savedinventoryofplayer",
-        "collective.saveandloadinventories.message.unablefindinventory"
+        "collective.saveandloadinventories.message.unablefindinventory",
+        "collective.areas.message.maplink",
+        "collective.areas.message.maplinkhover",
+        "collective.areas.message.mapnosign"
       ]
     },
     {
-      "modVersion": "1.21.1-8.98-fabric+forge+neo",
+      "modVersion": "1.21.1-8.99-fabric+forge+neo",
       "mcVersion": "1.21.1",
+      "loaders": [
+        "forge",
+        "neoforge",
+        "fabric"
+      ],
+      "missingKeys": [
+        "collective.collective.gui.reset"
+      ]
+    },
+    {
+      "modVersion": "1.20.1-8.99-fabric+forge+neo",
+      "mcVersion": "1.20.1",
       "loaders": [
         "forge",
         "neoforge",
@@ -427,5 +445,5 @@
     },
     "contributors": []
   },
-  "updatedAt": "2026-12-14"
+  "updatedAt": "2026-12-15"
 }

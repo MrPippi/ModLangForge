@@ -105,6 +105,24 @@
         "status.valkyrielib.nostructure",
         "status.valkyrielib.auto.not_loaded"
       ]
+    },
+    {
+      "modVersion": "1.20.1-3.2.1",
+      "mcVersion": "1.20.1",
+      "loaders": [
+        "forge",
+        "neoforge"
+      ],
+      "missingKeys": [
+        "tab.valkyrielib.main",
+        "label.valkyrielib.orientation",
+        "label.valkyrielib.north",
+        "label.valkyrielib.south",
+        "label.valkyrielib.east",
+        "label.valkyrielib.west",
+        "label.valkyrielib.up",
+        "label.valkyrielib.down"
+      ]
     }
   ],
   "mcVersions": [
@@ -128,5 +146,5 @@
     },
     "contributors": []
   },
-  "updatedAt": "2026-11-28"
+  "updatedAt": "2026-12-15"
 }

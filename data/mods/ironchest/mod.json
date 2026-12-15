@@ -56,6 +56,12 @@
       "missingKeys": []
     },
     {
+      "modVersion": "1.20.4-neoforge-15.0.3",
+      "mcVersion": "1.20.4",
+      "loader": "neoforge",
+      "missingKeys": []
+    },
+    {
       "modVersion": "1.20.1-14.4.4",
       "mcVersion": "1.20.1",
       "loader": "forge",
@@ -91,5 +97,5 @@
     "contributors": [],
     "builtinPercent": 81
   },
-  "updatedAt": "2026-11-28"
+  "updatedAt": "2026-12-15"
 }

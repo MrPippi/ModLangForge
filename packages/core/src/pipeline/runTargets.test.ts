@@ -33,6 +33,14 @@ describe('runWithinBudget', () => {
     expect(entries).toHaveLength(6);
   });
 
+  it('finishes every loader of a Minecraft version it started, even past the limit', async () => {
+    const at = (modId: string, loader: 'forge' | 'neoforge' | 'fabric'): ModTarget => ({ modId, target: { ...target(modId).target, loader } });
+    const items = [at('a', 'forge'), at('a', 'neoforge'), at('a', 'fabric'), at('b', 'forge')];
+    const { entries, deferred } = await runWithinBudget(items, 1, async () => written);
+    expect(entries.map((e) => `${e.modId}:${e.target.loader}`)).toEqual(['a:forge', 'a:neoforge', 'a:fabric']);
+    expect(deferred).toBe(1);
+  });
+
   it('applies targets in order, one at a time', async () => {
     const order: string[] = [];
     await runWithinBudget(['a', 'b', 'c'].map(target), 5, async (t) => { order.push(t.modId); return written; });

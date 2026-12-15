@@ -54,6 +54,11 @@ describe('renderTrackSummary', () => {
     expect(renderTrackSummary(unrecorded)).toContain('6.0.7（新增一列，保留未記錄版本的舊列：部分 key 只在舊版）');
   });
 
+  it('counts combinations whose jar was not read, only when there are any', () => {
+    expect(renderTrackSummary({ ...report, unread: 3 })).toContain('- 尚未讀到 jar、先當成需要全部文字：3 組');
+    expect(md).not.toContain('尚未讀到 jar');
+  });
+
   it('never contains session links', () => {
     expect(md).not.toMatch(/claude\.ai|Claude-Session/);
   });

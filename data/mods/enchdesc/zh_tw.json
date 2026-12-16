@@ -144,5 +144,8 @@
   "enchantment.butcher.butcherenchantment.desc": "擊殺符合條件的生物會掉落其屍體。",
   "enchantment.blockswapper.excavating.desc": "可將方塊替換為空氣。",
   "enchantment.cardiac.lifesteal.desc": "擊殺生物會掉落更多治療球。",
-  "enchantment.endlessbiomes.shared_pain.desc": "擊殺生物時，溢出的傷害會轉移到附近的生物身上。"
+  "enchantment.endlessbiomes.shared_pain.desc": "擊殺生物時，溢出的傷害會轉移到附近的生物身上。",
+  "enchantment.galosphere.rupture.desc": "鹽縛石板的石柱破裂時，會碎成碎片投射物。",
+  "enchantment.galosphere.sustain.desc": "延長鹽縛石板石柱的持續時間。",
+  "enchantment.galosphere.enfeeble.desc": "被鹽縛石板石柱擊中的實體會受到緩速。"
 }

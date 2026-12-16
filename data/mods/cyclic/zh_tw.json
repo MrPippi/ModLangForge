@@ -1292,5 +1292,17 @@
   "item.cyclic.antimatter_wand.guide": "按左鍵可在水、熔岩與通用流體模式之間切換。按右鍵可清除世界中 9x9 範圍內所選類型的流體。",
   "block.cyclic.anti_beacon": "阿提密斯信標",
   "block.cyclic.anti_beacon.tooltip": "清除附近大部分有害的藥水效果",
-  "block.cyclic.anti_beacon.guide": "附近的藥水效果會每隔數 tick 以及在放置時被清除。許多相關設定都在設定檔中。"
+  "block.cyclic.anti_beacon.guide": "附近的藥水效果會每隔數 tick 以及在放置時被清除。許多相關設定都在設定檔中。",
+  "itemGroup.cyclicitems": "Cyclic 物品",
+  "block.cyclic.ghost": "幽靈方塊",
+  "block.cyclic.ghost_phantom": "幻影方塊",
+  "item.cyclic.randomize_scepter.tooltip": "隨機打亂目標方塊周圍 5x5x1 範圍內的方塊",
+  "item.cyclic.randomize_scepter.guide": "隨機打亂目標方塊周圍 5x5x1 範圍內的方塊",
+  "item.cyclic.inventory_cake.guide": "食用後會解鎖第二個物品欄畫面。",
+  "item.cyclic.inventory_cake": "終界物品欄蛋糕",
+  "item.cyclic.inventory_cake.tooltip": "食用後可獲得永久的魔法背包",
+  "item.cyclic.antimatter_wand.mode.water": "水",
+  "key.cyclic.cake": "擴充物品欄（若已解鎖）",
+  "cyclic.unlocks.extended": "已解鎖擴充物品欄，開啟方式請見按鍵設定",
+  "cyclic.unlocks.extended.locked": "擴充物品欄尚未解鎖，請吃下蛋糕"
 }

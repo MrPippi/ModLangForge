@@ -515,5 +515,6 @@
   "item.mcwwindows.poplar_pane_window": "白楊木原木玻璃片窗",
   "item.mcwwindows.stripped_poplar_pane_window": "剝皮白楊木原木玻璃片窗",
   "item.mcwwindows.poplar_plank_pane_window": "白楊木木材玻璃片窗",
-  "item.mcwwindows.poplar_curtain_rod": "白楊木窗簾桿"
+  "item.mcwwindows.poplar_curtain_rod": "白楊木窗簾桿",
+  "itemGroup.windows": "Macaw's Windows"
 }

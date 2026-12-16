@@ -903,9 +903,40 @@
       ]
     },
     {
+      "modVersion": "1.2.9",
       "mcVersion": "1.16.5",
       "loader": "fabric",
-      "missingKeys": []
+      "missingKeys": [
+        "key.presencefootsteps.debug_toggle",
+        "menu.pf.report.full.tooltip",
+        "menu.pf.report.concise.tooltip",
+        "menu.pf.report.acoustics.tooltip",
+        "pf.debug.toggled",
+        "subtitles.pf.sulfur.crunch",
+        "menu.pf.global.all",
+        "menu.pf.global.players_and_hostiles",
+        "menu.pf.global.players_only",
+        "menu.pf.volume.tooltip",
+        "menu.pf.volume.player",
+        "menu.pf.volume.player.tooltip",
+        "menu.pf.volume.other_players",
+        "menu.pf.volume.other_players.tooltip",
+        "menu.pf.volume.running",
+        "menu.pf.volume.running.tooltip",
+        "menu.pf.stance.none.tooltip",
+        "menu.pf.stance.quadruped.tooltip",
+        "menu.pf.stance.biped.tooltip",
+        "menu.pf.stance.flying.tooltip",
+        "menu.pf.stance.flying_biped",
+        "menu.pf.stance.flying_biped.tooltip",
+        "pf.update.text",
+        "pf.update.checking",
+        "pf.update.updates_available",
+        "pf.update.up_to_date",
+        "subtitles.pf.chain",
+        "subtitles.pf.stone_crack",
+        "subtitles.pf.wax_squeak"
+      ]
     }
   ],
   "mcVersions": [
@@ -940,5 +971,5 @@
     "contributors": [],
     "builtinPercent": 93
   },
-  "updatedAt": "2026-12-12"
+  "updatedAt": "2026-12-16"
 }

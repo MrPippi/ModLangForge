@@ -92,5 +92,17 @@
   "kiwi.config.configUiPreference.jade": "Jade",
   "kiwi.config.configUiPreference.jade.desc": "優先使用 Jade 的設定畫面。",
   "kiwi.config.suppressExperimentalSettingsWarning": "略過實驗性設定警告",
-  "kiwi.config.suppressExperimentalSettingsWarning.desc": "加入世界時略過實驗性設定警告畫面"
+  "kiwi.config.suppressExperimentalSettingsWarning.desc": "加入世界時略過實驗性設定警告畫面",
+  "kiwi.config.debug.NBTTooltip": "NBT 提示",
+  "block.kiwi.first_block": "第一個方塊",
+  "block.kiwi.tex_block": "Tex 方塊",
+  "effect.kiwi.first_effect": "第一個效果",
+  "item.kiwi.first_item": "第一個物品",
+  "item.kiwi.item2": "物品2",
+  "item.kiwi.item3": "物品3",
+  "item.kiwi.item4": "物品4",
+  "item.kiwi.test_item": "測試物品",
+  "itemGroup.my_mod.items": "分頁",
+  "kiwi.config.modules.test": "測試",
+  "kiwi.config.modules.test2": "測試2"
 }

@@ -335,5 +335,7 @@
   "book.mysticalagriculture.entry.furnace": "熔爐",
   "book.mysticalagriculture.entry.furnace.page.1": "基本熔爐可以使用$(l:machines/machine_upgrades)機器升級$()來提升烹煮速度。它們以固體燃料運作，並有內部能量儲存緩衝。",
   "book.mysticalagriculture.entry.ore_infuser": "礦石灌注器",
-  "book.mysticalagriculture.entry.ore_infuser.page.1": "礦石灌注器用來將石頭方塊與精華結合，製作出礦石。它以固體燃料運作，並有內部能量儲存緩衝。$(br2)每次運作都會消耗一定數量的物品與能量來產生成品。"
+  "book.mysticalagriculture.entry.ore_infuser.page.1": "礦石灌注器用來將石頭方塊與精華結合，製作出礦石。它以固體燃料運作，並有內部能量儲存緩衝。$(br2)每次運作都會消耗一定數量的物品與能量來產生成品。",
+  "block.mysticalagriculture.awakened_supremium_furnace": "覺醒終極熔爐",
+  "container.mysticalagriculture.awakened_supremium_furnace": "覺醒終極熔爐"
 }

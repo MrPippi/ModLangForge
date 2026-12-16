@@ -2181,5 +2181,10 @@
   "tag.item.forge.storage_blocks.fiery": "烈焰儲存方塊",
   "tag.item.forge.storage_blocks.ironwood": "鐵木儲存方塊",
   "tag.item.forge.storage_blocks.knightmetal": "騎士金屬儲存方塊",
-  "tag.item.forge.storage_blocks.steeleaf": "鋼葉儲存方塊"
+  "tag.item.forge.storage_blocks.steeleaf": "鋼葉儲存方塊",
+  "block.twilightforest.death_tome_spawner": "死亡之書刷怪籠",
+  "block.twilightforest.empty_canopy_bookshelf": "空的蒼穹木書櫃",
+  "subtitles.twilightforest.item.scepter.drain": "生物爆炸",
+  "tag.item.forge.raw_materials.ironwood": "生鐵木",
+  "misc.twilightforest.ore_meter_exposed": "暴露：%s"
 }

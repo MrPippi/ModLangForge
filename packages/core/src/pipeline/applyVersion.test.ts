@@ -1,4 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
+import { keysNotNeededFor } from '../catalog/coverage';
 import { catalogModSchema } from '../catalog/schema';
 import { applyVersion, type ApplyVersionIO, fromModrinthVersion, type ModFiles, type PlatformBuild } from './index';
 
@@ -156,12 +157,12 @@ describe('applyVersion', () => {
     expect(io.files().meta.excludeKeyPrefixes).toEqual(['structure.other_mod.', 'config.test_']);
   });
 
-  it('does not write when a format code changed', async () => {
-    const io = memoryIO({ meta: baseMeta, en: { a: 'Apple %s' } }, { '2.1': { a: 'Apple %s %s' } });
-    const writeMod = vi.spyOn(io, 'writeMod');
-    const result = await applyVersion(io, 'demo', { mcVersion: '1.21.1', loader: 'neoforge', version: version('2.1') }, '2026-10-17');
-    expect(result.kind).toBe('conflict');
-    expect(writeMod).not.toHaveBeenCalled();
+  it('leaves out only the keys whose format code changed, so packs never ship a translation with the wrong arguments', async () => {
+    const io = memoryIO({ meta: baseMeta, en: { a: 'Apple %s', b: 'Banana' } }, { '3.0': { a: 'Apple %s %s', b: 'Banana' } });
+    const result = await applyVersion(io, 'demo', { mcVersion: '1.21.4', loader: 'neoforge', version: version('3.0') }, '2026-10-17');
+    expect(result).toMatchObject({ kind: 'written', addedKeys: 0, conflicts: [{ key: 'a', formatChanged: true }] });
+    expect(io.files().en).toEqual({ a: 'Apple %s', b: 'Banana' });
+    expect([...keysNotNeededFor(io.files().meta, '1.21.4')]).toEqual(['a']);
   });
 
   it('reports extraction failures as errors', async () => {

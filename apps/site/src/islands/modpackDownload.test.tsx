@@ -180,7 +180,7 @@ describe('buildModpackResourcePack', () => {
     const guide = { files: { 'guide/en_us/entries/a.json': JSON.stringify({ name: 'A' }) }, zh_tw: { 'guide/entries/a.json#name': '甲' } };
     const { zip } = (await download(packBody(), modBody('create', { guide })))!;
     expect(await readJson(zip, 'pack.mcmeta')).toMatchObject({ pack: { pack_format: 15 } });
-    expect(await readJson(zip, 'assets/create/lang/zh_tw.json')).toEqual({ a: '蘋果', b: 'Banana' });
+    expect(await readJson(zip, 'assets/create/lang/zh_tw.json')).toEqual({ a: '蘋果' });
     expect(await readJson(zip, 'assets/kubejs/lang/zh_tw.json')).toEqual({ 'item.kubejs.gear': '齒輪' });
     expect(await readJson(zip, 'assets/create/patchouli_books/guide/zh_tw/entries/a.json')).toEqual({ name: '甲' });
     expect(zipFileNames(zip)).toEqual([

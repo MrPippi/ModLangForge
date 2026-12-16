@@ -74,12 +74,12 @@ export function payloadToProject(p: ModPayload, mcVersion: string): ModProject {
   return catalogToProject(p.meta, en, p.zh_tw, p.guide ? { files: p.guide.files, zh: p.guide.zh_tw } : undefined);
 }
 
-/** 在瀏覽器內把一或多個模組（含手冊）打包成單一資源包 */
+/** 在瀏覽器內把一或多個模組（含手冊）打包成單一資源包；未翻譯的 key 不寫入，寫入英文會蓋掉模組內建的中文，不寫則由遊戲退回模組自己的文字 */
 export async function buildPack(payloads: readonly ModPayload[], mcVersion: string): Promise<ExportResult> {
   const projects = payloads.map((p) => payloadToProject(p, mcVersion));
   const result = await exportProjects(projects, {
     kind: 'merged-pack',
-    untranslated: 'keep-source',
+    untranslated: 'skip',
     mcVersion,
     description: `ModLangForge 繁中翻譯 · ${today()}`,
   });

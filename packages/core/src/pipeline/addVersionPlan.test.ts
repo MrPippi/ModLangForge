@@ -30,17 +30,15 @@ describe('format order changes (I1)', () => {
 describe('planAddVersion (I3)', () => {
   const en = { a: 'Apple', b: 'Banana %s' };
 
-  it('refuses to write when a format code changed', () => {
-    const plan = planAddVersion(meta, en, ref120, { a: 'Apple', b: 'Banana %s %s' }, '2026-10-15');
-    expect(plan.kind).toBe('refused');
-    expect(plan).not.toHaveProperty('meta');
-    expect(plan.conflicts.map((c) => c.key)).toEqual(['b']);
+  it('marks a key whose format code changed as not needed by that build and keeps the rest', () => {
+    const plan = planAddVersion(meta, en, ref120, { a: 'Apple', b: 'Banana %s %s', c: 'Cherry' }, '2026-10-15');
+    expect(plan.en).toEqual({ a: 'Apple', b: 'Banana %s', c: 'Cherry' });
+    expect(plan.meta.sourceVersions.find((v) => v.modVersion === '1.5')?.missingKeys).toEqual(['b']);
+    expect(plan.conflicts).toEqual([{ key: 'b', existing: 'Banana %s', incoming: 'Banana %s %s', formatChanged: true }]);
   });
 
   it('returns the merged meta and en_us to write otherwise', () => {
     const plan = planAddVersion(meta, en, ref120, { a: 'Red Apple', b: 'Banana %s', c: 'Cherry' }, '2026-10-15');
-    expect(plan.kind).toBe('write');
-    if (plan.kind !== 'write') return;
     expect(plan.en).toEqual({ a: 'Apple', b: 'Banana %s', c: 'Cherry' });
     expect(plan.meta).toMatchObject({ mcVersions: ['1.21.1', '1.20.1'], loaders: ['forge', 'neoforge'], updatedAt: '2026-10-15' });
     expect(plan.meta.sourceVersions.map((v) => v.missingKeys)).toEqual([['c'], []]);

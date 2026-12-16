@@ -93,8 +93,14 @@ describe('downloadPack', () => {
     const payloads = [await fetchModData('create', f), await fetchModData('old', f)] as ModPayload[];
     const result = await buildPack(payloads, '1.12.2');
     const zip = await JSZip.loadAsync(await result.blob.arrayBuffer());
-    expect(await zip.file('assets/old/lang/zh_tw.lang')?.async('string')).toBe('a=蘋果\nb=Banana\n');
+    expect(await zip.file('assets/old/lang/zh_tw.lang')?.async('string')).toBe('a=蘋果\n');
     expect(JSON.parse((await zip.file('pack.mcmeta')?.async('string')) ?? '{}').pack.pack_format).toBe(3);
+  });
+
+  it('leaves out untranslated keys, so English never replaces the translation built into the mod', async () => {
+    const payloads = [await fetchModData('create', fakeFetch({ create: body('create', ['1.20.1']) }))] as ModPayload[];
+    const zip = await JSZip.loadAsync(await (await buildPack(payloads, '1.20.1')).blob.arrayBuffer());
+    expect(JSON.parse((await zip.file('assets/create/lang/zh_tw.json')?.async('string')) ?? 'null')).toEqual({ a: '蘋果' });
   });
 
   it('leaves out keys the chosen version does not need, so the mod uses its built-in translation', async () => {
@@ -109,8 +115,8 @@ describe('downloadPack', () => {
     const payloads = [await fetchModData('bop', fakeFetch({ bop: withBuiltin }))] as ModPayload[];
     const lang = async (mc: string) => JSON.parse((await (await JSZip.loadAsync(await (await buildPack(payloads, mc)).blob.arrayBuffer()))
       .file('assets/bop/lang/zh_tw.json')?.async('string')) ?? '{}');
-    expect(await lang('26.1')).toEqual({ b: 'Banana' });
-    expect(await lang('1.21.1')).toEqual({ a: '蘋果', b: 'Banana' });
+    expect(await lang('26.1')).toEqual({});
+    expect(await lang('1.21.1')).toEqual({ a: '蘋果' });
   });
 
   it('builds a 1.21.10 pack with min_format and max_format', async () => {

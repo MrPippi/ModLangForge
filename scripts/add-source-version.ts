@@ -1,6 +1,6 @@
 /**
  * 把模組的另一個版本加入翻譯來源：下載 jar、以聯集合併 en_us、更新 mod.json 的 sourceVersions。
- * 格式碼衝突時不寫入任何檔案。
+ * 格式碼衝突的文字不併入，該版本的資源包不會提供這些文字的翻譯。
  * 用法：npm run add:version -- --mod <modId> --mc <mcVersion> --loader <forge|neoforge|fabric|quilt>
  */
 import { parseArgs } from 'node:util';
@@ -40,11 +40,8 @@ async function main(): Promise<void> {
   const result = await applyVersion(fileIO, mod, { mcVersion: mc, loader, version }, new Date().toLocaleDateString('sv-SE'));
   if (result.kind === 'error') throw new Error(result.message);
   reportConflicts(result.conflicts);
-  if (result.kind === 'conflict') {
-    console.error('有格式碼衝突，未寫入任何檔案；請人工決定是否拆分版本或改寫原文。');
-    process.exitCode = 1;
-    return;
-  }
+  const skipped = result.conflicts.filter((c) => c.formatChanged).length;
+  if (skipped > 0) console.warn(`有 ${skipped} 個 key 的格式碼與既有原文不同，這個版本不提供這些文字的翻譯`);
   for (const old of result.replaced) console.log(`已取代舊建置 ${old.modVersion ?? '（未記錄版本）'}（${old.mcVersion} ${old.loader}）`);
   console.log(`已加入 ${version.modVersion}（${mc} ${loader}）：新增 ${result.addedKeys} 個 key（沿用譯文 ${result.reusedKeys} 個）、${result.conflicts.length} 個原文差異`);
 }

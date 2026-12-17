@@ -10,7 +10,7 @@ const report: TrackReport = {
     { modId: 'jei', target: { kind: 'add', mcVersion: '1.21.4', loader: 'fabric', version: ver('19.0') },
       result: { kind: 'written', addedKeys: 0, reusedKeys: 0, conflicts: [], replaced: [] } },
     { modId: 'balm', target: { kind: 'add', mcVersion: '1.21.4', loader: 'forge', version: ver('21.0') },
-      result: { kind: 'conflict', conflicts: [{ key: 'a.b', existing: '%s', incoming: '%d', formatChanged: true }] } },
+      result: { kind: 'written', addedKeys: 0, reusedKeys: 0, replaced: [], conflicts: [{ key: 'a.b', existing: '%s', incoming: '%d', formatChanged: true }, { key: 'c.d', existing: 'A', incoming: 'B', formatChanged: false }] } },
     { modId: 'moonlight', target: { kind: 'add', mcVersion: '1.20.1', loader: 'forge', version: ver('2.0') },
       result: { kind: 'error', message: 'HTTP 503' } },
   ],
@@ -23,9 +23,9 @@ describe('renderTrackSummary', () => {
 
   it('summarises counts', () => {
     expect(md).toContain('- 更新已收錄組合：1 組');
-    expect(md).toContain('- 新增組合：1 組');
+    expect(md).toContain('- 新增組合：2 組');
     expect(md).toContain('- 新增英文 key：12 個');
-    expect(md).toContain('- 衝突未寫入：1 組');
+    expect(md).toContain('- 有格式碼衝突：1 組（只略過衝突的文字）');
     expect(md).toContain('- 錯誤：1 組');
     expect(md).toContain('- 超過上限、留到下次：7 組');
   });

@@ -1,5 +1,4 @@
 import { z } from 'zod';
-import type { ModProject } from '@mlf/core';
 import { exportProjects, type ExportResult, questFiles } from '@mlf/core/export';
 import { noProtoKey, questApiSchema, questProject, questTranslations } from '@mlf/core/ftbquests';
 import {
@@ -57,21 +56,16 @@ export function modpackPackFileName(id: string, mcVersion: string): string {
   return `${id}-zh_tw-${mcVersion}.zip`;
 }
 
-/** 未翻譯的 KubeJS 條目不寫入：遊戲本來就會退回 KubeJS 自己的英文，寫入只會蓋掉既有的中文 */
-function translatedOnly(project: ModProject): ModProject {
-  return { ...project, entries: project.entries.filter((e) => e.target !== '') };
-}
-
-/** 已收錄模組（含手冊）＋ KubeJS 譯文合成一個資源包，下載的檔案本身就是資源包；資源包格式（pack.mcmeta）依整合包的 Minecraft 版本；沒有任何內容時為 null */
+/** 已收錄模組（含手冊）＋ KubeJS 譯文合成一個資源包（未翻譯的不寫入，理由同 buildPack），下載的檔案本身就是資源包；資源包格式（pack.mcmeta）依整合包的 Minecraft 版本；沒有任何內容時為 null */
 export async function buildModpackResourcePack(pack: ModpackPayload, mods: readonly ModPayload[]): Promise<ExportResult | null> {
   const projects = [
     ...mods.map((m) => payloadToProject(m, pack.meta.source.mcVersion)),
-    ...kubejsProjects(modpackRef(pack.meta), pack.kubejs, 0).map(translatedOnly),
+    ...kubejsProjects(modpackRef(pack.meta), pack.kubejs, 0),
   ];
   if (projects.length === 0) return null;
   const result = await exportProjects(projects, {
     kind: 'merged-pack',
-    untranslated: 'keep-source',
+    untranslated: 'skip',
     mcVersion: pack.meta.source.mcVersion,
     description: `ModLangForge 繁中翻譯 · ${pack.meta.name} · ${new Date().toISOString().slice(0, 10)}`,
   });

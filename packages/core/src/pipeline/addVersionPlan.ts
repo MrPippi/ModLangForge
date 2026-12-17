@@ -1,19 +1,17 @@
 import type { CatalogMod, SourceVersion } from '../catalog/schema';
 import { PACK_FORMATS } from '../export/packFormats';
 import type { DetectedMod } from '../types';
-import { addSourceVersion, type KeyConflict, type SourceRef, withSourceVersions } from './addSourceVersion';
+import { addSourceVersion, findKeyConflicts, type KeyConflict, type SourceRef, withSourceVersions } from './addSourceVersion';
 import { JSON_LANG_MIN_PACK_FORMAT } from './modrinth';
 
-export type AddVersionPlan =
-  | { readonly kind: 'refused'; readonly conflicts: readonly KeyConflict[] }
-  | {
-      readonly kind: 'write';
-      readonly meta: CatalogMod;
-      readonly en: Readonly<Record<string, string>>;
-      readonly addedKeys: readonly string[];
-      readonly conflicts: readonly KeyConflict[];
-      readonly replaced: readonly SourceVersion[];
-    };
+export interface AddVersionPlan {
+  readonly meta: CatalogMod;
+  readonly en: Readonly<Record<string, string>>;
+  readonly addedKeys: readonly string[];
+  /** 原文不同的 key；formatChanged 者不算這個建置擁有的 key */
+  readonly conflicts: readonly KeyConflict[];
+  readonly replaced: readonly SourceVersion[];
+}
 
 /** 在下載 jar 之前檢查參數；回傳錯誤訊息，合法時回傳 null */
 export function validateAddVersionArgs(meta: Pick<CatalogMod, 'format'>, mcVersion: string): string | null {
@@ -30,7 +28,10 @@ export function selectNamespace(mods: readonly DetectedMod[], modId: string): De
   return mods.find((m) => m.modId === modId && m.format === 'json' && m.order.length > 0);
 }
 
-/** 決定要寫入的內容；有格式碼衝突時拒絕，呼叫端不得寫入任何檔案 */
+/**
+ * 決定要寫入的內容。同一個 key 只能有一份原文：格式碼改變的 key 若沿用既有譯文，參數會錯位，
+ * 因此記為這個建置不需要的 key（missingKeys），資源包不放，遊戲會用模組自己的文字；其餘 key 照常併入。
+ */
 export function planAddVersion(
   meta: CatalogMod,
   en: Readonly<Record<string, string>>,
@@ -38,14 +39,15 @@ export function planAddVersion(
   incoming: Readonly<Record<string, string>>,
   today: string,
 ): AddVersionPlan {
-  const result = addSourceVersion({ en, sourceVersions: meta.sourceVersions }, ref, incoming);
-  if (result.conflicts.some((c) => c.formatChanged)) return { kind: 'refused', conflicts: result.conflicts };
+  const conflicts = findKeyConflicts(en, incoming);
+  const skipped = new Set(conflicts.filter((c) => c.formatChanged).map((c) => c.key));
+  const compatible = Object.fromEntries(Object.entries(incoming).filter(([key]) => !skipped.has(key)));
+  const result = addSourceVersion({ en, sourceVersions: meta.sourceVersions }, ref, compatible);
   return {
-    kind: 'write',
     meta: withSourceVersions(meta, result.sourceVersions, today),
     en: result.en,
     addedKeys: result.addedKeys,
-    conflicts: result.conflicts,
+    conflicts,
     replaced: result.replaced,
   };
 }

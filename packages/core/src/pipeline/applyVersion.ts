@@ -66,7 +66,6 @@ export interface ApplyTarget {
 
 export type ApplyResult =
   | { readonly kind: 'written'; readonly addedKeys: number; readonly reusedKeys: number; readonly conflicts: readonly KeyConflict[]; readonly replaced: readonly SourceVersion[] }
-  | { readonly kind: 'conflict'; readonly conflicts: readonly KeyConflict[] }
   | { readonly kind: 'error'; readonly message: string };
 
 /** 最新 MC 版本有收錄的載入器中最優先的一個；各載入器的 jar 內建繁中可能不同，只看這一個以免數字隨處理順序跳動 */
@@ -88,7 +87,7 @@ function withLatestBuiltinPercent(meta: CatalogMod, target: ApplyTarget, builtin
   return { ...meta, translation: { ...meta.translation, builtinPercent } };
 }
 
-/** 把一個平台版本併入模組資料；格式碼衝突時不寫入；任何例外轉為 error 結果 */
+/** 把一個平台版本併入模組資料；格式碼衝突的 key 不併入（見 planAddVersion）；任何例外轉為 error 結果 */
 export async function applyVersion(io: ApplyVersionIO, modId: string, target: ApplyTarget, today: string): Promise<ApplyResult> {
   try {
     const { meta, en, zh } = await io.readMod(modId);
@@ -98,7 +97,6 @@ export async function applyVersion(io: ApplyVersionIO, modId: string, target: Ap
     const incoming = incomingFor(meta, en, extracted);
     const ref = { modVersion: target.version.modVersion, mcVersion: target.mcVersion, loader: target.loader };
     const plan = planAddVersion(meta, en, ref, incoming, today);
-    if (plan.kind === 'refused') return { kind: 'conflict', conflicts: plan.conflicts };
     const reused = zh ? reuseTranslations(plan.en, zh, plan.addedKeys) : {};
     const reusedKeys = Object.keys(reused).length;
     await io.writeMod(modId, {

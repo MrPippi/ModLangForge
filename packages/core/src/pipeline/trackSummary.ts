@@ -66,13 +66,16 @@ function pendingTranslation(written: readonly { readonly modId: string; readonly
 
 export function renderTrackSummary(report: TrackReport): string {
   const written = report.entries.flatMap((e) => (e.result.kind === 'written' ? [{ ...e, added: e.result.addedKeys, reused: e.result.reusedKeys, replaced: e.result.replaced }] : []));
-  const conflicts = report.entries.flatMap((e) => (e.result.kind === 'conflict' ? [{ ...e, keys: e.result.conflicts.filter((c) => c.formatChanged).map((c) => c.key) }] : []));
+  const conflicts = report.entries.flatMap((e) => {
+    const keys = e.result.kind === 'written' ? e.result.conflicts.filter((c) => c.formatChanged).map((c) => c.key) : [];
+    return keys.length > 0 ? [{ ...e, keys }] : [];
+  });
   const errors = report.entries.flatMap((e) => (e.result.kind === 'error' ? [{ ...e, message: e.result.message }] : []));
   const counts = [
     `- 更新已收錄組合：${written.filter((w) => w.target.kind === 'update').length} 組`,
     `- 新增組合：${written.filter((w) => w.target.kind === 'add').length} 組`,
     `- 新增英文 key：${written.reduce((sum, w) => sum + w.added, 0)} 個（其中 ${written.reduce((sum, w) => sum + w.reused, 0)} 個英文與既有 key 相同，已沿用譯文）`,
-    `- 衝突未寫入：${conflicts.length} 組`,
+    `- 有格式碼衝突：${conflicts.length} 組${conflicts.length > 0 ? '（只略過衝突的文字）' : ''}`,
     `- 錯誤：${errors.length} 組`,
     `- 超過上限、留到下次：${report.deferred} 組`,
     ...(report.unread ? [`- 尚未讀到 jar、先當成需要全部文字：${report.unread} 組`] : []),
@@ -83,7 +86,7 @@ export function renderTrackSummary(report: TrackReport): string {
       ...written.map((w) => `| ${w.modId} | ${combo(w.target)} | ${versionCell(w.target, w.replaced)} | ${w.added} | ${w.reused} |`)]),
     ...section('需要補翻譯', pendingTranslation(written)),
     ...section('內建繁中條目重新檢查', builtinLines(report.builtin ?? [])),
-    ...section('衝突（未寫入，需人工處理）', conflicts.map((c) => `- ${c.modId} ${combo(c.target)} ${c.target.version.modVersion}：${c.keys.map((k) => `\`${k}\``).join('、')}`)),
+    ...section('格式碼衝突（這些文字在該版本不提供翻譯，其餘照常寫入）', conflicts.map((c) => `- ${c.modId} ${combo(c.target)} ${c.target.version.modVersion}：${c.keys.map((k) => `\`${k}\``).join('、')}`)),
     ...section('錯誤', errors.map((e) => `- ${e.modId} ${combo(e.target)} ${e.target.version.modVersion}：${e.message}`)),
     ...section('略過的模組', report.skipped.map((s) => `- ${s.modId}：${s.reason}`)),
   ].join('\n');

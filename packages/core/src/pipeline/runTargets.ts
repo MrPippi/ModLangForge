@@ -10,7 +10,7 @@ const groupKey = ({ modId, target }: ModTarget): string => [target.kind, target.
 
 /**
  * 依序套用已排序的目標，直到成功寫入 maxWrites 個或用完嘗試次數。
- * 只有成功寫入才計入上限，持續失敗（衝突、無 jar）的目標不會占滿每次的名額。
+ * 只有成功寫入才計入上限，持續失敗（例如無 jar）的目標不會占滿每次的名額。
  * 同一模組同一 MC 版本的載入器一次做完（可能略超過上限），避免只加入其中一個載入器、漏掉其他載入器需要的譯文。
  */
 export async function runWithinBudget(

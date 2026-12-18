@@ -311,7 +311,7 @@
   "configuration.mekanism.gear.meka_suit.energy_usage.vision": "視覺增強",
   "configuration.mekanism.gear.meka_suit.energy_usage.vision.tooltip": "使用視覺增強時，MekaSuit 每刻的能量消耗（焦耳）。",
   "configuration.mekanism.gear.meka_suit.gravitational_vibrations": "重力震動",
-  "configuration.mekanism.gear.meka_suit.gravitational_vibrations.tooltip": "重力調節單元使用時，是否會產生可被幽匿感測體與幽匿尖嘯體偵測到的震動。",
+  "configuration.mekanism.gear.meka_suit.gravitational_vibrations.tooltip": "重力調節單元使用時，是否會產生可被伏聆振測器與伏聆嘯口偵測到的震動。",
   "configuration.mekanism.gear.meka_suit.jetpack.capacity": "噴射背包氫氣容量",
   "configuration.mekanism.gear.meka_suit.jetpack.capacity.tooltip": "每個已安裝的噴射背包單元可儲存的氫氣最大量（mB）。",
   "configuration.mekanism.gear.meka_suit.jetpack.transfer_rate": "噴射背包傳輸速率",

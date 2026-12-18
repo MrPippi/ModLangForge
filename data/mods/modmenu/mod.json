@@ -279,6 +279,45 @@
         "modmenu.modrinth.v2_removed.description",
         "modmenu.bluesky"
       ]
+    },
+    {
+      "modVersion": "9.2.0",
+      "mcVersion": "1.20.4",
+      "loader": "fabric",
+      "missingKeys": [
+        "option.modmenu.game_menu_button_style.insert",
+        "option.modmenu.game_menu_button_style.replace",
+        "option.modmenu.sorting.has_update",
+        "modmenu.modrinth.v2_removed.title",
+        "modmenu.modrinth.v2_removed.description",
+        "modmenu.bluesky"
+      ]
+    },
+    {
+      "modVersion": "7.2.2",
+      "mcVersion": "1.20.1",
+      "loader": "fabric",
+      "missingKeys": [
+        "modmenu.install_version",
+        "modmenu.downloadLink",
+        "modmenu.credits.role.author",
+        "modmenu.credits.role.contributor",
+        "modmenu.credits.role.translator",
+        "modmenu.credits.role.maintainer",
+        "modmenu.credits.role.playtester",
+        "modmenu.credits.role.illustrator",
+        "modmenu.credits.role.owner",
+        "option.modmenu.game_menu_button_style.insert",
+        "option.modmenu.game_menu_button_style.replace",
+        "option.modmenu.update_channel",
+        "option.modmenu.update_channel.alpha",
+        "option.modmenu.update_channel.beta",
+        "option.modmenu.update_channel.release",
+        "option.modmenu.sorting.has_update",
+        "modmenu.modrinth.v2_removed.title",
+        "modmenu.modrinth.v2_removed.description",
+        "modmenu.bluesky"
+      ]
     }
   ],
   "mcVersions": [
@@ -316,5 +355,5 @@
     "contributors": [],
     "builtinPercent": 100
   },
-  "updatedAt": "2026-12-12"
+  "updatedAt": "2026-12-15"
 }

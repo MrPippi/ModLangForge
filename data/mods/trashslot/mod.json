@@ -38,7 +38,8 @@
         "trashslot.hint.deletedWhileHidden",
         "trashslot.hint.deletionDenied",
         "trashslot.hint.locked",
-        "trashslot.hint.unlocked"
+        "trashslot.hint.unlocked",
+        "key.trashslot.toggle_lock"
       ]
     },
     {
@@ -68,7 +69,8 @@
         "trashslot.hint.deletedWhileHidden",
         "trashslot.hint.deletionDenied",
         "trashslot.hint.locked",
-        "trashslot.hint.unlocked"
+        "trashslot.hint.unlocked",
+        "key.trashslot.toggle_lock"
       ]
     },
     {
@@ -98,7 +100,8 @@
         "trashslot.hint.deletedWhileHidden",
         "trashslot.hint.deletionDenied",
         "trashslot.hint.locked",
-        "trashslot.hint.unlocked"
+        "trashslot.hint.unlocked",
+        "key.trashslot.toggle_lock"
       ]
     },
     {
@@ -128,7 +131,8 @@
         "trashslot.hint.deletedWhileHidden",
         "trashslot.hint.deletionDenied",
         "trashslot.hint.locked",
-        "trashslot.hint.unlocked"
+        "trashslot.hint.unlocked",
+        "key.trashslot.toggle_lock"
       ]
     },
     {
@@ -158,7 +162,8 @@
         "trashslot.hint.deletedWhileHidden",
         "trashslot.hint.deletionDenied",
         "trashslot.hint.locked",
-        "trashslot.hint.unlocked"
+        "trashslot.hint.unlocked",
+        "key.trashslot.toggle_lock"
       ]
     },
     {
@@ -188,7 +193,8 @@
         "trashslot.hint.deletedWhileHidden",
         "trashslot.hint.deletionDenied",
         "trashslot.hint.locked",
-        "trashslot.hint.unlocked"
+        "trashslot.hint.unlocked",
+        "key.trashslot.toggle_lock"
       ]
     },
     {
@@ -223,7 +229,8 @@
         "trashslot.hint.deletedWhileHidden",
         "trashslot.hint.deletionDenied",
         "trashslot.hint.locked",
-        "trashslot.hint.unlocked"
+        "trashslot.hint.unlocked",
+        "key.trashslot.toggle_lock"
       ]
     },
     {
@@ -255,7 +262,8 @@
         "trashslot.hint.deletedWhileHidden",
         "trashslot.hint.deletionDenied",
         "trashslot.hint.locked",
-        "trashslot.hint.unlocked"
+        "trashslot.hint.unlocked",
+        "key.trashslot.toggle_lock"
       ]
     },
     {
@@ -287,7 +295,8 @@
         "trashslot.hint.deletedWhileHidden",
         "trashslot.hint.deletionDenied",
         "trashslot.hint.locked",
-        "trashslot.hint.unlocked"
+        "trashslot.hint.unlocked",
+        "key.trashslot.toggle_lock"
       ]
     },
     {
@@ -319,7 +328,8 @@
         "trashslot.hint.deletedWhileHidden",
         "trashslot.hint.deletionDenied",
         "trashslot.hint.locked",
-        "trashslot.hint.unlocked"
+        "trashslot.hint.unlocked",
+        "key.trashslot.toggle_lock"
       ]
     },
     {
@@ -351,7 +361,8 @@
         "trashslot.hint.deletedWhileHidden",
         "trashslot.hint.deletionDenied",
         "trashslot.hint.locked",
-        "trashslot.hint.unlocked"
+        "trashslot.hint.unlocked",
+        "key.trashslot.toggle_lock"
       ]
     },
     {
@@ -383,7 +394,8 @@
         "trashslot.hint.deletedWhileHidden",
         "trashslot.hint.deletionDenied",
         "trashslot.hint.locked",
-        "trashslot.hint.unlocked"
+        "trashslot.hint.unlocked",
+        "key.trashslot.toggle_lock"
       ]
     },
     {
@@ -415,7 +427,8 @@
         "trashslot.hint.deletedWhileHidden",
         "trashslot.hint.deletionDenied",
         "trashslot.hint.locked",
-        "trashslot.hint.unlocked"
+        "trashslot.hint.unlocked",
+        "key.trashslot.toggle_lock"
       ]
     },
     {
@@ -447,7 +460,8 @@
         "trashslot.hint.deletedWhileHidden",
         "trashslot.hint.deletionDenied",
         "trashslot.hint.locked",
-        "trashslot.hint.unlocked"
+        "trashslot.hint.unlocked",
+        "key.trashslot.toggle_lock"
       ]
     },
     {
@@ -479,7 +493,8 @@
         "trashslot.hint.deletedWhileHidden",
         "trashslot.hint.deletionDenied",
         "trashslot.hint.locked",
-        "trashslot.hint.unlocked"
+        "trashslot.hint.unlocked",
+        "key.trashslot.toggle_lock"
       ]
     },
     {
@@ -511,7 +526,8 @@
         "trashslot.hint.deletedWhileHidden",
         "trashslot.hint.deletionDenied",
         "trashslot.hint.locked",
-        "trashslot.hint.unlocked"
+        "trashslot.hint.unlocked",
+        "key.trashslot.toggle_lock"
       ]
     },
     {
@@ -543,7 +559,8 @@
         "trashslot.hint.deletedWhileHidden",
         "trashslot.hint.deletionDenied",
         "trashslot.hint.locked",
-        "trashslot.hint.unlocked"
+        "trashslot.hint.unlocked",
+        "key.trashslot.toggle_lock"
       ]
     },
     {
@@ -575,7 +592,8 @@
         "trashslot.hint.deletedWhileHidden",
         "trashslot.hint.deletionDenied",
         "trashslot.hint.locked",
-        "trashslot.hint.unlocked"
+        "trashslot.hint.unlocked",
+        "key.trashslot.toggle_lock"
       ]
     },
     {
@@ -607,7 +625,8 @@
         "trashslot.hint.deletedWhileHidden",
         "trashslot.hint.deletionDenied",
         "trashslot.hint.locked",
-        "trashslot.hint.unlocked"
+        "trashslot.hint.unlocked",
+        "key.trashslot.toggle_lock"
       ]
     },
     {
@@ -639,7 +658,8 @@
         "trashslot.hint.deletedWhileHidden",
         "trashslot.hint.deletionDenied",
         "trashslot.hint.locked",
-        "trashslot.hint.unlocked"
+        "trashslot.hint.unlocked",
+        "key.trashslot.toggle_lock"
       ]
     },
     {
@@ -671,7 +691,8 @@
         "trashslot.hint.deletedWhileHidden",
         "trashslot.hint.deletionDenied",
         "trashslot.hint.locked",
-        "trashslot.hint.unlocked"
+        "trashslot.hint.unlocked",
+        "key.trashslot.toggle_lock"
       ]
     },
     {
@@ -704,7 +725,8 @@
         "trashslot.hint.deletedWhileHidden",
         "trashslot.hint.deletionDenied",
         "trashslot.hint.locked",
-        "trashslot.hint.unlocked"
+        "trashslot.hint.unlocked",
+        "key.trashslot.toggle_lock"
       ]
     },
     {
@@ -737,7 +759,8 @@
         "trashslot.hint.deletedWhileHidden",
         "trashslot.hint.deletionDenied",
         "trashslot.hint.locked",
-        "trashslot.hint.unlocked"
+        "trashslot.hint.unlocked",
+        "key.trashslot.toggle_lock"
       ]
     },
     {
@@ -770,7 +793,8 @@
         "trashslot.hint.deletedWhileHidden",
         "trashslot.hint.deletionDenied",
         "trashslot.hint.locked",
-        "trashslot.hint.unlocked"
+        "trashslot.hint.unlocked",
+        "key.trashslot.toggle_lock"
       ]
     },
     {
@@ -803,7 +827,8 @@
         "trashslot.hint.deletedWhileHidden",
         "trashslot.hint.deletionDenied",
         "trashslot.hint.locked",
-        "trashslot.hint.unlocked"
+        "trashslot.hint.unlocked",
+        "key.trashslot.toggle_lock"
       ]
     },
     {
@@ -836,7 +861,8 @@
         "trashslot.hint.deletedWhileHidden",
         "trashslot.hint.deletionDenied",
         "trashslot.hint.locked",
-        "trashslot.hint.unlocked"
+        "trashslot.hint.unlocked",
+        "key.trashslot.toggle_lock"
       ]
     },
     {
@@ -869,7 +895,8 @@
         "trashslot.hint.deletedWhileHidden",
         "trashslot.hint.deletionDenied",
         "trashslot.hint.locked",
-        "trashslot.hint.unlocked"
+        "trashslot.hint.unlocked",
+        "key.trashslot.toggle_lock"
       ]
     },
     {
@@ -880,7 +907,8 @@
         "tooltip.trashslot.destroy_item",
         "tooltip.trashslot.trash_item",
         "key.category.trashslot.default",
-        "key.categories.trashslot.default"
+        "key.categories.trashslot.default",
+        "key.trashslot.toggle_lock"
       ]
     },
     {
@@ -891,7 +919,8 @@
         "tooltip.trashslot.destroy_item",
         "tooltip.trashslot.trash_item",
         "key.category.trashslot.default",
-        "key.categories.trashslot.default"
+        "key.categories.trashslot.default",
+        "key.trashslot.toggle_lock"
       ]
     },
     {
@@ -902,7 +931,8 @@
         "tooltip.trashslot.destroy_item",
         "tooltip.trashslot.trash_item",
         "key.category.trashslot.default",
-        "key.categories.trashslot.default"
+        "key.categories.trashslot.default",
+        "key.trashslot.toggle_lock"
       ]
     },
     {
@@ -913,7 +943,56 @@
         "tooltip.trashslot.destroy_item",
         "tooltip.trashslot.trash_item",
         "key.category.trashslot.default",
-        "key.categories.trashslot.default"
+        "key.categories.trashslot.default",
+        "key.trashslot.toggle_lock"
+      ]
+    },
+    {
+      "modVersion": "16.0.1+neoforge-1.20.4",
+      "mcVersion": "1.20.4",
+      "loader": "neoforge",
+      "missingKeys": [
+        "tooltip.trashslot.destroy_item",
+        "tooltip.trashslot.trash_item",
+        "key.category.trashslot.default",
+        "key.categories.trashslot.default",
+        "key.trashslot.toggle_lock"
+      ]
+    },
+    {
+      "modVersion": "16.0.1+fabric-1.20.4",
+      "mcVersion": "1.20.4",
+      "loader": "fabric",
+      "missingKeys": [
+        "tooltip.trashslot.destroy_item",
+        "tooltip.trashslot.trash_item",
+        "key.category.trashslot.default",
+        "key.categories.trashslot.default",
+        "key.trashslot.toggle_lock"
+      ]
+    },
+    {
+      "modVersion": "15.1.5+forge-1.20.1",
+      "mcVersion": "1.20.1",
+      "loader": "forge",
+      "missingKeys": [
+        "tooltip.trashslot.destroy_item",
+        "tooltip.trashslot.trash_item",
+        "key.category.trashslot.default",
+        "key.categories.trashslot.default",
+        "key.trashslot.toggleLock"
+      ]
+    },
+    {
+      "modVersion": "15.1.5+fabric-1.20.1",
+      "mcVersion": "1.20.1",
+      "loader": "fabric",
+      "missingKeys": [
+        "tooltip.trashslot.destroy_item",
+        "tooltip.trashslot.trash_item",
+        "key.category.trashslot.default",
+        "key.categories.trashslot.default",
+        "key.trashslot.toggleLock"
       ]
     }
   ],
@@ -952,5 +1031,5 @@
     "contributors": [],
     "builtinPercent": 81
   },
-  "updatedAt": "2026-12-14"
+  "updatedAt": "2026-12-15"
 }

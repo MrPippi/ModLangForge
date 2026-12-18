@@ -40,7 +40,10 @@
         "config.farmingforblockheads.fertilizerRegressionChance",
         "config.farmingforblockheads.fertilizerRegressionChance.tooltip",
         "config.farmingforblockheads.treatMerchantsLikeBabies",
-        "config.farmingforblockheads.treatMerchantsLikeBabies.tooltip"
+        "config.farmingforblockheads.treatMerchantsLikeBabies.tooltip",
+        "tooltip.farmingforblockheads:trait_stable",
+        "tooltip.farmingforblockheads:trait_healthy",
+        "tooltip.farmingforblockheads:trait_rich"
       ]
     },
     {
@@ -70,7 +73,10 @@
         "config.farmingforblockheads.fertilizerRegressionChance",
         "config.farmingforblockheads.fertilizerRegressionChance.tooltip",
         "config.farmingforblockheads.treatMerchantsLikeBabies",
-        "config.farmingforblockheads.treatMerchantsLikeBabies.tooltip"
+        "config.farmingforblockheads.treatMerchantsLikeBabies.tooltip",
+        "tooltip.farmingforblockheads:trait_stable",
+        "tooltip.farmingforblockheads:trait_healthy",
+        "tooltip.farmingforblockheads:trait_rich"
       ]
     },
     {
@@ -100,7 +106,10 @@
         "config.farmingforblockheads.fertilizerRegressionChance",
         "config.farmingforblockheads.fertilizerRegressionChance.tooltip",
         "config.farmingforblockheads.treatMerchantsLikeBabies",
-        "config.farmingforblockheads.treatMerchantsLikeBabies.tooltip"
+        "config.farmingforblockheads.treatMerchantsLikeBabies.tooltip",
+        "tooltip.farmingforblockheads:trait_stable",
+        "tooltip.farmingforblockheads:trait_healthy",
+        "tooltip.farmingforblockheads:trait_rich"
       ]
     },
     {
@@ -130,7 +139,10 @@
         "config.farmingforblockheads.fertilizerRegressionChance",
         "config.farmingforblockheads.fertilizerRegressionChance.tooltip",
         "config.farmingforblockheads.treatMerchantsLikeBabies",
-        "config.farmingforblockheads.treatMerchantsLikeBabies.tooltip"
+        "config.farmingforblockheads.treatMerchantsLikeBabies.tooltip",
+        "tooltip.farmingforblockheads:trait_stable",
+        "tooltip.farmingforblockheads:trait_healthy",
+        "tooltip.farmingforblockheads:trait_rich"
       ]
     },
     {
@@ -160,7 +172,10 @@
         "config.farmingforblockheads.fertilizerRegressionChance",
         "config.farmingforblockheads.fertilizerRegressionChance.tooltip",
         "config.farmingforblockheads.treatMerchantsLikeBabies",
-        "config.farmingforblockheads.treatMerchantsLikeBabies.tooltip"
+        "config.farmingforblockheads.treatMerchantsLikeBabies.tooltip",
+        "tooltip.farmingforblockheads:trait_stable",
+        "tooltip.farmingforblockheads:trait_healthy",
+        "tooltip.farmingforblockheads:trait_rich"
       ]
     },
     {
@@ -190,7 +205,10 @@
         "config.farmingforblockheads.fertilizerRegressionChance",
         "config.farmingforblockheads.fertilizerRegressionChance.tooltip",
         "config.farmingforblockheads.treatMerchantsLikeBabies",
-        "config.farmingforblockheads.treatMerchantsLikeBabies.tooltip"
+        "config.farmingforblockheads.treatMerchantsLikeBabies.tooltip",
+        "tooltip.farmingforblockheads:trait_stable",
+        "tooltip.farmingforblockheads:trait_healthy",
+        "tooltip.farmingforblockheads:trait_rich"
       ]
     },
     {
@@ -254,7 +272,10 @@
         "config.farmingforblockheads.fertilizerRegressionChance",
         "config.farmingforblockheads.fertilizerRegressionChance.tooltip",
         "config.farmingforblockheads.treatMerchantsLikeBabies",
-        "config.farmingforblockheads.treatMerchantsLikeBabies.tooltip"
+        "config.farmingforblockheads.treatMerchantsLikeBabies.tooltip",
+        "tooltip.farmingforblockheads:trait_stable",
+        "tooltip.farmingforblockheads:trait_healthy",
+        "tooltip.farmingforblockheads:trait_rich"
       ]
     },
     {
@@ -318,7 +339,10 @@
         "config.farmingforblockheads.fertilizerRegressionChance",
         "config.farmingforblockheads.fertilizerRegressionChance.tooltip",
         "config.farmingforblockheads.treatMerchantsLikeBabies",
-        "config.farmingforblockheads.treatMerchantsLikeBabies.tooltip"
+        "config.farmingforblockheads.treatMerchantsLikeBabies.tooltip",
+        "tooltip.farmingforblockheads:trait_stable",
+        "tooltip.farmingforblockheads:trait_healthy",
+        "tooltip.farmingforblockheads:trait_rich"
       ]
     },
     {
@@ -382,7 +406,10 @@
         "config.farmingforblockheads.fertilizerRegressionChance",
         "config.farmingforblockheads.fertilizerRegressionChance.tooltip",
         "config.farmingforblockheads.treatMerchantsLikeBabies",
-        "config.farmingforblockheads.treatMerchantsLikeBabies.tooltip"
+        "config.farmingforblockheads.treatMerchantsLikeBabies.tooltip",
+        "tooltip.farmingforblockheads:trait_stable",
+        "tooltip.farmingforblockheads:trait_healthy",
+        "tooltip.farmingforblockheads:trait_rich"
       ]
     },
     {
@@ -446,7 +473,10 @@
         "config.farmingforblockheads.fertilizerRegressionChance",
         "config.farmingforblockheads.fertilizerRegressionChance.tooltip",
         "config.farmingforblockheads.treatMerchantsLikeBabies",
-        "config.farmingforblockheads.treatMerchantsLikeBabies.tooltip"
+        "config.farmingforblockheads.treatMerchantsLikeBabies.tooltip",
+        "tooltip.farmingforblockheads:trait_stable",
+        "tooltip.farmingforblockheads:trait_healthy",
+        "tooltip.farmingforblockheads:trait_rich"
       ]
     },
     {
@@ -510,7 +540,10 @@
         "config.farmingforblockheads.fertilizerRegressionChance",
         "config.farmingforblockheads.fertilizerRegressionChance.tooltip",
         "config.farmingforblockheads.treatMerchantsLikeBabies",
-        "config.farmingforblockheads.treatMerchantsLikeBabies.tooltip"
+        "config.farmingforblockheads.treatMerchantsLikeBabies.tooltip",
+        "tooltip.farmingforblockheads:trait_stable",
+        "tooltip.farmingforblockheads:trait_healthy",
+        "tooltip.farmingforblockheads:trait_rich"
       ]
     },
     {
@@ -574,7 +607,10 @@
         "config.farmingforblockheads.fertilizerRegressionChance",
         "config.farmingforblockheads.fertilizerRegressionChance.tooltip",
         "config.farmingforblockheads.treatMerchantsLikeBabies",
-        "config.farmingforblockheads.treatMerchantsLikeBabies.tooltip"
+        "config.farmingforblockheads.treatMerchantsLikeBabies.tooltip",
+        "tooltip.farmingforblockheads:trait_stable",
+        "tooltip.farmingforblockheads:trait_healthy",
+        "tooltip.farmingforblockheads:trait_rich"
       ]
     },
     {
@@ -638,7 +674,10 @@
         "config.farmingforblockheads.fertilizerRegressionChance",
         "config.farmingforblockheads.fertilizerRegressionChance.tooltip",
         "config.farmingforblockheads.treatMerchantsLikeBabies",
-        "config.farmingforblockheads.treatMerchantsLikeBabies.tooltip"
+        "config.farmingforblockheads.treatMerchantsLikeBabies.tooltip",
+        "tooltip.farmingforblockheads:trait_stable",
+        "tooltip.farmingforblockheads:trait_healthy",
+        "tooltip.farmingforblockheads:trait_rich"
       ]
     },
     {
@@ -706,7 +745,10 @@
         "config.farmingforblockheads.fertilizerRegressionChance",
         "config.farmingforblockheads.fertilizerRegressionChance.tooltip",
         "config.farmingforblockheads.treatMerchantsLikeBabies",
-        "config.farmingforblockheads.treatMerchantsLikeBabies.tooltip"
+        "config.farmingforblockheads.treatMerchantsLikeBabies.tooltip",
+        "tooltip.farmingforblockheads:trait_stable",
+        "tooltip.farmingforblockheads:trait_healthy",
+        "tooltip.farmingforblockheads:trait_rich"
       ]
     },
     {
@@ -774,7 +816,10 @@
         "config.farmingforblockheads.fertilizerRegressionChance",
         "config.farmingforblockheads.fertilizerRegressionChance.tooltip",
         "config.farmingforblockheads.treatMerchantsLikeBabies",
-        "config.farmingforblockheads.treatMerchantsLikeBabies.tooltip"
+        "config.farmingforblockheads.treatMerchantsLikeBabies.tooltip",
+        "tooltip.farmingforblockheads:trait_stable",
+        "tooltip.farmingforblockheads:trait_healthy",
+        "tooltip.farmingforblockheads:trait_rich"
       ]
     },
     {
@@ -842,7 +887,10 @@
         "config.farmingforblockheads.fertilizerRegressionChance",
         "config.farmingforblockheads.fertilizerRegressionChance.tooltip",
         "config.farmingforblockheads.treatMerchantsLikeBabies",
-        "config.farmingforblockheads.treatMerchantsLikeBabies.tooltip"
+        "config.farmingforblockheads.treatMerchantsLikeBabies.tooltip",
+        "tooltip.farmingforblockheads:trait_stable",
+        "tooltip.farmingforblockheads:trait_healthy",
+        "tooltip.farmingforblockheads:trait_rich"
       ]
     },
     {
@@ -910,7 +958,10 @@
         "config.farmingforblockheads.fertilizerRegressionChance",
         "config.farmingforblockheads.fertilizerRegressionChance.tooltip",
         "config.farmingforblockheads.treatMerchantsLikeBabies",
-        "config.farmingforblockheads.treatMerchantsLikeBabies.tooltip"
+        "config.farmingforblockheads.treatMerchantsLikeBabies.tooltip",
+        "tooltip.farmingforblockheads:trait_stable",
+        "tooltip.farmingforblockheads:trait_healthy",
+        "tooltip.farmingforblockheads:trait_rich"
       ]
     },
     {
@@ -978,7 +1029,10 @@
         "config.farmingforblockheads.fertilizerRegressionChance",
         "config.farmingforblockheads.fertilizerRegressionChance.tooltip",
         "config.farmingforblockheads.treatMerchantsLikeBabies",
-        "config.farmingforblockheads.treatMerchantsLikeBabies.tooltip"
+        "config.farmingforblockheads.treatMerchantsLikeBabies.tooltip",
+        "tooltip.farmingforblockheads:trait_stable",
+        "tooltip.farmingforblockheads:trait_healthy",
+        "tooltip.farmingforblockheads:trait_rich"
       ]
     },
     {
@@ -1046,7 +1100,10 @@
         "config.farmingforblockheads.fertilizerRegressionChance",
         "config.farmingforblockheads.fertilizerRegressionChance.tooltip",
         "config.farmingforblockheads.treatMerchantsLikeBabies",
-        "config.farmingforblockheads.treatMerchantsLikeBabies.tooltip"
+        "config.farmingforblockheads.treatMerchantsLikeBabies.tooltip",
+        "tooltip.farmingforblockheads:trait_stable",
+        "tooltip.farmingforblockheads:trait_healthy",
+        "tooltip.farmingforblockheads:trait_rich"
       ]
     },
     {
@@ -1114,7 +1171,10 @@
         "config.farmingforblockheads.fertilizerRegressionChance",
         "config.farmingforblockheads.fertilizerRegressionChance.tooltip",
         "config.farmingforblockheads.treatMerchantsLikeBabies",
-        "config.farmingforblockheads.treatMerchantsLikeBabies.tooltip"
+        "config.farmingforblockheads.treatMerchantsLikeBabies.tooltip",
+        "tooltip.farmingforblockheads:trait_stable",
+        "tooltip.farmingforblockheads:trait_healthy",
+        "tooltip.farmingforblockheads:trait_rich"
       ]
     },
     {
@@ -1182,7 +1242,10 @@
         "config.farmingforblockheads.fertilizerRegressionChance",
         "config.farmingforblockheads.fertilizerRegressionChance.tooltip",
         "config.farmingforblockheads.treatMerchantsLikeBabies",
-        "config.farmingforblockheads.treatMerchantsLikeBabies.tooltip"
+        "config.farmingforblockheads.treatMerchantsLikeBabies.tooltip",
+        "tooltip.farmingforblockheads:trait_stable",
+        "tooltip.farmingforblockheads:trait_healthy",
+        "tooltip.farmingforblockheads:trait_rich"
       ]
     },
     {
@@ -1250,7 +1313,10 @@
         "config.farmingforblockheads.fertilizerRegressionChance",
         "config.farmingforblockheads.fertilizerRegressionChance.tooltip",
         "config.farmingforblockheads.treatMerchantsLikeBabies",
-        "config.farmingforblockheads.treatMerchantsLikeBabies.tooltip"
+        "config.farmingforblockheads.treatMerchantsLikeBabies.tooltip",
+        "tooltip.farmingforblockheads:trait_stable",
+        "tooltip.farmingforblockheads:trait_healthy",
+        "tooltip.farmingforblockheads:trait_rich"
       ]
     },
     {
@@ -1318,7 +1384,10 @@
         "config.farmingforblockheads.fertilizerRegressionChance",
         "config.farmingforblockheads.fertilizerRegressionChance.tooltip",
         "config.farmingforblockheads.treatMerchantsLikeBabies",
-        "config.farmingforblockheads.treatMerchantsLikeBabies.tooltip"
+        "config.farmingforblockheads.treatMerchantsLikeBabies.tooltip",
+        "tooltip.farmingforblockheads:trait_stable",
+        "tooltip.farmingforblockheads:trait_healthy",
+        "tooltip.farmingforblockheads:trait_rich"
       ]
     },
     {
@@ -1386,7 +1455,10 @@
         "config.farmingforblockheads.fertilizerRegressionChance",
         "config.farmingforblockheads.fertilizerRegressionChance.tooltip",
         "config.farmingforblockheads.treatMerchantsLikeBabies",
-        "config.farmingforblockheads.treatMerchantsLikeBabies.tooltip"
+        "config.farmingforblockheads.treatMerchantsLikeBabies.tooltip",
+        "tooltip.farmingforblockheads:trait_stable",
+        "tooltip.farmingforblockheads:trait_healthy",
+        "tooltip.farmingforblockheads:trait_rich"
       ]
     },
     {
@@ -1454,7 +1526,10 @@
         "farmingforblockheads.configuration.hydrationBonusGrowthChance",
         "farmingforblockheads.configuration.hydrationBonusGrowthChance.tooltip",
         "farmingforblockheads.configuration.disableVanillaWatering",
-        "farmingforblockheads.configuration.disableVanillaWatering.tooltip"
+        "farmingforblockheads.configuration.disableVanillaWatering.tooltip",
+        "tooltip.farmingforblockheads:trait_stable",
+        "tooltip.farmingforblockheads:trait_healthy",
+        "tooltip.farmingforblockheads:trait_rich"
       ]
     },
     {
@@ -1522,7 +1597,10 @@
         "farmingforblockheads.configuration.hydrationBonusGrowthChance",
         "farmingforblockheads.configuration.hydrationBonusGrowthChance.tooltip",
         "farmingforblockheads.configuration.disableVanillaWatering",
-        "farmingforblockheads.configuration.disableVanillaWatering.tooltip"
+        "farmingforblockheads.configuration.disableVanillaWatering.tooltip",
+        "tooltip.farmingforblockheads:trait_stable",
+        "tooltip.farmingforblockheads:trait_healthy",
+        "tooltip.farmingforblockheads:trait_rich"
       ]
     },
     {
@@ -1590,7 +1668,10 @@
         "farmingforblockheads.configuration.hydrationBonusGrowthChance",
         "farmingforblockheads.configuration.hydrationBonusGrowthChance.tooltip",
         "farmingforblockheads.configuration.disableVanillaWatering",
-        "farmingforblockheads.configuration.disableVanillaWatering.tooltip"
+        "farmingforblockheads.configuration.disableVanillaWatering.tooltip",
+        "tooltip.farmingforblockheads:trait_stable",
+        "tooltip.farmingforblockheads:trait_healthy",
+        "tooltip.farmingforblockheads:trait_rich"
       ]
     },
     {
@@ -1650,7 +1731,10 @@
         "config.farmingforblockheads.fertilizerRegressionChance",
         "config.farmingforblockheads.fertilizerRegressionChance.tooltip",
         "config.farmingforblockheads.treatMerchantsLikeBabies",
-        "config.farmingforblockheads.treatMerchantsLikeBabies.tooltip"
+        "config.farmingforblockheads.treatMerchantsLikeBabies.tooltip",
+        "tooltip.farmingforblockheads:trait_stable",
+        "tooltip.farmingforblockheads:trait_healthy",
+        "tooltip.farmingforblockheads:trait_rich"
       ]
     },
     {
@@ -1710,7 +1794,10 @@
         "config.farmingforblockheads.fertilizerRegressionChance",
         "config.farmingforblockheads.fertilizerRegressionChance.tooltip",
         "config.farmingforblockheads.treatMerchantsLikeBabies",
-        "config.farmingforblockheads.treatMerchantsLikeBabies.tooltip"
+        "config.farmingforblockheads.treatMerchantsLikeBabies.tooltip",
+        "tooltip.farmingforblockheads:trait_stable",
+        "tooltip.farmingforblockheads:trait_healthy",
+        "tooltip.farmingforblockheads:trait_rich"
       ]
     },
     {
@@ -1770,7 +1857,10 @@
         "config.farmingforblockheads.fertilizerRegressionChance",
         "config.farmingforblockheads.fertilizerRegressionChance.tooltip",
         "config.farmingforblockheads.treatMerchantsLikeBabies",
-        "config.farmingforblockheads.treatMerchantsLikeBabies.tooltip"
+        "config.farmingforblockheads.treatMerchantsLikeBabies.tooltip",
+        "tooltip.farmingforblockheads:trait_stable",
+        "tooltip.farmingforblockheads:trait_healthy",
+        "tooltip.farmingforblockheads:trait_rich"
       ]
     },
     {
@@ -1838,7 +1928,10 @@
         "farmingforblockheads.configuration.disableVanillaWatering",
         "farmingforblockheads.configuration.disableVanillaWatering.tooltip",
         "item.farmingforblockheads.fertilized_farmland_rich_stable",
-        "item.farmingforblockheads.fertilized_farmland_healthy_stable"
+        "item.farmingforblockheads.fertilized_farmland_healthy_stable",
+        "tooltip.farmingforblockheads:trait_stable",
+        "tooltip.farmingforblockheads:trait_healthy",
+        "tooltip.farmingforblockheads:trait_rich"
       ]
     },
     {
@@ -1906,7 +1999,10 @@
         "farmingforblockheads.configuration.disableVanillaWatering",
         "farmingforblockheads.configuration.disableVanillaWatering.tooltip",
         "item.farmingforblockheads.fertilized_farmland_rich_stable",
-        "item.farmingforblockheads.fertilized_farmland_healthy_stable"
+        "item.farmingforblockheads.fertilized_farmland_healthy_stable",
+        "tooltip.farmingforblockheads:trait_stable",
+        "tooltip.farmingforblockheads:trait_healthy",
+        "tooltip.farmingforblockheads:trait_rich"
       ]
     },
     {
@@ -1974,7 +2070,10 @@
         "farmingforblockheads.configuration.disableVanillaWatering",
         "farmingforblockheads.configuration.disableVanillaWatering.tooltip",
         "item.farmingforblockheads.fertilized_farmland_rich_stable",
-        "item.farmingforblockheads.fertilized_farmland_healthy_stable"
+        "item.farmingforblockheads.fertilized_farmland_healthy_stable",
+        "tooltip.farmingforblockheads:trait_stable",
+        "tooltip.farmingforblockheads:trait_healthy",
+        "tooltip.farmingforblockheads:trait_rich"
       ]
     },
     {
@@ -1982,6 +2081,305 @@
       "mcVersion": "1.20.4",
       "loader": "forge",
       "missingKeys": [
+        "farmingforblockheads.configuration.title",
+        "farmingforblockheads.configuration.enabledOptionalPresets",
+        "farmingforblockheads.configuration.enabledOptionalPresets.tooltip",
+        "farmingforblockheads.configuration.disabledDefaultPresets",
+        "farmingforblockheads.configuration.disabledDefaultPresets.tooltip",
+        "farmingforblockheads.configuration.merchantNames",
+        "farmingforblockheads.configuration.merchantNames.tooltip",
+        "farmingforblockheads.configuration.feedingTroughRange",
+        "farmingforblockheads.configuration.feedingTroughRange.tooltip",
+        "farmingforblockheads.configuration.feedingTroughMaxAnimals",
+        "farmingforblockheads.configuration.feedingTroughMaxAnimals.tooltip",
+        "farmingforblockheads.configuration.chickenNestRange",
+        "farmingforblockheads.configuration.chickenNestRange.tooltip",
+        "farmingforblockheads.configuration.fertilizerBonusCropChance",
+        "farmingforblockheads.configuration.fertilizerBonusCropChance.tooltip",
+        "farmingforblockheads.configuration.fertilizerBonusGrowthChance",
+        "farmingforblockheads.configuration.fertilizerBonusGrowthChance.tooltip",
+        "farmingforblockheads.configuration.fertilizerRegressionChance",
+        "farmingforblockheads.configuration.fertilizerRegressionChance.tooltip",
+        "farmingforblockheads.configuration.treatMerchantsLikeBabies",
+        "farmingforblockheads.configuration.treatMerchantsLikeBabies.tooltip",
+        "farmingforblockheads.configuration.excludedGroups",
+        "farmingforblockheads.configuration.excludedGroups.tooltip",
+        "farmingforblockheads.configuration.includedGroups",
+        "farmingforblockheads.configuration.includedGroups.tooltip",
+        "block.farmingforblockheads.market",
+        "block.farmingforblockheads.chicken_nest",
+        "block.farmingforblockheads.rabbit_trap",
+        "block.farmingforblockheads.feeding_trough",
+        "block.farmingforblockheads.sprinkler",
+        "block.farmingforblockheads.shipping_bin",
+        "block.farmingforblockheads.fishing_barrel",
+        "block.farmingforblockheads.fertilized_farmland_rich",
+        "block.farmingforblockheads.fertilized_farmland_healthy",
+        "block.farmingforblockheads.fertilized_farmland_stable",
+        "item.farmingforblockheads.iron_scythe",
+        "item.farmingforblockheads.watering_can",
+        "item.farmingforblockheads.fox_note",
+        "item.farmingforblockheads.fox_note.lore.1",
+        "item.farmingforblockheads.fox_note.lore.2",
+        "tooltip.farmingforblockheads.watering_can.refill",
+        "message.farmingforblockheads.fully_watered",
+        "container.farmingforblockheads.shipping_bin",
+        "container.farmingforblockheads.fishing_barrel",
+        "commands.farmingforblockheads.enable.success",
+        "commands.farmingforblockheads.disable.success",
+        "commands.farmingforblockheads.list.enabled",
+        "commands.farmingforblockheads.list.disabled",
+        "commands.farmingforblockheads.list.none",
+        "category.farmingforblockheads.soils",
+        "category.farmingforblockheads.spawn_eggs",
+        "advancements.farmingforblockheads.lost_in_transit.title",
+        "advancements.farmingforblockheads.lost_in_transit.description",
+        "entity.farmingforblockheads.shipping_balloon",
+        "entity.farmingforblockheads.falling_shipping_crate",
+        "farmingforblockheads.configuration.hydrationBonusGrowthChance",
+        "farmingforblockheads.configuration.hydrationBonusGrowthChance.tooltip",
+        "farmingforblockheads.configuration.disableVanillaWatering",
+        "farmingforblockheads.configuration.disableVanillaWatering.tooltip",
+        "item.farmingforblockheads.fertilized_farmland_rich_stable",
+        "item.farmingforblockheads.fertilized_farmland_healthy_stable",
+        "tooltip.farmingforblockheads:trait_stable",
+        "tooltip.farmingforblockheads:trait_healthy",
+        "tooltip.farmingforblockheads:trait_rich"
+      ]
+    },
+    {
+      "modVersion": "16.0.1+neoforge-1.20.4",
+      "mcVersion": "1.20.4",
+      "loader": "neoforge",
+      "missingKeys": [
+        "farmingforblockheads.configuration.title",
+        "farmingforblockheads.configuration.enabledOptionalPresets",
+        "farmingforblockheads.configuration.enabledOptionalPresets.tooltip",
+        "farmingforblockheads.configuration.disabledDefaultPresets",
+        "farmingforblockheads.configuration.disabledDefaultPresets.tooltip",
+        "farmingforblockheads.configuration.merchantNames",
+        "farmingforblockheads.configuration.merchantNames.tooltip",
+        "farmingforblockheads.configuration.feedingTroughRange",
+        "farmingforblockheads.configuration.feedingTroughRange.tooltip",
+        "farmingforblockheads.configuration.feedingTroughMaxAnimals",
+        "farmingforblockheads.configuration.feedingTroughMaxAnimals.tooltip",
+        "farmingforblockheads.configuration.chickenNestRange",
+        "farmingforblockheads.configuration.chickenNestRange.tooltip",
+        "farmingforblockheads.configuration.fertilizerBonusCropChance",
+        "farmingforblockheads.configuration.fertilizerBonusCropChance.tooltip",
+        "farmingforblockheads.configuration.fertilizerBonusGrowthChance",
+        "farmingforblockheads.configuration.fertilizerBonusGrowthChance.tooltip",
+        "farmingforblockheads.configuration.fertilizerRegressionChance",
+        "farmingforblockheads.configuration.fertilizerRegressionChance.tooltip",
+        "farmingforblockheads.configuration.treatMerchantsLikeBabies",
+        "farmingforblockheads.configuration.treatMerchantsLikeBabies.tooltip",
+        "farmingforblockheads.configuration.excludedGroups",
+        "farmingforblockheads.configuration.excludedGroups.tooltip",
+        "farmingforblockheads.configuration.includedGroups",
+        "farmingforblockheads.configuration.includedGroups.tooltip",
+        "block.farmingforblockheads.market",
+        "block.farmingforblockheads.chicken_nest",
+        "block.farmingforblockheads.rabbit_trap",
+        "block.farmingforblockheads.feeding_trough",
+        "block.farmingforblockheads.sprinkler",
+        "block.farmingforblockheads.shipping_bin",
+        "block.farmingforblockheads.fishing_barrel",
+        "block.farmingforblockheads.fertilized_farmland_rich",
+        "block.farmingforblockheads.fertilized_farmland_healthy",
+        "block.farmingforblockheads.fertilized_farmland_stable",
+        "item.farmingforblockheads.iron_scythe",
+        "item.farmingforblockheads.watering_can",
+        "item.farmingforblockheads.fox_note",
+        "item.farmingforblockheads.fox_note.lore.1",
+        "item.farmingforblockheads.fox_note.lore.2",
+        "tooltip.farmingforblockheads.watering_can.refill",
+        "message.farmingforblockheads.fully_watered",
+        "container.farmingforblockheads.shipping_bin",
+        "container.farmingforblockheads.fishing_barrel",
+        "commands.farmingforblockheads.enable.success",
+        "commands.farmingforblockheads.disable.success",
+        "commands.farmingforblockheads.list.enabled",
+        "commands.farmingforblockheads.list.disabled",
+        "commands.farmingforblockheads.list.none",
+        "category.farmingforblockheads.soils",
+        "category.farmingforblockheads.spawn_eggs",
+        "advancements.farmingforblockheads.lost_in_transit.title",
+        "advancements.farmingforblockheads.lost_in_transit.description",
+        "entity.farmingforblockheads.shipping_balloon",
+        "entity.farmingforblockheads.falling_shipping_crate",
+        "farmingforblockheads.configuration.hydrationBonusGrowthChance",
+        "farmingforblockheads.configuration.hydrationBonusGrowthChance.tooltip",
+        "farmingforblockheads.configuration.disableVanillaWatering",
+        "farmingforblockheads.configuration.disableVanillaWatering.tooltip",
+        "item.farmingforblockheads.fertilized_farmland_rich_stable",
+        "item.farmingforblockheads.fertilized_farmland_healthy_stable",
+        "tooltip.farmingforblockheads:trait_stable",
+        "tooltip.farmingforblockheads:trait_healthy",
+        "tooltip.farmingforblockheads:trait_rich"
+      ]
+    },
+    {
+      "modVersion": "16.0.1+fabric-1.20.4",
+      "mcVersion": "1.20.4",
+      "loader": "fabric",
+      "missingKeys": [
+        "farmingforblockheads.configuration.title",
+        "farmingforblockheads.configuration.enabledOptionalPresets",
+        "farmingforblockheads.configuration.enabledOptionalPresets.tooltip",
+        "farmingforblockheads.configuration.disabledDefaultPresets",
+        "farmingforblockheads.configuration.disabledDefaultPresets.tooltip",
+        "farmingforblockheads.configuration.merchantNames",
+        "farmingforblockheads.configuration.merchantNames.tooltip",
+        "farmingforblockheads.configuration.feedingTroughRange",
+        "farmingforblockheads.configuration.feedingTroughRange.tooltip",
+        "farmingforblockheads.configuration.feedingTroughMaxAnimals",
+        "farmingforblockheads.configuration.feedingTroughMaxAnimals.tooltip",
+        "farmingforblockheads.configuration.chickenNestRange",
+        "farmingforblockheads.configuration.chickenNestRange.tooltip",
+        "farmingforblockheads.configuration.fertilizerBonusCropChance",
+        "farmingforblockheads.configuration.fertilizerBonusCropChance.tooltip",
+        "farmingforblockheads.configuration.fertilizerBonusGrowthChance",
+        "farmingforblockheads.configuration.fertilizerBonusGrowthChance.tooltip",
+        "farmingforblockheads.configuration.fertilizerRegressionChance",
+        "farmingforblockheads.configuration.fertilizerRegressionChance.tooltip",
+        "farmingforblockheads.configuration.treatMerchantsLikeBabies",
+        "farmingforblockheads.configuration.treatMerchantsLikeBabies.tooltip",
+        "farmingforblockheads.configuration.excludedGroups",
+        "farmingforblockheads.configuration.excludedGroups.tooltip",
+        "farmingforblockheads.configuration.includedGroups",
+        "farmingforblockheads.configuration.includedGroups.tooltip",
+        "block.farmingforblockheads.market",
+        "block.farmingforblockheads.chicken_nest",
+        "block.farmingforblockheads.rabbit_trap",
+        "block.farmingforblockheads.feeding_trough",
+        "block.farmingforblockheads.sprinkler",
+        "block.farmingforblockheads.shipping_bin",
+        "block.farmingforblockheads.fishing_barrel",
+        "block.farmingforblockheads.fertilized_farmland_rich",
+        "block.farmingforblockheads.fertilized_farmland_healthy",
+        "block.farmingforblockheads.fertilized_farmland_stable",
+        "item.farmingforblockheads.iron_scythe",
+        "item.farmingforblockheads.watering_can",
+        "item.farmingforblockheads.fox_note",
+        "item.farmingforblockheads.fox_note.lore.1",
+        "item.farmingforblockheads.fox_note.lore.2",
+        "tooltip.farmingforblockheads.watering_can.refill",
+        "message.farmingforblockheads.fully_watered",
+        "container.farmingforblockheads.shipping_bin",
+        "container.farmingforblockheads.fishing_barrel",
+        "commands.farmingforblockheads.enable.success",
+        "commands.farmingforblockheads.disable.success",
+        "commands.farmingforblockheads.list.enabled",
+        "commands.farmingforblockheads.list.disabled",
+        "commands.farmingforblockheads.list.none",
+        "category.farmingforblockheads.soils",
+        "category.farmingforblockheads.spawn_eggs",
+        "advancements.farmingforblockheads.lost_in_transit.title",
+        "advancements.farmingforblockheads.lost_in_transit.description",
+        "entity.farmingforblockheads.shipping_balloon",
+        "entity.farmingforblockheads.falling_shipping_crate",
+        "farmingforblockheads.configuration.hydrationBonusGrowthChance",
+        "farmingforblockheads.configuration.hydrationBonusGrowthChance.tooltip",
+        "farmingforblockheads.configuration.disableVanillaWatering",
+        "farmingforblockheads.configuration.disableVanillaWatering.tooltip",
+        "item.farmingforblockheads.fertilized_farmland_rich_stable",
+        "item.farmingforblockheads.fertilized_farmland_healthy_stable",
+        "tooltip.farmingforblockheads:trait_stable",
+        "tooltip.farmingforblockheads:trait_healthy",
+        "tooltip.farmingforblockheads:trait_rich"
+      ]
+    },
+    {
+      "modVersion": "14.0.4+forge-1.20.1",
+      "mcVersion": "1.20.1",
+      "loader": "forge",
+      "missingKeys": [
+        "tooltip.farmingforblockheads.red_fertilizer",
+        "tooltip.farmingforblockheads.green_fertilizer",
+        "tooltip.farmingforblockheads.yellow_fertilizer",
+        "tooltip.farmingforblockheads.payment",
+        "tooltip.farmingforblockheads.payment_item",
+        "category.farmingforblockheads.seeds",
+        "category.farmingforblockheads.saplings",
+        "category.farmingforblockheads.flowers",
+        "category.farmingforblockheads.other",
+        "farmingforblockheads.configuration.title",
+        "farmingforblockheads.configuration.enabledOptionalPresets",
+        "farmingforblockheads.configuration.enabledOptionalPresets.tooltip",
+        "farmingforblockheads.configuration.disabledDefaultPresets",
+        "farmingforblockheads.configuration.disabledDefaultPresets.tooltip",
+        "farmingforblockheads.configuration.merchantNames",
+        "farmingforblockheads.configuration.merchantNames.tooltip",
+        "farmingforblockheads.configuration.feedingTroughRange",
+        "farmingforblockheads.configuration.feedingTroughRange.tooltip",
+        "farmingforblockheads.configuration.feedingTroughMaxAnimals",
+        "farmingforblockheads.configuration.feedingTroughMaxAnimals.tooltip",
+        "farmingforblockheads.configuration.chickenNestRange",
+        "farmingforblockheads.configuration.chickenNestRange.tooltip",
+        "farmingforblockheads.configuration.fertilizerBonusCropChance",
+        "farmingforblockheads.configuration.fertilizerBonusCropChance.tooltip",
+        "farmingforblockheads.configuration.fertilizerBonusGrowthChance",
+        "farmingforblockheads.configuration.fertilizerBonusGrowthChance.tooltip",
+        "farmingforblockheads.configuration.fertilizerRegressionChance",
+        "farmingforblockheads.configuration.fertilizerRegressionChance.tooltip",
+        "farmingforblockheads.configuration.treatMerchantsLikeBabies",
+        "farmingforblockheads.configuration.treatMerchantsLikeBabies.tooltip",
+        "farmingforblockheads.configuration.excludedGroups",
+        "farmingforblockheads.configuration.excludedGroups.tooltip",
+        "farmingforblockheads.configuration.includedGroups",
+        "farmingforblockheads.configuration.includedGroups.tooltip",
+        "block.farmingforblockheads.market",
+        "block.farmingforblockheads.chicken_nest",
+        "block.farmingforblockheads.rabbit_trap",
+        "block.farmingforblockheads.feeding_trough",
+        "block.farmingforblockheads.sprinkler",
+        "block.farmingforblockheads.shipping_bin",
+        "block.farmingforblockheads.fishing_barrel",
+        "block.farmingforblockheads.fertilized_farmland_rich",
+        "block.farmingforblockheads.fertilized_farmland_healthy",
+        "block.farmingforblockheads.fertilized_farmland_stable",
+        "item.farmingforblockheads.iron_scythe",
+        "item.farmingforblockheads.watering_can",
+        "item.farmingforblockheads.fox_note",
+        "item.farmingforblockheads.fox_note.lore.1",
+        "item.farmingforblockheads.fox_note.lore.2",
+        "tooltip.farmingforblockheads.watering_can.refill",
+        "message.farmingforblockheads.fully_watered",
+        "container.farmingforblockheads.shipping_bin",
+        "container.farmingforblockheads.fishing_barrel",
+        "commands.farmingforblockheads.enable.success",
+        "commands.farmingforblockheads.disable.success",
+        "commands.farmingforblockheads.list.enabled",
+        "commands.farmingforblockheads.list.disabled",
+        "commands.farmingforblockheads.list.none",
+        "category.farmingforblockheads.soils",
+        "category.farmingforblockheads.spawn_eggs",
+        "advancements.farmingforblockheads.lost_in_transit.title",
+        "advancements.farmingforblockheads.lost_in_transit.description",
+        "entity.farmingforblockheads.shipping_balloon",
+        "entity.farmingforblockheads.falling_shipping_crate",
+        "farmingforblockheads.configuration.hydrationBonusGrowthChance",
+        "farmingforblockheads.configuration.hydrationBonusGrowthChance.tooltip",
+        "farmingforblockheads.configuration.disableVanillaWatering",
+        "farmingforblockheads.configuration.disableVanillaWatering.tooltip",
+        "item.farmingforblockheads.fertilized_farmland_rich_stable",
+        "item.farmingforblockheads.fertilized_farmland_healthy_stable"
+      ]
+    },
+    {
+      "modVersion": "14.0.4+fabric-1.20.1",
+      "mcVersion": "1.20.1",
+      "loader": "fabric",
+      "missingKeys": [
+        "tooltip.farmingforblockheads.red_fertilizer",
+        "tooltip.farmingforblockheads.green_fertilizer",
+        "tooltip.farmingforblockheads.yellow_fertilizer",
+        "tooltip.farmingforblockheads.payment",
+        "tooltip.farmingforblockheads.payment_item",
+        "category.farmingforblockheads.seeds",
+        "category.farmingforblockheads.saplings",
+        "category.farmingforblockheads.flowers",
+        "category.farmingforblockheads.other",
         "farmingforblockheads.configuration.title",
         "farmingforblockheads.configuration.enabledOptionalPresets",
         "farmingforblockheads.configuration.enabledOptionalPresets.tooltip",
@@ -2081,5 +2479,5 @@
     "contributors": [],
     "builtinPercent": 10
   },
-  "updatedAt": "2026-12-14"
+  "updatedAt": "2026-12-15"
 }

@@ -28,5 +28,7 @@
   "screen.torchmaster.feral_flare_lantern.line_of_sight.enabled": "僅照亮燈籠看得到的空間。",
   "screen.torchmaster.feral_flare_lantern.line_of_sight.enabled.description": "不會在牆後放置光源。",
   "screen.torchmaster.feral_flare_lantern.line_of_sight.disabled": "連牆後的空間也會照亮。",
-  "screen.torchmaster.feral_flare_lantern.line_of_sight.disabled.description": "燈籠不需要有無遮擋的視野。"
+  "screen.torchmaster.feral_flare_lantern.line_of_sight.disabled.description": "燈籠不需要有無遮擋的視野。",
+  "torchmaster.torch_volume.on_show": "已啟用 Torchmaster 範圍顯示，空手 Shift+右鍵可停用",
+  "torchmaster.torch_volume.on_hide": "已停用 Torchmaster 範圍顯示"
 }

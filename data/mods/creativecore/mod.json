@@ -19,7 +19,8 @@
         "fabric"
       ],
       "missingKeys": [
-        "gui.reset"
+        "gui.reset",
+        "minecraft.material"
       ]
     },
     {
@@ -30,7 +31,8 @@
         "fabric"
       ],
       "missingKeys": [
-        "gui.reset"
+        "gui.reset",
+        "minecraft.material"
       ]
     },
     {
@@ -41,7 +43,8 @@
         "fabric"
       ],
       "missingKeys": [
-        "gui.reset"
+        "gui.reset",
+        "minecraft.material"
       ]
     },
     {
@@ -49,7 +52,8 @@
       "mcVersion": "26.1",
       "loader": "neoforge",
       "missingKeys": [
-        "gui.reset"
+        "gui.reset",
+        "minecraft.material"
       ]
     },
     {
@@ -57,7 +61,8 @@
       "mcVersion": "26.1",
       "loader": "fabric",
       "missingKeys": [
-        "gui.reset"
+        "gui.reset",
+        "minecraft.material"
       ]
     },
     {
@@ -65,7 +70,8 @@
       "mcVersion": "1.21.11",
       "loader": "neoforge",
       "missingKeys": [
-        "gui.reset"
+        "gui.reset",
+        "minecraft.material"
       ]
     },
     {
@@ -73,7 +79,8 @@
       "mcVersion": "1.21.11",
       "loader": "fabric",
       "missingKeys": [
-        "gui.reset"
+        "gui.reset",
+        "minecraft.material"
       ]
     },
     {
@@ -82,7 +89,8 @@
       "loader": "neoforge",
       "missingKeys": [
         "gui.play",
-        "gui.reset"
+        "gui.reset",
+        "minecraft.material"
       ]
     },
     {
@@ -91,7 +99,8 @@
       "loader": "fabric",
       "missingKeys": [
         "gui.play",
-        "gui.reset"
+        "gui.reset",
+        "minecraft.material"
       ]
     },
     {
@@ -103,7 +112,8 @@
       ],
       "missingKeys": [
         "gui.play",
-        "gui.reset"
+        "gui.reset",
+        "minecraft.material"
       ]
     },
     {
@@ -115,7 +125,8 @@
       ],
       "missingKeys": [
         "gui.play",
-        "gui.reset"
+        "gui.reset",
+        "minecraft.material"
       ]
     },
     {
@@ -129,7 +140,8 @@
         "gui.true",
         "gui.false",
         "gui.play",
-        "gui.reset"
+        "gui.reset",
+        "minecraft.material"
       ]
     },
     {
@@ -137,7 +149,8 @@
       "mcVersion": "1.21.1",
       "loader": "fabric",
       "missingKeys": [
-        "gui.reset"
+        "gui.reset",
+        "minecraft.material"
       ]
     },
     {
@@ -145,7 +158,8 @@
       "mcVersion": "1.21.1",
       "loader": "neoforge",
       "missingKeys": [
-        "gui.reset"
+        "gui.reset",
+        "minecraft.material"
       ]
     },
     {
@@ -160,7 +174,107 @@
         "gui.false",
         "gui.config.reset",
         "gui.play",
-        "gui.ingredient.latest"
+        "gui.ingredient.latest",
+        "minecraft.material"
+      ]
+    },
+    {
+      "modVersion": "2.11.26",
+      "mcVersion": "1.20.4",
+      "loaders": [
+        "neoforge",
+        "fabric"
+      ],
+      "missingKeys": [
+        "gui.true",
+        "gui.false",
+        "gui.config.reset",
+        "gui.play",
+        "gui.ingredient.latest",
+        "minecraft.material"
+      ]
+    },
+    {
+      "modVersion": "2.12.42",
+      "mcVersion": "1.20.1",
+      "loader": "forge",
+      "missingKeys": [
+        "gui.true",
+        "gui.false",
+        "gui.play",
+        "gui.reset",
+        "minecraft.material"
+      ]
+    },
+    {
+      "modVersion": "2.12.39",
+      "mcVersion": "1.20.1",
+      "loader": "neoforge",
+      "missingKeys": [
+        "gui.true",
+        "gui.false",
+        "gui.play",
+        "gui.reset",
+        "minecraft.material"
+      ]
+    },
+    {
+      "modVersion": "2.12.42",
+      "mcVersion": "1.20.1",
+      "loader": "fabric",
+      "missingKeys": [
+        "gui.true",
+        "gui.false",
+        "gui.play",
+        "gui.reset",
+        "minecraft.material"
+      ]
+    },
+    {
+      "modVersion": "2.11.28",
+      "mcVersion": "1.19.2",
+      "loaders": [
+        "forge",
+        "neoforge"
+      ],
+      "missingKeys": [
+        "gui.true",
+        "gui.false",
+        "gui.config.reset",
+        "gui.play",
+        "gui.ingredient.latest",
+        "minecraft.material"
+      ]
+    },
+    {
+      "modVersion": "2.9.4",
+      "mcVersion": "1.19.2",
+      "loader": "fabric",
+      "missingKeys": [
+        "gui.true",
+        "gui.false",
+        "gui.del",
+        "gui.config.reset",
+        "gui.close",
+        "gui.perm.open",
+        "gui.perm.add",
+        "gui.content",
+        "gui.config.enabled",
+        "gui.day",
+        "gui.hour",
+        "gui.minute",
+        "gui.second",
+        "gui.play",
+        "gui.ingredient.latest",
+        "minecraft.blocks",
+        "minecraft.blocks.counting",
+        "facing.east",
+        "facing.west",
+        "facing.up",
+        "facing.down",
+        "facing.south",
+        "facing.north",
+        "gui.reset"
       ]
     }
   ],
@@ -197,5 +311,5 @@
     },
     "contributors": []
   },
-  "updatedAt": "2026-12-12"
+  "updatedAt": "2026-12-15"
 }

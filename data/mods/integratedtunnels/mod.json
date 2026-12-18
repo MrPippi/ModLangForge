@@ -46,6 +46,48 @@
       "missingKeys": [
         "info_book.integratedtunnels.concepts.text9"
       ]
+    },
+    {
+      "modVersion": "1.20.4-1.8.26",
+      "mcVersion": "1.20.4",
+      "loader": "neoforge",
+      "missingKeys": [
+        "gui.integratedtunnels.partsettings.channel.interface.pasted",
+        "aspect.aspecttypes.integratedtunnels.boolean.item.predicateslotbased",
+        "aspect.aspecttypes.integratedtunnels.boolean.item.predicateslotbased.info",
+        "aspect.aspecttypes.integratedtunnels.boolean.fluid.predicateslotbased",
+        "aspect.aspecttypes.integratedtunnels.boolean.fluid.predicateslotbased.info",
+        "aspect.aspecttypes.integratedtunnels.boolean.world.matchblock",
+        "aspect.aspecttypes.integratedtunnels.boolean.world.matchblock.info",
+        "aspect.aspecttypes.integratedtunnels.integer.player.rightclickduration",
+        "aspect.aspecttypes.integratedtunnels.integer.player.rightclickduration.info",
+        "aspect.aspecttypes.integratedtunnels.boolean.player.networkinventory",
+        "aspect.aspecttypes.integratedtunnels.boolean.player.networkinventory.info",
+        "aspect.aspecttypes.integratedtunnels.boolean.passiveioignorefilter",
+        "aspect.aspecttypes.integratedtunnels.boolean.passiveioignorefilter.info",
+        "aspect.integratedtunnels.write.integer.world.entity.item.slot.export",
+        "aspect.integratedtunnels.write.integer.world.entity.item.slot.export.info",
+        "aspect.integratedtunnels.write.integer.world.entity.item.slot.import",
+        "aspect.integratedtunnels.write.integer.world.entity.item.slot.import.info",
+        "info_book.integratedtunnels.concepts.text9"
+      ]
+    },
+    {
+      "modVersion": "1.20.1-1.10.1",
+      "mcVersion": "1.20.1",
+      "loader": "forge",
+      "missingKeys": [
+        "gui.integratedtunnels.partsettings.channel.interface.pasted",
+        "aspect.aspecttypes.integratedtunnels.boolean.world.matchblock",
+        "aspect.aspecttypes.integratedtunnels.boolean.world.matchblock.info",
+        "aspect.aspecttypes.integratedtunnels.integer.player.rightclickduration",
+        "aspect.aspecttypes.integratedtunnels.integer.player.rightclickduration.info",
+        "aspect.aspecttypes.integratedtunnels.boolean.player.networkinventory",
+        "aspect.aspecttypes.integratedtunnels.boolean.player.networkinventory.info",
+        "aspect.aspecttypes.integratedtunnels.boolean.passiveioignorefilter",
+        "aspect.aspecttypes.integratedtunnels.boolean.passiveioignorefilter.info",
+        "info_book.integratedtunnels.concepts.text9"
+      ]
     }
   ],
   "mcVersions": [
@@ -78,5 +120,5 @@
     "contributors": [],
     "builtinPercent": 0
   },
-  "updatedAt": "2026-11-28"
+  "updatedAt": "2026-12-15"
 }

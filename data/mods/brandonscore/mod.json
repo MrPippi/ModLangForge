@@ -18,6 +18,21 @@
       "mcVersion": "1.21.1",
       "loader": "neoforge",
       "missingKeys": []
+    },
+    {
+      "modVersion": "3.2.2.308",
+      "mcVersion": "1.20.4",
+      "loader": "neoforge",
+      "missingKeys": []
+    },
+    {
+      "modVersion": "3.2.1.302",
+      "mcVersion": "1.20.1",
+      "loaders": [
+        "forge",
+        "neoforge"
+      ],
+      "missingKeys": []
     }
   ],
   "mcVersions": [
@@ -41,5 +56,5 @@
     },
     "contributors": []
   },
-  "updatedAt": "2026-10-20"
+  "updatedAt": "2026-12-15"
 }

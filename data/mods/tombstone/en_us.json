@@ -1552,5 +1552,15 @@
   "tombstone.config.min_cooldown_spectral_conjurer": "Minimum cooldown in seconds to have a chance to spawn a Spectral Wolf",
   "tombstone.config.max_cooldown_spectral_conjurer": "Maximum cooldown in seconds to have a chance to spawn a Spectral Wolf",
   "tombstone.config.max_duration_spectral_conjurer": "Maximum duration of conjured Spectral Wolf",
-  "tombstone.compendium.easter_egg.desc": "Ingredient to cook during Easter.\nIt can also be traded at a Grave Guardian."
+  "tombstone.compendium.easter_egg.desc": "Ingredient to cook during Easter.\nIt can also be traded at a Grave Guardian.",
+  "tombstone.item.enchanted_bundle": "Enchanted Bundle",
+  "tombstone.item.enchanted_bundle.desc": "Right click on a Grave Soul to enchant the Bundle",
+  "curios.identifier.bundle": "Bundle",
+  "curios.identifier.magic_book": "Magic Book",
+  "tombstone.message.dispel_bad_omen": "Your prayer has spread the Bad Omen",
+  "tombstone.advancement.enchanted_bundle.title": "Enchanted Bundle",
+  "tombstone.advancement.enchanted_bundle.desc": "You enchanted a Bundle",
+  "tombstone.config.equip_curio_slot_magic_book": "Equip Magic Books",
+  "tombstone.config.equip_curio_slot_magic_book.tooltip": "Automatically equip magic books in Curios slot",
+  "tombstone.compendium.enchanted_bundle.desc": "The Bundle can be enchanted with a Grave Soul allowing it to follow you beyond death with all its contents."
 }

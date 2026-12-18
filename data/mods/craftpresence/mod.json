@@ -329,6 +329,57 @@
       "missingKeys": [
         "key.craftpresence.category"
       ]
+    },
+    {
+      "modVersion": "2.7.1+1.20.4-neoforge",
+      "mcVersion": "1.20.4",
+      "loader": "neoforge",
+      "missingKeys": [
+        "key.craftpresence.category"
+      ]
+    },
+    {
+      "modVersion": "2.7.1+1.20.4-fabric",
+      "mcVersion": "1.20.4",
+      "loader": "fabric",
+      "missingKeys": [
+        "key.craftpresence.category"
+      ]
+    },
+    {
+      "modVersion": "2.7.1+1.20.1-forge",
+      "mcVersion": "1.20.1",
+      "loaders": [
+        "forge",
+        "neoforge"
+      ],
+      "missingKeys": [
+        "key.craftpresence.category"
+      ]
+    },
+    {
+      "modVersion": "2.7.1+1.20.1-fabric",
+      "mcVersion": "1.20.1",
+      "loader": "fabric",
+      "missingKeys": [
+        "key.craftpresence.category"
+      ]
+    },
+    {
+      "modVersion": "2.7.1+1.19.2-forge",
+      "mcVersion": "1.19.2",
+      "loader": "forge",
+      "missingKeys": [
+        "key.craftpresence.category"
+      ]
+    },
+    {
+      "modVersion": "2.7.1+1.19.2-fabric",
+      "mcVersion": "1.19.2",
+      "loader": "fabric",
+      "missingKeys": [
+        "key.craftpresence.category"
+      ]
     }
   ],
   "mcVersions": [
@@ -366,5 +417,5 @@
     },
     "contributors": []
   },
-  "updatedAt": "2026-12-14"
+  "updatedAt": "2026-12-15"
 }

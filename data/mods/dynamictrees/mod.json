@@ -20,13 +20,86 @@
       "modVersion": "1.7.2-BETA",
       "mcVersion": "1.21.1",
       "loader": "fabric",
-      "missingKeys": []
+      "missingKeys": [
+        "item.dynamictrees.dendro_potion.denuding",
+        "item.dynamictrees.dendro_potion.fertility",
+        "item.dynamictrees.dendro_potion.gigas",
+        "item.dynamictrees.dendro_potion.persistence",
+        "item.dynamictrees.dendro_potion.transform",
+        "potion.denuding.description",
+        "potion.fertility.description",
+        "potion.gigas.description",
+        "potion.persistence.description",
+        "potion.transform.description",
+        "potion.transform.description.empty",
+        "block.dynamictrees.azalea_branch"
+      ]
     },
     {
       "modVersion": "1.7.2",
       "mcVersion": "1.21.1",
       "loader": "neoforge",
-      "missingKeys": []
+      "missingKeys": [
+        "item.dynamictrees.dendro_potion.denuding",
+        "item.dynamictrees.dendro_potion.fertility",
+        "item.dynamictrees.dendro_potion.gigas",
+        "item.dynamictrees.dendro_potion.persistence",
+        "item.dynamictrees.dendro_potion.transform",
+        "potion.denuding.description",
+        "potion.fertility.description",
+        "potion.gigas.description",
+        "potion.persistence.description",
+        "potion.transform.description",
+        "potion.transform.description.empty",
+        "block.dynamictrees.azalea_branch"
+      ]
+    },
+    {
+      "modVersion": "1.20.1-1.4.12",
+      "mcVersion": "1.20.1",
+      "loader": "forge",
+      "missingKeys": [
+        "commands.dynamictrees.error.no_roots",
+        "commands.dynamictrees.success.set_tree_roots",
+        "desc.dynamictrees.climate.arid",
+        "desc.dynamictrees.climate.cold",
+        "desc.dynamictrees.climate.temperate",
+        "desc.dynamictrees.climate.tropical",
+        "desc.dynamictrees.seasonal.infertile",
+        "item.dynamictrees.dendro_potion.mega",
+        "potion.mega.description",
+        "sounds.dynamictrees.falling_fungus.end",
+        "sounds.dynamictrees.falling_fungus.small.end",
+        "sounds.dynamictrees.falling_fungus.start",
+        "block.dynamictrees.azalea_branch"
+      ]
+    },
+    {
+      "modVersion": "1.19.2-1.2.2",
+      "mcVersion": "1.19.2",
+      "loader": "forge",
+      "missingKeys": [
+        "block.dynamictrees.cherry_branch",
+        "commands.dynamictrees.error.no_roots",
+        "commands.dynamictrees.success.set_tree_roots",
+        "death.attack.falling_tree.player",
+        "desc.dynamictrees.climate.arid",
+        "desc.dynamictrees.climate.cold",
+        "desc.dynamictrees.climate.temperate",
+        "desc.dynamictrees.climate.tropical",
+        "desc.dynamictrees.seasonal.infertile",
+        "item.dynamictrees.cherry_seed",
+        "item.dynamictrees.dendro_potion.mega",
+        "item.dynamictrees.mega_crimson_seed",
+        "item.dynamictrees.mega_jungle_seed",
+        "item.dynamictrees.mega_spruce_seed",
+        "item.dynamictrees.mega_warped_seed",
+        "potion.mega.description",
+        "sounds.dynamictrees.falling_fungus.end",
+        "sounds.dynamictrees.falling_fungus.small.end",
+        "sounds.dynamictrees.falling_fungus.start",
+        "species.dynamictrees.cherry"
+      ]
     }
   ],
   "mcVersions": [
@@ -52,5 +125,5 @@
     },
     "contributors": []
   },
-  "updatedAt": "2026-11-28"
+  "updatedAt": "2026-12-15"
 }

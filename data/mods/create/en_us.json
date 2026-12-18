@@ -11,5 +11,7 @@
   "item.create.wrench": "Wrench",
   "item.create.goggles": "Engineer's Goggles",
   "create.tooltip.stressImpact": "Kinetic Stress Impact: %s",
-  "create.gui.goggles.at_current_speed": "at current speed"
+  "create.gui.goggles.at_current_speed": "at current speed",
+  "fluid.create.chocolate": "Chocolate",
+  "fluid.create.honey": "Honey"
 }

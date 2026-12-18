@@ -16,6 +16,30 @@
       "mcVersion": "1.21.1",
       "loader": "neoforge",
       "missingKeys": []
+    },
+    {
+      "modVersion": "1.20.1-4.0-462",
+      "mcVersion": "1.20.1",
+      "loader": "forge",
+      "missingKeys": [
+        "quark.jade.eating_cooldown",
+        "config.jade.plugin_quark.oretoise_eating_cooldown",
+        "quark.misc.trash_item.invert",
+        "quark.misc.insert_shulker_box.invert",
+        "quark.misc.merge_shulker_box.invert",
+        "quark.misc.equip_armor.invert",
+        "quark.misc.open_shulker.invert",
+        "quark.misc.totem_darksouls",
+        "item.quark.backpack.warning.line_1",
+        "item.quark.backpack.warning.line_2",
+        "item.quark.smithing_template_rune",
+        "entity.quark.torch_arrow",
+        "advancements.quark.tatami_gaeshi.title",
+        "advancements.quark.tatami_gaeshi.description",
+        "quark.pack.emote_icon_pack",
+        "quark.gui.config.social.github",
+        "quark.jei.hint.big_stone_clusters"
+      ]
     }
   ],
   "mcVersions": [
@@ -40,5 +64,5 @@
     "contributors": [],
     "builtinPercent": 99
   },
-  "updatedAt": "2026-12-12"
+  "updatedAt": "2026-12-15"
 }

@@ -188,6 +188,38 @@
         "config.rei.value.filtering.force_local_recipes.auto",
         "config.rei.value.filtering.force_local_recipes.always"
       ]
+    },
+    {
+      "modVersion": "14.1.786+fabric",
+      "mcVersion": "1.20.4",
+      "loader": "fabric",
+      "missingKeys": [
+        "text.rei.recipes.not.full.title",
+        "text.rei.recipes.not.full.desc",
+        "text.rei.recipes.not.full.desc.command",
+        "text.rei.recipes.not.full.button.okay",
+        "config.rei.options.filtering.force_local_recipes",
+        "config.rei.options.filtering.force_local_recipes.desc",
+        "config.rei.value.filtering.force_local_recipes.never",
+        "config.rei.value.filtering.force_local_recipes.auto",
+        "config.rei.value.filtering.force_local_recipes.always"
+      ]
+    },
+    {
+      "modVersion": "12.1.785+fabric",
+      "mcVersion": "1.20.1",
+      "loader": "fabric",
+      "missingKeys": [
+        "text.rei.recipes.not.full.title",
+        "text.rei.recipes.not.full.desc",
+        "text.rei.recipes.not.full.desc.command",
+        "text.rei.recipes.not.full.button.okay",
+        "config.rei.options.filtering.force_local_recipes",
+        "config.rei.options.filtering.force_local_recipes.desc",
+        "config.rei.value.filtering.force_local_recipes.never",
+        "config.rei.value.filtering.force_local_recipes.auto",
+        "config.rei.value.filtering.force_local_recipes.always"
+      ]
     }
   ],
   "mcVersions": [
@@ -226,5 +258,5 @@
     "contributors": [],
     "builtinPercent": 96
   },
-  "updatedAt": "2026-12-14"
+  "updatedAt": "2026-12-15"
 }

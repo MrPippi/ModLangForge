@@ -46,5 +46,6 @@
   "facing.down": "Down",
   "facing.south": "South",
   "facing.north": "North",
-  "gui.reset": "r"
+  "gui.reset": "r",
+  "minecraft.material": "Material"
 }

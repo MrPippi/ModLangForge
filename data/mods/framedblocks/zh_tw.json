@@ -703,5 +703,12 @@
   "value.framedblocks.state_cycling.property.front.front": "前",
   "value.framedblocks.state_cycling.property.front.rear": "後",
   "value.framedblocks.state_cycling.property.slope_slab.orientation.upright": "正放",
-  "value.framedblocks.state_cycling.property.slope_slab.orientation.upside_down": "倒放"
+  "value.framedblocks.state_cycling.property.slope_slab.orientation.upside_down": "倒放",
+  "block.framedblocks.framed_double_prism": "框架雙層稜鏡",
+  "block.framedblocks.framed_double_sloped_prism": "框架雙層斜坡稜鏡",
+  "block.framedblocks.framed_inner_prism": "框架內稜鏡",
+  "block.framedblocks.framed_inner_sloped_prism": "框架內斜坡稜鏡",
+  "config.framedblocks.common.fireproofBlocks": "防火方塊",
+  "config.framedblocks.server.intangibleMarkerItem": "無形化標記物品",
+  "title.framedblocks.sign.edit": "編輯告示牌"
 }

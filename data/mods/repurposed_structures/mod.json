@@ -223,6 +223,57 @@
         "repurposed_structures.midnightconfig.disableLogspamHiding",
         "repurposed_structures.midnightconfig.disableLogspamHiding.tooltip"
       ]
+    },
+    {
+      "modVersion": "7.3.5+1.20.4-fabric",
+      "mcVersion": "1.20.4",
+      "loader": "fabric",
+      "missingKeys": [
+        "Lost Explorers",
+        "Find all new Abandoned Camps!",
+        "Pale Garden Village Map",
+        "Basalt Abandoned Camp Map",
+        "Crimson Abandoned Camp Map",
+        "Nether Brick Abandoned Camp Map",
+        "Soul Abandoned Camp Map",
+        "Warped Abandoned Camp Map",
+        "structure.repurposed_structures.abandoned_camp_crimson",
+        "structure.repurposed_structures.mansion_dappled",
+        "structure.repurposed_structures.mineshaft_dappled",
+        "structure.repurposed_structures.mineshaft_pale_garden",
+        "structure.repurposed_structures.outpost_dappled",
+        "structure.repurposed_structures.village_dappled",
+        "structure.repurposed_structures.village_pale_garden",
+        "structure.repurposed_structures.witch_hut_dappled",
+        "repurposed_structures.midnightconfig.disableLogspamHiding",
+        "repurposed_structures.midnightconfig.disableLogspamHiding.tooltip"
+      ]
+    },
+    {
+      "modVersion": "7.1.25+1.20.1-fabric",
+      "mcVersion": "1.20.1",
+      "loader": "fabric",
+      "missingKeys": [
+        "End Ancient City Map",
+        "Lost Explorers",
+        "Find all new Abandoned Camps!",
+        "Pale Garden Village Map",
+        "Basalt Abandoned Camp Map",
+        "Crimson Abandoned Camp Map",
+        "Nether Brick Abandoned Camp Map",
+        "Soul Abandoned Camp Map",
+        "Warped Abandoned Camp Map",
+        "structure.repurposed_structures.abandoned_camp_crimson",
+        "structure.repurposed_structures.mansion_dappled",
+        "structure.repurposed_structures.mineshaft_dappled",
+        "structure.repurposed_structures.mineshaft_pale_garden",
+        "structure.repurposed_structures.outpost_dappled",
+        "structure.repurposed_structures.village_dappled",
+        "structure.repurposed_structures.village_pale_garden",
+        "structure.repurposed_structures.witch_hut_dappled",
+        "repurposed_structures.midnightconfig.disableLogspamHiding",
+        "repurposed_structures.midnightconfig.disableLogspamHiding.tooltip"
+      ]
     }
   ],
   "mcVersions": [
@@ -256,5 +307,5 @@
     },
     "contributors": []
   },
-  "updatedAt": "2026-12-14"
+  "updatedAt": "2026-12-15"
 }

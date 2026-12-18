@@ -330,5 +330,16 @@
   "block.biomesoplenty.pine_shelf": "Pine Shelf",
   "block.biomesoplenty.redwood_shelf": "Redwood Shelf",
   "block.biomesoplenty.umbran_shelf": "Umbran Shelf",
-  "block.biomesoplenty.willow_shelf": "Willow Shelf"
+  "block.biomesoplenty.willow_shelf": "Willow Shelf",
+  "biome.biomesoplenty.clover_patch": "Clover Patch",
+  "death.attack.bramble": "%1$s was punctured to death",
+  "death.attack.bramble.player": "%1$s got caught in bramble whilst trying to escape %2$s",
+  "death.attack.fumarole": "%1$s was steamed alive",
+  "death.attack.fumarole.player": "%1$s took a fatal steam bath due to %2$s",
+  "subtitles.block.flesh_tendon.drip": "Blood drips",
+  "subtitles.block.pus_bubble.pop": "Pus Bubble pops",
+  "subtitles.block.spider_egg.break": "Spider Egg breaks",
+  "biome.biomesoplenty.bamboo_grove": "Bamboo Grove",
+  "biome.biomesoplenty.wooded_wasteland": "Wooded Wasteland",
+  "item.biomesoplenty.cherry_chest_boat": "Cherry Boat with Chest"
 }

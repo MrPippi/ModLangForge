@@ -1552,5 +1552,15 @@
   "tombstone.config.min_cooldown_spectral_conjurer": "有機會召喚幽靈狼的最短冷卻時間（秒）",
   "tombstone.config.max_cooldown_spectral_conjurer": "有機會召喚幽靈狼的最長冷卻時間（秒）",
   "tombstone.config.max_duration_spectral_conjurer": "召喚出的幽靈狼的最長持續時間",
-  "tombstone.compendium.easter_egg.desc": "復活節期間用於烹飪的食材。\n也可以與墳墓守護者交易。"
+  "tombstone.compendium.easter_egg.desc": "復活節期間用於烹飪的食材。\n也可以與墳墓守護者交易。",
+  "tombstone.item.enchanted_bundle": "附魔束口袋",
+  "tombstone.item.enchanted_bundle.desc": "對墳墓靈魂按右鍵以附魔束口袋",
+  "curios.identifier.bundle": "束口袋",
+  "curios.identifier.magic_book": "魔法書",
+  "tombstone.message.dispel_bad_omen": "你的祈禱驅散了不祥之兆",
+  "tombstone.advancement.enchanted_bundle.title": "附魔束口袋",
+  "tombstone.advancement.enchanted_bundle.desc": "你附魔了一個束口袋",
+  "tombstone.config.equip_curio_slot_magic_book": "裝備魔法書",
+  "tombstone.config.equip_curio_slot_magic_book.tooltip": "自動將魔法書裝備至 Curios 欄位",
+  "tombstone.compendium.enchanted_bundle.desc": "束口袋可以用墳墓靈魂附魔，讓它連同所有內容物在你死後仍跟隨著你。"
 }

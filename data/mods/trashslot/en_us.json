@@ -26,5 +26,6 @@
   "trashslot.hint.deletedWhileHidden": "Item trashed!",
   "trashslot.hint.deletionDenied": "Item cannot be trashed!",
   "trashslot.hint.locked": "Trash slot locked. Press %s to unlock it.",
-  "trashslot.hint.unlocked": "Trash slot unlocked. Press %s to lock it."
+  "trashslot.hint.unlocked": "Trash slot unlocked. Press %s to lock it.",
+  "key.trashslot.toggle_lock": "Lock/Unlock TrashSlot"
 }

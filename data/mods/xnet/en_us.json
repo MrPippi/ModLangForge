@@ -184,5 +184,7 @@
   "xnet.connector.already.advanced": "This connector is already advanced!",
   "xnet.connector.use.it.to.upgrade": "Use this item on a connector to upgrade it!",
   "xnet.channel.edit.tooltip.exist": "Edit channel %d|Type: %s",
-  "xnet.channel.edit.tooltip.notexist": "Edit channel %d"
+  "xnet.channel.edit.tooltip.notexist": "Edit channel %d",
+  "message.xnet.routing_cable.tooltip": "Links Routers and Wireless Routers using Routing Connectors.",
+  "message.xnet.routing_connector.tooltip": "Place against a Router or Wireless Router. Join with Routing Network Cable."
 }

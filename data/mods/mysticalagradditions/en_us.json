@@ -78,5 +78,6 @@
   "item.mysticalagradditions.molten_insanium_bucket": "Molten Insanium Bucket",
   "fluid_type.mysticalagradditions.molten_prosperity": "Molten Prosperity",
   "fluid_type.mysticalagradditions.molten_awakened_supremium": "Molten Awakened Supremium",
-  "fluid_type.mysticalagradditions.molten_insanium": "Molten Insanium"
+  "fluid_type.mysticalagradditions.molten_insanium": "Molten Insanium",
+  "tooltip.mysticalagradditions.buff_line": " - %s (%s)"
 }

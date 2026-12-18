@@ -32,8 +32,32 @@
     {
       "modVersion": "17.0.20",
       "mcVersion": "1.20.4",
-      "loader": "forge",
+      "loaders": [
+        "forge",
+        "neoforge",
+        "fabric"
+      ],
       "missingKeys": []
+    },
+    {
+      "modVersion": "14.0.60",
+      "mcVersion": "1.20.1",
+      "loaders": [
+        "forge",
+        "fabric"
+      ],
+      "missingKeys": []
+    },
+    {
+      "modVersion": "10.1.56",
+      "mcVersion": "1.19.2",
+      "loaders": [
+        "forge",
+        "fabric"
+      ],
+      "missingKeys": [
+        "crafttweaker.command.description.dump.damage_sources"
+      ]
     }
   ],
   "mcVersions": [
@@ -60,5 +84,5 @@
     },
     "contributors": []
   },
-  "updatedAt": "2026-12-14"
+  "updatedAt": "2026-12-15"
 }

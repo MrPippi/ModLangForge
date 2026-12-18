@@ -184,5 +184,7 @@
   "xnet.connector.already.advanced": "此連接器已經是進階版！",
   "xnet.connector.use.it.to.upgrade": "對連接器使用此物品即可升級！",
   "xnet.channel.edit.tooltip.exist": "編輯頻道 %d|類型：%s",
-  "xnet.channel.edit.tooltip.notexist": "編輯頻道 %d"
+  "xnet.channel.edit.tooltip.notexist": "編輯頻道 %d",
+  "message.xnet.routing_cable.tooltip": "搭配路由連接器，連接路由器與無線路由器。",
+  "message.xnet.routing_connector.tooltip": "緊鄰路由器或無線路由器放置，並以路由網路線纜連接。"
 }

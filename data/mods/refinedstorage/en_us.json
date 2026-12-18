@@ -12,5 +12,22 @@
   "gui.refinedstorage.grid.resource_type.item": "Item",
   "gui.refinedstorage.grid.resource_type.fluid": "Fluid",
   "gui.refinedstorage.grid.pin_help": "Drag and drop to pin. Drag outside the pinned area to unpin.",
-  "gui.refinedstorage.grid.drag_and_drop_to_pin": "Drag and drop to pin"
+  "gui.refinedstorage.grid.drag_and_drop_to_pin": "Drag and drop to pin",
+  "gui.refinedstorage.jei.transfer.autocrafting_available": "Autocrafting available",
+  "gui.refinedstorage.jei.transfer.request_autocrafting": "CTRL + CLICK to request autocrafting",
+  "gui.refinedstorage.jei.transfer.request_autocrafting_mac": "CMD + CLICK to request autocrafting",
+  "misc.refinedstorage.fluidmode": "Fluids",
+  "sidebutton.refinedstorage.grid.search_box_mode.4": "JEI synchronized (two-way)",
+  "sidebutton.refinedstorage.grid.search_box_mode.5": "JEI synchronized (two-way autoselected)",
+  "item.refinedstorage.cover": "Cover",
+  "item.refinedstorage.hollow_cover": "Hollow Cover",
+  "commands.refinedstorage.network.list.pos": "Network at X: %d, Y: %d, Z: %d",
+  "commands.refinedstorage.network.list.tick_times": "Mean tick time: %s ms. Mean TPS: %s",
+  "commands.refinedstorage.network.list.autocrafting_tasks": "%s tasks",
+  "commands.refinedstorage.network.list.nodes": "%s nodes",
+  "commands.refinedstorage.network.list.energy_usage": "Energy usage: %s",
+  "commands.refinedstorage.network.get.error.not_found": "Network not found.",
+  "commands.refinedstorage.network.autocrafting.get.error.not_found": "Task not found.",
+  "commands.refinedstorage.network.autocrafting.cancel.single": "Cancelled %d task.",
+  "commands.refinedstorage.network.autocrafting.cancel.multiple": "Cancelled %d tasks."
 }

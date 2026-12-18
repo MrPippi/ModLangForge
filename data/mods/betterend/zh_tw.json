@@ -1221,5 +1221,7 @@
   "betterend.music.the-tides-ammil": "The Tides - Ammil",
   "betterend.music.the_tides-somnolent": "The Tides - Somnolent",
   "betterend.music.vyen-amber": "Vyen - Amber",
-  "title.link.betterend.asset_license": "素材授權"
+  "title.link.betterend.asset_license": "素材授權",
+  "itemGroup.betterend.end_items": "Better End：物品",
+  "itemGroup.betterend.end_blocks": "Better End：方塊"
 }

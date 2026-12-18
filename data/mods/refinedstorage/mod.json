@@ -29,7 +29,24 @@
         "gui.refinedstorage.priority.storage_help.alt_click_to_modify_extract_priority",
         "item.refinedstorage.controller.not_needed_because_energy_is_not_required",
         "text.autoconfig.refinedstorage.option.requireEnergy",
-        "text.autoconfig.refinedstorage.option.requireEnergy.tooltip"
+        "text.autoconfig.refinedstorage.option.requireEnergy.tooltip",
+        "gui.refinedstorage.jei.transfer.autocrafting_available",
+        "gui.refinedstorage.jei.transfer.request_autocrafting",
+        "gui.refinedstorage.jei.transfer.request_autocrafting_mac",
+        "misc.refinedstorage.fluidmode",
+        "sidebutton.refinedstorage.grid.search_box_mode.4",
+        "sidebutton.refinedstorage.grid.search_box_mode.5",
+        "item.refinedstorage.cover",
+        "item.refinedstorage.hollow_cover",
+        "commands.refinedstorage.network.list.pos",
+        "commands.refinedstorage.network.list.tick_times",
+        "commands.refinedstorage.network.list.autocrafting_tasks",
+        "commands.refinedstorage.network.list.nodes",
+        "commands.refinedstorage.network.list.energy_usage",
+        "commands.refinedstorage.network.get.error.not_found",
+        "commands.refinedstorage.network.autocrafting.get.error.not_found",
+        "commands.refinedstorage.network.autocrafting.cancel.single",
+        "commands.refinedstorage.network.autocrafting.cancel.multiple"
       ]
     },
     {
@@ -40,6 +57,47 @@
         "neoforge"
       ],
       "missingKeys": [
+        "gui.refinedstorage.grid.resource_type.item",
+        "gui.refinedstorage.grid.resource_type.fluid",
+        "gui.refinedstorage.grid.pin_help",
+        "gui.refinedstorage.grid.drag_and_drop_to_pin",
+        "gui.refinedstorage.jei.transfer.autocrafting_available",
+        "gui.refinedstorage.jei.transfer.request_autocrafting",
+        "gui.refinedstorage.jei.transfer.request_autocrafting_mac",
+        "misc.refinedstorage.fluidmode",
+        "sidebutton.refinedstorage.grid.search_box_mode.4",
+        "sidebutton.refinedstorage.grid.search_box_mode.5",
+        "item.refinedstorage.cover",
+        "item.refinedstorage.hollow_cover",
+        "commands.refinedstorage.network.list.pos",
+        "commands.refinedstorage.network.list.tick_times",
+        "commands.refinedstorage.network.list.autocrafting_tasks",
+        "commands.refinedstorage.network.list.nodes",
+        "commands.refinedstorage.network.list.energy_usage",
+        "commands.refinedstorage.network.get.error.not_found",
+        "commands.refinedstorage.network.autocrafting.get.error.not_found",
+        "commands.refinedstorage.network.autocrafting.cancel.single",
+        "commands.refinedstorage.network.autocrafting.cancel.multiple"
+      ]
+    },
+    {
+      "modVersion": "1.12.4",
+      "mcVersion": "1.20.1",
+      "loaders": [
+        "forge",
+        "neoforge"
+      ],
+      "missingKeys": [
+        "gui.refinedstorage.grid.cmd_click_to_autocraft",
+        "gui.refinedstorage.crafting_grid.press_shift_cmd_to_only_show_items_used_in_crafting",
+        "gui.refinedstorage.priority.storage_help.click_to_modify_insert_extract_priority",
+        "gui.refinedstorage.priority.storage_help.ctrl_click_to_modify_insert_priority",
+        "gui.refinedstorage.priority.storage_help.cmd_click_to_modify_insert_priority",
+        "gui.refinedstorage.priority.storage_help.alt_click_to_modify_extract_priority",
+        "item.refinedstorage.controller.not_needed_because_energy_is_not_required",
+        "item.refinedstorage.regulator_upgrade.cleared_configuration",
+        "text.autoconfig.refinedstorage.option.requireEnergy",
+        "text.autoconfig.refinedstorage.option.requireEnergy.tooltip",
         "gui.refinedstorage.grid.resource_type.item",
         "gui.refinedstorage.grid.resource_type.fluid",
         "gui.refinedstorage.grid.pin_help",
@@ -72,5 +130,5 @@
     "contributors": [],
     "builtinPercent": 99
   },
-  "updatedAt": "2026-11-28"
+  "updatedAt": "2026-12-15"
 }

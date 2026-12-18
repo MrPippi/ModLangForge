@@ -19,7 +19,70 @@
       "modVersion": "1.21.1-1.3.4",
       "mcVersion": "1.21.1",
       "loader": "neoforge",
-      "missingKeys": []
+      "missingKeys": [
+        "tag.item.forge.berries",
+        "tag.item.forge.bread",
+        "tag.item.forge.bread.wheat",
+        "tag.item.forge.cooked_bacon",
+        "tag.item.forge.cooked_beef",
+        "tag.item.forge.cooked_chicken",
+        "tag.item.forge.cooked_eggs",
+        "tag.item.forge.cooked_fishes",
+        "tag.item.forge.cooked_fishes.cod",
+        "tag.item.forge.cooked_fishes.salmon",
+        "tag.item.forge.cooked_mutton",
+        "tag.item.forge.cooked_pork",
+        "tag.item.forge.crops.cabbage",
+        "tag.item.forge.crops.onion",
+        "tag.item.forge.crops.rice",
+        "tag.item.forge.crops.tomato",
+        "tag.item.forge.dough",
+        "tag.item.forge.dough.wheat",
+        "tag.item.forge.eggs",
+        "tag.item.forge.grain",
+        "tag.item.forge.grain.rice",
+        "tag.item.forge.grain.wheat",
+        "tag.item.forge.milk",
+        "tag.item.forge.milk.milk",
+        "tag.item.forge.milk.milk_bottle",
+        "tag.item.forge.pasta",
+        "tag.item.forge.pasta.raw_pasta",
+        "tag.item.forge.raw_meat",
+        "tag.item.forge.raw_bacon",
+        "tag.item.forge.raw_beef",
+        "tag.item.forge.raw_chicken",
+        "tag.item.forge.raw_eggs",
+        "tag.item.forge.raw_fishes",
+        "tag.item.forge.raw_fishes.cod",
+        "tag.item.forge.raw_fishes.salmon",
+        "tag.item.forge.raw_fishes.tropical_fish",
+        "tag.item.forge.raw_mutton",
+        "tag.item.forge.raw_pork",
+        "tag.item.forge.salad_ingredients",
+        "tag.item.forge.salad_ingredients.cabbage",
+        "tag.item.forge.seeds.cabbage",
+        "tag.item.forge.seeds.rice",
+        "tag.item.forge.seeds.tomato",
+        "tag.item.forge.tools.knives",
+        "tag.item.forge.vegetables",
+        "tag.item.forge.vegetables.beetroot",
+        "tag.item.forge.vegetables.carrot",
+        "tag.item.forge.vegetables.onion",
+        "tag.item.forge.vegetables.potato",
+        "tag.item.forge.vegetables.tomato"
+      ]
+    },
+    {
+      "modVersion": "1.20.1-1.3.4",
+      "mcVersion": "1.20.1",
+      "loaders": [
+        "forge",
+        "neoforge"
+      ],
+      "missingKeys": [
+        "tag.block.farmersdelight.cabinets.wooden",
+        "tag.block.farmersdelight.mineable.knife"
+      ]
     }
   ],
   "mcVersions": [
@@ -43,5 +106,5 @@
     "contributors": [],
     "builtinPercent": 99
   },
-  "updatedAt": "2026-10-17"
+  "updatedAt": "2026-12-15"
 }

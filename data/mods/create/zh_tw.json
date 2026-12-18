@@ -11,5 +11,7 @@
   "item.create.wrench": "扳手",
   "item.create.goggles": "工程師護目鏡",
   "create.tooltip.stressImpact": "動能應力影響：%s",
-  "create.gui.goggles.at_current_speed": "在目前轉速下"
+  "create.gui.goggles.at_current_speed": "在目前轉速下",
+  "fluid.create.chocolate": "巧克力",
+  "fluid.create.honey": "蜂蜜"
 }

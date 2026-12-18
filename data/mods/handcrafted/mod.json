@@ -23,6 +23,24 @@
         "neoforge"
       ],
       "missingKeys": []
+    },
+    {
+      "modVersion": "3.2.1",
+      "mcVersion": "1.20.4",
+      "loaders": [
+        "neoforge",
+        "fabric"
+      ],
+      "missingKeys": []
+    },
+    {
+      "modVersion": "3.0.6",
+      "mcVersion": "1.20.1",
+      "loaders": [
+        "forge",
+        "fabric"
+      ],
+      "missingKeys": []
     }
   ],
   "mcVersions": [
@@ -46,5 +64,5 @@
     },
     "contributors": []
   },
-  "updatedAt": "2026-11-28"
+  "updatedAt": "2026-12-15"
 }

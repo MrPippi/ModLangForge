@@ -15,6 +15,15 @@
       "modVersion": "1.21-7.0.7",
       "mcVersion": "1.21.1",
       "loader": "neoforge",
+      "missingKeys": [
+        "message.xnet.routing_cable.tooltip",
+        "message.xnet.routing_connector.tooltip"
+      ]
+    },
+    {
+      "modVersion": "1.20-6.1.10",
+      "mcVersion": "1.20.1",
+      "loader": "forge",
       "missingKeys": []
     }
   ],
@@ -39,5 +48,5 @@
     },
     "contributors": []
   },
-  "updatedAt": "2026-10-20"
+  "updatedAt": "2026-12-15"
 }

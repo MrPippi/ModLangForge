@@ -12,5 +12,22 @@
   "gui.refinedstorage.grid.resource_type.item": "物品",
   "gui.refinedstorage.grid.resource_type.fluid": "流體",
   "gui.refinedstorage.grid.pin_help": "拖放以釘選。拖出釘選區域即可取消釘選。",
-  "gui.refinedstorage.grid.drag_and_drop_to_pin": "拖放以釘選"
+  "gui.refinedstorage.grid.drag_and_drop_to_pin": "拖放以釘選",
+  "gui.refinedstorage.jei.transfer.autocrafting_available": "可自動合成",
+  "gui.refinedstorage.jei.transfer.request_autocrafting": "CTRL + 點擊以請求自動合成",
+  "gui.refinedstorage.jei.transfer.request_autocrafting_mac": "CMD + 點擊以請求自動合成",
+  "misc.refinedstorage.fluidmode": "流體",
+  "sidebutton.refinedstorage.grid.search_box_mode.4": "與 JEI 同步（雙向）",
+  "sidebutton.refinedstorage.grid.search_box_mode.5": "與 JEI 同步（雙向，自動選取）",
+  "item.refinedstorage.cover": "蓋板",
+  "item.refinedstorage.hollow_cover": "空心蓋板",
+  "commands.refinedstorage.network.list.pos": "網路位於 X：%d，Y：%d，Z：%d",
+  "commands.refinedstorage.network.list.tick_times": "平均刻時間：%s 毫秒。平均 TPS：%s",
+  "commands.refinedstorage.network.list.autocrafting_tasks": "%s 個工作",
+  "commands.refinedstorage.network.list.nodes": "%s 個節點",
+  "commands.refinedstorage.network.list.energy_usage": "能量消耗：%s",
+  "commands.refinedstorage.network.get.error.not_found": "找不到網路。",
+  "commands.refinedstorage.network.autocrafting.get.error.not_found": "找不到工作。",
+  "commands.refinedstorage.network.autocrafting.cancel.single": "已取消 %d 個工作。",
+  "commands.refinedstorage.network.autocrafting.cancel.multiple": "已取消 %d 個工作。"
 }

@@ -198,6 +198,45 @@
       "mcVersion": "1.20.4",
       "loader": "forge",
       "missingKeys": []
+    },
+    {
+      "modVersion": "1.1.2-neoforge-mc1.20.4",
+      "mcVersion": "1.20.4",
+      "loader": "neoforge",
+      "missingKeys": []
+    },
+    {
+      "modVersion": "1.1.2-fabric-mc1.20.4",
+      "mcVersion": "1.20.4",
+      "loader": "fabric",
+      "missingKeys": []
+    },
+    {
+      "modVersion": "1.0.18b-forge-mc1.20",
+      "mcVersion": "1.20.1",
+      "loader": "forge",
+      "missingKeys": [
+        "trashcans.gui.item_trash_can.deleted_items.show",
+        "trashcans.gui.item_trash_can.deleted_items.hide"
+      ]
+    },
+    {
+      "modVersion": "1.0.18a-forge-mc1.20",
+      "mcVersion": "1.20.1",
+      "loader": "neoforge",
+      "missingKeys": [
+        "trashcans.gui.item_trash_can.deleted_items.show",
+        "trashcans.gui.item_trash_can.deleted_items.hide"
+      ]
+    },
+    {
+      "modVersion": "1.0.18-fabric-mc1.20",
+      "mcVersion": "1.20.1",
+      "loader": "fabric",
+      "missingKeys": [
+        "trashcans.gui.item_trash_can.deleted_items.show",
+        "trashcans.gui.item_trash_can.deleted_items.hide"
+      ]
     }
   ],
   "mcVersions": [
@@ -237,5 +276,5 @@
     "contributors": [],
     "builtinPercent": 94
   },
-  "updatedAt": "2026-12-14"
+  "updatedAt": "2026-12-15"
 }

@@ -18,56 +18,73 @@
       "modVersion": "3.2.2+26.3-neoforge",
       "mcVersion": "26.3",
       "loader": "neoforge",
-      "missingKeys": []
+      "missingKeys": [
+        "item.modifiers.two_handed"
+      ]
     },
     {
       "modVersion": "3.2.2+26.3-fabric",
       "mcVersion": "26.3",
       "loader": "fabric",
-      "missingKeys": []
+      "missingKeys": [
+        "item.modifiers.two_handed"
+      ]
     },
     {
       "modVersion": "3.2.2+26.2-neoforge",
       "mcVersion": "26.2",
       "loader": "neoforge",
-      "missingKeys": []
+      "missingKeys": [
+        "item.modifiers.two_handed"
+      ]
     },
     {
       "modVersion": "3.2.2+26.2-fabric",
       "mcVersion": "26.2",
       "loader": "fabric",
-      "missingKeys": []
+      "missingKeys": [
+        "item.modifiers.two_handed"
+      ]
     },
     {
       "modVersion": "3.2.2+26.1.2-neoforge",
       "mcVersion": "26.1.2",
       "loader": "neoforge",
-      "missingKeys": []
+      "missingKeys": [
+        "item.modifiers.two_handed"
+      ]
     },
     {
       "modVersion": "3.2.2+26.1.2-fabric",
       "mcVersion": "26.1.2",
       "loader": "fabric",
-      "missingKeys": []
+      "missingKeys": [
+        "item.modifiers.two_handed"
+      ]
     },
     {
       "modVersion": "3.1.0+1.21.11-neoforge",
       "mcVersion": "1.21.11",
       "loader": "neoforge",
-      "missingKeys": []
+      "missingKeys": [
+        "item.modifiers.two_handed"
+      ]
     },
     {
       "modVersion": "3.1.0+1.21.11-fabric",
       "mcVersion": "1.21.11",
       "loader": "fabric",
-      "missingKeys": []
+      "missingKeys": [
+        "item.modifiers.two_handed"
+      ]
     },
     {
       "modVersion": "3.0.1+1.21.8-neoforge",
       "mcVersion": "1.21.8",
       "loader": "neoforge",
       "missingKeys": [
-        "key.category.bettercombat.main"
+        "key.category.bettercombat.main",
+        "item.modifiers.two_handed"
       ]
     },
     {
@@ -75,7 +92,8 @@
       "mcVersion": "1.21.8",
       "loader": "fabric",
       "missingKeys": [
-        "key.category.bettercombat.main"
+        "key.category.bettercombat.main",
+        "item.modifiers.two_handed"
       ]
     },
     {
@@ -85,7 +103,8 @@
       "missingKeys": [
         "text.autoconfig.bettercombat.option.client.mineWithWeaponWhitelist",
         "text.autoconfig.bettercombat.option.client.mineWithWeaponWhitelist.@Tooltip",
-        "key.category.bettercombat.main"
+        "key.category.bettercombat.main",
+        "item.modifiers.two_handed"
       ]
     },
     {
@@ -95,7 +114,8 @@
       "missingKeys": [
         "text.autoconfig.bettercombat.option.client.mineWithWeaponWhitelist",
         "text.autoconfig.bettercombat.option.client.mineWithWeaponWhitelist.@Tooltip",
-        "key.category.bettercombat.main"
+        "key.category.bettercombat.main",
+        "item.modifiers.two_handed"
       ]
     },
     {
@@ -103,7 +123,8 @@
       "mcVersion": "1.21.1",
       "loader": "fabric",
       "missingKeys": [
-        "key.category.bettercombat.main"
+        "key.category.bettercombat.main",
+        "item.modifiers.two_handed"
       ]
     },
     {
@@ -111,6 +132,92 @@
       "mcVersion": "1.21.1",
       "loader": "neoforge",
       "missingKeys": [
+        "key.category.bettercombat.main",
+        "item.modifiers.two_handed"
+      ]
+    },
+    {
+      "modVersion": "1.8.7+1.20.4-fabric",
+      "mcVersion": "1.20.4",
+      "loader": "fabric",
+      "missingKeys": [
+        "text.autoconfig.bettercombat.option.client.isSwingThruGrassSmart",
+        "text.autoconfig.bettercombat.option.client.isSwingThruGrassSmart.@Tooltip",
+        "text.autoconfig.bettercombat.option.client.isShowingWeaponTrails",
+        "text.autoconfig.bettercombat.option.client.isShowingWeaponTrails.@Tooltip",
+        "text.autoconfig.bettercombat.option.client.isTooltipAttackRangeReformat",
+        "text.autoconfig.bettercombat.option.client.isTooltipAttackRangeReformat.@Tooltip",
+        "text.autoconfig.bettercombat.option.client.mineWithWeaponWhitelist",
+        "text.autoconfig.bettercombat.option.client.mineWithWeaponWhitelist.@Tooltip",
+        "text.autoconfig.bettercombat.option.client.firstPersonAnimations",
+        "text.autoconfig.bettercombat.option.client.firstPersonAnimations.@Tooltip",
+        "text.autoconfig.bettercombat.option.client.legAnimationThreshold",
+        "text.autoconfig.bettercombat.option.client.legAnimationThreshold.@Tooltip",
+        "key.category.bettercombat.main",
+        "item.modifiers.two_handed"
+      ]
+    },
+    {
+      "modVersion": "1.9.0+1.20.1-forge",
+      "mcVersion": "1.20.1",
+      "loaders": [
+        "forge",
+        "neoforge"
+      ],
+      "missingKeys": [
+        "text.autoconfig.bettercombat.option.client.isSwingThruGrassSmart",
+        "text.autoconfig.bettercombat.option.client.isSwingThruGrassSmart.@Tooltip",
+        "text.autoconfig.bettercombat.option.client.isShowingWeaponTrails",
+        "text.autoconfig.bettercombat.option.client.isShowingWeaponTrails.@Tooltip",
+        "text.autoconfig.bettercombat.option.client.isTooltipAttackRangeReformat",
+        "text.autoconfig.bettercombat.option.client.isTooltipAttackRangeReformat.@Tooltip",
+        "text.autoconfig.bettercombat.option.client.mineWithWeaponWhitelist",
+        "text.autoconfig.bettercombat.option.client.mineWithWeaponWhitelist.@Tooltip",
+        "text.autoconfig.bettercombat.option.client.legAnimationThreshold",
+        "text.autoconfig.bettercombat.option.client.legAnimationThreshold.@Tooltip",
+        "key.category.bettercombat.main",
+        "item.modifiers.two_handed"
+      ]
+    },
+    {
+      "modVersion": "1.9.0+1.20.1-fabric",
+      "mcVersion": "1.20.1",
+      "loader": "fabric",
+      "missingKeys": [
+        "text.autoconfig.bettercombat.option.client.isSwingThruGrassSmart",
+        "text.autoconfig.bettercombat.option.client.isSwingThruGrassSmart.@Tooltip",
+        "text.autoconfig.bettercombat.option.client.isShowingWeaponTrails",
+        "text.autoconfig.bettercombat.option.client.isShowingWeaponTrails.@Tooltip",
+        "text.autoconfig.bettercombat.option.client.isTooltipAttackRangeReformat",
+        "text.autoconfig.bettercombat.option.client.isTooltipAttackRangeReformat.@Tooltip",
+        "text.autoconfig.bettercombat.option.client.mineWithWeaponWhitelist",
+        "text.autoconfig.bettercombat.option.client.mineWithWeaponWhitelist.@Tooltip",
+        "text.autoconfig.bettercombat.option.client.legAnimationThreshold",
+        "text.autoconfig.bettercombat.option.client.legAnimationThreshold.@Tooltip",
+        "key.category.bettercombat.main",
+        "item.modifiers.two_handed"
+      ]
+    },
+    {
+      "modVersion": "1.7.1+1.19-fabric",
+      "mcVersion": "1.19.2",
+      "loader": "fabric",
+      "missingKeys": [
+        "item.held.two_handed",
+        "text.autoconfig.bettercombat.option.client.isSwingThruGrassSmart",
+        "text.autoconfig.bettercombat.option.client.isSwingThruGrassSmart.@Tooltip",
+        "text.autoconfig.bettercombat.option.client.isShowingWeaponTrails",
+        "text.autoconfig.bettercombat.option.client.isShowingWeaponTrails.@Tooltip",
+        "text.autoconfig.bettercombat.option.client.isTooltipAttackRangeReformat",
+        "text.autoconfig.bettercombat.option.client.isTooltipAttackRangeReformat.@Tooltip",
+        "text.autoconfig.bettercombat.option.client.mineWithWeaponBlacklist",
+        "text.autoconfig.bettercombat.option.client.mineWithWeaponBlacklist.@Tooltip",
+        "text.autoconfig.bettercombat.option.client.mineWithWeaponWhitelist",
+        "text.autoconfig.bettercombat.option.client.mineWithWeaponWhitelist.@Tooltip",
+        "text.autoconfig.bettercombat.option.client.firstPersonAnimations",
+        "text.autoconfig.bettercombat.option.client.firstPersonAnimations.@Tooltip",
+        "text.autoconfig.bettercombat.option.client.legAnimationThreshold",
+        "text.autoconfig.bettercombat.option.client.legAnimationThreshold.@Tooltip",
         "key.category.bettercombat.main"
       ]
     }
@@ -143,5 +250,5 @@
     },
     "contributors": []
   },
-  "updatedAt": "2026-11-28"
+  "updatedAt": "2026-12-15"
 }

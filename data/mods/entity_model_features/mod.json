@@ -263,6 +263,75 @@
         "entity_model_features.config.sodium_vertex_writer",
         "entity_model_features.config.sodium_vertex_writer.tooltip"
       ]
+    },
+    {
+      "modVersion": "3.0.17-neoforge-1.20.4",
+      "mcVersion": "1.20.4",
+      "loader": "neoforge",
+      "missingKeys": [
+        "entity_model_features.config.parrot_shoulder_animate",
+        "entity_model_features.config.parrot_shoulder_animate.tooltip",
+        "entity_model_features.config.sulfur_cube_block",
+        "entity_model_features.config.sulfur_cube_block.tooltip",
+        "entity_model_features.config.logASM",
+        "entity_model_features.config.asmmaths.logASM",
+        "entity_model_features.config.asmmaths",
+        "entity_model_features.config.asmmaths.tooltip",
+        "entity_model_features.config.allowed_cem",
+        "entity_model_features.config.allowed_cem.tooltip",
+        "entity_model_features.config.allowed_cem.all",
+        "entity_model_features.config.allowed_cem.known_only",
+        "entity_model_features.config.allowed_cem.unknown_only",
+        "entity_model_features.config.sodium_vertex_writer",
+        "entity_model_features.config.sodium_vertex_writer.tooltip"
+      ]
+    },
+    {
+      "modVersion": "3.0.17-fabric-1.20.4",
+      "mcVersion": "1.20.4",
+      "loader": "fabric",
+      "missingKeys": [
+        "entity_model_features.config.parrot_shoulder_animate",
+        "entity_model_features.config.parrot_shoulder_animate.tooltip",
+        "entity_model_features.config.sulfur_cube_block",
+        "entity_model_features.config.sulfur_cube_block.tooltip",
+        "entity_model_features.config.logASM",
+        "entity_model_features.config.asmmaths.logASM",
+        "entity_model_features.config.asmmaths",
+        "entity_model_features.config.asmmaths.tooltip",
+        "entity_model_features.config.allowed_cem",
+        "entity_model_features.config.allowed_cem.tooltip",
+        "entity_model_features.config.allowed_cem.all",
+        "entity_model_features.config.allowed_cem.known_only",
+        "entity_model_features.config.allowed_cem.unknown_only",
+        "entity_model_features.config.sodium_vertex_writer",
+        "entity_model_features.config.sodium_vertex_writer.tooltip"
+      ]
+    },
+    {
+      "modVersion": "3.3.16-forge-1.20.1",
+      "mcVersion": "1.20.1",
+      "loader": "forge",
+      "missingKeys": []
+    },
+    {
+      "modVersion": "3.2.2-forge-1.20.1",
+      "mcVersion": "1.20.1",
+      "loader": "neoforge",
+      "missingKeys": [
+        "entity_model_features.config.parrot_shoulder_animate",
+        "entity_model_features.config.parrot_shoulder_animate.tooltip",
+        "entity_model_features.config.sulfur_cube_block",
+        "entity_model_features.config.sulfur_cube_block.tooltip",
+        "entity_model_features.config.sodium_vertex_writer",
+        "entity_model_features.config.sodium_vertex_writer.tooltip"
+      ]
+    },
+    {
+      "modVersion": "3.3.16-fabric-1.20.1",
+      "mcVersion": "1.20.1",
+      "loader": "fabric",
+      "missingKeys": []
     }
   ],
   "mcVersions": [
@@ -298,5 +367,5 @@
     "contributors": [],
     "builtinPercent": 90
   },
-  "updatedAt": "2026-12-14"
+  "updatedAt": "2026-12-15"
 }

@@ -2,1009 +2,1009 @@
   "version": 2,
   "mods": {
     "actuallyadditions": {
-      "downloads": 257111,
+      "downloads": 257263,
       "platform": "modrinth",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     },
     "ae2": {
-      "downloads": 6585559,
+      "downloads": 6591402,
       "platform": "modrinth",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     },
     "alexsmobs": {
-      "downloads": 16013772,
+      "downloads": 16021031,
       "platform": "modrinth",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     },
     "amendments": {
-      "downloads": 21042012,
+      "downloads": 21059578,
       "platform": "modrinth",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     },
     "apotheosis": {
-      "downloads": 458198,
+      "downloads": 459727,
       "platform": "modrinth",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     },
     "apothic_attributes": {
-      "downloads": 535598,
+      "downloads": 538078,
       "platform": "modrinth",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     },
     "appleskin": {
-      "downloads": 103156047,
+      "downloads": 103250937,
       "platform": "modrinth",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     },
     "aquaculture": {
-      "downloads": 1416065,
+      "downloads": 1420305,
       "platform": "modrinth",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     },
     "ars_nouveau": {
-      "downloads": 4175368,
+      "downloads": 4178196,
       "platform": "modrinth",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     },
     "artifacts": {
-      "downloads": 14863647,
+      "downloads": 14876805,
       "platform": "modrinth",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     },
     "axiom": {
-      "downloads": 14852119,
+      "downloads": 14868306,
       "platform": "modrinth",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     },
     "balm": {
-      "downloads": 67008087,
+      "downloads": 67073096,
       "platform": "modrinth",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     },
     "bdlib": {
-      "downloads": 97080,
+      "downloads": 97173,
       "platform": "modrinth",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     },
     "bettercombat": {
-      "downloads": 18022382,
+      "downloads": 18035071,
       "platform": "modrinth",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     },
     "betterdungeons": {
-      "downloads": 23935804,
+      "downloads": 23953503,
       "platform": "modrinth",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     },
     "betterend": {
-      "downloads": 16316420,
+      "downloads": 16323478,
       "platform": "modrinth",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     },
     "betterf3": {
-      "downloads": 37557487,
+      "downloads": 37582208,
       "platform": "modrinth",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     },
     "bettermineshafts": {
-      "downloads": 22093789,
+      "downloads": 22109664,
       "platform": "modrinth",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     },
     "betternether": {
-      "downloads": 14009343,
+      "downloads": 14016103,
       "platform": "modrinth",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     },
     "bhmenu": {
-      "downloads": 16199832,
+      "downloads": 16212552,
       "platform": "modrinth",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     },
     "bigreactors": {
-      "downloads": 368226,
+      "downloads": 368580,
       "platform": "modrinth",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     },
     "biomesoplenty": {
-      "downloads": 39770922,
+      "downloads": 39794128,
       "platform": "modrinth",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     },
     "bloodmagic": {
-      "downloads": 1125498,
+      "downloads": 1126184,
       "platform": "modrinth",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     },
     "bookshelf": {
-      "downloads": 50694011,
+      "downloads": 50729699,
       "platform": "modrinth",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     },
     "botania": {
-      "downloads": 4418619,
+      "downloads": 4421590,
       "platform": "modrinth",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     },
     "brandonscore": {
-      "downloads": 876073,
+      "downloads": 877223,
       "platform": "modrinth",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     },
     "buildinggadgets2": {
-      "downloads": 160912421,
+      "downloads": 160971678,
       "platform": "curseforge",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     },
     "carryon": {
-      "downloads": 29080250,
+      "downloads": 29106961,
       "platform": "modrinth",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     },
     "cataclysm": {
-      "downloads": 124181489,
+      "downloads": 124270943,
       "platform": "curseforge",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     },
     "cfm": {
-      "downloads": 123179266,
+      "downloads": 123195297,
       "platform": "curseforge",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     },
     "chat_heads": {
-      "downloads": 55070332,
+      "downloads": 55120064,
       "platform": "modrinth",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     },
     "chloride": {
-      "downloads": 20018484,
+      "downloads": 20035548,
       "platform": "modrinth",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     },
     "citadel": {
-      "downloads": 17847305,
+      "downloads": 17858112,
       "platform": "modrinth",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     },
     "cloth-config2": {
-      "downloads": 194397946,
+      "downloads": 194658955,
       "platform": "modrinth",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     },
     "cofh_core": {
-      "downloads": 2321779,
+      "downloads": 2322934,
       "platform": "modrinth",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     },
     "collective": {
-      "downloads": 73990196,
+      "downloads": 74083213,
       "platform": "modrinth",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     },
     "comforts": {
-      "downloads": 25160145,
+      "downloads": 25181341,
       "platform": "modrinth",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     },
     "commoncapabilities": {
-      "downloads": 107957,
+      "downloads": 108189,
       "platform": "modrinth",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     },
     "compactmachines": {
-      "downloads": 101398816,
+      "downloads": 101426056,
       "platform": "curseforge",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     },
     "constructionwand": {
-      "downloads": 5554196,
+      "downloads": 5558332,
       "platform": "modrinth",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     },
     "controlify": {
-      "downloads": 26448422,
+      "downloads": 26477285,
       "platform": "modrinth",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     },
     "controlling": {
-      "downloads": 44523113,
+      "downloads": 44575155,
       "platform": "modrinth",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     },
     "cookingforblockheads": {
-      "downloads": 1281721,
+      "downloads": 1283267,
       "platform": "modrinth",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     },
     "corpse": {
-      "downloads": 4965837,
+      "downloads": 4971520,
       "platform": "modrinth",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     },
     "craftingtweaks": {
-      "downloads": 10986102,
+      "downloads": 10995216,
       "platform": "modrinth",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     },
     "craftpresence": {
-      "downloads": 14294126,
+      "downloads": 14302475,
       "platform": "modrinth",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     },
     "crafttweaker": {
-      "downloads": 4425818,
+      "downloads": 4428430,
       "platform": "modrinth",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     },
     "create": {
-      "downloads": 29005282,
+      "downloads": 29027284,
       "platform": "modrinth",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     },
     "createaddition": {
-      "downloads": 11843918,
+      "downloads": 11853741,
       "platform": "modrinth",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     },
     "creativecore": {
-      "downloads": 57847798,
+      "downloads": 57896429,
       "platform": "modrinth",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     },
     "creeperoverhaul": {
-      "downloads": 11124117,
+      "downloads": 11128230,
       "platform": "modrinth",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     },
     "curios": {
-      "downloads": 35075523,
+      "downloads": 35109495,
       "platform": "modrinth",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     },
     "cyclic": {
-      "downloads": 265923,
+      "downloads": 266091,
       "platform": "modrinth",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     },
     "cyclopscore": {
-      "downloads": 740774,
+      "downloads": 742334,
       "platform": "modrinth",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     },
     "darkutils": {
-      "downloads": 2065337,
+      "downloads": 2066938,
       "platform": "modrinth",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     },
     "debugify": {
-      "downloads": 41121384,
+      "downloads": 41176196,
       "platform": "modrinth",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     },
     "decorative_blocks": {
-      "downloads": 6679145,
+      "downloads": 6684245,
       "platform": "modrinth",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     },
     "deeperdarker": {
-      "downloads": 16727653,
+      "downloads": 16736080,
       "platform": "modrinth",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     },
     "distanthorizons": {
-      "downloads": 39555911,
+      "downloads": 39599233,
       "platform": "modrinth",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     },
     "dnt": {
-      "downloads": 22724430,
+      "downloads": 22736991,
       "platform": "modrinth",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     },
     "draconicevolution": {
-      "downloads": 969303,
+      "downloads": 970320,
       "platform": "modrinth",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     },
     "drippyloadingscreen": {
-      "downloads": 24317226,
+      "downloads": 24336285,
       "platform": "modrinth",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     },
     "dummmmmmy": {
-      "downloads": 13976910,
+      "downloads": 13987364,
       "platform": "modrinth",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     },
     "dungeons_arise": {
-      "downloads": 11742328,
+      "downloads": 11749071,
       "platform": "modrinth",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     },
     "dynamictrees": {
-      "downloads": 14225424,
+      "downloads": 14233149,
       "platform": "modrinth",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     },
     "easyanvils": {
-      "downloads": 18235847,
+      "downloads": 18249761,
       "platform": "modrinth",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     },
     "elevatorid": {
-      "downloads": 184847512,
+      "downloads": 184906018,
       "platform": "curseforge",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     },
     "embeddium": {
-      "downloads": 39122769,
+      "downloads": 39149354,
       "platform": "modrinth",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     },
     "emi": {
-      "downloads": 31954272,
+      "downloads": 31977510,
       "platform": "modrinth",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     },
     "enchdesc": {
-      "downloads": 41390337,
+      "downloads": 41420766,
       "platform": "modrinth",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     },
     "enderio": {
-      "downloads": 1053943,
+      "downloads": 1055305,
       "platform": "modrinth",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     },
     "enderstorage": {
-      "downloads": 148483936,
+      "downloads": 148512362,
       "platform": "curseforge",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     },
     "enhancedblockentities": {
-      "downloads": 26406355,
+      "downloads": 26418050,
       "platform": "modrinth",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     },
     "entity_model_features": {
-      "downloads": 110255822,
+      "downloads": 110374913,
       "platform": "modrinth",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     },
     "entity_texture_features": {
-      "downloads": 116257377,
+      "downloads": 116379440,
       "platform": "modrinth",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     },
     "entityculling": {
-      "downloads": 199403357,
+      "downloads": 199679584,
       "platform": "modrinth",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     },
     "explorerscompass": {
-      "downloads": 13096482,
+      "downloads": 13108938,
       "platform": "modrinth",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     },
     "exposure": {
-      "downloads": 15345625,
+      "downloads": 15356088,
       "platform": "modrinth",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     },
     "extremesoundmuffler": {
-      "downloads": 94875102,
+      "downloads": 94922538,
       "platform": "curseforge",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     },
     "fallingleaves": {
-      "downloads": 28911205,
+      "downloads": 28929557,
       "platform": "modrinth",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     },
     "farmersdelight": {
-      "downloads": 26747322,
+      "downloads": 26771285,
       "platform": "modrinth",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     },
     "farmingforblockheads": {
-      "downloads": 601389,
+      "downloads": 602647,
       "platform": "modrinth",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     },
     "fastquit": {
-      "downloads": 26145894,
+      "downloads": 26167980,
       "platform": "modrinth",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     },
     "fluxnetworks": {
-      "downloads": 141321602,
+      "downloads": 141358638,
       "platform": "curseforge",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     },
     "framedblocks": {
-      "downloads": 2390730,
+      "downloads": 2392935,
       "platform": "modrinth",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     },
     "freecam": {
-      "downloads": 24244502,
+      "downloads": 24274099,
       "platform": "modrinth",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     },
     "ftbchunks": {
-      "downloads": 138306036,
+      "downloads": 138383166,
       "platform": "curseforge",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     },
     "ftbessentials": {
-      "downloads": 111220032,
+      "downloads": 111287058,
       "platform": "curseforge",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     },
     "ftblibrary": {
-      "downloads": 260474204,
+      "downloads": 260612883,
       "platform": "curseforge",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     },
     "ftbquests": {
-      "downloads": 236483771,
+      "downloads": 236600542,
       "platform": "curseforge",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     },
     "ftbteams": {
-      "downloads": 232391219,
+      "downloads": 232510244,
       "platform": "curseforge",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     },
     "ftbultimine": {
-      "downloads": 124063845,
+      "downloads": 124145069,
       "platform": "curseforge",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     },
     "fzzy_config": {
-      "downloads": 46966992,
+      "downloads": 47035538,
       "platform": "modrinth",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     },
     "goblintraders": {
-      "downloads": 93627213,
+      "downloads": 93670187,
       "platform": "curseforge",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     },
     "gravestone": {
-      "downloads": 13089701,
+      "downloads": 13100204,
       "platform": "modrinth",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     },
     "guardvillagers": {
-      "downloads": 14262258,
+      "downloads": 14273493,
       "platform": "modrinth",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     },
     "handcrafted": {
-      "downloads": 28460356,
+      "downloads": 28480186,
       "platform": "modrinth",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     },
     "iceandfire": {
-      "downloads": 6948545,
+      "downloads": 6951327,
       "platform": "modrinth",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     },
     "ichunutil": {
-      "downloads": 3096677,
+      "downloads": 3099728,
       "platform": "modrinth",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     },
     "industrialforegoing": {
-      "downloads": 1019226,
+      "downloads": 1020131,
       "platform": "modrinth",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     },
     "integratedtunnels": {
-      "downloads": 78913,
+      "downloads": 79115,
       "platform": "modrinth",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     },
     "inventoryhud": {
-      "downloads": 90903682,
+      "downloads": 90928823,
       "platform": "curseforge",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     },
     "inventoryprofilesnext": {
-      "downloads": 43509150,
+      "downloads": 43537787,
       "platform": "modrinth",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     },
     "inventorysorter": {
-      "downloads": 92509412,
+      "downloads": 92542473,
       "platform": "curseforge",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     },
     "invmove": {
-      "downloads": 18205851,
+      "downloads": 18217381,
       "platform": "modrinth",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     },
     "iris": {
-      "downloads": 202467316,
+      "downloads": 202671244,
       "platform": "modrinth",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     },
     "ironchest": {
-      "downloads": 2961018,
+      "downloads": 2963835,
       "platform": "modrinth",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     },
     "ironfurnaces": {
-      "downloads": 10549732,
+      "downloads": 10557565,
       "platform": "modrinth",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     },
     "itemfilters": {
-      "downloads": 470367,
+      "downloads": 470674,
       "platform": "modrinth",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     },
     "jade": {
-      "downloads": 76889999,
+      "downloads": 76964091,
       "platform": "modrinth",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     },
     "jei": {
-      "downloads": 89167918,
+      "downloads": 89253839,
       "platform": "modrinth",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     },
     "journeymap": {
-      "downloads": 15996837,
+      "downloads": 16010108,
       "platform": "modrinth",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     },
     "kiwi": {
-      "downloads": 23912060,
+      "downloads": 23929552,
       "platform": "modrinth",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     },
     "lambdynlights": {
-      "downloads": 66682218,
+      "downloads": 66764135,
       "platform": "modrinth",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     },
     "litematica": {
-      "downloads": 29356077,
+      "downloads": 29392347,
       "platform": "modrinth",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     },
     "lootr": {
-      "downloads": 25121958,
+      "downloads": 25144738,
       "platform": "modrinth",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     },
     "make_bubbles_pop": {
-      "downloads": 14251885,
+      "downloads": 14260106,
       "platform": "modrinth",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     },
     "malilib": {
-      "downloads": 40855703,
+      "downloads": 40901965,
       "platform": "modrinth",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     },
     "mantle": {
-      "downloads": 3719490,
+      "downloads": 3721926,
       "platform": "modrinth",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     },
     "mcwbridges": {
-      "downloads": 10139736,
+      "downloads": 10149312,
       "platform": "modrinth",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     },
     "mcwdoors": {
-      "downloads": 8718304,
+      "downloads": 8726720,
       "platform": "modrinth",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     },
     "mcwfences": {
-      "downloads": 11906815,
+      "downloads": 11916863,
       "platform": "modrinth",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     },
     "mcwfurnitures": {
-      "downloads": 7774039,
+      "downloads": 7782000,
       "platform": "modrinth",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     },
     "mcwlights": {
-      "downloads": 4449305,
+      "downloads": 4455214,
       "platform": "modrinth",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     },
     "mcwroofs": {
-      "downloads": 8578028,
+      "downloads": 8585963,
       "platform": "modrinth",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     },
     "mcwtrpdoors": {
-      "downloads": 5236603,
+      "downloads": 5243243,
       "platform": "modrinth",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     },
     "mcwwindows": {
-      "downloads": 12122891,
+      "downloads": 12133519,
       "platform": "modrinth",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     },
     "mekanism": {
-      "downloads": 4089510,
+      "downloads": 4093814,
       "platform": "modrinth",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     },
     "mekanismgenerators": {
-      "downloads": 2810603,
+      "downloads": 2813882,
       "platform": "modrinth",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     },
     "mekanismtools": {
-      "downloads": 1898637,
+      "downloads": 1900977,
       "platform": "modrinth",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     },
     "mob_grinding_utils": {
-      "downloads": 123324931,
+      "downloads": 123355928,
       "platform": "curseforge",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     },
     "modernfix": {
-      "downloads": 87300107,
+      "downloads": 87373724,
       "platform": "modrinth",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     },
     "modernui": {
-      "downloads": 23596765,
+      "downloads": 23602693,
       "platform": "modrinth",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     },
     "modmenu": {
-      "downloads": 168975062,
+      "downloads": 169200761,
       "platform": "modrinth",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     },
     "moonlight": {
-      "downloads": 45070778,
+      "downloads": 45108245,
       "platform": "modrinth",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     },
     "mowziesmobs": {
-      "downloads": 9137357,
+      "downloads": 9143938,
       "platform": "modrinth",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     },
     "mysticalagradditions": {
-      "downloads": 762116,
+      "downloads": 763369,
       "platform": "modrinth",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     },
     "mysticalagriculture": {
-      "downloads": 1387656,
+      "downloads": 1389590,
       "platform": "modrinth",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     },
     "naturescompass": {
-      "downloads": 28540252,
+      "downloads": 28563597,
       "platform": "modrinth",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     },
     "neat": {
-      "downloads": 11074739,
+      "downloads": 11081700,
       "platform": "modrinth",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     },
     "nochatreports": {
-      "downloads": 64145301,
+      "downloads": 64189256,
       "platform": "modrinth",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     },
     "notenoughanimations": {
-      "downloads": 97996944,
+      "downloads": 98091489,
       "platform": "modrinth",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     },
     "openpartiesandclaims": {
-      "downloads": 24722797,
+      "downloads": 24740976,
       "platform": "modrinth",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     },
     "particle_core": {
-      "downloads": 20158218,
+      "downloads": 20198900,
       "platform": "modrinth",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     },
     "particlerain": {
-      "downloads": 24002039,
+      "downloads": 24034923,
       "platform": "modrinth",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     },
     "particular": {
-      "downloads": 14951110,
+      "downloads": 14957421,
       "platform": "modrinth",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     },
     "patchouli": {
-      "downloads": 38275695,
+      "downloads": 38303620,
       "platform": "modrinth",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     },
     "physicsmod": {
-      "downloads": 25116394,
+      "downloads": 25125492,
       "platform": "modrinth",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     },
     "pingwheel": {
-      "downloads": 15237854,
+      "downloads": 15253325,
       "platform": "modrinth",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     },
     "pipez": {
-      "downloads": 625682,
+      "downloads": 626976,
       "platform": "modrinth",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     },
     "polymorph": {
-      "downloads": 27458896,
+      "downloads": 27480259,
       "platform": "modrinth",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     },
     "polytone": {
-      "downloads": 20668760,
+      "downloads": 20691417,
       "platform": "modrinth",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     },
     "presencefootsteps": {
-      "downloads": 42574427,
+      "downloads": 42600894,
       "platform": "modrinth",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     },
     "puzzle": {
-      "downloads": 28418955,
+      "downloads": 28436037,
       "platform": "modrinth",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     },
     "quark": {
-      "downloads": 27000842,
+      "downloads": 27015408,
       "platform": "modrinth",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     },
     "reborncore": {
-      "downloads": 730727,
+      "downloads": 731995,
       "platform": "modrinth",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     },
     "reeses-sodium-options": {
-      "downloads": 92288085,
+      "downloads": 92383629,
       "platform": "modrinth",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     },
     "refinedstorage": {
-      "downloads": 3278516,
+      "downloads": 3283011,
       "platform": "modrinth",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     },
     "refinedstorageaddons": {
-      "downloads": 1538787,
+      "downloads": 1541510,
       "platform": "modrinth",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     },
     "reliquary": {
-      "downloads": 156900,
+      "downloads": 157061,
       "platform": "modrinth",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     },
     "repurposed_structures": {
-      "downloads": 15332811,
+      "downloads": 15344121,
       "platform": "modrinth",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     },
     "resourcefulconfig": {
-      "downloads": 28278855,
+      "downloads": 28320875,
       "platform": "modrinth",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     },
     "rftoolspower": {
-      "downloads": 162257,
+      "downloads": 162517,
       "platform": "modrinth",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     },
     "roughlyenoughitems": {
-      "downloads": 28048718,
+      "downloads": 28064942,
       "platform": "modrinth",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     },
     "rrls": {
-      "downloads": 29769753,
+      "downloads": 29790797,
       "platform": "modrinth",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     },
     "searchables": {
-      "downloads": 44670971,
+      "downloads": 44721647,
       "platform": "modrinth",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     },
     "sereneseasons": {
-      "downloads": 8092032,
+      "downloads": 8102231,
       "platform": "modrinth",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     },
     "shulkerboxtooltip": {
-      "downloads": 43256988,
+      "downloads": 43305759,
       "platform": "modrinth",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     },
     "sodium-extra": {
-      "downloads": 112312789,
+      "downloads": 112456290,
       "platform": "modrinth",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     },
     "solcarrot": {
-      "downloads": 100046044,
+      "downloads": 100088410,
       "platform": "curseforge",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     },
     "sophisticatedbackpacks": {
-      "downloads": 22008399,
+      "downloads": 22034854,
       "platform": "modrinth",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     },
     "sophisticatedcore": {
-      "downloads": 21549424,
+      "downloads": 21574333,
       "platform": "modrinth",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     },
     "sophisticatedstorage": {
-      "downloads": 6112021,
+      "downloads": 6120710,
       "platform": "modrinth",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     },
     "sound_physics_remastered": {
-      "downloads": 59093728,
+      "downloads": 59147221,
       "platform": "modrinth",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     },
     "storagedrawers": {
-      "downloads": 4518722,
+      "downloads": 4522742,
       "platform": "modrinth",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     },
     "structure_gel": {
-      "downloads": 5629431,
+      "downloads": 5633423,
       "platform": "modrinth",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     },
     "supplementaries": {
-      "downloads": 30191792,
+      "downloads": 30214231,
       "platform": "modrinth",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     },
     "tacz": {
-      "downloads": 33710339,
+      "downloads": 33729830,
       "platform": "modrinth",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     },
     "tcdcommons": {
-      "downloads": 18539441,
+      "downloads": 18558385,
       "platform": "modrinth",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     },
     "tconstruct": {
-      "downloads": 4096244,
+      "downloads": 4098446,
       "platform": "modrinth",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     },
     "tectonic": {
-      "downloads": 18372199,
+      "downloads": 18389675,
       "platform": "modrinth",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     },
     "terralith": {
-      "downloads": 25734972,
+      "downloads": 25758002,
       "platform": "modrinth",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     },
     "thermal_dynamics": {
-      "downloads": 813265,
+      "downloads": 813981,
       "platform": "modrinth",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     },
     "thermal_foundation": {
-      "downloads": 1451488,
+      "downloads": 1452375,
       "platform": "modrinth",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     },
     "titanium": {
-      "downloads": 1649007,
+      "downloads": 1651035,
       "platform": "modrinth",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     },
     "tombstone": {
-      "downloads": 464637,
+      "downloads": 467321,
       "platform": "modrinth",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     },
     "toms_storage": {
-      "downloads": 21936221,
+      "downloads": 21954641,
       "platform": "modrinth",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     },
     "toolbelt": {
-      "downloads": 94562845,
+      "downloads": 94598487,
       "platform": "curseforge",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     },
     "torchmaster": {
-      "downloads": 3593043,
+      "downloads": 3597174,
       "platform": "modrinth",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     },
     "trashcans": {
-      "downloads": 2337227,
+      "downloads": 2339587,
       "platform": "modrinth",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     },
     "trashslot": {
-      "downloads": 7074016,
+      "downloads": 7083750,
       "platform": "modrinth",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     },
     "twilightforest": {
-      "downloads": 215377233,
+      "downloads": 215450410,
       "platform": "curseforge",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     },
     "valkyrielib": {
-      "downloads": 89574,
+      "downloads": 89660,
       "platform": "modrinth",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     },
     "waystones": {
-      "downloads": 29223361,
+      "downloads": 29259870,
       "platform": "modrinth",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     },
     "xaerominimap": {
-      "downloads": 124731712,
+      "downloads": 124841360,
       "platform": "modrinth",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     },
     "xaeroworldmap": {
-      "downloads": 109645034,
+      "downloads": 109745278,
       "platform": "modrinth",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     },
     "xnet": {
-      "downloads": 333887,
+      "downloads": 334325,
       "platform": "modrinth",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     },
     "yes_steve_model": {
-      "downloads": 17189543,
+      "downloads": 17199740,
       "platform": "modrinth",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     },
     "yet_another_config_lib_v3": {
-      "downloads": 141034017,
+      "downloads": 141190566,
       "platform": "modrinth",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     },
     "zerocore": {
-      "downloads": 399285,
+      "downloads": 399651,
       "platform": "modrinth",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     },
     "zoomify": {
-      "downloads": 75800482,
+      "downloads": 75888573,
       "platform": "modrinth",
-      "fetchedAt": "2026-12-14"
+      "fetchedAt": "2026-12-15"
     }
   }
 }

@@ -371,6 +371,44 @@
         "chloride.general.hotswap",
         "chloride.general.hotswap.desc"
       ]
+    },
+    {
+      "modVersion": "FORGE-mc1.20.1-v2.0.3",
+      "mcVersion": "1.20.1",
+      "loader": "forge",
+      "missingKeys": [
+        "chloride.general.screen.borderless.optimization",
+        "chloride.general.screen.borderless.optimization.desc",
+        "chloride.settings.coming_soon",
+        "chloride.settings.chloride",
+        "chloride.settings.textrue",
+        "chloride.settings.populi",
+        "chloride.interface.jei.hint.title",
+        "chloride.interface.jei.hint.desc",
+        "chloride.world.fog.overworld.title",
+        "chloride.world.fog.overworld.desc",
+        "chloride.world.fog.nether.title",
+        "chloride.world.fog.nether.desc",
+        "chloride.world.fog.end.title",
+        "chloride.world.fog.end.desc",
+        "chloride.world.void_horizon.title",
+        "chloride.world.void_horizon.desc",
+        "chloride.world.void_horizon.vanilla",
+        "chloride.world.far_skybox.title",
+        "chloride.world.far_skybox.desc",
+        "chloride.particles.list",
+        "chloride.particles.list.search",
+        "chloride.entities.culling.limit.title",
+        "chloride.entities.culling.limit.desc",
+        "chloride.general.screen.exclusive_fullscreen",
+        "chloride.general.hotswap",
+        "chloride.general.hotswap.desc"
+      ]
+    },
+    {
+      "mcVersion": "1.20.1",
+      "loader": "neoforge",
+      "missingKeys": []
     }
   ],
   "mcVersions": [
@@ -401,5 +439,5 @@
     "contributors": [],
     "builtinPercent": 100
   },
-  "updatedAt": "2026-12-14"
+  "updatedAt": "2026-12-15"
 }

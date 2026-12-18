@@ -18,6 +18,17 @@
       "mcVersion": "1.21.1",
       "loader": "neoforge",
       "missingKeys": []
+    },
+    {
+      "modVersion": "mob_grinding_utils-1.20.1-1.1.0",
+      "mcVersion": "1.20.1",
+      "loader": "forge",
+      "missingKeys": []
+    },
+    {
+      "mcVersion": "1.20.1",
+      "loader": "neoforge",
+      "missingKeys": []
     }
   ],
   "mcVersions": [
@@ -42,5 +53,5 @@
     },
     "contributors": []
   },
-  "updatedAt": "2026-10-20"
+  "updatedAt": "2026-12-15"
 }

@@ -126,5 +126,6 @@
   "item.comforts.hammock.no_space": "沒有足夠的空間放置吊床",
   "item.comforts.hammock.missing_rope": "另一端也必須有繩索與釘子才能掛上吊床",
   "item.comforts.sleeping_bag.broke": "睡袋壞掉了",
-  "item.comforts.hammock.ropes_too_far": "另一端的繩索與釘子太遠，無法掛上吊床"
+  "item.comforts.hammock.ropes_too_far": "另一端的繩索與釘子太遠，無法掛上吊床",
+  "item.comforts.sleeping_bag.auto_use.tooltip": "自動嘗試睡覺。\n若要放置，請在蹲下時使用。"
 }

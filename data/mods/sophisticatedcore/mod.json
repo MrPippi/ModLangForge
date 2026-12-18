@@ -142,6 +142,30 @@
       "missingKeys": [
         "gui.sophisticatedcore.settings.message.save_template.empty_name"
       ]
+    },
+    {
+      "modVersion": "1.20.1-1.5.47.2523",
+      "mcVersion": "1.20.1",
+      "loaders": [
+        "forge",
+        "neoforge"
+      ],
+      "missingKeys": [
+        "gui.sophisticatedcore.upgrades.sawmill",
+        "gui.sophisticatedcore.upgrades.sawmill.tooltip",
+        "sophisticatedcore.configuration.client",
+        "sophisticatedcore.configuration.common",
+        "sophisticatedcore.configuration.sortButtonsPosition",
+        "sophisticatedcore.configuration.playButtonSound",
+        "sophisticatedcore.configuration.mouseTweaksScrollEnabled",
+        "sophisticatedcore.configuration.enabledItems",
+        "sophisticatedcore.configuration.enabledItems.tooltip",
+        "sophisticatedcore.configuration.sortButtonsPosition.title_line_right",
+        "sophisticatedcore.configuration.sortButtonsPosition.below_upgrades",
+        "sophisticatedcore.configuration.sortButtonsPosition.below_upgrade_tabs",
+        "sophisticatedcore.configuration.sortButtonsPosition.hidden",
+        "gui.sophisticatedcore.settings.message.save_template.empty_name"
+      ]
     }
   ],
   "mcVersions": [
@@ -173,5 +197,5 @@
     },
     "contributors": []
   },
-  "updatedAt": "2026-12-12"
+  "updatedAt": "2026-12-15"
 }

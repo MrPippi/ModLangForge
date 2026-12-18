@@ -967,5 +967,9 @@
   "entity.betternether.wart_chest_boat": "Wart Boat with Chest",
   "entity.betternether.willow_boat": "Willow Boat",
   "entity.betternether.willow_chest_boat": "Willow Boat with Chest",
-  "title.link.betternether.asset_license": "Asset License"
+  "title.link.betternether.asset_license": "Asset License",
+  "block.betternether.crafting_table_crimson": "Crimson Crafting Table",
+  "block.betternether.crafting_table_warped": "Warped Crafting Table",
+  "itemGroup.betternether.nether_blocks": "BetterNether Blocks",
+  "itemGroup.betternether.nether_items": "BetterNether Items"
 }

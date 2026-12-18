@@ -32,6 +32,118 @@
       ]
     },
     {
+      "modVersion": "26.2.171+neoforge",
+      "mcVersion": "26.2",
+      "loader": "neoforge",
+      "missingKeys": [
+        "text.cloth-config.disabled_tooltip"
+      ]
+    },
+    {
+      "modVersion": "26.2.171+fabric",
+      "mcVersion": "26.2",
+      "loader": "fabric",
+      "missingKeys": [
+        "text.cloth-config.disabled_tooltip"
+      ]
+    },
+    {
+      "modVersion": "26.1.170+neoforge",
+      "mcVersion": "26.1.2",
+      "loader": "neoforge",
+      "missingKeys": [
+        "text.cloth-config.disabled_tooltip"
+      ]
+    },
+    {
+      "modVersion": "26.1.170+fabric",
+      "mcVersion": "26.1.2",
+      "loader": "fabric",
+      "missingKeys": [
+        "text.cloth-config.disabled_tooltip"
+      ]
+    },
+    {
+      "modVersion": "26.1.170+neoforge",
+      "mcVersion": "26.1.1",
+      "loader": "neoforge",
+      "missingKeys": [
+        "text.cloth-config.disabled_tooltip"
+      ]
+    },
+    {
+      "modVersion": "26.1.170+fabric",
+      "mcVersion": "26.1.1",
+      "loader": "fabric",
+      "missingKeys": [
+        "text.cloth-config.disabled_tooltip"
+      ]
+    },
+    {
+      "modVersion": "26.1.170+neoforge",
+      "mcVersion": "26.1",
+      "loader": "neoforge",
+      "missingKeys": [
+        "text.cloth-config.disabled_tooltip"
+      ]
+    },
+    {
+      "modVersion": "26.1.170+fabric",
+      "mcVersion": "26.1",
+      "loader": "fabric",
+      "missingKeys": [
+        "text.cloth-config.disabled_tooltip"
+      ]
+    },
+    {
+      "modVersion": "21.11.169+neoforge",
+      "mcVersion": "1.21.11",
+      "loader": "neoforge",
+      "missingKeys": [
+        "text.cloth-config.disabled_tooltip"
+      ]
+    },
+    {
+      "modVersion": "21.11.169+fabric",
+      "mcVersion": "1.21.11",
+      "loader": "fabric",
+      "missingKeys": [
+        "text.cloth-config.disabled_tooltip"
+      ]
+    },
+    {
+      "modVersion": "20.0.168+neoforge",
+      "mcVersion": "1.21.10",
+      "loader": "neoforge",
+      "missingKeys": [
+        "text.cloth-config.disabled_tooltip"
+      ]
+    },
+    {
+      "modVersion": "20.0.168+fabric",
+      "mcVersion": "1.21.10",
+      "loader": "fabric",
+      "missingKeys": [
+        "text.cloth-config.disabled_tooltip"
+      ]
+    },
+    {
+      "modVersion": "20.0.168+neoforge",
+      "mcVersion": "1.21.9",
+      "loader": "neoforge",
+      "missingKeys": [
+        "text.cloth-config.disabled_tooltip"
+      ]
+    },
+    {
+      "modVersion": "20.0.168+fabric",
+      "mcVersion": "1.21.9",
+      "loader": "fabric",
+      "missingKeys": [
+        "text.cloth-config.disabled_tooltip"
+      ]
+    },
+    {
       "modVersion": "19.0.167+neoforge",
       "mcVersion": "1.21.8",
       "loader": "neoforge",
@@ -239,6 +351,13 @@
   ],
   "mcVersions": [
     "26.3",
+    "26.2",
+    "26.1.2",
+    "26.1.1",
+    "26.1",
+    "1.21.11",
+    "1.21.10",
+    "1.21.9",
     "1.21.8",
     "1.21.5",
     "1.21.4",

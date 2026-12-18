@@ -773,5 +773,8 @@
   "collective.deathbackup.message.usageview": "開啟一個放有備份物品複本的箱子，可從中取出個別物品。",
   "collective.saveandloadinventories.message.deletedinventory": "已成功刪除儲存的物品欄「%s」。",
   "collective.saveandloadinventories.message.savedinventoryofplayer": "已成功將「%1$s」的物品欄儲存為「%2$s」。",
-  "collective.saveandloadinventories.message.unablefindinventory": "找不到名為「%s」的已儲存物品欄。"
+  "collective.saveandloadinventories.message.unablefindinventory": "找不到名為「%s」的已儲存物品欄。",
+  "collective.areas.message.maplink": "[地圖]",
+  "collective.areas.message.maplinkhover": "將 %s 作為路徑點加入你的地圖。",
+  "collective.areas.message.mapnosign": "已找不到該區域告示牌。"
 }

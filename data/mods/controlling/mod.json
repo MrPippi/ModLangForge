@@ -138,7 +138,35 @@
     {
       "modVersion": "15.0.5",
       "mcVersion": "1.20.4",
-      "loader": "forge",
+      "loaders": [
+        "forge",
+        "neoforge",
+        "fabric"
+      ],
+      "missingKeys": [
+        "options.sortKeyAZ",
+        "options.sortKeyZA"
+      ]
+    },
+    {
+      "modVersion": "12.0.2",
+      "mcVersion": "1.20.1",
+      "loaders": [
+        "forge",
+        "fabric"
+      ],
+      "missingKeys": [
+        "options.sortKeyAZ",
+        "options.sortKeyZA"
+      ]
+    },
+    {
+      "modVersion": "10.0+7",
+      "mcVersion": "1.19.2",
+      "loaders": [
+        "forge",
+        "fabric"
+      ],
       "missingKeys": [
         "options.sortKeyAZ",
         "options.sortKeyZA"
@@ -181,5 +209,5 @@
     "contributors": [],
     "builtinPercent": 83
   },
-  "updatedAt": "2026-12-12"
+  "updatedAt": "2026-12-15"
 }

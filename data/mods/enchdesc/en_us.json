@@ -143,5 +143,9 @@
   "enchantment.shieldsplus.celestial_guardian.desc": "Getting killed while blocking will give an absorption effect and keep you alive.",
   "enchantment.butcher.butcherenchantment.desc": "Killing eligible mobs drops their corpse.",
   "enchantment.blockswapper.excavating.desc": "Allows replacing of blocks with air.",
-  "enchantment.cardiac.lifesteal.desc": "Killing mobs drops more healing orbs."
+  "enchantment.cardiac.lifesteal.desc": "Killing mobs drops more healing orbs.",
+  "enchantment.endlessbiomes.shared_pain.desc": "When a mob is killed any excess damage will be dealt to nearby mobs.",
+  "enchantment.galosphere.rupture.desc": "Shatters the saltbound tablet's pillars into shard projectiles once they break.",
+  "enchantment.galosphere.sustain.desc": "Extends the duration of the saltbound tablet's pillars.",
+  "enchantment.galosphere.enfeeble.desc": "Inflicts slowness on entities hit by the saltbound tablet's pillars."
 }

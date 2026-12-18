@@ -126,5 +126,16 @@
   "inventoryprofiles.config.name.invert_bundles_clicks": "Invert Bundles Clicks",
   "inventoryprofiles.config.description.invert_bundles_clicks": "If set to true, clicking on bundles will be inverted. This can be useful if you have a mod that changes how you get/put items from/in bundles.\nIf when sorting puts items in bundles toggle this!",
   "inventoryprofiles.config.name.invert_shulker_clicks": "Invert Shulker Clicks",
-  "inventoryprofiles.config.description.invert_shulker_clicks": "If set to true, clicking on shulkers will be inverted. This can be useful if you have a mod that changes allows you to put/extract items from shulkers.\nIf when sorting puts items in shulkers toggle this!"
+  "inventoryprofiles.config.description.invert_shulker_clicks": "If set to true, clicking on shulkers will be inverted. This can be useful if you have a mod that changes allows you to put/extract items from shulkers.\nIf when sorting puts items in shulkers toggle this!",
+  "inventoryprofiles.config.category.villager_trading": "Villager Trading",
+  "inventoryprofiles.config.name.villager_trading_enable": "Enable Villager Trading",
+  "inventoryprofiles.config.description.villager_trading_enable": "Toggles villager trading enhancements.\n\nThis allows you to bookmark one or more type of trades.\nAnd do all possible trades for these types\nwith a single click.\n\nThere are 2 types of bookmarks Global and Local.\n - Global select the trade type for all villagers with the same profession.\n - Local select the trade for the active villager only.\n\nBookmarks also work for Wandering Traders but they only have Global type.",
+  "inventoryprofiles.config.name.villager_trading_local_color": "Local Bookmarks Color",
+  "inventoryprofiles.config.description.villager_trading_local_color": "The color used to highlight the locally bookmarked trades.",
+  "inventoryprofiles.config.name.villager_trading_global_color": "Global Bookmarks Color",
+  "inventoryprofiles.config.description.villager_trading_global_color": "The color used to highlight the globally bookmarked trades.",
+  "inventoryprofiles.config.name.auto_refill_prefer_smaller_stacks": "Refill with smallest available stack",
+  "inventoryprofiles.config.name.auto_refill_temp_disable_refill_for_tools": "Disable Refill for Tools While Holding",
+  "inventoryprofiles.config.description.auto_refill_prefer_smaller_stacks": "Be default the stack with most items in it will be used for auto refill. If this is set to `true` the smallest available will be used first.",
+  "inventoryprofiles.config.description.auto_refill_temp_disable_refill_for_tools": "Holding this key will disable auto refill for tools this allows you to break tools if you want to."
 }

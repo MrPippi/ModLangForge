@@ -51,5 +51,9 @@
   "death.attack.createaddition.tesla_coil.player": "%1$s received a lethal electric shock while fighting %2$s",
   "createaddition.subtitle.loud_zap": "Tesla Coil zaps",
   "createaddition.subtitle.little_zap": "Tesla Coil sparks",
-  "tag.fluid.c.ignites": "Ignitable fluids"
+  "tag.fluid.c.ignites": "Ignitable fluids",
+  "attack.death.createaddition.barbed_wire": "%1$s tried to cross barbed wire",
+  "attack.death.createaddition.barbed_wire.player": "%1$s tried to cross barbed wire while fighting %2$s",
+  "attack.death.createaddition.tesla_coil": "%1$s received a lethal electric shock",
+  "attack.death.createaddition.tesla_coil.player": "%1$s received a lethal electric shock while fighting %2$s"
 }

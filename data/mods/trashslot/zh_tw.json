@@ -26,5 +26,6 @@
   "trashslot.hint.deletedWhileHidden": "物品已丟棄！",
   "trashslot.hint.deletionDenied": "物品無法丟進垃圾槽！",
   "trashslot.hint.locked": "垃圾槽已鎖定。按 %s 解鎖。",
-  "trashslot.hint.unlocked": "垃圾槽已解鎖。按 %s 鎖定。"
+  "trashslot.hint.unlocked": "垃圾槽已解鎖。按 %s 鎖定。",
+  "key.trashslot.toggle_lock": "鎖定/解鎖 TrashSlot"
 }

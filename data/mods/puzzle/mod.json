@@ -212,6 +212,24 @@
       "missingKeys": [
         "puzzle.action.open_config_screen"
       ]
+    },
+    {
+      "modVersion": "1.6.1+1.20.4",
+      "mcVersion": "1.20.4",
+      "loader": "fabric",
+      "missingKeys": [
+        "puzzle.action.open_config_screen"
+      ]
+    },
+    {
+      "modVersion": "2.3.0+1.20.1-fabric",
+      "mcVersion": "1.20.1",
+      "loader": "fabric",
+      "missingKeys": [
+        "puzzle.midnightconfig.category.gui",
+        "puzzle.midnightconfig.category.features",
+        "puzzle.midnightconfig.category.debug"
+      ]
     }
   ],
   "mcVersions": [
@@ -247,5 +265,5 @@
     "contributors": [],
     "builtinPercent": 92
   },
-  "updatedAt": "2026-12-12"
+  "updatedAt": "2026-12-15"
 }

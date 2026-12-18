@@ -44,5 +44,8 @@
   "dummmmmmy.configuration.mobs_damage_numbers.damage_mode": "傷害模式",
   "dummmmmmy.configuration.mobs_damage_numbers.damage_mode.description": "一般生物受到的傷害也顯示，不只限於假人",
   "dummmmmmy.configuration.mobs_damage_numbers.healing_mode": "治療模式",
-  "dummmmmmy.configuration.mobs_damage_numbers.healing_mode.description": "顯示一般生物受到的治療量"
+  "dummmmmmy.configuration.mobs_damage_numbers.healing_mode.description": "顯示一般生物受到的治療量",
+  "item.dummmmmmy.target_dummy": "試驗假人",
+  "entity.dummmmmmy.target_dummy": "試驗假人",
+  "message.dummmmmmy.dps": "%1$s：每秒傷害 %2$s"
 }

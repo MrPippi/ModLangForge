@@ -126,5 +126,16 @@
   "inventoryprofiles.config.name.invert_bundles_clicks": "反轉束口袋點擊",
   "inventoryprofiles.config.description.invert_bundles_clicks": "設為 true 時，點擊束口袋的行為會反轉。若你有修改束口袋存取物品方式的模組，這會很有用。\n如果整理時會把物品放進束口袋，請切換此選項！",
   "inventoryprofiles.config.name.invert_shulker_clicks": "反轉界伏盒點擊",
-  "inventoryprofiles.config.description.invert_shulker_clicks": "設為 true 時，點擊界伏盒的行為會反轉。若你有可讓你在界伏盒中存取物品的模組，這會很有用。\n如果整理時會把物品放進界伏盒，請切換此選項！"
+  "inventoryprofiles.config.description.invert_shulker_clicks": "設為 true 時，點擊界伏盒的行為會反轉。若你有可讓你在界伏盒中存取物品的模組，這會很有用。\n如果整理時會把物品放進界伏盒，請切換此選項！",
+  "inventoryprofiles.config.category.villager_trading": "村民交易",
+  "inventoryprofiles.config.name.villager_trading_enable": "啟用村民交易",
+  "inventoryprofiles.config.description.villager_trading_enable": "切換村民交易的增強功能。\n\n你可以將一種或多種交易加入書籤，\n然後按一下就完成這些交易中\n所有可進行的部分。\n\n書籤分為全域和本地兩種。\n - 全域會為所有相同職業的村民選取該類交易。\n - 本地只會為目前的村民選取該交易。\n\n書籤也適用於流浪商人，但只有全域類型。",
+  "inventoryprofiles.config.name.villager_trading_local_color": "本地書籤顏色",
+  "inventoryprofiles.config.description.villager_trading_local_color": "用來標示本地書籤交易的顏色。",
+  "inventoryprofiles.config.name.villager_trading_global_color": "全域書籤顏色",
+  "inventoryprofiles.config.description.villager_trading_global_color": "用來標示全域書籤交易的顏色。",
+  "inventoryprofiles.config.name.auto_refill_prefer_smaller_stacks": "使用最小的可用堆疊補充",
+  "inventoryprofiles.config.name.auto_refill_temp_disable_refill_for_tools": "按住時停用工具補充",
+  "inventoryprofiles.config.description.auto_refill_prefer_smaller_stacks": "自動補充預設使用數量最多的堆疊。若設為 `true`，則會優先使用最小的可用堆疊。",
+  "inventoryprofiles.config.description.auto_refill_temp_disable_refill_for_tools": "按住這個按鍵會停用工具的自動補充，讓你可以在想要時把工具用壞。"
 }

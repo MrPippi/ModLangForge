@@ -14,7 +14,7 @@
   },
   "sourceVersions": [
     {
-      "modVersion": "26.3-1.5.140.2274",
+      "modVersion": "26.3-1.5.147.2288",
       "mcVersion": "26.3",
       "loader": "neoforge",
       "missingKeys": [
@@ -31,7 +31,7 @@
       ]
     },
     {
-      "modVersion": "26.2-1.5.139.2276",
+      "modVersion": "26.2-1.5.146.2287",
       "mcVersion": "26.2",
       "loader": "neoforge",
       "missingKeys": [
@@ -48,7 +48,7 @@
       ]
     },
     {
-      "modVersion": "26.1.2-1.5.139.2275",
+      "modVersion": "26.1.2-1.5.146.2286",
       "mcVersion": "26.1.2",
       "loader": "neoforge",
       "missingKeys": [
@@ -94,7 +94,10 @@
         "sophisticatedstorage.configuration.goldTank",
         "sophisticatedstorage.configuration.diamondTank",
         "sophisticatedstorage.configuration.netheriteTank",
-        "sophisticatedstorage.configuration.capacity"
+        "sophisticatedstorage.configuration.capacity",
+        "gui.sophisticatedstorage.status.tier_upgrade_open_storage",
+        "gui.sophisticatedstorage.status.tier_upgrade_packed_storage",
+        "gui.sophisticatedstorage.status.tier_upgrade_access_denied"
       ]
     },
     {
@@ -127,7 +130,10 @@
         "sophisticatedstorage.configuration.goldTank",
         "sophisticatedstorage.configuration.diamondTank",
         "sophisticatedstorage.configuration.netheriteTank",
-        "sophisticatedstorage.configuration.capacity"
+        "sophisticatedstorage.configuration.capacity",
+        "gui.sophisticatedstorage.status.tier_upgrade_open_storage",
+        "gui.sophisticatedstorage.status.tier_upgrade_packed_storage",
+        "gui.sophisticatedstorage.status.tier_upgrade_access_denied"
       ]
     },
     {
@@ -160,7 +166,10 @@
         "sophisticatedstorage.configuration.goldTank",
         "sophisticatedstorage.configuration.diamondTank",
         "sophisticatedstorage.configuration.netheriteTank",
-        "sophisticatedstorage.configuration.capacity"
+        "sophisticatedstorage.configuration.capacity",
+        "gui.sophisticatedstorage.status.tier_upgrade_open_storage",
+        "gui.sophisticatedstorage.status.tier_upgrade_packed_storage",
+        "gui.sophisticatedstorage.status.tier_upgrade_access_denied"
       ]
     },
     {
@@ -193,7 +202,10 @@
         "sophisticatedstorage.configuration.goldTank",
         "sophisticatedstorage.configuration.diamondTank",
         "sophisticatedstorage.configuration.netheriteTank",
-        "sophisticatedstorage.configuration.capacity"
+        "sophisticatedstorage.configuration.capacity",
+        "gui.sophisticatedstorage.status.tier_upgrade_open_storage",
+        "gui.sophisticatedstorage.status.tier_upgrade_packed_storage",
+        "gui.sophisticatedstorage.status.tier_upgrade_access_denied"
       ]
     },
     {
@@ -226,7 +238,10 @@
         "sophisticatedstorage.configuration.goldTank",
         "sophisticatedstorage.configuration.diamondTank",
         "sophisticatedstorage.configuration.netheriteTank",
-        "sophisticatedstorage.configuration.capacity"
+        "sophisticatedstorage.configuration.capacity",
+        "gui.sophisticatedstorage.status.tier_upgrade_open_storage",
+        "gui.sophisticatedstorage.status.tier_upgrade_packed_storage",
+        "gui.sophisticatedstorage.status.tier_upgrade_access_denied"
       ]
     },
     {
@@ -237,7 +252,10 @@
         "wood_name.sophisticatedstorage.pale_oak",
         "sophisticatedstorage.configuration.disallowedItems.tooltip",
         "sophisticatedstorage.configuration.additionalDecompressibleItems.tooltip",
-        "sophisticatedstorage.configuration.maxUpgradesPerStorage.tooltip"
+        "sophisticatedstorage.configuration.maxUpgradesPerStorage.tooltip",
+        "gui.sophisticatedstorage.status.tier_upgrade_open_storage",
+        "gui.sophisticatedstorage.status.tier_upgrade_packed_storage",
+        "gui.sophisticatedstorage.status.tier_upgrade_access_denied"
       ]
     },
     {
@@ -369,7 +387,10 @@
         "sophisticatedstorage.configuration.goldTank",
         "sophisticatedstorage.configuration.diamondTank",
         "sophisticatedstorage.configuration.netheriteTank",
-        "sophisticatedstorage.configuration.capacity"
+        "sophisticatedstorage.configuration.capacity",
+        "gui.sophisticatedstorage.status.tier_upgrade_open_storage",
+        "gui.sophisticatedstorage.status.tier_upgrade_packed_storage",
+        "gui.sophisticatedstorage.status.tier_upgrade_access_denied"
       ]
     }
   ],
@@ -403,5 +424,5 @@
     },
     "contributors": []
   },
-  "updatedAt": "2026-12-15"
+  "updatedAt": "2026-12-21"
 }

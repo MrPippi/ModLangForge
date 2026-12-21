@@ -13,11 +13,10 @@
   },
   "sourceVersions": [
     {
-      "modVersion": "ftb-library-neoforge-26.1.2.12",
+      "modVersion": "ftb-library-neoforge-26.1.2.13",
       "mcVersion": "26.1.2",
       "loader": "neoforge",
       "missingKeys": [
-        "ftblibrary.gui.loading",
         "sidebar_group.ftblibrary.info",
         "sidebar_group.ftblibrary.cheat",
         "sidebar_group.ftblibrary.util"
@@ -146,5 +145,5 @@
     },
     "contributors": []
   },
-  "updatedAt": "2026-12-15"
+  "updatedAt": "2026-12-21"
 }

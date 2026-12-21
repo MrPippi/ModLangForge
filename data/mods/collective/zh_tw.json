@@ -776,5 +776,6 @@
   "collective.saveandloadinventories.message.unablefindinventory": "找不到名為「%s」的已儲存物品欄。",
   "collective.areas.message.maplink": "[地圖]",
   "collective.areas.message.maplinkhover": "將 %s 作為路徑點加入你的地圖。",
-  "collective.areas.message.mapnosign": "已找不到該區域告示牌。"
+  "collective.areas.message.mapnosign": "已找不到該區域告示牌。",
+  "key.category.quicksaving.quicksaving": "快速儲存與快速讀取"
 }

@@ -12,7 +12,7 @@
   },
   "sourceVersions": [
     {
-      "modVersion": "11.4.0",
+      "modVersion": "11.4.1",
       "mcVersion": "26.1.2",
       "loader": "neoforge",
       "missingKeys": [
@@ -32,6 +32,7 @@
         "framedblocks.configuration.overlay",
         "framedblocks.configuration.powered_framing_saw",
         "framedblocks.key.categories.framedblocks",
+        "msg.framedblocks.framing_saw.transfer.not_implemented",
         "tooltip.framedblocks.y_slope",
         "tooltip.framedblocks.y_slope.alt",
         "tooltip.framedblocks.y_slope.alt.toggle",
@@ -329,7 +330,16 @@
         "block.framedblocks.framed_inner_sloped_prism",
         "config.framedblocks.common.fireproofBlocks",
         "config.framedblocks.server.intangibleMarkerItem",
-        "title.framedblocks.sign.edit"
+        "title.framedblocks.sign.edit",
+        "config.framedblocks.client.transferItemsInPoweredFramingSawJeiTransfer",
+        "config.framedblocks.client.transferItemsInPoweredFramingSawJeiTransfer.tooltip",
+        "config.framedblocks.client.useAlternativesInFramingSawJeiTransfer",
+        "config.framedblocks.client.useAlternativesInFramingSawJeiTransfer.tooltip",
+        "config.framedblocks.client.useAlternativesInPoweredFramingSawJeiTransfer",
+        "config.framedblocks.client.useAlternativesInPoweredFramingSawJeiTransfer.tooltip",
+        "config.framedblocks.devtools.quadOutlineDebug",
+        "config.framedblocks.devtools.quadOutlineDebug.tooltip",
+        "msg.framedblocks.framing_saw.transfer.only_select_recipe"
       ]
     },
     {
@@ -705,7 +715,16 @@
         "value.framedblocks.state_cycling.property.front.front",
         "value.framedblocks.state_cycling.property.front.rear",
         "value.framedblocks.state_cycling.property.slope_slab.orientation.upright",
-        "value.framedblocks.state_cycling.property.slope_slab.orientation.upside_down"
+        "value.framedblocks.state_cycling.property.slope_slab.orientation.upside_down",
+        "config.framedblocks.client.transferItemsInPoweredFramingSawJeiTransfer",
+        "config.framedblocks.client.transferItemsInPoweredFramingSawJeiTransfer.tooltip",
+        "config.framedblocks.client.useAlternativesInFramingSawJeiTransfer",
+        "config.framedblocks.client.useAlternativesInFramingSawJeiTransfer.tooltip",
+        "config.framedblocks.client.useAlternativesInPoweredFramingSawJeiTransfer",
+        "config.framedblocks.client.useAlternativesInPoweredFramingSawJeiTransfer.tooltip",
+        "config.framedblocks.devtools.quadOutlineDebug",
+        "config.framedblocks.devtools.quadOutlineDebug.tooltip",
+        "msg.framedblocks.framing_saw.transfer.only_select_recipe"
       ]
     }
   ],
@@ -733,5 +752,5 @@
     },
     "contributors": []
   },
-  "updatedAt": "2026-12-15"
+  "updatedAt": "2026-12-21"
 }

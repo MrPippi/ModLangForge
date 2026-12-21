@@ -710,5 +710,14 @@
   "block.framedblocks.framed_inner_sloped_prism": "Framed Inner Sloped Prism",
   "config.framedblocks.common.fireproofBlocks": "Fireproof blocks",
   "config.framedblocks.server.intangibleMarkerItem": "Intangibility marker item",
-  "title.framedblocks.sign.edit": "Edit sign"
+  "title.framedblocks.sign.edit": "Edit sign",
+  "config.framedblocks.client.transferItemsInPoweredFramingSawJeiTransfer": "Transfer items in JEI recipe transfers in the Powered Framing Saw",
+  "config.framedblocks.client.transferItemsInPoweredFramingSawJeiTransfer.tooltip": "Controls whether JEI recipe transfers in the Powered Framing Saw transfer items or only configure the recipe",
+  "config.framedblocks.client.useAlternativesInFramingSawJeiTransfer": "Use alternative inputs in JEI recipe tranfers in the Framing Saw",
+  "config.framedblocks.client.useAlternativesInFramingSawJeiTransfer.tooltip": "Controls whether JEI recipe transfers in the Framing Saw can use alternative ingredients for the material input if the input shown in the JEI recipe display is unavailable",
+  "config.framedblocks.client.useAlternativesInPoweredFramingSawJeiTransfer": "Use alternative inputs in JEI recipe tranfers in the Powered Framing Saw",
+  "config.framedblocks.client.useAlternativesInPoweredFramingSawJeiTransfer.tooltip": "Controls whether JEI recipe transfers in the Powered Framing Saw recipes can use alternative ingredients for the material input if the input shown in the JEI recipe display is unavailable",
+  "config.framedblocks.devtools.quadOutlineDebug": "Quad-outline debug",
+  "config.framedblocks.devtools.quadOutlineDebug.tooltip": "Enable quad-outline debug renderer to check for issues with quad bounds on transformed quads.\nBlockEntities from add-ons must be registered to the renderer via AttachDebugRenderersEvent.",
+  "msg.framedblocks.framing_saw.transfer.only_select_recipe": "Missing resources, only the result will be configured"
 }

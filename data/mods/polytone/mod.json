@@ -110,7 +110,7 @@
       ]
     },
     {
-      "modVersion": "26.1.2-6.9.4",
+      "modVersion": "26.1.2-6.9.5",
       "mcVersion": "26.1.2",
       "loaders": [
         "neoforge",
@@ -911,7 +911,7 @@
     },
     "contributors": []
   },
-  "updatedAt": "2026-12-15",
+  "updatedAt": "2026-12-21",
   "excludeKeyPrefixes": [
     "config.test_pack_"
   ]

@@ -20,9 +20,34 @@
       "mcVersion": "26.3",
       "loaders": [
         "forge",
-        "neoforge",
-        "fabric"
+        "neoforge"
       ],
+      "missingKeys": [
+        "subtitles.pingwheel.lock",
+        "settings.pingwheel.section.general",
+        "settings.pingwheel.section.appearance",
+        "settings.pingwheel.section.correction",
+        "settings.pingwheel.ping_distance.tooltip",
+        "settings.pingwheel.correction_period.tooltip",
+        "settings.pingwheel.correction_period_visible",
+        "settings.pingwheel.correction_period_visible.tooltip",
+        "settings.pingwheel.direction_indicator_visible.tooltip",
+        "command.pingwheel.ping.description",
+        "command.pingwheel.clear.description",
+        "command.pingwheel.other_entity_tracking.get.description",
+        "command.pingwheel.other_entity_tracking.set.description",
+        "command.pingwheel.other_entity_tracking.get.response",
+        "command.pingwheel.other_entity_tracking.set.response",
+        "command.pingwheel.allow_spectator_ping.get.description",
+        "command.pingwheel.allow_spectator_ping.set.description",
+        "command.pingwheel.allow_spectator_ping.get.response",
+        "command.pingwheel.allow_spectator_ping.set.response"
+      ]
+    },
+    {
+      "modVersion": "1.13.0",
+      "mcVersion": "26.3",
+      "loader": "fabric",
       "missingKeys": []
     },
     {
@@ -30,13 +55,38 @@
       "mcVersion": "26.2",
       "loaders": [
         "forge",
-        "neoforge",
-        "fabric"
+        "neoforge"
       ],
+      "missingKeys": [
+        "subtitles.pingwheel.lock",
+        "settings.pingwheel.section.general",
+        "settings.pingwheel.section.appearance",
+        "settings.pingwheel.section.correction",
+        "settings.pingwheel.ping_distance.tooltip",
+        "settings.pingwheel.correction_period.tooltip",
+        "settings.pingwheel.correction_period_visible",
+        "settings.pingwheel.correction_period_visible.tooltip",
+        "settings.pingwheel.direction_indicator_visible.tooltip",
+        "command.pingwheel.ping.description",
+        "command.pingwheel.clear.description",
+        "command.pingwheel.other_entity_tracking.get.description",
+        "command.pingwheel.other_entity_tracking.set.description",
+        "command.pingwheel.other_entity_tracking.get.response",
+        "command.pingwheel.other_entity_tracking.set.response",
+        "command.pingwheel.allow_spectator_ping.get.description",
+        "command.pingwheel.allow_spectator_ping.set.description",
+        "command.pingwheel.allow_spectator_ping.get.response",
+        "command.pingwheel.allow_spectator_ping.set.response"
+      ]
+    },
+    {
+      "modVersion": "1.13.0",
+      "mcVersion": "26.2",
+      "loader": "fabric",
       "missingKeys": []
     },
     {
-      "modVersion": "1.12.1",
+      "modVersion": "1.13.0",
       "mcVersion": "26.1.2",
       "loader": "fabric",
       "missingKeys": []
@@ -45,16 +95,36 @@
       "modVersion": "1.12.1",
       "mcVersion": "26.1.1",
       "loader": "fabric",
-      "missingKeys": []
+      "missingKeys": [
+        "subtitles.pingwheel.lock",
+        "settings.pingwheel.section.general",
+        "settings.pingwheel.section.appearance",
+        "settings.pingwheel.section.correction",
+        "settings.pingwheel.ping_distance.tooltip",
+        "settings.pingwheel.correction_period.tooltip",
+        "settings.pingwheel.correction_period_visible",
+        "settings.pingwheel.correction_period_visible.tooltip",
+        "settings.pingwheel.direction_indicator_visible.tooltip",
+        "command.pingwheel.ping.description",
+        "command.pingwheel.clear.description",
+        "command.pingwheel.other_entity_tracking.get.description",
+        "command.pingwheel.other_entity_tracking.set.description",
+        "command.pingwheel.other_entity_tracking.get.response",
+        "command.pingwheel.other_entity_tracking.set.response",
+        "command.pingwheel.allow_spectator_ping.get.description",
+        "command.pingwheel.allow_spectator_ping.set.description",
+        "command.pingwheel.allow_spectator_ping.get.response",
+        "command.pingwheel.allow_spectator_ping.set.response"
+      ]
     },
     {
-      "modVersion": "1.12.1",
+      "modVersion": "1.13.0",
       "mcVersion": "1.21.11",
       "loader": "fabric",
       "missingKeys": []
     },
     {
-      "modVersion": "1.12.1",
+      "modVersion": "1.13.0",
       "mcVersion": "1.21.10",
       "loader": "fabric",
       "missingKeys": []
@@ -67,7 +137,27 @@
         "neoforge",
         "fabric"
       ],
-      "missingKeys": []
+      "missingKeys": [
+        "subtitles.pingwheel.lock",
+        "settings.pingwheel.section.general",
+        "settings.pingwheel.section.appearance",
+        "settings.pingwheel.section.correction",
+        "settings.pingwheel.ping_distance.tooltip",
+        "settings.pingwheel.correction_period.tooltip",
+        "settings.pingwheel.correction_period_visible",
+        "settings.pingwheel.correction_period_visible.tooltip",
+        "settings.pingwheel.direction_indicator_visible.tooltip",
+        "command.pingwheel.ping.description",
+        "command.pingwheel.clear.description",
+        "command.pingwheel.other_entity_tracking.get.description",
+        "command.pingwheel.other_entity_tracking.set.description",
+        "command.pingwheel.other_entity_tracking.get.response",
+        "command.pingwheel.other_entity_tracking.set.response",
+        "command.pingwheel.allow_spectator_ping.get.description",
+        "command.pingwheel.allow_spectator_ping.set.description",
+        "command.pingwheel.allow_spectator_ping.get.response",
+        "command.pingwheel.allow_spectator_ping.set.response"
+      ]
     },
     {
       "modVersion": "1.12.1",
@@ -77,37 +167,157 @@
         "neoforge",
         "fabric"
       ],
-      "missingKeys": []
+      "missingKeys": [
+        "subtitles.pingwheel.lock",
+        "settings.pingwheel.section.general",
+        "settings.pingwheel.section.appearance",
+        "settings.pingwheel.section.correction",
+        "settings.pingwheel.ping_distance.tooltip",
+        "settings.pingwheel.correction_period.tooltip",
+        "settings.pingwheel.correction_period_visible",
+        "settings.pingwheel.correction_period_visible.tooltip",
+        "settings.pingwheel.direction_indicator_visible.tooltip",
+        "command.pingwheel.ping.description",
+        "command.pingwheel.clear.description",
+        "command.pingwheel.other_entity_tracking.get.description",
+        "command.pingwheel.other_entity_tracking.set.description",
+        "command.pingwheel.other_entity_tracking.get.response",
+        "command.pingwheel.other_entity_tracking.set.response",
+        "command.pingwheel.allow_spectator_ping.get.description",
+        "command.pingwheel.allow_spectator_ping.set.description",
+        "command.pingwheel.allow_spectator_ping.get.response",
+        "command.pingwheel.allow_spectator_ping.set.response"
+      ]
     },
     {
       "modVersion": "1.12.1",
       "mcVersion": "1.21.4",
       "loader": "fabric",
-      "missingKeys": []
+      "missingKeys": [
+        "subtitles.pingwheel.lock",
+        "settings.pingwheel.section.general",
+        "settings.pingwheel.section.appearance",
+        "settings.pingwheel.section.correction",
+        "settings.pingwheel.ping_distance.tooltip",
+        "settings.pingwheel.correction_period.tooltip",
+        "settings.pingwheel.correction_period_visible",
+        "settings.pingwheel.correction_period_visible.tooltip",
+        "settings.pingwheel.direction_indicator_visible.tooltip",
+        "command.pingwheel.ping.description",
+        "command.pingwheel.clear.description",
+        "command.pingwheel.other_entity_tracking.get.description",
+        "command.pingwheel.other_entity_tracking.set.description",
+        "command.pingwheel.other_entity_tracking.get.response",
+        "command.pingwheel.other_entity_tracking.set.response",
+        "command.pingwheel.allow_spectator_ping.get.description",
+        "command.pingwheel.allow_spectator_ping.set.description",
+        "command.pingwheel.allow_spectator_ping.get.response",
+        "command.pingwheel.allow_spectator_ping.set.response"
+      ]
     },
     {
       "modVersion": "1.12.2",
       "mcVersion": "1.21.1",
       "loader": "fabric",
-      "missingKeys": []
+      "missingKeys": [
+        "subtitles.pingwheel.lock",
+        "settings.pingwheel.section.general",
+        "settings.pingwheel.section.appearance",
+        "settings.pingwheel.section.correction",
+        "settings.pingwheel.ping_distance.tooltip",
+        "settings.pingwheel.correction_period.tooltip",
+        "settings.pingwheel.correction_period_visible",
+        "settings.pingwheel.correction_period_visible.tooltip",
+        "settings.pingwheel.direction_indicator_visible.tooltip",
+        "command.pingwheel.ping.description",
+        "command.pingwheel.clear.description",
+        "command.pingwheel.other_entity_tracking.get.description",
+        "command.pingwheel.other_entity_tracking.set.description",
+        "command.pingwheel.other_entity_tracking.get.response",
+        "command.pingwheel.other_entity_tracking.set.response",
+        "command.pingwheel.allow_spectator_ping.get.description",
+        "command.pingwheel.allow_spectator_ping.set.description",
+        "command.pingwheel.allow_spectator_ping.get.response",
+        "command.pingwheel.allow_spectator_ping.set.response"
+      ]
     },
     {
       "modVersion": "1.12.1",
       "mcVersion": "1.20.6",
       "loader": "fabric",
-      "missingKeys": []
+      "missingKeys": [
+        "subtitles.pingwheel.lock",
+        "settings.pingwheel.section.general",
+        "settings.pingwheel.section.appearance",
+        "settings.pingwheel.section.correction",
+        "settings.pingwheel.ping_distance.tooltip",
+        "settings.pingwheel.correction_period.tooltip",
+        "settings.pingwheel.correction_period_visible",
+        "settings.pingwheel.correction_period_visible.tooltip",
+        "settings.pingwheel.direction_indicator_visible.tooltip",
+        "command.pingwheel.ping.description",
+        "command.pingwheel.clear.description",
+        "command.pingwheel.other_entity_tracking.get.description",
+        "command.pingwheel.other_entity_tracking.set.description",
+        "command.pingwheel.other_entity_tracking.get.response",
+        "command.pingwheel.other_entity_tracking.set.response",
+        "command.pingwheel.allow_spectator_ping.get.description",
+        "command.pingwheel.allow_spectator_ping.set.description",
+        "command.pingwheel.allow_spectator_ping.get.response",
+        "command.pingwheel.allow_spectator_ping.set.response"
+      ]
     },
     {
       "modVersion": "1.12.1",
       "mcVersion": "1.20.4",
       "loader": "fabric",
-      "missingKeys": []
+      "missingKeys": [
+        "subtitles.pingwheel.lock",
+        "settings.pingwheel.section.general",
+        "settings.pingwheel.section.appearance",
+        "settings.pingwheel.section.correction",
+        "settings.pingwheel.ping_distance.tooltip",
+        "settings.pingwheel.correction_period.tooltip",
+        "settings.pingwheel.correction_period_visible",
+        "settings.pingwheel.correction_period_visible.tooltip",
+        "settings.pingwheel.direction_indicator_visible.tooltip",
+        "command.pingwheel.ping.description",
+        "command.pingwheel.clear.description",
+        "command.pingwheel.other_entity_tracking.get.description",
+        "command.pingwheel.other_entity_tracking.set.description",
+        "command.pingwheel.other_entity_tracking.get.response",
+        "command.pingwheel.other_entity_tracking.set.response",
+        "command.pingwheel.allow_spectator_ping.get.description",
+        "command.pingwheel.allow_spectator_ping.set.description",
+        "command.pingwheel.allow_spectator_ping.get.response",
+        "command.pingwheel.allow_spectator_ping.set.response"
+      ]
     },
     {
       "modVersion": "1.12.1",
       "mcVersion": "1.20.1",
       "loader": "fabric",
-      "missingKeys": []
+      "missingKeys": [
+        "subtitles.pingwheel.lock",
+        "settings.pingwheel.section.general",
+        "settings.pingwheel.section.appearance",
+        "settings.pingwheel.section.correction",
+        "settings.pingwheel.ping_distance.tooltip",
+        "settings.pingwheel.correction_period.tooltip",
+        "settings.pingwheel.correction_period_visible",
+        "settings.pingwheel.correction_period_visible.tooltip",
+        "settings.pingwheel.direction_indicator_visible.tooltip",
+        "command.pingwheel.ping.description",
+        "command.pingwheel.clear.description",
+        "command.pingwheel.other_entity_tracking.get.description",
+        "command.pingwheel.other_entity_tracking.set.description",
+        "command.pingwheel.other_entity_tracking.get.response",
+        "command.pingwheel.other_entity_tracking.set.response",
+        "command.pingwheel.allow_spectator_ping.get.description",
+        "command.pingwheel.allow_spectator_ping.set.description",
+        "command.pingwheel.allow_spectator_ping.get.response",
+        "command.pingwheel.allow_spectator_ping.set.response"
+      ]
     }
   ],
   "mcVersions": [
@@ -143,5 +353,5 @@
     "contributors": [],
     "builtinPercent": 59
   },
-  "updatedAt": "2026-12-15"
+  "updatedAt": "2026-12-21"
 }

@@ -12,6 +12,8 @@ export const modSummarySchema = z.object({
   modId: z.string().min(1),
   name: z.string().min(1),
   nameZh: z.string().nullable(),
+  // 舊版 index 沒有此欄位
+  aliases: z.array(z.string()).default([]),
   summary: z.string(),
   mcVersions: z.array(z.string()),
   loaders: z.array(z.enum(LOADERS)),

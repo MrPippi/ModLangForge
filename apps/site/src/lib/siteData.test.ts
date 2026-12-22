@@ -73,6 +73,11 @@ describe('builtinToSummary', () => {
     expect(toSummary(toSiteMod(plain))).not.toHaveProperty('versions');
   });
 
+  it('includes aliases so the catalog can be searched by them', () => {
+    expect(toSummary(toSiteMod(plain)).aliases).toEqual(plain.meta.aliases);
+    expect(builtinToSummary(builtin).aliases).toEqual(builtin.aliases);
+  });
+
   it('emits builtinPercent null for regular mods', () => {
     expect(toSummary(toSiteMod(plain)).builtinPercent).toBeNull();
   });

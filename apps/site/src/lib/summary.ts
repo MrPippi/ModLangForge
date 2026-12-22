@@ -24,6 +24,8 @@ export interface ModSummary {
   readonly modId: string;
   readonly name: string;
   readonly nameZh: string | null;
+  /** 玩家常用的其他叫法，例如中文俗名；只用於搜尋，不顯示 */
+  readonly aliases: readonly string[];
   readonly summary: string;
   readonly mcVersions: readonly string[];
   readonly loaders: readonly CatalogMod['loaders'][number][];

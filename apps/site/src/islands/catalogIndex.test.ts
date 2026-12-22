@@ -3,7 +3,7 @@ import type { ModSummary } from '../lib/summary';
 import { CATALOG_INDEX_URL, CatalogIndexError, fetchCatalogIndex } from './catalogIndex';
 
 const summary: ModSummary = {
-  modId: 'create', name: 'Create', nameZh: '機械動力', summary: 's', mcVersions: ['1.20.1'], loaders: ['forge'],
+  modId: 'create', name: 'Create', nameZh: '機械動力', aliases: [], summary: 's', mcVersions: ['1.20.1'], loaders: ['forge'],
   status: 'reviewed', percent: 100, total: 10, updatedAt: '2026-10-15', icon: null, hasGuide: false,
   translated: 10, banner: null, downloads: null, builtinPercent: null,
 };
@@ -26,6 +26,13 @@ describe('fetchCatalogIndex', () => {
     const mods = await fetchCatalogIndex(undefined, f);
     expect(mods[0]).toMatchObject({ status: 'builtin', builtinPercent: 100 });
     expect(mods[1]!.builtinPercent).toBeNull();
+  });
+
+  it('keeps aliases and defaults them to none for older indexes', async () => {
+    const { aliases: _omit, ...legacy } = summary;
+    const f = fakeFetch({ version: 1, generatedAt: 'x', mods: [{ ...summary, aliases: ['機械動力'] }, legacy] });
+    const mods = await fetchCatalogIndex(undefined, f);
+    expect(mods.map((m) => m.aliases)).toEqual([['機械動力'], []]);
   });
 
   it('keeps per-version loaders of built-in entries, and older indexes without them', async () => {

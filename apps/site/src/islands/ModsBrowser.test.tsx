@@ -1,12 +1,13 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { render, screen, within } from '@testing-library/react';
+import { render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { renderToString } from 'react-dom/server';
 import type { ModSummary } from '../lib/summary';
+import { readGameVersion } from './gameVersion';
 import ModsBrowser from './ModsBrowser';
 
 const mod = (modId: string, over: Partial<ModSummary> = {}): ModSummary => ({
-  modId, name: modId, nameZh: null, summary: '', mcVersions: ['1.20.1'], loaders: ['forge'],
+  modId, name: modId, nameZh: null, aliases: [], summary: '', mcVersions: ['1.20.1'], loaders: ['forge'],
   status: 'partial', percent: 50, total: 2, updatedAt: '2026-10-01', icon: null, hasGuide: false, translated: 1, banner: null, downloads: null, builtinPercent: null, ...over,
 });
 
@@ -30,6 +31,7 @@ const names = () =>
     .map((li) => li.querySelector('.font-semibold')?.textContent);
 
 afterEach(() => {
+  window.history.replaceState(null, '', '/');
   vi.unstubAllGlobals();
   vi.restoreAllMocks();
 });
@@ -90,6 +92,38 @@ describe('ModsBrowser', () => {
     await userEvent.click(screen.getByRole('button', { name: '清除篩選' }));
     expect(names()).toEqual(['alpha', 'beta', 'delta', 'gamma']);
     expect(screen.getByLabelText('在模組目錄中搜尋')).toHaveValue('');
+  });
+
+  it('reads the filters from the address and keeps the address up to date', async () => {
+    window.history.replaceState(null, '', '/mods/?status=reviewed&sort=percent');
+    stubIndex(mods);
+    render(<ModsBrowser initial={[]} total={3} />);
+    await screen.findByText('gamma');
+    expect(names()).toEqual(['gamma', 'alpha']);
+    expect(screen.getByRole('checkbox', { name: '已校對 2' })).toBeChecked();
+    await userEvent.click(screen.getByRole('checkbox', { name: 'Fabric 1' }));
+    await waitFor(() => expect(window.location.search).toBe('?loader=fabric&status=reviewed&sort=percent'));
+    await userEvent.click(screen.getByRole('button', { name: '清除篩選' }));
+    await waitFor(() => expect(window.location.search).toBe('?sort=percent'));
+  });
+
+  it('still offers the version from the address when no mod supports it', async () => {
+    window.history.replaceState(null, '', '/mods/?version=1.19.2');
+    stubIndex(mods);
+    render(<ModsBrowser initial={[]} total={3} />);
+    await waitFor(() => expect(screen.getByLabelText('Minecraft 版本')).toBeEnabled());
+    expect(screen.getByLabelText('Minecraft 版本')).toHaveValue('1.19.2');
+    expect(screen.getByText('沒有符合條件的模組')).toBeInTheDocument();
+  });
+
+  it('remembers the version picked in the filter', async () => {
+    stubIndex(mods);
+    render(<ModsBrowser initial={[]} total={3} />);
+    await screen.findByText('gamma');
+    await userEvent.selectOptions(screen.getByLabelText('Minecraft 版本'), '1.20.1');
+    expect(readGameVersion()).toBe('1.20.1');
+    await userEvent.selectOptions(screen.getByLabelText('Minecraft 版本'), '');
+    expect(readGameVersion()).toBe('1.20.1');
   });
 
   it('hides the guide filter when no mod has a guide', async () => {

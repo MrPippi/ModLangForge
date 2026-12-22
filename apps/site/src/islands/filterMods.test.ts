@@ -3,7 +3,7 @@ import type { ModSummary } from '../lib/summary';
 import { filterMods, isFiltering, NO_FILTER, sortMods, toggleValue } from './filterMods';
 
 const mod = (modId: string, over: Partial<ModSummary> = {}): ModSummary => ({
-  modId, name: modId, nameZh: null, summary: '', mcVersions: ['1.20.1'], loaders: ['forge'],
+  modId, name: modId, nameZh: null, aliases: [], summary: '', mcVersions: ['1.20.1'], loaders: ['forge'],
   status: 'partial', percent: 50, total: 2, updatedAt: '2026-10-01', icon: null, hasGuide: false, translated: 1, banner: null, downloads: null, builtinPercent: null, ...over,
 });
 
@@ -25,6 +25,12 @@ describe('filterMods', () => {
     expect(ids(filterMods(mods, { ...NONE, loaders: ['forge'] }))).toEqual(['beta']);
     expect(ids(filterMods(mods, { ...NONE, loaders: ['fabric', 'quilt'] }))).toEqual(['alpha', 'gamma']);
     expect(ids(filterMods(mods, { ...NONE, version: '1.20.1' }))).toEqual(['alpha', 'beta']);
+  });
+
+  it('finds mods by the Chinese names players use', () => {
+    const list = [mod('create', { aliases: ['機械動力'] }), mod('jei', { aliases: ['JEI', '物品管理器'] })];
+    expect(ids(filterMods(list, { ...NONE, query: '機械' }))).toEqual(['create']);
+    expect(ids(filterMods(list, { ...NONE, query: '物品管理器' }))).toEqual(['jei']);
   });
 
   it('filters by any of several statuses, built-in included', () => {

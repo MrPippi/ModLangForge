@@ -106,7 +106,7 @@ export const t = {
     allVersions: '全部版本',
     statusOptions: { machine: '機器翻譯', partial: '部分校對', reviewed: '已校對', builtin: '模組內建繁中' },
     searchLabel: '在模組目錄中搜尋',
-    searchPlaceholder: '搜尋名稱或說明',
+    searchPlaceholder: '搜尋名稱、俗名或說明',
     sort: '排序',
     sortLabels: { name: '名稱', updated: '最近更新', percent: '完成度', downloads: '下載量' },
     view: { label: '顯示方式', card: '卡片', list: '條列' },
@@ -222,6 +222,22 @@ export const t = {
     retry: '重試',
     addToPack: '加入合併資源包',
     inPack: '已在合併資源包',
+    versionMissing: (wanted: string, used: string) => `這個模組沒有 ${wanted} 的翻譯，已改選 ${used}。`,
+  },
+  install: {
+    announced: '資源包已下載',
+    title: '下載完成，接下來',
+    steps: [
+      '把剛下載的 .zip 放進 Minecraft 的 resourcepacks 資料夾，不用解壓縮。',
+      '進遊戲打開「選項」的「資源包」，把它移到「已選取」那一邊。',
+      '語言設為「繁體中文（台灣）」。',
+    ],
+    stillEnglish: '遊戲裡還是英文？',
+    checks: (version: string) => [
+      `你下載的是 ${version} 用的資源包，要和你玩的 Minecraft 版本相同。`,
+      '有裝其他中文資源包時，把這一個拖到最上面。',
+      '還沒翻譯的文字會維持英文，可以到模組頁查看翻譯完成度。',
+    ],
   },
   pack: {
     title: '合併資源包',

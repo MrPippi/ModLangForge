@@ -66,8 +66,37 @@ test.describe('mods catalog', () => {
       await items.last().scrollIntoViewIfNeeded();
       await expect(items).toHaveCount(total, { timeout: 1000 });
     }).toPass();
-    await expect(items.last()).toContainText('Example Legacy Mod');
+    const { mods } = (await (await page.request.get('/api/v1/index.json')).json()) as { mods: { name: string; updatedAt: string }[] };
+    const oldest = mods.reduce((a, b) => (b.updatedAt.localeCompare(a.updatedAt) || a.name.localeCompare(b.name)) < 0 ? b : a);
+    await expect(items.last()).toContainText(oldest.name);
   });
+});
+
+test('catalog finds mods by Chinese nickname and restores the filters on back', async ({ page }) => {
+  await gotoHydrated(page, '/mods/');
+  const query = page.getByLabel('在模組目錄中搜尋');
+  await expect(query).toBeEnabled();
+  await query.fill('機械動力');
+  const items = page.getByRole('list', { name: '模組清單' }).getByRole('listitem');
+  await expect(items.first()).toContainText('Create');
+  await expect(page).toHaveURL(/\?q=/);
+  await items.first().getByRole('link').first().click();
+  await expect(page).toHaveURL(/\/mods\/[^/?]+\/?$/);
+  await page.goBack();
+  await expect(query).toHaveValue('機械動力');
+  await expect(items.first()).toContainText('Create');
+});
+
+test('the chosen Minecraft version carries over to other mods, and downloading shows how to install', async ({ page }) => {
+  await gotoHydrated(page, '/mods/create/');
+  await page.getByLabel('Minecraft 版本').selectOption('1.20.1');
+  await gotoHydrated(page, '/mods/jei/');
+  await expect(page.getByLabel('Minecraft 版本')).toHaveValue('1.20.1');
+  const [download] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: /下載資源包/ }).click()]);
+  expect(download.suggestedFilename()).toBe('jei-zh_tw-1.20.1.zip');
+  await expect(page.getByText('下載完成，接下來')).toBeVisible();
+  await page.getByText('遊戲裡還是英文？').click();
+  await expect(page.getByText(/你下載的是 1\.20\.1 用的資源包/)).toBeVisible();
 });
 
 test('mod page shows compact progress text and an accessible progress line', async ({ page }) => {

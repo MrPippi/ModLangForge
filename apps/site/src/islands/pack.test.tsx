@@ -4,6 +4,7 @@ import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { CART_STORAGE_KEY, useCart } from './cartStore';
 import { buildPack, fetchModData, packFileName, type ModPayload } from './downloadPack';
+import { readGameVersion, rememberGameVersion } from './gameVersion';
 import PackPage from './PackPage';
 import { pickCommonVersion, sortVersions } from './pickVersion';
 
@@ -182,6 +183,24 @@ describe('PackPage', () => {
     expect(screen.getByLabelText('Minecraft 版本')).toHaveValue('1.20.1');
     await userEvent.selectOptions(screen.getByLabelText('Minecraft 版本'), '1.21.1');
     expect(screen.queryByText(/沒有都支援的 Minecraft 版本/)).not.toBeInTheDocument();
+  });
+
+  it('uses the version the player picked before, even when some mods lack it', async () => {
+    rememberGameVersion('1.20.1');
+    localStorage.setItem(CART_STORAGE_KEY, '["create","jei"]');
+    render(<PackPage fetchImpl={fakeFetch({ create: body('create', ['1.21.1', '1.20.1']), jei: body('jei', ['1.21.1']) })} />);
+    await screen.findByText('JEI');
+    expect(screen.getByLabelText('Minecraft 版本')).toHaveValue('1.20.1');
+    await userEvent.selectOptions(screen.getByLabelText('Minecraft 版本'), '1.21.1');
+    expect(readGameVersion()).toBe('1.21.1');
+  });
+
+  it('shows how to install after downloading', async () => {
+    localStorage.setItem(CART_STORAGE_KEY, '["create"]');
+    render(<PackPage fetchImpl={fakeFetch({ create: body('create', ['1.20.1']) })} onSave={vi.fn()} />);
+    await screen.findByText('CREATE');
+    await userEvent.click(screen.getByRole('button', { name: /下載合併資源包/ }));
+    expect(await screen.findByText(/你下載的是 1\.20\.1 用的資源包/)).toBeInTheDocument();
   });
 
   it('blocks download while mods are loading', async () => {

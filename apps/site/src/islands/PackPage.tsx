@@ -1,5 +1,5 @@
 import { type CSSProperties, useCallback, useEffect, useId, useRef, useState } from 'react';
-import { PACK_FORMATS } from '@mlf/core/packFormats';
+import { PACK_FORMATS } from '@mlf/core/export';
 import type { ExportResult } from '@mlf/core/export';
 import { Icon } from '../components/Icon';
 import { t } from '../i18n/zh-TW';

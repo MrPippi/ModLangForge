@@ -92,6 +92,7 @@ export const t = {
   },
   mods: {
     title: '模組目錄',
+    listTitle: '模組列表',
     description: '所有已收錄繁體中文翻譯的 Minecraft 模組。',
     filterToggle: '篩選',
     filtersLabel: '篩選條件',
@@ -298,6 +299,7 @@ export const t = {
   },
   about: {
     title: '關於本站',
+    description: '認識 ModLangForge：如何安裝翻譯資源包、怎麼回報或改進譯文、譯文的授權與出處，以及模組作者的移除申請方式。',
     toc: '本頁目錄',
     sourceCol: '譯文來源',
     licenseCol: '授權',

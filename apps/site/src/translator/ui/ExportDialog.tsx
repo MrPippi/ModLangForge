@@ -91,7 +91,7 @@ export function ExportDialog({ onClose, exportFn = exportFiles, onSave = saveBlo
   };
 
   return (
-    <Modal title={t.exportDialog.title} wide>
+    <Modal title={t.exportDialog.title} onClose={onClose} wide>
       <div className="flex flex-col gap-4 text-sm">
         <section>
           <div className="mb-1 flex items-center gap-2">

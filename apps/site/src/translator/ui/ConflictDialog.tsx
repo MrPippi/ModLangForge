@@ -14,8 +14,9 @@ export function ConflictDialog() {
 
   if (!conflict) return null;
 
+  // Escape 視同取消：略過這次加入的檔案，保留原本的內容
   return (
-    <Modal title={t.conflict.title}>
+    <Modal title={t.conflict.title} onClose={() => void resolveConflict(conflict.modId, 'skip')}>
       <p className="mb-2">{t.conflict.body(conflict.name)}</p>
       <p className="mb-4 text-sm text-muted">{conflict.jarName}</p>
       <div className="flex flex-wrap justify-end gap-2">

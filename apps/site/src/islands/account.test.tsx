@@ -155,3 +155,27 @@ describe('AccountMenu', () => {
     expect(await screen.findByText('新名字')).toBeInTheDocument();
   });
 });
+
+describe('AccountMenu focus', () => {
+  it('closes when focus leaves and returns focus to the menu button after the suggestions dialog', async () => {
+    const fetchImpl = vi.fn(async (url: string) => res(url === '/api/v1/me/suggestions' ? { suggestions: [] } : anon));
+    const { container } = render(
+      <>
+        <AccountMenu fetchImpl={fetchImpl as never} />
+        <button type="button">外面</button>
+      </>,
+    );
+    const summary = (await screen.findByText('登入')).closest('summary')!;
+    const details = container.querySelector('details')!;
+    await userEvent.click(summary);
+    await waitFor(() => expect(details.open).toBe(true));
+    screen.getByRole('button', { name: '外面' }).focus();
+    await waitFor(() => expect(details.open).toBe(false));
+
+    await userEvent.click(summary);
+    await userEvent.click(screen.getByRole('button', { name: '我的建議' }));
+    expect(screen.getByRole('dialog')).toBeInTheDocument();
+    await userEvent.keyboard('{Escape}');
+    expect(summary).toHaveFocus();
+  });
+});

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState, type RefObject } from 'react';
+import { useCallback, useEffect, useRef, useState, type FocusEvent, type RefObject } from 'react';
 import { Avatar } from '../components/Avatar';
 import { Icon } from '../components/Icon';
 import { s as adminStrings } from '../admin/strings';
@@ -45,6 +45,11 @@ async function logoutWithRetry(fetchImpl: FetchLike): Promise<ApiResult<unknown>
   if (first.ok || first.code !== 'bad_csrf') return first;
   resetMe();
   return apiSend(LOGOUT_PATH, 'POST', {}, fetchImpl);
+}
+
+/** 焦點移到 container 以外時回傳 true；relatedTarget 為 null（點到不能聚焦的地方）交給 pointerdown 處理 */
+function focusLeft(e: FocusEvent<HTMLElement>): boolean {
+  return e.relatedTarget !== null && !e.currentTarget.contains(e.relatedTarget);
 }
 
 /** 開啟時：Escape 關閉並把焦點還給 summary；點選單外關閉 */
@@ -166,6 +171,8 @@ export default function AccountMenu({ fetchImpl = fetch }: { readonly fetchImpl?
     window.dispatchEvent(new Event(ME_CHANGED_EVENT));
   };
   const openMine = () => {
+    // 選單收起後按鈕會被隱藏：先把焦點移到 summary，對話框關閉時才有地方可以回去
+    summary.current?.focus();
     setOpen(false);
     setShowMine(true);
   };
@@ -175,7 +182,7 @@ export default function AccountMenu({ fetchImpl = fetch }: { readonly fetchImpl?
   const user = me?.user ?? null;
   return (
     <div ref={root} className="relative text-sm">
-      <details open={open} onToggle={(e) => setOpen(e.currentTarget.open)}>
+      <details open={open} onToggle={(e) => setOpen(e.currentTarget.open)} onBlur={(e) => focusLeft(e) && close()}>
         <summary ref={summary} className={`flex min-h-11 cursor-pointer list-none items-center [&::-webkit-details-marker]:hidden ${user ? 'min-w-11 justify-center gap-2 rounded-lg px-1 hover:bg-surface-2 lg:px-2' : 'btn btn-secondary px-3'}`}>
           {user ? (
             <>

@@ -119,7 +119,7 @@ function EmptyState() {
 function Steps() {
   return (
     <>
-      <h3 className="sr-only">{t.pack.howTitle}</h3>
+      <h2 className="sr-only">{t.pack.howTitle}</h2>
       <ol className="grid gap-3 text-sm text-muted">
         {t.pack.howSteps.map((step, i) => (
           <li key={step} className="grid grid-cols-[28px_1fr] gap-3">

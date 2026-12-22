@@ -120,6 +120,24 @@ describe('SuggestDialog', () => {
     expect(opener).toHaveFocus();
   });
 
+  it('focuses the field and restores the opener again on the second open, and announces problems', async () => {
+    mount();
+    const opener = screen.getByText('建議修改', { selector: 'button[data-suggest-key]' });
+    await userEvent.click(opener);
+    await screen.findByLabelText('建議譯文');
+    await userEvent.keyboard('{Escape}');
+    await userEvent.click(opener);
+    const field = await screen.findByLabelText('建議譯文');
+    expect(field).toHaveFocus();
+    expect(field).toHaveAttribute('aria-invalid', 'false');
+    await userEvent.clear(field);
+    expect(field).toHaveAttribute('aria-invalid', 'true');
+    expect(field).toHaveAccessibleDescription(/譯文不能是空白。/);
+    expect(screen.getByRole('status')).toHaveTextContent('譯文不能是空白。');
+    await userEvent.keyboard('{Escape}');
+    expect(opener).toHaveFocus();
+  });
+
   it('focuses the search input and shows loading text', async () => {
     let release!: () => void;
     const gate = new Promise<void>((resolve) => { release = resolve; });

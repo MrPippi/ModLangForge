@@ -51,7 +51,7 @@ function EntrySearch({ en, zh, onPick }: { readonly en: Strings; readonly zh: St
   }, [query, en, zh]);
   return (
     <div className="flex flex-col gap-2">
-      <input autoFocus className="input" aria-label={t.suggest.searchLabel} placeholder={t.suggest.searchPlaceholder} value={query} onChange={(e) => setQuery(e.target.value)} />
+      <input data-autofocus className="input" aria-label={t.suggest.searchLabel} placeholder={t.suggest.searchPlaceholder} value={query} onChange={(e) => setQuery(e.target.value)} />
       {query.trim() !== '' && hits.length === 0 && <p className="text-sm text-muted">{t.suggest.noMatch}</p>}
       <ul className="divide-y divide-line overflow-hidden rounded-xl bg-surface-2">
         {hits.map((k) => (
@@ -75,6 +75,10 @@ export default function SuggestDialog({ modId, fetchImpl = fetch }: Props) {
   const open = key !== null || searching;
   const close = useCallback(() => { setKey(null); setSearching(false); resetFailed(); }, [resetFailed]);
   const box = useModal(open, close);
+  // 文字載入完成或切換到另一句時，對話框內容才出現：這時再把焦點移到輸入欄
+  useEffect(() => {
+    if (open) box.current?.querySelector<HTMLElement>('[data-autofocus]')?.focus();
+  }, [open, key, entries, box]);
   const entry = key !== null && entries !== null && entries !== 'error' ? lookupEntry(entries.en, entries.zh, key) : null;
 
   return (
@@ -84,7 +88,7 @@ export default function SuggestDialog({ modId, fetchImpl = fetch }: Props) {
         <div role="dialog" aria-modal="true" aria-label={t.suggest.title} className="fixed inset-0 z-50 flex items-end justify-center bg-black/45 p-3 backdrop-blur-[2px] sm:items-center">
           <div ref={box} tabIndex={-1} className="flex max-h-[90vh] w-full max-w-lg flex-col overflow-y-auto rounded-2xl bg-surface shadow-raise outline-none">
             <div className="flex items-center justify-between border-b border-line py-2 pr-2 pl-5">
-              <h3 className="text-lg font-bold">{t.suggest.title}</h3>
+              <h2 className="text-lg font-bold">{t.suggest.title}</h2>
               <button type="button" className="icon-btn" aria-label={t.suggest.close} onClick={close}><Icon name="close" size={18} /></button>
             </div>
             <div className="p-5">

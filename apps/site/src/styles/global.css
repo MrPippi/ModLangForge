@@ -54,7 +54,7 @@
   --mlf-line-strong: #cfd5ce;
   --mlf-fg: #15181a;
   --mlf-muted: #5b6268;
-  --mlf-subtle: #737a80;
+  --mlf-subtle: #62696f;
   --mlf-primary: #1d7f45;
   --mlf-primary-hover: #176b39;
   --mlf-on-primary: #ffffff;
@@ -86,7 +86,7 @@
   --mlf-line-strong: #36403b;
   --mlf-fg: #e8ecea;
   --mlf-muted: #a0a8a3;
-  --mlf-subtle: #858e89;
+  --mlf-subtle: #8a938e;
   --mlf-primary: #4cc27e;
   --mlf-primary-hover: #63d08f;
   --mlf-on-primary: #07140c;
@@ -118,7 +118,7 @@
     --mlf-line-strong: #36403b;
     --mlf-fg: #e8ecea;
     --mlf-muted: #a0a8a3;
-    --mlf-subtle: #858e89;
+    --mlf-subtle: #8a938e;
     --mlf-primary: #4cc27e;
     --mlf-primary-hover: #63d08f;
     --mlf-on-primary: #07140c;
@@ -145,6 +145,18 @@
   html,
   body {
     overflow-x: clip;
+  }
+
+  /* 錨點跳轉或焦點捲動時，避開黏在上方的頁首與手機底部分頁列 */
+  html {
+    scroll-padding-top: 4.5rem;
+    scroll-padding-bottom: calc(3.5rem + env(safe-area-inset-bottom));
+  }
+  @media (width >= 48rem) {
+    html {
+      scroll-padding-top: 7.5rem;
+      scroll-padding-bottom: 0;
+    }
   }
 
   body {

@@ -1,4 +1,4 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useId, useRef, useState } from 'react';
 import { checkFormat } from '@mlf/core/validate';
 import { validateSuggestion } from '@mlf/core/review';
 import { t } from '../i18n/zh-TW';
@@ -43,9 +43,19 @@ export default function SuggestForm({ modId, entryKey, source, current, fetchImp
     setWidgetFailed(false);
     setChallenge((n) => n + 1);
   };
+  const id = useId();
+  const warningId = `${id}-warning`;
+  const rejectionId = `${id}-rejection`;
+  const thanks = useRef<HTMLParagraphElement>(null);
+  // 送出後表單整個換成感謝文字：焦點移過去，讓螢幕報讀器讀出
+  useEffect(() => {
+    if (phase === 'done') thanks.current?.focus();
+  }, [phase]);
 
   const verdict = validateSuggestion({ source, current, proposed, note });
   const warning = formatWarningText(source, proposed);
+  const rejection = !verdict.ok && proposed !== (current ?? '') ? REJECTION_TEXT[verdict.reason] : null;
+  const describedBy = [warning && warningId, rejection && rejectionId].filter(Boolean).join(' ') || undefined;
 
   const send = async () => {
     if (!verdict.ok || widgetFailed) return;
@@ -68,7 +78,7 @@ export default function SuggestForm({ modId, entryKey, source, current, fetchImp
   };
 
   if (phase === 'done') {
-    return <p className="rounded-xl bg-primary-soft p-4 text-sm font-medium text-fg">{t.suggest.thanks}</p>;
+    return <p ref={thanks} tabIndex={-1} role="status" className="rounded-xl bg-primary-soft p-4 text-sm font-medium text-fg">{t.suggest.thanks}</p>;
   }
 
   return (
@@ -82,12 +92,25 @@ export default function SuggestForm({ modId, entryKey, source, current, fetchImp
         <span>{t.suggest.current}</span>
         <span className="rounded-lg bg-surface-2 px-3 py-2.5 text-[15px] break-words text-fg">{current ?? t.modPage.untranslated}</span>
       </div>
-      <label className="flex flex-col gap-1.5 text-[13px] font-medium">
-        <span>{t.suggest.proposed}</span>
-        <textarea autoFocus className="input min-h-24 py-2.5" aria-label={t.suggest.proposed} value={proposed} onChange={(e) => setProposed(e.target.value)} />
-      </label>
-      {warning && <p className="rounded-lg bg-warn-soft px-3 py-2 text-xs text-fg">{t.suggest.formatWarning(warning)}</p>}
-      {!verdict.ok && proposed !== (current ?? '') && <p className="text-xs text-danger">{REJECTION_TEXT[verdict.reason]}</p>}
+      <div className="flex flex-col">
+        <label className="flex flex-col gap-1.5 text-[13px] font-medium">
+          <span>{t.suggest.proposed}</span>
+          <textarea
+            data-autofocus
+            className="input min-h-24 py-2.5"
+            aria-label={t.suggest.proposed}
+            aria-describedby={describedBy}
+            aria-invalid={rejection !== null}
+            value={proposed}
+            onChange={(e) => setProposed(e.target.value)}
+          />
+        </label>
+        {/* 容器一直存在，內容出現時螢幕報讀器才會讀出 */}
+        <div role="status" className="flex flex-col gap-4 [&>*:first-child]:mt-4">
+          {warning && <p id={warningId} className="rounded-lg bg-warn-soft px-3 py-2 text-xs text-fg">{t.suggest.formatWarning(warning)}</p>}
+          {rejection && <p id={rejectionId} className="text-xs text-danger">{rejection}</p>}
+        </div>
+      </div>
       <label className="flex flex-col gap-1.5 text-[13px] font-medium">
         <span>{t.suggest.note}</span>
         <input className="input" value={note} onChange={(e) => setNote(e.target.value)} />

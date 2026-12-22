@@ -320,5 +320,7 @@
   "gui.sophisticatedcore.settings.message.save_template.empty_name": "欄位名稱不能為空",
   "item.sophisticatedcore.storage.tooltip.fluid_xp": "%s 經驗等級 %s",
   "item.sophisticatedcore.storage.tooltip.fluid_with_capacity": "%s／%s mB %s",
-  "item.sophisticatedcore.storage.tooltip.fluid_xp_with_capacity": "%s／%s 經驗等級 %s"
+  "item.sophisticatedcore.storage.tooltip.fluid_xp_with_capacity": "%s／%s 經驗等級 %s",
+  "sophisticatedcore.configuration.disabledItems": "停用的模組物品",
+  "sophisticatedcore.configuration.disabledItems.tooltip": "列出要停用的物品註冊 ID，這些物品會從配方中停用，並從創造模式物品欄隱藏。未列出的物品維持啟用。\n範例：sophisticatedbackpacks:smelting_upgrade"
 }

@@ -777,5 +777,12 @@
   "collective.areas.message.maplink": "[地圖]",
   "collective.areas.message.maplinkhover": "將 %s 作為路徑點加入你的地圖。",
   "collective.areas.message.mapnosign": "已找不到該區域告示牌。",
-  "key.category.quicksaving.quicksaving": "快速儲存與快速讀取"
+  "key.category.quicksaving.quicksaving": "快速儲存與快速讀取",
+  "collective.deathbackup.message.experienceloadedforyou": "你的經驗值已從 %s 的死亡備份還原。",
+  "collective.deathbackup.message.loadexperiencewarning": "要將 %s 備份中的經驗值載入給 %s 嗎？",
+  "collective.deathbackup.message.noexperience": "%s 的備份沒有儲存經驗值。",
+  "collective.deathbackup.message.successfullyloadedexperience": "已成功載入 %s 死亡備份中的經驗值。",
+  "collective.deathbackup.message.successfullyloadedexperienceof": "已成功將 %s 死亡備份中的經驗值載入給 %s。",
+  "collective.deathbackup.message.usageloadxp": "只還原備份中的經驗值，可用於自己或其他玩家。",
+  "collective.quickpaths.message.blocksrestored": "已還原 %s 個方塊。"
 }

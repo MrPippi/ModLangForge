@@ -3,7 +3,9 @@ import { t } from '../i18n/zh-TW';
 import type { ModSummary } from '../lib/summary';
 import { ModCard } from '../components/ModCard';
 import { ModRow } from '../components/ModRow';
-import { filterMods, isFiltering, type ModFilter, NO_FILTER, SORT_KEYS, type SortKey, sortMods } from './filterMods';
+import { parseCatalogQuery, useCatalogUrl } from './catalogQuery';
+import { ALL, filterMods, isFiltering, type ModFilter, NO_FILTER, SORT_KEYS, type SortKey, sortMods } from './filterMods';
+import { rememberGameVersion } from './gameVersion';
 import { CatalogFilters } from './CatalogFilters';
 import { sortVersions } from './pickVersion';
 import { useCatalogIndex } from './useCatalogIndex';
@@ -36,11 +38,14 @@ export default function ModsBrowser({ initial, total }: { readonly initial: read
   const hydrated = useHydrated();
   const [view, setView] = useViewMode();
   const statusRef = useRef<HTMLSpanElement>(null);
-  const [filter, setFilter] = useState<ModFilter>(NO_FILTER);
-  const [sort, setSort] = useState<SortKey>('name');
+  // 網址上的條件要等目錄載入完才影響畫面，所以首次渲染仍與伺服器輸出一致
+  const [initialView] = useState(() => parseCatalogQuery(typeof window === 'undefined' ? '' : window.location.search));
+  const [filter, setFilter] = useState<ModFilter>(initialView.filter);
+  const [sort, setSort] = useState<SortKey>(initialView.sort);
+  useCatalogUrl({ filter, sort });
   const ready = state.kind === 'ready';
   const all = ready ? state.mods : initial;
-  const versions = useMemo(() => sortVersions(all.flatMap((m) => m.mcVersions)), [all]);
+  const versions = useMemo(() => sortVersions([...all.flatMap((m) => m.mcVersions), ...(filter.version === ALL ? [] : [filter.version])]), [all, filter.version]);
   const shown = useMemo(
     () => (ready ? sortMods(filterMods(all, filter), sort) : all),
     [ready, all, filter, sort],
@@ -54,6 +59,10 @@ export default function ModsBrowser({ initial, total }: { readonly initial: read
 
   const [filtersOpen, setFiltersOpen] = useState(false);
   const filtered = isFiltering(filter);
+  const changeFilter = (next: ModFilter) => {
+    if (next.version !== ALL && next.version !== filter.version) rememberGameVersion(next.version);
+    setFilter(next);
+  };
   const clearFilters = () => setFilter(NO_FILTER);
   const listClass = view === 'list' ? 'grid grid-cols-1 gap-2.5' : 'grid grid-cols-1 gap-4 xl:grid-cols-2';
 
@@ -101,7 +110,7 @@ export default function ModsBrowser({ initial, total }: { readonly initial: read
       <div className={hydrated ? 'grid items-start gap-6 lg:grid-cols-[240px_minmax(0,1fr)]' : ''}>
         {hydrated && (
           <div className="grid content-start gap-3">
-            <CatalogFilters id="catalog-filters" open={filtersOpen} mods={all} versions={versions} filter={filter} disabled={!ready} onChange={setFilter} />
+            <CatalogFilters id="catalog-filters" open={filtersOpen} mods={all} versions={versions} filter={filter} disabled={!ready} onChange={changeFilter} />
             {filtered && (
               <button type="button" className={`btn btn-quiet btn-sm justify-self-start ${filtersOpen ? '' : 'hidden lg:inline-flex'}`} onClick={clearFilters}>{t.mods.clearFilters}</button>
             )}

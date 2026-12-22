@@ -31,7 +31,7 @@ function matchesPair(m: ModSummary, version: string, loaders: readonly string[])
 function matchesQuery(m: ModSummary, query: string): boolean {
   const q = query.trim().toLowerCase();
   if (q === '') return true;
-  return [m.name, m.nameZh ?? '', m.summary, m.modId].some((text) => text.toLowerCase().includes(q));
+  return [m.name, m.nameZh ?? '', ...m.aliases, m.summary, m.modId].some((text) => text.toLowerCase().includes(q));
 }
 
 export function filterMods(mods: readonly ModSummary[], filter: ModFilter): ModSummary[] {

@@ -253,6 +253,7 @@ describe('ModpackDownload', () => {
     await userEvent.click(screen.getByRole('button', { name: '下載資源包' }));
     await waitFor(() => expect(onSave).toHaveBeenCalledOnce());
     expect(onSave.mock.calls[0]?.[0].fileName).toBe('example-pack-zh_tw-1.20.1.zip');
+    expect(await screen.findByText(/你下載的是 1\.20\.1 用的資源包/)).toBeInTheDocument();
   });
 
   it('downloads the quest file with its own button and shows where to put it', async () => {

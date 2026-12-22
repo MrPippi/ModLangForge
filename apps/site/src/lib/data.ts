@@ -173,6 +173,7 @@ export function toSummary(m: SiteMod): ModSummary {
     modId: m.meta.modId,
     name: m.meta.name,
     nameZh: m.meta.nameZh ?? null,
+    aliases: m.meta.aliases,
     summary: m.meta.summary,
     mcVersions: m.meta.mcVersions,
     loaders: m.meta.loaders,
@@ -195,6 +196,7 @@ export function builtinToSummary(b: BuiltinMod): ModSummary {
     modId: b.modId,
     name: b.name,
     nameZh: null,
+    aliases: b.aliases,
     summary: b.summary,
     // 單純清單供列表與舊版 API 使用者；versions 才看得出哪個版本有哪些載入器
     mcVersions: builtinMcVersions(b.versions),

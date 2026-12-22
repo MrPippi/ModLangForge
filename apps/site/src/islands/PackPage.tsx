@@ -2,12 +2,14 @@ import { useCallback, useEffect, useId, useRef, useState } from 'react';
 import { PACK_FORMATS } from '@mlf/core/export';
 import type { ExportResult } from '@mlf/core/export';
 import { Icon } from '../components/Icon';
+import { InstallGuide } from '../components/InstallGuide';
 import { ProgressRing } from '../components/ProgressRing';
 import { t } from '../i18n/zh-TW';
 import { formatLoaders } from '../lib/format';
 import { modUrl } from '../lib/config';
 import { useHydratedCart } from './cartStore';
 import { buildPack, fetchModData, type ModPayload, saveBlob } from './downloadPack';
+import { rememberGameVersion, useGameVersion } from './gameVersion';
 import { pickCommonVersion, sortVersions } from './pickVersion';
 
 const PACK_VERSIONS = PACK_FORMATS.map((f) => f.mcVersion);
@@ -137,6 +139,8 @@ export default function PackPage({ fetchImpl = fetch, onSave = saveBlob }: PackP
   const cart = useHydratedCart();
   const { loaded, retry } = useModPayloads(cart.items, fetchImpl);
   const [chosen, setChosen] = useState<string | null>(null);
+  const remembered = useGameVersion();
+  const [downloaded, setDownloaded] = useState<string | null>(null);
   const [phase, setPhase] = useState<'idle' | 'working' | 'error'>('idle');
   const versionId = useId();
 
@@ -145,7 +149,7 @@ export default function PackPage({ fetchImpl = fetch, onSave = saveBlob }: PackP
     return s?.kind === 'ok' ? [s.payload] : [];
   });
   const pick = pickCommonVersion(payloads.map((p) => p.meta.mcVersions));
-  const version = chosen ?? pick.version;
+  const version = chosen ?? remembered ?? pick.version;
   const pending = cart.items.filter((id) => loaded[id] === undefined).length;
   const failed = cart.items.filter((id) => loaded[id]?.kind === 'error').length;
   const canDownload = payloads.length > 0 && pending === 0 && failed === 0 && phase !== 'working';
@@ -155,10 +159,17 @@ export default function PackPage({ fetchImpl = fetch, onSave = saveBlob }: PackP
   if (!cart.hydrated) return null;
   if (cart.items.length === 0) return <EmptyState />;
 
+  const changeVersion = (next: string) => {
+    setChosen(next);
+    rememberGameVersion(next);
+  };
+
   const download = async () => {
     setPhase('working');
+    setDownloaded(null);
     try {
       onSave(await buildPack(payloads, version));
+      setDownloaded(version);
       setPhase('idle');
     } catch (err) {
       if (import.meta.env.DEV) console.error('buildPack failed', err);
@@ -180,10 +191,10 @@ export default function PackPage({ fetchImpl = fetch, onSave = saveBlob }: PackP
       </div>
       <section className="card grid gap-4 p-5 lg:sticky lg:top-32" aria-labelledby="pack-settings">
         <h2 id="pack-settings" className="text-lg font-bold">{t.pack.settings}</h2>
-        {pick.fallback && chosen === null && <p className="rounded-lg bg-warn-soft p-3 text-sm text-fg">{t.pack.noCommonVersion}</p>}
+        {pick.fallback && chosen === null && remembered === null && <p className="rounded-lg bg-warn-soft p-3 text-sm text-fg">{t.pack.noCommonVersion}</p>}
         <div className="grid gap-1.5 text-sm">
           <label htmlFor={versionId} className="font-medium text-muted">{t.download.version}</label>
-          <select id={versionId} className="input cursor-pointer" value={version} onChange={(e) => setChosen(e.target.value)}>
+          <select id={versionId} className="input cursor-pointer" value={version} onChange={(e) => changeVersion(e.target.value)}>
             {PACK_VERSIONS.map((v) => <option key={v} value={v}>{v}</option>)}
           </select>
         </div>
@@ -197,6 +208,7 @@ export default function PackPage({ fetchImpl = fetch, onSave = saveBlob }: PackP
           {phase === 'working' ? t.download.working : <><Icon name="download" />{t.pack.download(payloads.length)}</>}
         </button>
         {failed > 0 && <p className="text-sm text-danger">{t.pack.unloaded(failed)}</p>}
+        <InstallGuide version={downloaded} />
         {phase === 'error' && <p role="alert" className="text-sm text-danger">{t.download.failed}</p>}
         <hr className="border-line" />
         <Steps />

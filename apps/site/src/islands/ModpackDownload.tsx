@@ -2,6 +2,7 @@ import { useState } from 'react';
 import type { ExportResult } from '@mlf/core/export';
 import type { QuestLayout } from '@mlf/core/ftbquests';
 import { Icon } from '../components/Icon';
+import { InstallGuide } from '../components/InstallGuide';
 import { t } from '../i18n/zh-TW';
 import { saveBlob } from '../lib/saveBlob';
 import type { fetchModpackData as FetchModpackData } from './downloadModpack';
@@ -23,11 +24,13 @@ type Part = 'pack' | 'quests';
 
 export default function ModpackDownload({ modpackId, hasPack, questLayout, fetchImpl = fetch, onSave = saveBlob }: ModpackDownloadProps) {
   const [phase, setPhase] = useState<Phase>('idle');
+  const [downloaded, setDownloaded] = useState<string | null>(null);
   const [last, setLast] = useState<Part>('pack');
 
   const download = async (part: Part) => {
     setLast(part);
     setPhase('working');
+    setDownloaded(null);
     try {
       // 打包程式較大，按下載時才載入
       const { buildModpackQuestFile, buildModpackResourcePack, fetchIncludedMods, fetchModpackData } = await import('./downloadModpack');
@@ -37,6 +40,7 @@ export default function ModpackDownload({ modpackId, hasPack, questLayout, fetch
         : buildModpackQuestFile(pack);
       if (!result) throw new Error(`modpack ${modpackId} has no ${part} to download`);
       onSave(result);
+      if (part === 'pack') setDownloaded(pack.meta.source.mcVersion);
       setPhase('idle');
     } catch (err) {
       if (import.meta.env.DEV) console.error('modpack download failed', err);
@@ -52,6 +56,7 @@ export default function ModpackDownload({ modpackId, hasPack, questLayout, fetch
           {working && last === 'pack' ? t.download.working : <><Icon name="download" />{t.modpackPage.download}</>}
         </button>
       )}
+      <InstallGuide version={downloaded} />
       {questLayout && (
         <div className="grid gap-1.5">
           <button type="button" className={`btn btn-lg w-full ${hasPack ? 'btn-secondary' : 'btn-primary'}`} disabled={working} onClick={() => void download('quests')}>

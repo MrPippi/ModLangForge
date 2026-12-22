@@ -4,7 +4,7 @@ import type { ModSummary } from '../lib/summary';
 import { ModCard } from './ModCard';
 
 const mod = (hasGuide: boolean): ModSummary => ({
-  modId: 'demo', name: 'Demo', nameZh: null, summary: 's', mcVersions: ['1.20.1'], loaders: ['forge'],
+  modId: 'demo', name: 'Demo', nameZh: null, aliases: [], summary: 's', mcVersions: ['1.20.1'], loaders: ['forge'],
   status: 'partial', percent: 50, total: 2, updatedAt: '2026-10-15', icon: null, hasGuide, translated: 1, banner: null, downloads: null, builtinPercent: null,
 });
 

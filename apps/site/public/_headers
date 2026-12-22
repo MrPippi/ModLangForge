@@ -21,7 +21,7 @@
 /_astro/*
   Cache-Control: public, max-age=31536000, immutable
 
-# 檔名固定，更新後最多一天內仍可能看到舊圖
+# 檔名固定：一天內直接用快取；之後七天內先顯示舊圖並在背景更新，下次才看到新圖
 /mod-icons/*
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800
 

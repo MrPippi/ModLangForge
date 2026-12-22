@@ -1,5 +1,5 @@
 // apps/site/src/contributors/contributorsApi.ts
-import { MOD_ID_PATTERN } from '@mlf/core/catalog';
+import { MOD_ID_PATTERN } from '@mlf/core/modId';
 import { apiGet, type ApiResult, type FetchLike } from '../islands/api';
 
 export interface ContributorSummary {

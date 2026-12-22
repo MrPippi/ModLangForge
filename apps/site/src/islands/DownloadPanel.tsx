@@ -2,7 +2,6 @@ import { useState } from 'react';
 import { Icon } from '../components/Icon';
 import { t } from '../i18n/zh-TW';
 import { useHydratedCart } from './cartStore';
-import { buildPack, fetchModData, saveBlob } from './downloadPack';
 import { pickDefaultVersion, sortVersions } from './pickVersion';
 import { VersionDownload } from './VersionDownload';
 
@@ -23,6 +22,8 @@ export default function DownloadPanel({ modId, mcVersions }: DownloadPanelProps)
   const download = async () => {
     setPhase('working');
     try {
+      // 打包程式較大，按下載時才載入
+      const { buildPack, fetchModData, saveBlob } = await import('./downloadPack');
       const payload = await fetchModData(modId);
       if (!payload) throw new Error(`${modId} not found`);
       saveBlob(await buildPack([payload], version));

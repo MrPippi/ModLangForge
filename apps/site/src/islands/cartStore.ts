@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { create } from 'zustand';
-import { MOD_ID_PATTERN } from '@mlf/core/catalog';
+import { MOD_ID_PATTERN } from '@mlf/core/modId';
 
 export const CART_STORAGE_KEY = 'mlf.cart.v1';
 

@@ -12,11 +12,12 @@ const tempPath = (path: string): string => `${path}.tmp`;
  * 寫入階段失敗時清掉暫存檔、原檔不變；改名本身是原子操作，只剩極短的改名間隔可能不一致。
  */
 export async function writeFilesTogether(files: readonly FileWrite[]): Promise<void> {
-  try {
-    await Promise.all(files.map((f) => writeFile(tempPath(f.path), f.content, 'utf8')));
-  } catch (err) {
+  // 等所有寫入結束再清理，否則還在寫的暫存檔會在清理之後才出現
+  const results = await Promise.allSettled(files.map((f) => writeFile(tempPath(f.path), f.content, 'utf8')));
+  const failure = results.find((r): r is PromiseRejectedResult => r.status === 'rejected');
+  if (failure) {
     await Promise.all(files.map((f) => rm(tempPath(f.path), { force: true })));
-    throw err;
+    throw failure.reason;
   }
   for (const f of files) await rename(tempPath(f.path), f.path);
 }

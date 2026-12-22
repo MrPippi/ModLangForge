@@ -8,8 +8,10 @@ import ModLinks from './ModLinks.astro';
 import { builtinLoaders, builtinMcVersions, type BuiltinMod } from '@mlf/core/catalog';
 import { modBanner, modDownloads, modIcon } from '../lib/data';
 import { builtinDownloadLink } from '../lib/builtinDownload';
+import { modUrl } from '../lib/config';
 import { builtinPageDescription, builtinPageTitle, CHIP_CLASS, displayName, downloadsValue, formatDate, formatLoaders, LOADER_LABELS } from '../lib/format';
 import { versionRange } from '../islands/pickVersion';
+import { breadcrumbJsonLd } from '../lib/jsonLd';
 import { t } from '../i18n/zh-TW';
 
 interface Props {
@@ -20,10 +22,11 @@ const { mod } = Astro.props;
 const mcVersions = builtinMcVersions(mod.versions);
 const banner = modBanner(mod.modId);
 const downloads = modDownloads(mod.modId);
+const breadcrumbs = breadcrumbJsonLd(Astro.site!, [{ name: t.mods.title, path: '/mods/' }, { name: mod.name, path: modUrl(mod.modId) }]);
 const download = builtinDownloadLink(mod.links);
 ---
 
-<BaseLayout title={builtinPageTitle(mod)} description={builtinPageDescription({ ...mod, mcVersions })}>
+<BaseLayout title={builtinPageTitle(mod)} description={builtinPageDescription({ ...mod, mcVersions })} jsonLd={breadcrumbs}>
   <article data-pagefind-body>
     <section class="bleed relative -mt-8 overflow-hidden border-b border-line bg-surface">
       <div class="absolute inset-x-0 top-0 h-28" aria-hidden="true">

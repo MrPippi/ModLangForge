@@ -30,5 +30,6 @@ const legend = SUMMARY_STATUSES.filter((s) => s === 'builtin' || showStatusBadge
     ))}
   </dl>
   <noscript><p class="mb-4 text-sm text-muted">{t.mods.noscript}</p></noscript>
+  <h2 class="sr-only">{t.mods.listTitle}</h2>
   <ModsBrowser client:load initial={initial} total={all.length} />
 </BaseLayout>

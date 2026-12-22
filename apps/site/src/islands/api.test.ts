@@ -1,4 +1,5 @@
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { API_TIMEOUT_MS } from '../lib/config';
 import { apiGet, apiSend, loadMe, resetMe } from './api';
 
 const res = (body: unknown, status = 200) => ({ ok: status < 400, status, json: async () => body });
@@ -28,5 +29,21 @@ describe('api client', () => {
     expect((await loadMe(fetchImpl)).ok).toBe(false);
     await loadMe(fetchImpl);
     expect(fetchImpl).toHaveBeenCalledTimes(2);
+  });
+});
+
+describe('request timeout', () => {
+  afterEach(() => vi.restoreAllMocks());
+
+  it('turns a hung request into the friendly network error', async () => {
+    const controller = new AbortController();
+    const timeout = vi.spyOn(AbortSignal, 'timeout').mockReturnValue(controller.signal);
+    const hung = vi.fn((_url: string, init?: RequestInit) => new Promise<never>((_resolve, reject) => {
+      init?.signal?.addEventListener('abort', () => reject(new DOMException('timed out', 'TimeoutError')));
+    }));
+    const pending = apiGet('/x', hung);
+    controller.abort();
+    expect(await pending).toEqual({ ok: false, code: 'network', message: '連線失敗，請檢查網路後再試。' });
+    expect(timeout).toHaveBeenCalledWith(API_TIMEOUT_MS);
   });
 });

@@ -17,6 +17,13 @@ export function modUrl(modId: string): string {
   return `/mods/${encodeURIComponent(modId)}/`;
 }
 
+/** 一般 API 請求的逾時；超過視為連線失敗，讓按鈕不會一直停在處理中 */
+export const API_TIMEOUT_MS = 15_000;
+/** 模組資料（含手冊）較大，整合包下載又會同時抓很多個，給比較長的時間 */
+export const DATA_TIMEOUT_MS = 60_000;
+/** 發佈要等伺服器寫入 GitHub，比一般請求久 */
+export const PUBLISH_TIMEOUT_MS = 60_000;
+
 export function modApiUrl(modId: string): string {
   return `/api/v1/mods/${encodeURIComponent(modId)}.json`;
 }

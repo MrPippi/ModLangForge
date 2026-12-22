@@ -1,11 +1,12 @@
 import { useState } from 'react';
 import { ModIcon } from '../components/ModIcon';
 import { s } from './strings';
-import { matchesMod, type ModEntry } from './useModNames';
+import { matchesMod, type ModEntry, type ModList } from './useModNames';
 
 interface Props {
   readonly userName: string;
   readonly mods: readonly ModEntry[];
+  readonly modStatus: ModList['status'];
   readonly initial: readonly string[];
   readonly busy: boolean;
   readonly onSave: (modIds: readonly string[]) => void;
@@ -13,7 +14,7 @@ interface Props {
 }
 
 /** 勾選審核者負責的模組；一個都不勾代表可審核全部模組 */
-export default function ReviewModsEditor({ userName, mods, initial, busy, onSave, onCancel }: Props) {
+export default function ReviewModsEditor({ userName, mods, modStatus, initial, busy, onSave, onCancel }: Props) {
   const [picked, setPicked] = useState<ReadonlySet<string>>(new Set(initial));
   const [query, setQuery] = useState('');
   const shown = mods.filter((m) => matchesMod(m, query));
@@ -42,7 +43,9 @@ export default function ReviewModsEditor({ userName, mods, initial, busy, onSave
             </label>
           </li>
         ))}
-        {shown.length === 0 && <li className="px-2 text-muted">{s.noModMatch}</li>}
+        {shown.length === 0 && (
+          <li className="px-2 text-muted">{modStatus === 'ready' ? s.noModMatch : modStatus === 'loading' ? s.loading : s.modListFailed}</li>
+        )}
       </ul>
       <div className="flex flex-wrap gap-2">
         <button type="button" className="btn btn-primary" disabled={busy} onClick={() => onSave([...picked].sort())}>{s.save}</button>

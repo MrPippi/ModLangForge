@@ -10,11 +10,12 @@ import { StatusBadge } from '../components/StatusBadge';
 import DownloadPanel from '../islands/DownloadPanel';
 import SuggestDialog from '../islands/SuggestDialog';
 import { modBanner, modDownloads, modIcon, type SiteMod } from '../lib/data';
-import { contributorsUrl } from '../lib/config';
+import { contributorsUrl, modUrl } from '../lib/config';
 import { cappedPercent, progressTier } from '../lib/progress';
 import { splitLatestCoverage, versionCoverage, type VersionCoverage } from '@mlf/core/catalog';
 import { CHIP_CLASS, displayName, stripColorCodes, downloadsValue, formatDate, formatPercent, formatSourceVersion, LOADER_LABELS, modPageDescription, modPageTitle } from '../lib/format';
 import { sortVersions, versionRange } from '../islands/pickVersion';
+import { breadcrumbJsonLd } from '../lib/jsonLd';
 import { t } from '../i18n/zh-TW';
 
 interface Props {
@@ -30,6 +31,7 @@ const coverageLabel = (c: VersionCoverage): string => (c.nothingToTranslate ? t.
 const versions = sortVersions(meta.mcVersions);
 const banner = modBanner(meta.modId);
 const downloads = modDownloads(meta.modId);
+const breadcrumbs = breadcrumbJsonLd(Astro.site!, [{ name: t.mods.title, path: '/mods/' }, { name: meta.name, path: modUrl(meta.modId) }]);
 const external = 'link inline-flex items-center gap-1';
 const shownPercent = progressTier(stats.translated, stats.total, stats.percent) === 'complete' ? stats.percent : cappedPercent(stats.percent);
 const platformLinks = (['modrinth', 'curseforge'] as const).flatMap((kind) => {
@@ -39,7 +41,7 @@ const platformLinks = (['modrinth', 'curseforge'] as const).flatMap((kind) => {
 const noteBox = 'flex items-start gap-3 rounded-xl p-4 text-sm text-fg';
 ---
 
-<BaseLayout title={modPageTitle(meta)} description={modPageDescription(meta, stats.percent)}>
+<BaseLayout title={modPageTitle(meta)} description={modPageDescription(meta, stats.percent)} jsonLd={breadcrumbs}>
   <article data-pagefind-body>
     <section class="bleed relative -mt-8 overflow-hidden border-b border-line bg-surface">
       <div class="absolute inset-x-0 top-0 h-28" aria-hidden="true">

@@ -53,15 +53,9 @@ const tabClass =
 </nav>
 
 <script>
-  // 點選單外面或按 Escape 時收起「更多」
-  const details = document.querySelector<HTMLDetailsElement>("#mobile-more");
-  document.addEventListener('pointerdown', (e) => {
-    if (details?.open && !details.contains(e.target as Node)) details.open = false;
-  });
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && details?.open) {
-      details.open = false;
-      details.querySelector('summary')?.focus();
-    }
-  });
+  import { bindMenuDismiss } from './dismissMenu';
+
+  // 點選單外面、焦點移出或按 Escape 時收起「更多」
+  const details = document.querySelector<HTMLDetailsElement>('#mobile-more');
+  if (details) bindMenuDismiss(details);
 </script>

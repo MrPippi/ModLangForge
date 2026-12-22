@@ -78,10 +78,21 @@ describe('cart store', () => {
   });
 });
 
+describe('PackPage progress', () => {
+  it('never rounds an incomplete mod up to 100%', async () => {
+    const en = Object.fromEntries(Array.from({ length: 1000 }, (_, i) => [`k${i}`, 'x']));
+    const zh = Object.fromEntries(Object.keys(en).slice(1).map((k) => [k, '中']));
+    localStorage.setItem(CART_STORAGE_KEY, '["create"]');
+    render(<PackPage fetchImpl={fakeFetch({ create: { ...body('create', ['1.20.1']), en_us: en, zh_tw: zh } })} />);
+    expect(await screen.findByRole('img', { name: '翻譯完成度 99%' })).toBeInTheDocument();
+  });
+});
+
 describe('downloadPack', () => {
   it('fetches and validates payloads; 404 → null', async () => {
     const f = fakeFetch({ create: body('create', ['1.20.1']), bad: { meta: {}, en_us: {}, zh_tw: {} } });
     expect((await fetchModData('create', f))?.meta.modId).toBe('create');
+    expect(f).toHaveBeenCalledWith('/api/v1/mods/create.json', { signal: expect.any(AbortSignal) });
     expect(await fetchModData('missing', f)).toBeNull();
     await expect(fetchModData('bad', f)).rejects.toThrow();
   });

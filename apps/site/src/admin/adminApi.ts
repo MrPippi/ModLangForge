@@ -1,4 +1,5 @@
 import { apiGet, apiSend, type ApiResult, type FetchLike } from '../islands/api';
+import { PUBLISH_TIMEOUT_MS } from '../lib/config';
 
 export type SuggestionStatus = 'pending' | 'approved' | 'rejected' | 'superseded' | 'conflict' | 'published';
 export type Role = 'admin' | 'reviewer' | 'contributor';
@@ -75,7 +76,7 @@ export function createAdminApi(fetchImpl: FetchLike = fetch) {
       apiSend<{ id: number }>(`/api/v1/admin/mods/${encodeURIComponent(modId)}/status`, 'POST', { status }, fetchImpl),
     withdrawStatusChange: (id: number) => apiSend<{ id: number }>(`/api/v1/admin/mods/status-changes/${id}`, 'DELETE', undefined, fetchImpl),
     publishSummary: () => apiGet<PublishSummary>('/api/v1/admin/publish', fetchImpl),
-    publish: () => apiSend<PublishResult>('/api/v1/admin/publish', 'POST', {}, fetchImpl),
+    publish: () => apiSend<PublishResult>('/api/v1/admin/publish', 'POST', {}, fetchImpl, PUBLISH_TIMEOUT_MS),
     listUsers: (q: string) => apiGet<{ users: AdminUser[] }>(`/api/v1/admin/users?${query({ q })}`, fetchImpl),
     setRole: (id: number, role: Role) => apiSend<{ id: number; role: Role }>(`/api/v1/admin/users/${id}/role`, 'POST', { role }, fetchImpl),
     setReviewMods: (id: number, modIds: readonly string[]) =>

@@ -23,10 +23,12 @@ export default function DirectEditor({ api, fetchImpl }: { readonly api: AdminAp
         </label>
         <button type="submit" className="btn btn-primary">{s.open}</button>
       </form>
+      {edit.loading && <p role="status" className="text-muted">{s.loading}</p>}
       <MessageLine message={edit.message} />
+      {edit.loaded?.draftsFailed && <p role="alert" className="rounded-lg bg-warn-soft px-3 py-2 text-sm text-fg">{s.draftsFailed}</p>}
       {edit.loaded && (
         <>
-          <ModStatusControl api={api} modId={edit.loaded.modId} />
+          <ModStatusControl key={edit.loaded.modId} api={api} modId={edit.loaded.modId} />
           <p className="text-hint">{s.draftHint}</p>
           <input className="input" aria-label={s.search} value={edit.query} onChange={(e) => edit.setQuery(e.target.value)} />
           <div className="flex h-[70vh] flex-col overflow-hidden rounded-xl bg-surface shadow-card">

@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import SearchBox from './SearchBox';
 import { createSearchClient, MAX_RESULTS, type PagefindLike, type SearchClient } from './searchClient';
@@ -80,5 +80,28 @@ describe('SearchBox', () => {
     render(<SearchBox client={broken} />);
     await userEvent.type(screen.getByLabelText('搜尋模組'), 'create');
     expect(await screen.findByRole('link', { name: '瀏覽全部模組' })).toHaveAttribute('href', '/mods/');
+  });
+});
+
+describe('header SearchBox dropdown', () => {
+  it('hides when focus or a pointer leaves and comes back on focus', async () => {
+    render(
+      <>
+        <SearchBox variant="compact" client={createSearchClient(async () => fakePagefind(pages))} />
+        <button type="button">外面</button>
+      </>,
+    );
+    const input = screen.getByRole('searchbox');
+    await userEvent.type(input, 'create');
+    expect(await screen.findByRole('link', { name: /Create/ })).toBeInTheDocument();
+
+    screen.getByRole('button', { name: '外面' }).focus();
+    await waitFor(() => expect(screen.queryByRole('link', { name: /Create/ })).not.toBeInTheDocument());
+    input.focus();
+    expect(await screen.findByRole('link', { name: /Create/ })).toBeInTheDocument();
+
+    fireEvent.pointerDown(document.body);
+    expect(screen.queryByRole('link', { name: /Create/ })).not.toBeInTheDocument();
+    expect(input).toHaveValue('create');
   });
 });

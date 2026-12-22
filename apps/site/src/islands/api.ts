@@ -1,3 +1,5 @@
+import { API_TIMEOUT_MS } from '../lib/config';
+
 export type ApiResult<T> = { readonly ok: true; readonly data: T } | { readonly ok: false; readonly code: string; readonly message: string };
 export type FetchLike = (input: string, init?: RequestInit) => Promise<{ readonly ok: boolean; readonly status: number; json(): Promise<unknown> }>;
 
@@ -24,9 +26,11 @@ interface Envelope<T> {
   readonly error?: { readonly code?: string; readonly message?: string };
 }
 
-async function request<T>(fetchImpl: FetchLike, path: string, init: RequestInit): Promise<ApiResult<T>> {
+async function request<T>(fetchImpl: FetchLike, path: string, init: RequestInit, timeoutMs = API_TIMEOUT_MS): Promise<ApiResult<T>> {
   try {
-    const body = (await (await fetchImpl(path, { credentials: 'same-origin', ...init })).json()) as Envelope<T>;
+    // 逾時（含讀取回應內容）與網路錯誤一樣走下面的 catch
+    const signal = AbortSignal.timeout(timeoutMs);
+    const body = (await (await fetchImpl(path, { credentials: 'same-origin', ...init, signal })).json()) as Envelope<T>;
     if (body.ok === true && body.data !== undefined) return { ok: true, data: body.data };
     return { ok: false, code: body.error?.code ?? 'unknown', message: body.error?.message ?? UNKNOWN_MESSAGE };
   } catch {
@@ -54,12 +58,12 @@ export function resetMe(): void {
   meCache = null;
 }
 
-export async function apiSend<T>(path: string, method: 'POST' | 'DELETE', body?: unknown, fetchImpl: FetchLike = fetch): Promise<ApiResult<T>> {
+export async function apiSend<T>(path: string, method: 'POST' | 'DELETE', body?: unknown, fetchImpl: FetchLike = fetch, timeoutMs?: number): Promise<ApiResult<T>> {
   const me = await loadMe(fetchImpl);
   if (!me.ok) return me;
   return request<T>(fetchImpl, path, {
     method,
     headers: { 'Content-Type': 'application/json', 'X-CSRF-Token': me.data.csrfToken },
     body: body === undefined ? undefined : JSON.stringify(body),
-  });
+  }, timeoutMs);
 }

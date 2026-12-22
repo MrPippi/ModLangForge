@@ -10,10 +10,15 @@ beforeEach(() => resetMe());
 const turnstile = vi.hoisted(() => ({ mounts: 0 }));
 vi.mock('./TurnstileWidget', async () => {
   const { useRef } = await import('react');
-  function FakeTurnstile({ onToken }: { onToken: (t: string) => void }) {
+  function FakeTurnstile({ onToken, onError }: { onToken: (t: string) => void; onError: () => void }) {
     const n = useRef(0);
     if (n.current === 0) n.current = ++turnstile.mounts;
-    return <button type="button" onClick={() => onToken(`tok${n.current}`)}>通過驗證</button>;
+    return (
+      <>
+        <button type="button" onClick={() => onToken(`tok${n.current}`)}>通過驗證</button>
+        <button type="button" onClick={onError}>模擬載入失敗</button>
+      </>
+    );
   }
   return { default: FakeTurnstile };
 });
@@ -115,6 +120,24 @@ describe('SuggestDialog', () => {
     expect(opener).toHaveFocus();
   });
 
+  it('focuses the field and restores the opener again on the second open, and announces problems', async () => {
+    mount();
+    const opener = screen.getByText('建議修改', { selector: 'button[data-suggest-key]' });
+    await userEvent.click(opener);
+    await screen.findByLabelText('建議譯文');
+    await userEvent.keyboard('{Escape}');
+    await userEvent.click(opener);
+    const field = await screen.findByLabelText('建議譯文');
+    expect(field).toHaveFocus();
+    expect(field).toHaveAttribute('aria-invalid', 'false');
+    await userEvent.clear(field);
+    expect(field).toHaveAttribute('aria-invalid', 'true');
+    expect(field).toHaveAccessibleDescription(/譯文不能是空白。/);
+    expect(screen.getByRole('status')).toHaveTextContent('譯文不能是空白。');
+    await userEvent.keyboard('{Escape}');
+    expect(opener).toHaveFocus();
+  });
+
   it('focuses the search input and shows loading text', async () => {
     let release!: () => void;
     const gate = new Promise<void>((resolve) => { release = resolve; });
@@ -123,6 +146,37 @@ describe('SuggestDialog', () => {
     expect(screen.getByText('載入中…')).toBeInTheDocument();
     release();
     expect(await screen.findByLabelText('搜尋文字')).toHaveFocus();
+  });
+
+  it.each([
+    ['the retry button', async () => { await userEvent.click(screen.getByRole('button', { name: '重試' })); }],
+    ['reopening the dialog', async () => {
+      await userEvent.click(screen.getByRole('button', { name: '關閉' }));
+      await userEvent.click(screen.getByRole('button', { name: '搜尋這個模組的所有文字' }));
+    }],
+  ])('loads again after a failure via %s', async (_label, again) => {
+    let calls = 0;
+    mount(vi.fn(async () => (++calls === 1 ? jsonRes({}, 500) : jsonRes(modJson))));
+    await userEvent.click(screen.getByRole('button', { name: '搜尋這個模組的所有文字' }));
+    expect(await screen.findByRole('alert')).toHaveTextContent('載入譯文失敗');
+    await again();
+    expect(await screen.findByLabelText('搜尋文字')).toBeInTheDocument();
+    expect(calls).toBe(2);
+  });
+
+  it('explains a failed verification script and lets the visitor retry', async () => {
+    mount();
+    await userEvent.click(screen.getByText('建議修改', { selector: 'button[data-suggest-key]' }));
+    await userEvent.clear(await screen.findByLabelText('建議譯文'));
+    await userEvent.type(screen.getByLabelText('建議譯文'), '紅蘋果 %s');
+    const before = turnstile.mounts;
+    await userEvent.click(screen.getByText('模擬載入失敗'));
+    expect(screen.getByRole('alert')).toHaveTextContent('人機驗證載入失敗');
+    expect(screen.getByRole('button', { name: '送出建議' })).toBeDisabled();
+    await userEvent.click(screen.getByRole('button', { name: '重試' }));
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+    expect(turnstile.mounts).toBe(before + 1);
+    expect(screen.getByRole('button', { name: '送出建議' })).toBeEnabled();
   });
 
   it('shows a no-match message when the clicked key is not in the loaded entries', async () => {

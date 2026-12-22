@@ -89,6 +89,22 @@ describe('MeApp', () => {
     expect(screen.queryByLabelText('顯示名稱')).not.toBeInTheDocument();
   });
 
+  it.each([
+    ['logs out', null],
+    ['switches account', { ...PROFILE, id: 6, displayName: '艾力克斯' }],
+  ])('drops the previous suggestions when the visitor %s', async (_label, next) => {
+    let changed = false;
+    mount({
+      'GET /api/v1/me/profile': () => (!changed ? { profile: PROFILE } : next ? { profile: next } : failure('login_required', '請先登入。', 401)),
+      'GET /api/v1/me/suggestions': () => (changed ? { suggestions: [] } : MINE),
+    });
+    expect(await screen.findByText('齒輪')).toBeInTheDocument();
+    changed = true;
+    window.dispatchEvent(new Event(ME_CHANGED_EVENT));
+    expect(await screen.findByText('還沒有送出過建議。')).toBeInTheDocument();
+    expect(screen.queryByText('齒輪')).not.toBeInTheDocument();
+  });
+
   it('saves the display name and public flag with CSRF, then announces the change', async () => {
     const onChange = vi.fn();
     window.addEventListener(ME_CHANGED_EVENT, onChange);

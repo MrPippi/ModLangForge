@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { BuiltinTag } from '../components/BuiltinTag';
 import { Icon } from '../components/Icon';
 import { t } from '../i18n/zh-TW';
@@ -96,7 +96,20 @@ export default function SearchBox({ client, variant = 'hero' }: SearchBoxProps) 
   const [query, setQuery] = useState('');
   const [state, setState] = useState<SearchState>({ kind: 'idle' });
 
+  // 頁首下拉選單：焦點或點擊離開時收起（保留輸入的文字），回到輸入框再顯示
+  const [dismissed, setDismissed] = useState(false);
+  const root = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (variant !== 'compact') return undefined;
+    const onPointer = (e: PointerEvent) => {
+      if (root.current && !root.current.contains(e.target as Node)) setDismissed(true);
+    };
+    document.addEventListener('pointerdown', onPointer);
+    return () => document.removeEventListener('pointerdown', onPointer);
+  }, [variant]);
+
   const onChange = (value: string) => {
+    setDismissed(false);
     setQuery(value);
     setState(value.trim() === '' ? { kind: 'idle' } : { kind: 'loading' });
   };
@@ -123,7 +136,13 @@ export default function SearchBox({ client, variant = 'hero' }: SearchBoxProps) 
 
   if (variant === 'compact') {
     return (
-      <div className="relative" onKeyDown={(e) => e.key === 'Escape' && onChange('')}>
+      <div
+        ref={root}
+        className="relative"
+        onKeyDown={(e) => e.key === 'Escape' && onChange('')}
+        onFocus={() => setDismissed(false)}
+        onBlur={(e) => e.relatedTarget !== null && !e.currentTarget.contains(e.relatedTarget) && setDismissed(true)}
+      >
         <Icon name="search" size={15} className="pointer-events-none absolute top-1/2 left-3.5 -translate-y-1/2 text-subtle" />
         <input
           type="search"
@@ -134,7 +153,7 @@ export default function SearchBox({ client, variant = 'hero' }: SearchBoxProps) 
           onChange={(e) => onChange(e.target.value)}
         />
         <p aria-live="polite" className="sr-only">{liveMessage(state)}</p>
-        <CompactResults state={state} />
+        {!dismissed && <CompactResults state={state} />}
       </div>
     );
   }

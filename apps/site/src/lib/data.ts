@@ -168,10 +168,6 @@ export async function getGlossary(): Promise<GlossaryPayload> {
   return toGlossaryPayload(mods, glossary);
 }
 
-export async function getMod(modId: string): Promise<SiteMod | undefined> {
-  return (await getCatalog()).find((m) => m.meta.modId === modId);
-}
-
 export function toSummary(m: SiteMod): ModSummary {
   return {
     modId: m.meta.modId,

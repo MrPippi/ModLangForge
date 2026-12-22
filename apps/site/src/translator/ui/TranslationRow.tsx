@@ -1,4 +1,4 @@
-import { type KeyboardEvent, useEffect, useRef, useState } from 'react';
+import { type KeyboardEvent, useEffect, useId, useRef, useState } from 'react';
 import { checkFormat } from '@mlf/core/validate';
 import type { FormatCheck } from '@mlf/core/ftbquests';
 import { checkGlossary, findTerms, type GlossaryTerm } from '@mlf/core/glossary';
@@ -23,15 +23,14 @@ interface TranslationRowProps {
   readonly check?: FormatCheck;
 }
 
-function WarningText({ source, target, check }: { readonly source: string; readonly target: string; readonly check: FormatCheck }) {
-  const issue = check(source, target);
+function WarningText({ id, issue }: { readonly id: string; readonly issue: ReturnType<FormatCheck> }) {
   if (!issue) return null;
   const parts = [
     ...(issue.missing.length > 0 ? [t.table.missing(issue.missing.join(' '))] : []),
     ...(issue.extra.length > 0 ? [t.table.extra(issue.extra.join(' '))] : []),
   ];
   return (
-    <div className="mt-1 flex flex-wrap gap-2 text-xs text-warn">
+    <div id={id} className="mt-1 flex flex-wrap gap-2 text-xs text-warn">
       {parts.map((p) => <span key={p}>{p}</span>)}
     </div>
   );
@@ -114,6 +113,8 @@ function useDraftSafety(snapshot: DraftSnapshot, enabled: boolean): void {
 export function TranslationRow({ index, modId, entry, showModId, showReference, terms = NO_TERMS, onCommit, onNavigate, autoCommit = true, check = checkFormat }: TranslationRowProps) {
   const [draft, setDraft] = useState<string | null>(null);
   const value = draft ?? entry.target;
+  const warningId = useId();
+  const issue = check(entry.source, value);
   useDraftSafety({ draft, target: entry.target, key: entry.key, modId, onCommit }, autoCommit);
 
   const commit = (text: string) => {
@@ -147,6 +148,7 @@ export function TranslationRow({ index, modId, entry, showModId, showReference, 
       <div>
         <textarea
           aria-label={`${t.table.target} ${entry.key}`}
+          aria-describedby={issue ? warningId : undefined}
           className="input w-full resize-y py-2"
           rows={rowsFor(entry.source)}
           placeholder={t.table.placeholder}
@@ -156,7 +158,7 @@ export function TranslationRow({ index, modId, entry, showModId, showReference, 
           onKeyDown={onKeyDown}
         />
         <div className="flex items-start justify-between gap-2">
-          <WarningText source={entry.source} target={value} check={check} />
+          <WarningText id={warningId} issue={issue} />
           <button type="button" className="ml-auto min-h-9 cursor-pointer rounded-lg px-2 text-xs text-muted hover:bg-surface-2 hover:text-link" onClick={() => (autoCommit ? commit(entry.source) : setDraft(entry.source))}>
             {t.table.copySource}
           </button>

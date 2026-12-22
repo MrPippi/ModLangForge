@@ -81,6 +81,37 @@ describe('ReviewQueue', () => {
     });
   });
 
+  it('sends one request and disables every action while approving', async () => {
+    let release: () => void = () => undefined;
+    const gate = new Promise<void>((r) => { release = r; });
+    const fetchImpl = mount([item()], {
+      'POST /api/v1/admin/suggestions/1/approve': () => ({ ok: true, status: 200, json: async () => { await gate; return { ok: true, data: { id: 1 } }; } }),
+    });
+    const card = await screen.findByRole('article', { name: '建議 #1' });
+    const approve = within(card).getByRole('button', { name: '核准' });
+    await userEvent.dblClick(approve);
+    for (const name of ['核准', '修改後核准', '退回', '封鎖此來源']) expect(within(card).getByRole('button', { name })).toBeDisabled();
+    release();
+    await waitFor(() => expect(approve).toBeEnabled());
+    expect(fetchImpl.mock.calls.filter(([u]) => u.endsWith('/approve'))).toHaveLength(1);
+  });
+
+  it.each([['修改後核准', '確認核准', '/approve'], ['退回', '確認退回', '/reject']])('disables the %s form while sending', async (open, confirm, path) => {
+    let release: () => void = () => undefined;
+    const gate = new Promise<void>((r) => { release = r; });
+    const fetchImpl = mount([item()], {
+      [`POST /api/v1/admin/suggestions/1${path}`]: () => ({ ok: true, status: 200, json: async () => { await gate; return { ok: true, data: { id: 1 } }; } }),
+    });
+    const card = await screen.findByRole('article', { name: '建議 #1' });
+    await userEvent.click(within(card).getByRole('button', { name: open }));
+    await userEvent.dblClick(within(card).getByRole('button', { name: confirm }));
+    expect(within(card).getByRole('button', { name: confirm })).toBeDisabled();
+    expect(within(card).getByRole('button', { name: '取消' })).toBeDisabled();
+    release();
+    await waitFor(() => expect(within(card).getByRole('button', { name: confirm })).toBeEnabled());
+    expect(fetchImpl.mock.calls.filter(([u]) => u.endsWith(path))).toHaveLength(1);
+  });
+
   it('approves an edited text', async () => {
     const fetchImpl = mount([item()], { 'POST /api/v1/admin/suggestions/1/approve': () => ({ id: 1 }) });
     const card = await screen.findByRole('article', { name: '建議 #1' });

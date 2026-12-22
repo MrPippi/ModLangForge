@@ -117,3 +117,15 @@ describe('TranslationRow multi-line text', () => {
     expect(screen.getByRole('textbox')).toHaveAttribute('rows', '1');
   });
 });
+
+describe('TranslationRow format warnings', () => {
+  it('links the warning to the textarea only while there is one', async () => {
+    render(
+      <TranslationRow index={0} modId="alpha" entry={{ ...entry, source: 'Apple %s' }} showModId={false} showReference={false} onCommit={vi.fn()} onNavigate={vi.fn()} />,
+    );
+    const box = screen.getByRole('textbox');
+    expect(box).not.toHaveAttribute('aria-describedby');
+    await userEvent.type(box, '蘋果');
+    expect(box).toHaveAccessibleDescription(/%s/);
+  });
+});

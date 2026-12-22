@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { lookupEntry } from '@mlf/core/review';
 import { Icon } from '../components/Icon';
 import { t } from '../i18n/zh-TW';
+import { DATA_TIMEOUT_MS, modApiUrl } from '../lib/config';
 import SuggestForm from './SuggestForm';
 import { useModal } from './useModal';
 
@@ -15,15 +16,17 @@ interface Props {
 
 const SEARCH_LIMIT = 50;
 
-function useModEntries(modId: string, enabled: boolean, fetchImpl: typeof fetch): Entries {
+function useModEntries(modId: string, enabled: boolean, fetchImpl: typeof fetch) {
   const [state, setState] = useState<Entries>(null);
   useEffect(() => {
     if (!enabled || state !== null) return;
-    fetchImpl(`/api/v1/mods/${encodeURIComponent(modId)}.json`)
+    fetchImpl(modApiUrl(modId), { signal: AbortSignal.timeout(DATA_TIMEOUT_MS) })
       .then((r) => (r.ok ? (r.json() as Promise<{ en_us?: Strings; zh_tw?: Strings }>) : Promise.reject(new Error(`HTTP ${r.status}`))))
       .then((b) => setState({ en: b.en_us ?? {}, zh: b.zh_tw ?? {} }), () => setState('error'));
   }, [enabled, state, modId, fetchImpl]);
-  return state;
+  /** 讀取失敗時清掉結果，下次開啟（或按重試）重新讀取；成功結果保留 */
+  const resetFailed = useCallback(() => setState((prev) => (prev === 'error' ? null : prev)), []);
+  return { entries: state, resetFailed };
 }
 
 function useRowButtons(onPick: (key: string) => void): void {
@@ -48,7 +51,7 @@ function EntrySearch({ en, zh, onPick }: { readonly en: Strings; readonly zh: St
   }, [query, en, zh]);
   return (
     <div className="flex flex-col gap-2">
-      <input autoFocus className="input" aria-label={t.suggest.searchLabel} placeholder={t.suggest.searchPlaceholder} value={query} onChange={(e) => setQuery(e.target.value)} />
+      <input data-autofocus className="input" aria-label={t.suggest.searchLabel} placeholder={t.suggest.searchPlaceholder} value={query} onChange={(e) => setQuery(e.target.value)} />
       {query.trim() !== '' && hits.length === 0 && <p className="text-sm text-muted">{t.suggest.noMatch}</p>}
       <ul className="divide-y divide-line overflow-hidden rounded-xl bg-surface-2">
         {hits.map((k) => (
@@ -67,11 +70,15 @@ function EntrySearch({ en, zh, onPick }: { readonly en: Strings; readonly zh: St
 export default function SuggestDialog({ modId, fetchImpl = fetch }: Props) {
   const [key, setKey] = useState<string | null>(null);
   const [searching, setSearching] = useState(false);
-  const entries = useModEntries(modId, key !== null || searching, fetchImpl);
+  const { entries, resetFailed } = useModEntries(modId, key !== null || searching, fetchImpl);
   useRowButtons(setKey);
   const open = key !== null || searching;
-  const close = useCallback(() => { setKey(null); setSearching(false); }, []);
+  const close = useCallback(() => { setKey(null); setSearching(false); resetFailed(); }, [resetFailed]);
   const box = useModal(open, close);
+  // 文字載入完成或切換到另一句時，對話框內容才出現：這時再把焦點移到輸入欄
+  useEffect(() => {
+    if (open) box.current?.querySelector<HTMLElement>('[data-autofocus]')?.focus();
+  }, [open, key, entries, box]);
   const entry = key !== null && entries !== null && entries !== 'error' ? lookupEntry(entries.en, entries.zh, key) : null;
 
   return (
@@ -81,12 +88,17 @@ export default function SuggestDialog({ modId, fetchImpl = fetch }: Props) {
         <div role="dialog" aria-modal="true" aria-label={t.suggest.title} className="fixed inset-0 z-50 flex items-end justify-center bg-black/45 p-3 backdrop-blur-[2px] sm:items-center">
           <div ref={box} tabIndex={-1} className="flex max-h-[90vh] w-full max-w-lg flex-col overflow-y-auto rounded-2xl bg-surface shadow-raise outline-none">
             <div className="flex items-center justify-between border-b border-line py-2 pr-2 pl-5">
-              <h3 className="text-lg font-bold">{t.suggest.title}</h3>
+              <h2 className="text-lg font-bold">{t.suggest.title}</h2>
               <button type="button" className="icon-btn" aria-label={t.suggest.close} onClick={close}><Icon name="close" size={18} /></button>
             </div>
             <div className="p-5">
             {entries === null && <p className="text-sm text-muted">{t.suggest.loading}</p>}
-            {entries === 'error' && <p role="alert" className="text-danger">{t.suggest.loadFailed}</p>}
+            {entries === 'error' && (
+              <div className="flex flex-col items-start gap-3">
+                <p role="alert" className="text-danger">{t.suggest.loadFailed}</p>
+                <button type="button" className="btn btn-secondary btn-sm" onClick={resetFailed}>{t.download.retry}</button>
+              </div>
+            )}
             {entries !== null && entries !== 'error' && key === null && <EntrySearch en={entries.en} zh={entries.zh} onPick={setKey} />}
             {entries !== null && entries !== 'error' && key !== null && !entry && <p className="text-sm text-muted">{t.suggest.noMatch}</p>}
             {entry && key !== null && (

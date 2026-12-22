@@ -1,7 +1,8 @@
-import { type CSSProperties, useCallback, useEffect, useId, useRef, useState } from 'react';
+import { useCallback, useEffect, useId, useRef, useState } from 'react';
 import { PACK_FORMATS } from '@mlf/core/export';
 import type { ExportResult } from '@mlf/core/export';
 import { Icon } from '../components/Icon';
+import { ProgressRing } from '../components/ProgressRing';
 import { t } from '../i18n/zh-TW';
 import { formatLoaders } from '../lib/format';
 import { modUrl } from '../lib/config';
@@ -52,11 +53,10 @@ function useModPayloads(ids: readonly string[], fetchImpl: FetchImpl): ModPayloa
   return { loaded, retry };
 }
 
-function percentOf(payload: ModPayload): number {
+function progressOf(payload: ModPayload): { readonly translated: number; readonly total: number; readonly percent: number } {
   const keys = Object.keys(payload.en_us);
-  if (keys.length === 0) return 0;
-  const done = keys.filter((k) => (payload.zh_tw[k] ?? '') !== '').length;
-  return Math.round((done / keys.length) * 100);
+  const translated = keys.filter((k) => (payload.zh_tw[k] ?? '') !== '').length;
+  return { translated, total: keys.length, percent: keys.length === 0 ? 0 : Math.round((translated / keys.length) * 100) };
 }
 
 function versionRange(versions: readonly string[]): string {
@@ -97,9 +97,8 @@ function ItemRow({ id, state, onRemove, onRetry }: ItemRowProps) {
       </div>
       {state?.kind === 'error' && <button type="button" className="btn btn-secondary btn-sm" onClick={onRetry}>{t.download.retry}</button>}
       {ok && (
-        <span className="relative hidden size-10 shrink-0 place-items-center sm:grid" aria-hidden="true">
-          <span className="ring-progress absolute inset-0 rounded-full" style={{ '--p': percentOf(ok) } as CSSProperties} />
-          <span className="text-[11px] font-bold tabular-nums">{percentOf(ok)}</span>
+        <span className="hidden shrink-0 sm:block">
+          <ProgressRing {...progressOf(ok)} />
         </span>
       )}
       <button type="button" className="icon-btn" aria-label={t.pack.remove} title={t.pack.remove} onClick={onRemove}><Icon name="close" size={16} /></button>
@@ -120,7 +119,7 @@ function EmptyState() {
 function Steps() {
   return (
     <>
-      <h3 className="sr-only">{t.pack.howTitle}</h3>
+      <h2 className="sr-only">{t.pack.howTitle}</h2>
       <ol className="grid gap-3 text-sm text-muted">
         {t.pack.howSteps.map((step, i) => (
           <li key={step} className="grid grid-cols-[28px_1fr] gap-3">

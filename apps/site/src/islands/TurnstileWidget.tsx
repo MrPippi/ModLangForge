@@ -27,7 +27,13 @@ function loadScript(): Promise<void> {
   return scriptPromise;
 }
 
-export default function TurnstileWidget({ onToken }: { readonly onToken: (token: string) => void }) {
+interface Props {
+  readonly onToken: (token: string) => void;
+  /** 驗證程式載入失敗（多半是網路或擋廣告套件） */
+  readonly onError?: () => void;
+}
+
+export default function TurnstileWidget({ onToken, onError }: Props) {
   const box = useRef<HTMLDivElement>(null);
   useEffect(() => {
     let id: string | undefined;
@@ -35,11 +41,15 @@ export default function TurnstileWidget({ onToken }: { readonly onToken: (token:
     loadScript().then(() => {
       if (cancelled || !box.current || !window.turnstile) return;
       id = window.turnstile.render(box.current, { sitekey: TURNSTILE_SITE_KEY, callback: onToken, 'expired-callback': () => onToken(''), language: 'zh-tw' });
-    }, () => onToken(''));
+    }, () => {
+      if (cancelled) return;
+      onToken('');
+      onError?.();
+    });
     return () => {
       cancelled = true;
       if (id && window.turnstile) window.turnstile.remove(id);
     };
-  }, [onToken]);
+  }, [onToken, onError]);
   return <div ref={box} />;
 }

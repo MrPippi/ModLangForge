@@ -12,7 +12,7 @@
   },
   "sourceVersions": [
     {
-      "modVersion": "26.3.0-8.99-fabric+forge+neo",
+      "modVersion": "26.3.0-9.6-fabric+forge+neo",
       "mcVersion": "26.3",
       "loaders": [
         "forge",
@@ -114,11 +114,19 @@
         "collective.saveandloadinventories.message.unablefindinventory",
         "collective.areas.message.maplink",
         "collective.areas.message.maplinkhover",
-        "collective.areas.message.mapnosign"
+        "collective.areas.message.mapnosign",
+        "collective.deathbackup.message.experienceloadedforyou",
+        "collective.deathbackup.message.loadexperiencewarning",
+        "collective.deathbackup.message.noexperience",
+        "collective.deathbackup.message.successfullyloadedexperience",
+        "collective.deathbackup.message.successfullyloadedexperienceof",
+        "collective.deathbackup.message.usageloadxp",
+        "collective.quickpaths.message.blocksrestored",
+        "key.category.quicksaving.quicksaving"
       ]
     },
     {
-      "modVersion": "26.1.2-8.99-fabric+forge+neo",
+      "modVersion": "26.1.2-9.6-fabric+forge+neo",
       "mcVersion": "26.1.2",
       "loaders": [
         "forge",
@@ -385,7 +393,15 @@
         "collective.saveandloadinventories.message.unablefindinventory",
         "collective.areas.message.maplink",
         "collective.areas.message.maplinkhover",
-        "collective.areas.message.mapnosign"
+        "collective.areas.message.mapnosign",
+        "collective.deathbackup.message.experienceloadedforyou",
+        "collective.deathbackup.message.loadexperiencewarning",
+        "collective.deathbackup.message.noexperience",
+        "collective.deathbackup.message.successfullyloadedexperience",
+        "collective.deathbackup.message.successfullyloadedexperienceof",
+        "collective.deathbackup.message.usageloadxp",
+        "collective.quickpaths.message.blocksrestored",
+        "key.category.quicksaving.quicksaving"
       ]
     },
     {
@@ -397,7 +413,15 @@
         "fabric"
       ],
       "missingKeys": [
-        "collective.collective.gui.reset"
+        "collective.collective.gui.reset",
+        "collective.deathbackup.message.experienceloadedforyou",
+        "collective.deathbackup.message.loadexperiencewarning",
+        "collective.deathbackup.message.noexperience",
+        "collective.deathbackup.message.successfullyloadedexperience",
+        "collective.deathbackup.message.successfullyloadedexperienceof",
+        "collective.deathbackup.message.usageloadxp",
+        "collective.quickpaths.message.blocksrestored",
+        "key.category.quicksaving.quicksaving"
       ]
     },
     {
@@ -409,7 +433,15 @@
         "fabric"
       ],
       "missingKeys": [
-        "collective.collective.gui.reset"
+        "collective.collective.gui.reset",
+        "collective.deathbackup.message.experienceloadedforyou",
+        "collective.deathbackup.message.loadexperiencewarning",
+        "collective.deathbackup.message.noexperience",
+        "collective.deathbackup.message.successfullyloadedexperience",
+        "collective.deathbackup.message.successfullyloadedexperienceof",
+        "collective.deathbackup.message.usageloadxp",
+        "collective.quickpaths.message.blocksrestored",
+        "key.category.quicksaving.quicksaving"
       ]
     }
   ],
@@ -445,5 +477,5 @@
     },
     "contributors": []
   },
-  "updatedAt": "2026-12-15"
+  "updatedAt": "2026-12-21"
 }

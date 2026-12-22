@@ -13,14 +13,13 @@
   },
   "sourceVersions": [
     {
-      "modVersion": "ftb-chunks-neoforge-26.1.2.10",
+      "modVersion": "ftb-chunks-neoforge-26.1.2.11",
       "mcVersion": "26.1.2",
       "loader": "neoforge",
       "missingKeys": [
         "ftbchunks.config.client.minimap.show_player_when_unlocked",
         "ftbchunks.config.client.minimap.waypoints",
         "ftbchunks.config.client.minimap.entities",
-        "ftbchunks.config.client.minimap.entity_heads",
         "ftbchunks.config.client.minimap.player_heads",
         "ftbchunks.config.client.minimap.large_entities",
         "ftbchunks.config.client.minimap.xyz",
@@ -39,9 +38,11 @@
         "key.ftbchunks.waypoint_manager",
         "key.ftbchunks.toggle_minimap",
         "ftbchunks.config.client.minimap.entity_icon",
+        "minimap.info.ftbchunks.player_pos.title",
         "ftbchunks.minimap.info_hidden",
         "ftbchunks.minimap.info_order",
         "ftbchunks.config.client.minimap.info_settings",
+        "ftbchunks.minimap.biome",
         "ftbchunks.appearance",
         "ftbchunks.appearance.noise",
         "ftbchunks.appearance.shadows",
@@ -320,7 +321,8 @@
         "ftbchunks.team_prop_defaults.def_entity_attack",
         "ftbchunks.team_prop_defaults.def_player_visibility",
         "ftbchunks.team_prop_defaults.def_claim_visibility",
-        "ftbchunks.minimap.info_settings"
+        "ftbchunks.minimap.info_settings",
+        "ftbchunks.config.client.minimap.info.info_labels"
       ]
     },
     {
@@ -626,7 +628,8 @@
         "ftbchunks.team_prop_defaults.def_entity_attack",
         "ftbchunks.team_prop_defaults.def_player_visibility",
         "ftbchunks.team_prop_defaults.def_claim_visibility",
-        "ftbchunks.minimap.info_settings"
+        "ftbchunks.minimap.info_settings",
+        "ftbchunks.config.client.minimap.info.info_labels"
       ]
     },
     {
@@ -932,7 +935,8 @@
         "ftbchunks.team_prop_defaults.def_entity_attack",
         "ftbchunks.team_prop_defaults.def_player_visibility",
         "ftbchunks.team_prop_defaults.def_claim_visibility",
-        "ftbchunks.minimap.info_settings"
+        "ftbchunks.minimap.info_settings",
+        "ftbchunks.config.client.minimap.info.info_labels"
       ]
     },
     {
@@ -1156,7 +1160,8 @@
         "key.ftbchunks.keys.zoom_in",
         "key.ftbchunks.keys.zoom_out",
         "key.ftbchunks.keys.toggle_minimap",
-        "key.ftbchunks.keys.waypoint_manager"
+        "key.ftbchunks.keys.waypoint_manager",
+        "ftbchunks.config.client.minimap.info.info_labels"
       ]
     }
   ],
@@ -1187,5 +1192,5 @@
     },
     "contributors": []
   },
-  "updatedAt": "2026-12-15"
+  "updatedAt": "2026-12-21"
 }

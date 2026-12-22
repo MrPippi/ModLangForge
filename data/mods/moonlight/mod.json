@@ -16,10 +16,26 @@
     {
       "modVersion": "26.1.2-4.4.5",
       "mcVersion": "26.1.2",
-      "loaders": [
-        "neoforge",
-        "fabric"
-      ],
+      "loader": "neoforge",
+      "missingKeys": [
+        "moonlight.configuration.general.multi_threaded_generation",
+        "moonlight.configuration.general.multi_threaded_generation.description",
+        "moonlight.configuration.general.extra_debug",
+        "moonlight.configuration.general.extra_debug.description",
+        "moonlight.configuration.general.extra_children_debug",
+        "moonlight.configuration.general.extra_children_debug.description",
+        "moonlight.configuration.general.faster_cache_search",
+        "moonlight.configuration.general.faster_cache_search.description",
+        "moonlight.configuration.general.merge_dynamic_resource_packs",
+        "moonlight.configuration.general.merge_dynamic_resource_packs.description",
+        "moonlight.configuration.general.debug_renderers",
+        "moonlight.configuration.general.debug_renderers.description"
+      ]
+    },
+    {
+      "modVersion": "26.1.2-4.4.7",
+      "mcVersion": "26.1.2",
+      "loader": "fabric",
       "missingKeys": [
         "moonlight.configuration.general.multi_threaded_generation",
         "moonlight.configuration.general.multi_threaded_generation.description",
@@ -1190,7 +1206,7 @@
     },
     "contributors": []
   },
-  "updatedAt": "2026-12-15",
+  "updatedAt": "2026-12-21",
   "excludeKeyPrefixes": [
     "moonlight.configuration.test_category."
   ]

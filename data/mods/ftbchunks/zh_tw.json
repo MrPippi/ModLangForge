@@ -497,5 +497,6 @@
   "ftbchunks.team_prop_defaults.def_entity_attack": "非生物實體攻擊模式",
   "ftbchunks.team_prop_defaults.def_player_visibility": "位置可見度",
   "ftbchunks.team_prop_defaults.def_claim_visibility": "認領可見度",
-  "ftbchunks.minimap.info_settings": "資訊設定"
+  "ftbchunks.minimap.info_settings": "資訊設定",
+  "ftbchunks.config.client.minimap.info.info_labels": "顯示小地圖資訊標籤"
 }

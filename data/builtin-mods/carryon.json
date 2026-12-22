@@ -153,9 +153,9 @@
     }
   ],
   "checkedVersion": {
-    "modVersion": "2.12.2",
+    "modVersion": "2.12.3",
     "mcVersion": "26.3",
     "loader": "neoforge"
   },
-  "updatedAt": "2026-11-16"
+  "updatedAt": "2026-12-21"
 }

@@ -710,5 +710,14 @@
   "block.framedblocks.framed_inner_sloped_prism": "框架內斜坡稜鏡",
   "config.framedblocks.common.fireproofBlocks": "防火方塊",
   "config.framedblocks.server.intangibleMarkerItem": "無形化標記物品",
-  "title.framedblocks.sign.edit": "編輯告示牌"
+  "title.framedblocks.sign.edit": "編輯告示牌",
+  "config.framedblocks.client.transferItemsInPoweredFramingSawJeiTransfer": "在動力框架鋸使用 JEI 配方轉移時移動物品",
+  "config.framedblocks.client.transferItemsInPoweredFramingSawJeiTransfer.tooltip": "設定在動力框架鋸使用 JEI 配方轉移時，要移動物品，還是只設定配方",
+  "config.framedblocks.client.useAlternativesInFramingSawJeiTransfer": "在框架鋸使用 JEI 配方轉移時改用替代材料",
+  "config.framedblocks.client.useAlternativesInFramingSawJeiTransfer.tooltip": "設定在框架鋸使用 JEI 配方轉移時，若 JEI 配方顯示的材料不足，能否改用其他可替代的材料",
+  "config.framedblocks.client.useAlternativesInPoweredFramingSawJeiTransfer": "在動力框架鋸使用 JEI 配方轉移時改用替代材料",
+  "config.framedblocks.client.useAlternativesInPoweredFramingSawJeiTransfer.tooltip": "設定在動力框架鋸使用 JEI 配方轉移時，若 JEI 配方顯示的材料不足，能否改用其他可替代的材料",
+  "config.framedblocks.devtools.quadOutlineDebug": "四邊形外框除錯",
+  "config.framedblocks.devtools.quadOutlineDebug.tooltip": "啟用四邊形外框除錯繪製，檢查變形後四邊形的邊界問題。\n附加模組的方塊實體必須透過 AttachDebugRenderersEvent 註冊到這個繪製器。",
+  "msg.framedblocks.framing_saw.transfer.only_select_recipe": "材料不足，只會設定成品"
 }

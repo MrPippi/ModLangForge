@@ -497,5 +497,6 @@
   "ftbchunks.team_prop_defaults.def_entity_attack": "Non-living Entity Attack Mode",
   "ftbchunks.team_prop_defaults.def_player_visibility": "Location Visibility",
   "ftbchunks.team_prop_defaults.def_claim_visibility": "Claim Visibility",
-  "ftbchunks.minimap.info_settings": "Info Settings"
+  "ftbchunks.minimap.info_settings": "Info Settings",
+  "ftbchunks.config.client.minimap.info.info_labels": "Show Minimap Info Labels"
 }

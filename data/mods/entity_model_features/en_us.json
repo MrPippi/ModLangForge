@@ -27,5 +27,7 @@
   "entity_model_features.config.load_warn.title2": "Log all loading errors again (with stacktrace)",
   "entity_model_features.config.load_warn.tooltip": "This option will re-print all the encountered EMF loading errors, from the last resource reload, back into the log in the order they were encountered\nNot all errors here will be very helpful as they may be missing surrounding log context",
   "entity_model_features.config.sodium_vertex_writer": "Sodium fast vertex writing",
-  "entity_model_features.config.sodium_vertex_writer.tooltip": "Writes custom model cubes directly into Sodium's vertex buffers\nwhich is faster than the vanilla path EMF must otherwise use for them.\nOnly has an effect with Sodium (or Embeddium on 1.20.1) installed.\nAlways skipped during resource reloading.\nThe 'emf.sodiumVertexWriter' JVM system property overrides this setting if set."
+  "entity_model_features.config.sodium_vertex_writer.tooltip": "Writes custom model cubes directly into Sodium's vertex buffers\nwhich is faster than the vanilla path EMF must otherwise use for them.\nOnly has an effect with Sodium (or Embeddium on 1.20.1) installed.\nAlways skipped during resource reloading.\nThe 'emf.sodiumVertexWriter' JVM system property overrides this setting if set.",
+  "entity_model_features.config.variable_explanation.swing_progress_right": "The swing_progress value if the entity is swinging its right arm, otherwise 0",
+  "entity_model_features.config.variable_explanation.swing_progress_left": "The swing_progress value if the entity is swinging its left arm, otherwise 0"
 }

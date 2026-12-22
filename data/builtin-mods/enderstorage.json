@@ -14,6 +14,12 @@
   },
   "versions": [
     {
+      "mcVersion": "1.21.11",
+      "loaders": [
+        "neoforge"
+      ]
+    },
+    {
       "mcVersion": "1.21.1",
       "loaders": [
         "neoforge"
@@ -34,9 +40,9 @@
     }
   ],
   "checkedVersion": {
-    "mcVersion": "1.21.1",
-    "loader": "neoforge",
-    "modVersion": "EnderStorage-1.21.1-2.13.0.191"
+    "modVersion": "EnderStorage-1.21.11-2.14.0.194",
+    "mcVersion": "1.21.11",
+    "loader": "neoforge"
   },
-  "updatedAt": "2026-10-20"
+  "updatedAt": "2026-12-21"
 }

@@ -14,7 +14,7 @@
   },
   "sourceVersions": [
     {
-      "modVersion": "26.1.2-1.31.7",
+      "modVersion": "26.1.2-1.31.8",
       "mcVersion": "26.1.2",
       "loaders": [
         "forge",
@@ -95,5 +95,5 @@
     "contributors": [],
     "builtinPercent": 0
   },
-  "updatedAt": "2026-12-15"
+  "updatedAt": "2026-12-21"
 }

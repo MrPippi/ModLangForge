@@ -450,5 +450,8 @@
   "sophisticatedstorage.configuration.goldTank": "Gold Tank",
   "sophisticatedstorage.configuration.diamondTank": "Diamond Tank",
   "sophisticatedstorage.configuration.netheriteTank": "Netherite Tank",
-  "sophisticatedstorage.configuration.capacity": "Capacity (mB)"
+  "sophisticatedstorage.configuration.capacity": "Capacity (mB)",
+  "gui.sophisticatedstorage.status.tier_upgrade_open_storage": "Close the storage before upgrading its tier",
+  "gui.sophisticatedstorage.status.tier_upgrade_packed_storage": "Unpack the storage before upgrading its tier",
+  "gui.sophisticatedstorage.status.tier_upgrade_access_denied": "You cannot upgrade storage you cannot open"
 }

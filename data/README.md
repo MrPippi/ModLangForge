@@ -72,7 +72,7 @@
 | `ftbquests/en_us.json` | 選填。FTB 任務（任務書、章節群組、章節、任務的標題、副標與說明）的英文原文，由 `add:modpack` 從整合包的 `overrides/config/ftbquests/quests/` 取得，不要手動改；key 為 `<類型>.<16 位十六進位 ID>.<欄位>`，多行的說明以 `\n` 分行 |
 | `ftbquests/zh_tw.json` | 選填。FTB 任務的繁中譯文；每個 key 都必須存在於 `en_us.json`；行數可以和英文不同，但 `&a` 這類顏色碼、`{@pagebreak}`（要單獨一行）等符號要保留 |
 
-`modpack.json` 不記錄 modId：網站建置時以 slug 對照各模組 `mod.json` 的 Modrinth／CurseForge 連結，之後新收錄的模組會自動對上。注意：CurseForge 整合包只會對上有填 `links.curseforge` 的模組，而目前大多數已收錄的模組只有 Modrinth 連結，所以 CurseForge 整合包頁面可能把它們標成「尚未收錄」，補上連結後才會對上。`modpacks/example-pack/`（Minecraft 1.20.1）與 `modpacks/example-quests/`（Minecraft 1.21.1，含 FTB 任務）是測試用的範例資料，不對應真實整合包。
+`modpack.json` 不記錄 modId：網站建置時以 slug 對照各模組 `mod.json` 的 Modrinth／CurseForge 連結，之後新收錄的模組會自動對上。注意：CurseForge 整合包只會對上有填 `links.curseforge` 的模組，而目前大多數已收錄的模組只有 Modrinth 連結，所以 CurseForge 整合包頁面可能把它們標成「尚未收錄」，補上連結後才會對上。`modpacks/example-pack/`（Minecraft 1.20.1）與 `modpacks/example-quests/`（Minecraft 1.21.1，含 FTB 任務）是測試用的範例資料，不對應真實整合包；正式網站不會顯示，只有以 `INCLUDE_EXAMPLE_MODPACKS=true` 建置時（E2E 測試）才會產生頁面。
 
 FTB 任務只支援 Minecraft 1.21 以上的整合包：`modpack.json` 的 `ftbquests` 寫成 `{ "status": "supported", "layout": "single" }`（`layout` 為 `single`＝`lang/<語言>.snbt`、`split`＝`lang/<語言>/` 資料夾）；1.21 以下但有任務檔的整合包寫成 `{ "status": "unsupported-version" }`，而且不能有 `ftbquests/` 資料夾；沒有任務檔時不寫這個欄位。任務翻譯不能放進資源包，網站另外提供一個 `.snbt` 任務檔下載，玩家要放到整合包的 `config/ftbquests/quests/lang/` 底下。
 

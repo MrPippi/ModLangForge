@@ -3,6 +3,7 @@ import { resolve } from 'node:path';
 import { siteChangelogSchema, translationChangelogSchema } from '@mlf/core/changelog';
 import { builtinLoaders, builtinMcVersions, catalogToProject, type BuiltinMod, modStatsSchema, type ModStats } from '@mlf/core/catalog';
 import { guideStats, projectStats, type ProjectStats } from '@mlf/core/merge';
+import { withoutExampleModpacks } from '@mlf/core/modpack';
 import type { GlossaryTerm } from '@mlf/core/glossary';
 import { formatIssues, formatModpackIssues, loadAllBuiltinMods, loadAllModpacks, loadAllMods, type LoadedMod } from '@mlf/core/node';
 import { buildChangelog, type ChangelogDay } from './changelog';
@@ -125,7 +126,9 @@ async function load(): Promise<SiteData> {
   // 有錯誤的整合包已由 loadAllModpacks 排除、不出現在網站；CI 的 validate:data 會擋下這類資料
   const packWarning = modpackLoadWarning(packs.issues);
   if (packWarning) console.warn(packWarning);
-  return { mods: siteMods, builtinMods: builtin.mods, glossary, modpacks: packs.modpacks.map((p) => toSiteModpack(p, siteMods, builtin.mods)) };
+  // 範例整合包只給 E2E 測試用：建置時設 INCLUDE_EXAMPLE_MODPACKS=true 才會出現
+  const shownPacks = withoutExampleModpacks(packs.modpacks, process.env.INCLUDE_EXAMPLE_MODPACKS === 'true');
+  return { mods: siteMods, builtinMods: builtin.mods, glossary, modpacks: shownPacks.map((p) => toSiteModpack(p, siteMods, builtin.mods)) };
 }
 
 function siteData(): Promise<SiteData> {

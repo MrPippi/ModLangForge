@@ -1,4 +1,5 @@
 import type { CatalogModpack, ModpackSource } from '../modpack/schema';
+import { isExampleModpack } from '../modpack/example';
 import { fileMatches, latestClientFile, listCurseforgeFiles } from './curseforge';
 import { ModpackImportError } from './errors';
 import type { FetchLike } from './http';
@@ -7,7 +8,7 @@ import type { NamespacedConflict } from './plan';
 import { QUEST_CONFLICT_LABEL } from './questPlan';
 import { type AddModpackIO, type AddModpackResult, CURSEFORGE_KEY_ENV, type ImportedSummary, redact, runAddModpack } from './run';
 
-export const EXAMPLE_ID_PREFIX = 'example-';
+export { EXAMPLE_ID_PREFIX } from '../modpack/example';
 export const SKIP_UP_TO_DATE = '已是最新';
 export const SKIP_EXAMPLE = '範例資料';
 export const SKIP_NO_KEY = `缺少 CurseForge 金鑰（未設定 ${CURSEFORGE_KEY_ENV}）`;
@@ -103,7 +104,7 @@ async function trackOne(io: TrackModpacksIO, id: string, today: string): Promise
   const existing = await io.readExisting(id);
   if (!existing) return { kind: 'manual', id, reason: `找不到 data/modpacks/${id}/modpack.json` };
   const { meta } = existing;
-  if (meta.id.startsWith(EXAMPLE_ID_PREFIX)) return { kind: 'skipped', id, reason: SKIP_EXAMPLE };
+  if (isExampleModpack(meta.id)) return { kind: 'skipped', id, reason: SKIP_EXAMPLE };
   const apiKey = io.apiKey ?? '';
   if (meta.source.platform === 'curseforge' && apiKey === '') return { kind: 'skipped', id, reason: SKIP_NO_KEY };
   if (await isCurrentVersion(io.fetch, meta.source, apiKey)) return { kind: 'skipped', id, reason: SKIP_UP_TO_DATE };

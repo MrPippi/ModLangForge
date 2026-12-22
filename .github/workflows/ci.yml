@@ -61,6 +61,9 @@ jobs:
       - run: npm ci
       - name: Build site
         run: npm run build
+        env:
+          # E2E 測試使用 data/modpacks/example-* 範例整合包；正式建置不含它們
+          INCLUDE_EXAMPLE_MODPACKS: 'true'
       - name: Dist file count (warn > 15,000, fail > 20,000)
         run: npm run check:dist
       - name: Prepare worker dev vars

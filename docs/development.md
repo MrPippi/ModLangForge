@@ -12,7 +12,7 @@ npm run dev              # 開發伺服器 http://localhost:4321（只有網站�
 npm run build            # 建置網站與搜尋索引
 npm run dev:worker       # 先建置，再於本機執行 Worker 與網站 http://localhost:8787
 npm test                 # 單元測試
-npm run test:e2e         # 先建置，再執行端對端（E2E）測試
+npm run test:e2e         # 執行端對端（E2E）測試；先以 INCLUDE_EXAMPLE_MODPACKS=true npm run build 建置
 npm run check:dist       # 檢查 apps/site/dist 的檔案數量（需先建置）
 npm run validate:data    # 檢查 data/ 翻譯資料的格式
 ```
@@ -29,6 +29,8 @@ Worker 是網站的後端 API（登入、建議、審核與發佈），部署在
 - Minecraft 玩家名稱查詢使用 `MOJANG_API_BASE`（預設為 `https://playerdb.co`）。Mojang 官方 API 會拒絕來自 Cloudflare 的請求（回應 403），所以改經 playerdb.co 代為查詢，且只會送出玩家名稱。頭像圖片來自 `https://mc-heads.net`，已在內容安全政策（CSP）的 `img-src` 中允許，設定見 `apps/site/public/_headers`。
 
 ### 端對端測試
+
+E2E 測試會用到 `data/modpacks/example-*` 範例整合包，正式建置不會產生這些頁面，所以測試前要以 `INCLUDE_EXAMPLE_MODPACKS=true npm run build` 建置。
 
 `npm run test:e2e` 會用 `wrangler dev` 在連接埠 `8787` 執行，可用 `E2E_PORT=8790` 改用其他連接埠。模擬 GitHub 與 Mojang 的假伺服器會使用 `E2E_PORT+1`，所以同時在多個 worktree 執行測試時，各自的 `E2E_PORT` 至少要相差 2。
 

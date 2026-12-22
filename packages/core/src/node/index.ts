@@ -3,6 +3,7 @@ export { loadAllBuiltinMods, type BuiltinLoadResult } from './loadBuiltin';
 export { GUIDE_DIR, loadGuide, type GuideLoad, type LoadedGuide } from './loadGuide';
 export { type FileWrite, writeFilesTogether } from './writeFiles';
 export { countFiles, DIST_FILE_LIMITS, distFileVerdict, type DistLevel, type DistVerdict } from './countFiles';
+export { findNulBytes } from './nulBytes';
 export { isMissing, parseJsonText } from './fsErrors';
 export { formatModpackIssues, loadAllModpacks, MODPACKS_DIR, type LoadedModpack, type ModpackDataIssue, type ModpackLoadResult } from './loadModpacks';
 export { readExistingModpack, writeModpackFiles } from './modpackStore';

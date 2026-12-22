@@ -70,14 +70,18 @@ function useMenuDismiss(open: boolean, close: () => void, root: RefObject<HTMLDi
 
 function useMe(fetchImpl: FetchLike) {
   const [me, setMe] = useState<Me | null>(null);
+  const [failed, setFailed] = useState(false);
   const reload = useCallback(async () => {
     const result = await loadMe(fetchImpl);
     if (result.ok) setMe(result.data);
+    setFailed(!result.ok);
   }, [fetchImpl]);
   useEffect(() => {
     let alive = true;
     void loadMe(fetchImpl).then((result) => {
-      if (alive && result.ok) setMe(result.data);
+      if (!alive) return;
+      if (result.ok) setMe(result.data);
+      setFailed(!result.ok);
     });
     const onChanged = () => void reload();
     window.addEventListener(ME_CHANGED_EVENT, onChanged);
@@ -86,12 +90,14 @@ function useMe(fetchImpl: FetchLike) {
       window.removeEventListener(ME_CHANGED_EVENT, onChanged);
     };
   }, [fetchImpl, reload]);
-  return { me, reload };
+  return { me, failed, reload };
 }
 
 interface PanelProps {
   readonly user: Me['user'];
   readonly logoutError: string | null;
+  /** 讀不到登入狀態時提供重試；其餘情況為 null */
+  readonly onRetry: (() => void) | null;
   readonly onOpenMine: () => void;
   readonly onLogout: () => void;
 }
@@ -111,11 +117,17 @@ function WhoRow({ user }: { readonly user: NonNullable<Me['user']> }) {
   );
 }
 
-function MenuPanel({ user, logoutError, onOpenMine, onLogout }: PanelProps) {
+function MenuPanel({ user, logoutError, onRetry, onOpenMine, onLogout }: PanelProps) {
   const linked = new Set(user?.identities.map((i) => i.provider) ?? []);
   return (
     <div className="absolute top-full right-0 z-40 mt-2 flex w-72 max-w-[calc(100vw-2rem)] flex-col gap-0.5 rounded-xl bg-surface p-2 shadow-raise ring-1 ring-line">
       {user && <WhoRow user={user} />}
+      {onRetry && (
+        <div className="mb-1 border-b border-line px-3 pt-1 pb-1">
+          <p className="text-xs text-danger">{t.account.meFailed}</p>
+          <button type="button" className="link min-h-11 cursor-pointer text-sm" onClick={onRetry}>{t.download.retry}</button>
+        </div>
+      )}
       {!user && PROVIDERS.map((p) => (
         <a key={p.id} className={ITEM} href={startUrl(p.id, false)}><Icon name={p.id === 'github' ? 'github' : 'user'} className="text-muted" />{t.account.loginWith(p.label)}</a>
       ))}
@@ -133,7 +145,7 @@ function MenuPanel({ user, logoutError, onOpenMine, onLogout }: PanelProps) {
 }
 
 export default function AccountMenu({ fetchImpl = fetch }: { readonly fetchImpl?: FetchLike }) {
-  const { me, reload } = useMe(fetchImpl);
+  const { me, failed, reload } = useMe(fetchImpl);
   const [open, setOpen] = useState(false);
   const [showMine, setShowMine] = useState(false);
   const [logoutError, setLogoutError] = useState<string | null>(null);
@@ -158,8 +170,9 @@ export default function AccountMenu({ fetchImpl = fetch }: { readonly fetchImpl?
     setShowMine(true);
   };
 
-  if (!me) return null;
-  const user = me.user;
+  // 載入中先保留登入按鈕的寬度，避免頁首跳動
+  if (!me && !failed) return <span aria-hidden="true" data-testid="account-placeholder" className="inline-block min-h-11 min-w-11 md:min-w-20" />;
+  const user = me?.user ?? null;
   return (
     <div ref={root} className="relative text-sm">
       <details open={open} onToggle={(e) => setOpen(e.currentTarget.open)}>
@@ -177,7 +190,7 @@ export default function AccountMenu({ fetchImpl = fetch }: { readonly fetchImpl?
             </>
           )}
         </summary>
-        <MenuPanel user={user} logoutError={logoutError} onOpenMine={openMine} onLogout={() => void logout()} />
+        <MenuPanel user={user} logoutError={logoutError} onRetry={me ? null : () => void reload()} onOpenMine={openMine} onLogout={() => void logout()} />
       </details>
       <AuthError />
       {showMine && <MySuggestions fetchImpl={fetchImpl} loggedIn={user !== null} onClose={closeMine} />}

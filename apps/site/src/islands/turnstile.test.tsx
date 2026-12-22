@@ -23,6 +23,15 @@ describe('TurnstileWidget', () => {
     expect(renderSpy).toHaveBeenCalledTimes(2);
   });
 
+  it('reports a script that fails to load', async () => {
+    const TurnstileWidget = await loadWidget();
+    const onError = vi.fn();
+    const onToken = vi.fn();
+    render(<TurnstileWidget onToken={onToken} onError={onError} />);
+    await act(async () => { document.head.querySelector('script')?.dispatchEvent(new Event('error')); });
+    expect(onError).toHaveBeenCalledTimes(1);
+  });
+
   it('injects a fresh script after a failed load instead of waiting on the dead one', async () => {
     const TurnstileWidget = await loadWidget();
     const first = render(<TurnstileWidget onToken={() => undefined} />);

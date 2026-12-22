@@ -126,6 +126,25 @@ describe('AccountMenu', () => {
     await waitFor(() => expect(`${window.location.pathname}${window.location.search}${window.location.hash}`).toBe('/mods/create/?x=1#top'));
   });
 
+  it('keeps the login button width while loading', () => {
+    render(<AccountMenu fetchImpl={vi.fn(() => new Promise<never>(() => undefined)) as never} />);
+    expect(screen.getByTestId('account-placeholder')).toHaveClass('min-w-11');
+  });
+
+  it('still offers login, the auth error and a retry when the user cannot be loaded', async () => {
+    window.history.pushState({}, '', '/mods/create/?auth_error=cancelled');
+    let calls = 0;
+    const fetchImpl = vi.fn(async () => (++calls === 1 ? failure('internal', 'x', 500) : res(admin)));
+    render(<AccountMenu fetchImpl={fetchImpl as never} />);
+    await userEvent.click(await screen.findByText('登入'));
+    expect(screen.getByRole('link', { name: '以 Discord 登入' })).toBeInTheDocument();
+    expect(screen.getByRole('alert')).toHaveTextContent('已取消登入。');
+    expect(screen.getByText('暫時無法確認登入狀態。')).toBeInTheDocument();
+    await userEvent.click(screen.getByRole('button', { name: '重試' }));
+    expect(await screen.findByText('管理員')).toBeInTheDocument();
+    expect(screen.queryByText('暫時無法確認登入狀態。')).not.toBeInTheDocument();
+  });
+
   it('reloads the user when the profile changes elsewhere on the page', async () => {
     const replies = [admin, { ...admin, user: { ...admin.user, displayName: '新名字' } }];
     const fetchImpl = vi.fn(async () => res(replies.shift() ?? anon));

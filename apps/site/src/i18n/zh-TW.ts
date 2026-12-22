@@ -172,6 +172,7 @@ export const t = {
     submit: '送出建議',
     submitting: '送出中…',
     needTurnstile: '請先完成人機驗證。',
+    turnstileFailed: '人機驗證載入失敗，請檢查網路或暫停擋廣告套件後重試。',
     formatWarning: (parts: string) => `特殊符號跟原文對不上：${parts}。仍可送出，審核時會再確認。`,
     thanks: '感謝你的建議。審核通過後會出現在網站上。',
     close: '關閉',
@@ -191,6 +192,7 @@ export const t = {
     close: '關閉',
     empty: '還沒有送出過建議。',
     anonymousNote: '未登入時，依你目前的網路位置顯示匿名送出的建議。',
+    meFailed: '暫時無法確認登入狀態。',
     loadFailed: '載入失敗，請稍後再試。',
     status: {
       pending: '待審核',

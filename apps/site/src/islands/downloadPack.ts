@@ -2,7 +2,7 @@ import { z } from 'zod';
 import type { GuideFiles, ModProject } from '@mlf/core';
 import { catalogModSchema, catalogToProject, type CatalogMod, keysNotNeededFor } from '@mlf/core/catalog';
 import { exportProjects, type ExportResult } from '@mlf/core/export';
-import { modApiUrl } from '../lib/config';
+import { DATA_TIMEOUT_MS, modApiUrl } from '../lib/config';
 export { saveBlob } from '../lib/saveBlob';
 
 export interface GuidePayload {
@@ -17,7 +17,7 @@ export interface ModPayload {
   readonly guide?: GuidePayload;
 }
 
-type FetchLike = (url: string) => Promise<Pick<Response, 'ok' | 'status' | 'json'>>;
+type FetchLike = (url: string, init?: RequestInit) => Promise<Pick<Response, 'ok' | 'status' | 'json'>>;
 
 /** 手冊資料的合理上限（只擋明顯異常的回應，正常手冊遠低於此） */
 const MAX_GUIDE_FILES = 5000;
@@ -40,7 +40,7 @@ function isStringRecord(value: unknown): value is Record<string, string> {
 
 /** 取得單一模組資料；404 回傳 null（模組已下架），其他錯誤丟出 */
 export async function fetchModData(modId: string, fetchImpl: FetchLike = fetch): Promise<ModPayload | null> {
-  const res = await fetchImpl(modApiUrl(modId));
+  const res = await fetchImpl(modApiUrl(modId), { signal: AbortSignal.timeout(DATA_TIMEOUT_MS) });
   if (res.status === 404) return null;
   if (!res.ok) throw new Error(`HTTP ${res.status} for ${modId}`);
   const body = (await res.json()) as Record<string, unknown>;

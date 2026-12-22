@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import type { FetchLike } from '../islands/api';
-import { modApiUrl } from '../lib/config';
+import { DATA_TIMEOUT_MS, modApiUrl } from '../lib/config';
 
 export interface ModStrings {
   readonly en: Readonly<Record<string, string>>;
@@ -17,7 +17,7 @@ export function clearModCache(): void {
 export function fetchModStrings(modId: string, fetchImpl: FetchLike): Promise<ModStrings | null> {
   const hit = cache.get(modId);
   if (hit) return hit;
-  const pending = fetchImpl(modApiUrl(modId))
+  const pending = fetchImpl(modApiUrl(modId), { signal: AbortSignal.timeout(DATA_TIMEOUT_MS) })
     .then(async (res) => {
       if (!res.ok) return null;
       const body = (await res.json()) as { en_us?: Record<string, string>; zh_tw?: Record<string, string> };

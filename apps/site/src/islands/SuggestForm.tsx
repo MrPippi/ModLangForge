@@ -34,12 +34,21 @@ export default function SuggestForm({ modId, entryKey, source, current, fetchImp
   const [error, setError] = useState<string | null>(null);
   const [challenge, setChallenge] = useState(0);
   const onToken = useCallback((tok: string) => setToken(tok), []);
+  const [widgetFailed, setWidgetFailed] = useState(false);
+  const onWidgetError = useCallback(() => {
+    setWidgetFailed(true);
+    setError(null);
+  }, []);
+  const retryWidget = () => {
+    setWidgetFailed(false);
+    setChallenge((n) => n + 1);
+  };
 
   const verdict = validateSuggestion({ source, current, proposed, note });
   const warning = formatWarningText(source, proposed);
 
   const send = async () => {
-    if (!verdict.ok) return;
+    if (!verdict.ok || widgetFailed) return;
     if (token === '') {
       setError(t.suggest.needTurnstile);
       return;
@@ -83,10 +92,16 @@ export default function SuggestForm({ modId, entryKey, source, current, fetchImp
         <span>{t.suggest.note}</span>
         <input className="input" value={note} onChange={(e) => setNote(e.target.value)} />
       </label>
-      <TurnstileWidget key={challenge} onToken={onToken} />
+      <TurnstileWidget key={challenge} onToken={onToken} onError={onWidgetError} />
+      {widgetFailed && (
+        <div className="flex flex-col items-start gap-2">
+          <p role="alert" className="text-sm text-danger">{t.suggest.turnstileFailed}</p>
+          <button type="button" className="btn btn-secondary btn-sm" onClick={retryWidget}>{t.download.retry}</button>
+        </div>
+      )}
       {error && <p role="alert" className="text-sm text-danger">{error}</p>}
       <div className="-mx-5 -mb-5 flex justify-end rounded-b-2xl border-t border-line bg-surface-2 px-5 py-3.5">
-        <button type="submit" className="btn btn-primary" disabled={!verdict.ok || phase === 'sending'}>
+        <button type="submit" className="btn btn-primary" disabled={!verdict.ok || widgetFailed || phase === 'sending'}>
           {phase === 'sending' ? t.suggest.submitting : t.suggest.submit}
         </button>
       </div>

@@ -56,7 +56,8 @@ export default function MeApp({ fetchImpl = fetch }: { readonly fetchImpl?: Fetc
       <section aria-labelledby="my-suggestions-title" className="card p-5 sm:p-6">
         <h2 id="my-suggestions-title" className="mb-3 text-[22px] font-bold">{m.mySuggestions}</h2>
         {state === 'anonymous' && <p className="mb-3 text-hint">{m.anonymousNote}</p>}
-        <SuggestionList fetchImpl={fetchImpl} />
+        {/* 登出或換帳號時重新掛載，避免留著上一位使用者的建議 */}
+        <SuggestionList key={state === 'anonymous' ? 'anon' : state.id} fetchImpl={fetchImpl} />
       </section>
     </div>
   );

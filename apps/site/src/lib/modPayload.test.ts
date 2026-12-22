@@ -10,12 +10,12 @@ const meta = catalogModSchema.parse({
 
 describe('toModApiBody', () => {
   it('keeps the version 1 shape for mods without a guide', () => {
-    expect(toModApiBody({ meta, en: { a: 'A' }, zh: { a: '甲' } })).toEqual({ version: 1, meta, en_us: { a: 'A' }, zh_tw: { a: '甲' } });
+    expect(toModApiBody({ meta, en: { a: 'A' }, zh: { a: '甲' } }, { '*': 'r1' })).toEqual({ version: 1, meta, en_us: { a: 'A' }, zh_tw: { a: '甲' }, revisions: { '*': 'r1' } });
   });
 
   it('adds raw guide files and flattened translations, not the flattened English', () => {
     const files = { 'guide/en_us/entries/a.json': '{"name":"A"}' };
-    const body = toModApiBody({ meta, en: {}, zh: {}, guide: { files, en: { 'guide/entries/a.json#name': 'A' }, zh: { 'guide/entries/a.json#name': '甲' } } });
+    const body = toModApiBody({ meta, en: {}, zh: {}, guide: { files, en: { 'guide/entries/a.json#name': 'A' }, zh: { 'guide/entries/a.json#name': '甲' } } }, {});
     expect(body.version).toBe(1);
     expect(body.guide).toEqual({ files, zh_tw: { 'guide/entries/a.json#name': '甲' } });
   });

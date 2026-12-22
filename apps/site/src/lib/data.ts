@@ -6,10 +6,12 @@ import { guideStats, projectStats, type ProjectStats } from '@mlf/core/merge';
 import { withoutExampleModpacks } from '@mlf/core/modpack';
 import type { GlossaryTerm } from '@mlf/core/glossary';
 import { formatIssues, formatModpackIssues, loadAllBuiltinMods, loadAllModpacks, loadAllMods, type LoadedMod } from '@mlf/core/node';
+import { buildRevisions } from './buildRevisions';
 import { buildChangelog, type ChangelogDay } from './changelog';
 import { modBannerUrl } from './modBanner';
 import { modIconUrl } from './modIcon';
 import { type SiteModpack, toSiteModpack } from './modpacks';
+import type { RevisionsBody } from './revision';
 import type { ModDownloads, ModSummary } from './summary';
 
 export type { ModSummary } from './summary';
@@ -146,6 +148,14 @@ export async function getBuiltinMods(): Promise<readonly BuiltinMod[]> {
 
 export async function getModpacks(): Promise<readonly SiteModpack[]> {
   return (await siteData()).modpacks;
+}
+
+let revisions: Promise<RevisionsBody> | null = null;
+
+/** 各模組與整合包的譯文指紋；計算一次供 API 與模組頁共用 */
+export function getRevisions(): Promise<RevisionsBody> {
+  revisions ??= siteData().then(({ mods, modpacks }) => buildRevisions(mods, modpacks));
+  return revisions;
 }
 
 export interface GlossaryPayload {

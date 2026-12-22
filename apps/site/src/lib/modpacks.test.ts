@@ -76,8 +76,8 @@ describe('summaries and API payloads', () => {
 
   it('exposes modpack.json, resolved mods and KubeJS texts', () => {
     const site = toSiteModpack(pack, catalog, []);
-    expect(toModpackApiBody(site)).toEqual({
-      version: 1, meta, mods: site.resolved,
+    expect(toModpackApiBody(site, 'r1')).toEqual({
+      version: 1, revision: 'r1', meta, mods: site.resolved,
       kubejs: { kubejs: { en_us: { x: 'X', y: 'Y %s' }, zh_tw: { x: '叉' } } },
     });
   });
@@ -106,7 +106,7 @@ describe('FTB quests', () => {
   });
 
   it('exposes quest texts and the layout in the API payload', () => {
-    expect(toModpackApiBody(toSiteModpack(questPack, catalog, [])).ftbquests).toEqual({
+    expect(toModpackApiBody(toSiteModpack(questPack, catalog, []), 'r1').ftbquests).toEqual({
       status: 'supported', layout: 'split', en_us: QUEST_EN, zh_tw: { [TITLE]: '歡迎' },
     });
   });
@@ -116,14 +116,14 @@ describe('FTB quests', () => {
     const site = toSiteModpack({ meta: old, kubejs: {} }, catalog, []);
     expect(site.questStats).toBeNull();
     expect(toModpackSummary(site).ftbquests).toEqual({ status: 'unsupported-version' });
-    expect(toModpackApiBody(site).ftbquests).toEqual({ status: 'unsupported-version' });
+    expect(toModpackApiBody(site, 'r1').ftbquests).toEqual({ status: 'unsupported-version' });
   });
 
   it('leaves quests out when the modpack has none', () => {
     const site = toSiteModpack(pack, catalog, []);
     expect(site.questStats).toBeNull();
     expect(toModpackSummary(site).ftbquests).toBeNull();
-    expect(toModpackApiBody(site)).not.toHaveProperty('ftbquests');
+    expect(toModpackApiBody(site, 'r1')).not.toHaveProperty('ftbquests');
   });
 });
 

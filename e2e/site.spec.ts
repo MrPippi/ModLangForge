@@ -155,6 +155,31 @@ test('importing a mods folder adds every translated mod to the merged pack', asy
   expect(zip.file('assets/jei/lang/zh_tw.json')).not.toBeNull();
 });
 
+test('a downloaded pack with new translations is offered again', async ({ page }) => {
+  await gotoHydrated(page, '/mods/create/');
+  await page.getByLabel('Minecraft 版本').selectOption('1.20.1');
+  await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: /下載資源包/ }).click()]);
+  await expect(page.getByText('下載完成，接下來')).toBeVisible();
+  await page.goto('/');
+  await page.waitForResponse('**/api/v1/revisions.json');
+  await expect(page.getByText(/個資源包有新翻譯/)).toHaveCount(0);
+
+  // 把紀錄改成較舊的指紋，等同下載之後譯文有更新
+  await page.evaluate(() => {
+    const log = JSON.parse(localStorage.getItem('mlf.downloads.v1') ?? '[]') as { mods: { revision: unknown }[] }[];
+    const old = log.map((r) => ({ ...r, mods: r.mods.map((m) => ({ ...m, revision: { all: 'old', used: 'old' } })) }));
+    localStorage.setItem('mlf.downloads.v1', JSON.stringify(old));
+  });
+  await page.reload();
+  await expect(page.getByText('你下載過的 1 個資源包有新翻譯。')).toBeVisible();
+  await page.getByRole('link', { name: '查看並重新下載' }).click();
+  const [download] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: '重新下載 Create' }).click()]);
+  expect(download.suggestedFilename()).toBe('create-zh_tw-1.20.1.zip');
+  await expect(page.getByText(/已重新下載 create-zh_tw-1\.20\.1\.zip/)).toBeVisible();
+  await gotoHydrated(page, '/mods/create/');
+  await expect(page.getByText(/之後有新翻譯/)).toHaveCount(0);
+});
+
 test('merged pack combines selected mods', async ({ page }) => {
   await gotoHydrated(page, '/mods/create/');
   await page.getByRole('button', { name: /加入合併資源包/ }).click();

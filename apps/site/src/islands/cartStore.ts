@@ -30,6 +30,8 @@ interface CartState {
   readonly hydrated: boolean;
   hydrate: () => void;
   add: (modId: string) => void;
+  /** 一次加入多個，已在清單裡的略過 */
+  addMany: (modIds: readonly string[]) => void;
   remove: (modId: string) => void;
   clear: () => void;
 }
@@ -46,6 +48,7 @@ export const useCart = create<CartState>()((set, get) => {
     add: (modId) => {
       if (!get().items.includes(modId)) commit([...get().items, modId]);
     },
+    addMany: (modIds) => commit([...new Set([...get().items, ...modIds])]),
     remove: (modId) => commit(get().items.filter((id) => id !== modId)),
     clear: () => commit([]),
   };

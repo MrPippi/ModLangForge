@@ -1,4 +1,5 @@
-import { readFile } from 'node:fs/promises';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { join } from 'node:path';
 import { expect, type Page, test } from '@playwright/test';
 import { catalogModSchema, keysNotNeededFor } from '../packages/core/src/catalog';
 import { makeJar } from '../packages/core/src/test/makeJar';
@@ -133,6 +134,25 @@ test('partial built-in mod page explains that only missing keys are shipped', as
   await gotoHydrated(page, '/mods/modmenu/');
   await expect(page.getByText(/這個模組最新版本身已有約 \d+% 的繁中翻譯/)).toBeVisible();
   await expect(page.getByText('這份翻譯是機器自動翻的，還沒有人檢查過，看到不通順的地方歡迎幫忙修正。')).toBeVisible();
+});
+
+test('importing a mods folder adds every translated mod to the merged pack', async ({ page }, testInfo) => {
+  const folder = testInfo.outputPath('mods');
+  await mkdir(folder, { recursive: true });
+  const jar = (id: string) => makeJar({ 'fabric.mod.json': JSON.stringify({ id, name: `Mod ${id}` }), [`assets/${id}/lang/en_us.json`]: '{}' });
+  for (const id of ['create', 'jei', 'zzznotamod']) await writeFile(join(folder, `${id}-1.20.1.jar`), await jar(id));
+  await writeFile(join(folder, 'readme.txt'), 'x');
+
+  await page.goto('/pack/');
+  await page.getByLabel('選擇 mods 資料夾').setInputFiles(folder);
+  await expect(page.getByText('還沒收錄（1）')).toBeVisible();
+  await page.getByRole('button', { name: '把 2 個加入合併資源包' }).click();
+  await expect(page.getByText('已選 2 個模組')).toBeVisible();
+  await expect(page.getByLabel('Minecraft 版本')).toHaveValue('1.20.1');
+  const [download] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: /下載合併資源包/ }).click()]);
+  const zip = await unzipDownload(download);
+  expect(zip.file('assets/create/lang/zh_tw.json')).not.toBeNull();
+  expect(zip.file('assets/jei/lang/zh_tw.json')).not.toBeNull();
 });
 
 test('merged pack combines selected mods', async ({ page }) => {

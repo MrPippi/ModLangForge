@@ -191,6 +191,50 @@ describe('DirectEditor', () => {
     await waitFor(() => expect(fetchImpl.mock.calls.filter(([u]) => u === '/api/v1/admin/mods/create/status')).toHaveLength(1));
   });
 
+  const modJson = (en: string) => ({ ok: true, status: 200, json: async () => ({ en_us: { a: en }, zh_tw: { a: '' } }) });
+
+  async function openMod(modId: string) {
+    const input = screen.getByLabelText('要編輯的模組 ID');
+    await userEvent.clear(input);
+    await userEvent.type(input, modId);
+    await userEvent.click(screen.getByRole('button', { name: '開啟' }));
+  }
+
+  it('resets the status control when another mod is opened', async () => {
+    mount({ 'GET /api/v1/mods/jei.json': () => modJson('Item') });
+    await openMod('create');
+    await userEvent.selectOptions(await screen.findByLabelText('模組狀態'), 'partial');
+    await userEvent.click(screen.getByRole('button', { name: '排入發佈' }));
+    expect(await screen.findByText('已排入下次發佈。')).toBeInTheDocument();
+    await openMod('jei');
+    await waitFor(() => expect(screen.getByLabelText('模組狀態')).toHaveValue('reviewed'));
+    expect(screen.queryByText('已排入下次發佈。')).not.toBeInTheDocument();
+  });
+
+  it('shows loading and ignores a slower earlier mod', async () => {
+    let release: () => void = () => undefined;
+    const gate = new Promise<void>((r) => { release = r; });
+    mount({
+      'GET /api/v1/mods/create.json': () => ({ ok: true, status: 200, json: async () => { await gate; return { en_us: { a: 'Slow' }, zh_tw: { a: '' } }; } }),
+      'GET /api/v1/mods/jei.json': () => modJson('Fast'),
+    });
+    await openMod('create');
+    expect(screen.getByRole('status')).toHaveTextContent('載入中…');
+    await openMod('jei');
+    expect(await screen.findByText('Fast')).toBeInTheDocument();
+    await act(async () => { release(); });
+    await new Promise((r) => setTimeout(r, 0));
+    expect(screen.getByText('Fast')).toBeInTheDocument();
+    expect(screen.queryByText('Slow')).not.toBeInTheDocument();
+    expect(screen.queryByText('載入中…')).not.toBeInTheDocument();
+  });
+
+  it('warns when approved drafts cannot be loaded', async () => {
+    mount({ 'GET /api/v1/admin/suggestions': () => failure('internal', 'x', 500) });
+    await openMod('create');
+    expect(await screen.findByRole('alert')).toHaveTextContent('讀不到已核准、尚未發佈的修改');
+  });
+
   it('explains that unsaved drafts are discarded', async () => {
     mount();
     await open();

@@ -48,19 +48,19 @@ function MetaRow({ item }: { readonly item: AdminSuggestion }) {
 export default function SuggestionCard({ item, api, isAdmin, onDone }: Props) {
   const [mode, setMode] = useState<Mode>('view');
   const [error, setError] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
   const run = async (action: () => Promise<ApiResult<unknown>>, message: string) => {
+    if (busy) return false;
+    setBusy(true);
     setError(null);
     const result = await action();
+    setBusy(false);
     if (result.ok) onDone(message);
     else setError(result.message);
     return result.ok;
   };
-  const [busy, setBusy] = useState(false);
   const confirmBlock = async () => {
-    if (busy) return;
-    setBusy(true);
     const done = await run(() => api.addBlock(item.authorSubject, s.blockReason(item.id)), s.blocked);
-    setBusy(false);
     if (done) setMode('view');
   };
   const back = () => setMode('view');
@@ -73,14 +73,14 @@ export default function SuggestionCard({ item, api, isAdmin, onDone }: Props) {
       {error && <p role="alert" className="mx-4 mb-3 rounded-lg bg-danger-soft px-3 py-2 text-sm text-danger sm:mx-[18px]">{error}</p>}
       {mode === 'view' && (
         <div className="flex flex-wrap gap-2 border-t border-line bg-surface-2 px-4 py-3 sm:px-[18px]">
-          {pending && <button type="button" className="btn btn-primary" onClick={() => void run(() => api.approve(item.id), s.approved)}>{s.approve}</button>}
-          {pending && <button type="button" className="btn btn-secondary" onClick={() => setMode('edit')}>{s.editApprove}</button>}
-          {REJECTABLE.includes(item.status) && <button type="button" className="btn btn-secondary" onClick={() => setMode('reject')}>{s.reject}</button>}
-          {isAdmin && <button type="button" className="btn btn-quiet ml-auto text-danger hover:bg-danger-soft" onClick={() => setMode('block')}>{s.blockAuthor}</button>}
+          {pending && <button type="button" className="btn btn-primary" disabled={busy} onClick={() => void run(() => api.approve(item.id), s.approved)}>{s.approve}</button>}
+          {pending && <button type="button" className="btn btn-secondary" disabled={busy} onClick={() => setMode('edit')}>{s.editApprove}</button>}
+          {REJECTABLE.includes(item.status) && <button type="button" className="btn btn-secondary" disabled={busy} onClick={() => setMode('reject')}>{s.reject}</button>}
+          {isAdmin && <button type="button" className="btn btn-quiet ml-auto text-danger hover:bg-danger-soft" disabled={busy} onClick={() => setMode('block')}>{s.blockAuthor}</button>}
         </div>
       )}
-      {mode === 'edit' && <EditForm initial={item.proposed} onCancel={back} onConfirm={(text) => void run(() => api.approve(item.id, text), s.approved)} />}
-      {mode === 'reject' && <RejectForm onCancel={back} onConfirm={(reason) => void run(() => api.reject(item.id, reason), s.rejected)} />}
+      {mode === 'edit' && <EditForm busy={busy} initial={item.proposed} onCancel={back} onConfirm={(text) => void run(() => api.approve(item.id, text), s.approved)} />}
+      {mode === 'reject' && <RejectForm busy={busy} onCancel={back} onConfirm={(reason) => void run(() => api.reject(item.id, reason), s.rejected)} />}
       {mode === 'block' && (
         <div className="flex flex-wrap gap-2 border-t border-line bg-surface-2 px-4 py-3 sm:px-[18px]">
           <button type="button" className="btn btn-danger" disabled={busy} onClick={() => void confirmBlock()}>{s.confirmBlock}</button>

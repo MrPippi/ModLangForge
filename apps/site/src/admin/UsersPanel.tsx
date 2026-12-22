@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { ModIcon } from '../components/ModIcon';
 import type { ApiResult, FetchLike } from '../islands/api';
 import type { AdminApi, AdminUser, Role } from './adminApi';
@@ -34,17 +34,18 @@ export default function UsersPanel({ api, fetchImpl, selfId }: { readonly api: A
   const [banning, setBanning] = useState<number | null>(null);
   const [scoping, setScoping] = useState<number | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
-  const mods = useModList(fetchImpl);
+  const { mods, status: modStatus, retry: retryMods } = useModList(fetchImpl);
+  const latestSearch = useRef(0);
 
+  /** 只採用最後一次搜尋的回應，較慢的舊回應不能蓋掉較新的結果 */
   const search = useCallback(async (q: string) => {
+    const request = ++latestSearch.current;
     const r = await api.listUsers(q);
-    setUsers(r.ok ? r.data.users : 'error');
+    if (request === latestSearch.current) setUsers(r.ok ? r.data.users : 'error');
   }, [api]);
   useEffect(() => {
-    let alive = true;
-    void api.listUsers('').then((r) => { if (alive) setUsers(r.ok ? r.data.users : 'error'); });
-    return () => { alive = false; };
-  }, [api]);
+    void search('');
+  }, [search]);
 
   const act = async (pending: () => Promise<ApiResult<unknown>>) => {
     if (busy) return;
@@ -90,6 +91,12 @@ export default function UsersPanel({ api, fetchImpl, selfId }: { readonly api: A
       </form>
       {error && <p role="alert" className="text-danger">{error}</p>}
       {notice && <p role="status" className="rounded-lg bg-primary-soft px-3 py-2 text-sm">{notice}</p>}
+      {modStatus === 'error' && (
+        <div className="flex flex-wrap items-center gap-3">
+          <p role="alert" className="text-danger">{s.modListFailed}</p>
+          <button type="button" className="btn btn-secondary btn-sm" onClick={retryMods}>{s.retry}</button>
+        </div>
+      )}
       {users === 'loading' && <p className="text-muted">{s.loading}</p>}
       {users === 'error' && <p role="alert" className="text-danger">{s.loadFailed}</p>}
       {typeof users !== 'string' && (
@@ -116,7 +123,7 @@ export default function UsersPanel({ api, fetchImpl, selfId }: { readonly api: A
                 </div>
               )}
               {u.role === 'reviewer' && scoping === u.id && (
-                <ReviewModsEditor userName={u.displayName} mods={mods} initial={u.reviewMods} busy={busy}
+                <ReviewModsEditor userName={u.displayName} mods={mods} modStatus={modStatus} initial={u.reviewMods} busy={busy}
                   onSave={(ids) => void saveScope(u, ids)} onCancel={() => setScoping(null)} />
               )}
             </li>

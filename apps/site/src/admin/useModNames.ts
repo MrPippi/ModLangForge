@@ -1,5 +1,6 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import type { FetchLike } from '../islands/api';
+import { DATA_TIMEOUT_MS } from '../lib/config';
 
 const INDEX_URL = '/api/v1/index.json';
 
@@ -24,15 +25,11 @@ function toEntry(m: unknown): ModEntry[] {
 }
 
 async function loadMods(fetchImpl: FetchLike): Promise<readonly ModEntry[]> {
-  try {
-    const res = await fetchImpl(INDEX_URL);
-    if (!res.ok) return [];
-    const body = (await res.json()) as { mods?: unknown };
-    if (!Array.isArray(body.mods)) return [];
-    return body.mods.flatMap(toEntry).sort((a, b) => a.name.localeCompare(b.name));
-  } catch {
-    return [];
-  }
+  const res = await fetchImpl(INDEX_URL, { signal: AbortSignal.timeout(DATA_TIMEOUT_MS) });
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  const body = (await res.json()) as { mods?: unknown };
+  if (!Array.isArray(body.mods)) throw new Error('invalid mod index');
+  return body.mods.flatMap(toEntry).sort((a, b) => a.name.localeCompare(b.name));
 }
 
 /** 模組 ID 或名稱包含關鍵字（不分大小寫）；空白關鍵字全部符合 */
@@ -41,15 +38,32 @@ export function matchesMod(mod: ModEntry, query: string): boolean {
   return q === '' || mod.modId.toLowerCase().includes(q) || mod.name.toLowerCase().includes(q);
 }
 
-/** 站上所有模組（依英文名稱排序）；讀不到時回傳空清單 */
-export function useModList(fetchImpl: FetchLike): readonly ModEntry[] {
-  const [mods, setMods] = useState<readonly ModEntry[]>([]);
-  useEffect(() => {
-    let alive = true;
-    cache ??= loadMods(fetchImpl);
-    void cache.then((m) => { if (alive) setMods(m); });
-    return () => { alive = false; };
-  }, [fetchImpl]);
-  return mods;
+export interface ModList {
+  readonly mods: readonly ModEntry[];
+  readonly status: 'loading' | 'ready' | 'error';
+  readonly retry: () => void;
 }
 
+/** 站上所有模組（依英文名稱排序）；讀取失敗不快取，可用 retry 重讀 */
+export function useModList(fetchImpl: FetchLike): ModList {
+  const [state, setState] = useState<Pick<ModList, 'mods' | 'status'>>({ mods: [], status: 'loading' });
+  const [attempt, setAttempt] = useState(0);
+  useEffect(() => {
+    let alive = true;
+    const pending = cache ?? loadMods(fetchImpl);
+    cache = pending;
+    pending.then(
+      (mods) => { if (alive) setState({ mods, status: 'ready' }); },
+      () => {
+        if (cache === pending) cache = null;
+        if (alive) setState({ mods: [], status: 'error' });
+      },
+    );
+    return () => { alive = false; };
+  }, [fetchImpl, attempt]);
+  const retry = useCallback(() => {
+    setState({ mods: [], status: 'loading' });
+    setAttempt((n) => n + 1);
+  }, []);
+  return { ...state, retry };
+}

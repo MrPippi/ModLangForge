@@ -1,5 +1,5 @@
-import { beforeEach, describe, expect, it } from 'vitest';
-import { render, screen, waitFor, within } from '@testing-library/react';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { act, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { resetMe } from '../islands/api';
 import { createAdminApi } from './adminApi';
@@ -159,9 +159,46 @@ describe('UsersPanel', () => {
     await waitFor(() => expect(fetchImpl.mock.calls.some(([u]) => u === '/api/v1/admin/users?q=steve')).toBe(true));
   });
 
+  it('reports a mod list that failed to load and retries instead of saying nothing matches', async () => {
+    let calls = 0;
+    const fetchImpl = routeFetch({
+      'GET /api/v1/admin/users': () => ({ users: [users[0], { ...users[1], role: 'reviewer' }] }),
+      'GET /api/v1/index.json': () => (++calls === 1
+        ? failure('internal', 'x', 500)
+        : { ok: true, status: 200, json: async () => ({ mods: [{ modId: 'create', name: 'Create', icon: null }] }) }),
+    });
+    render(<UsersPanel api={createAdminApi(fetchImpl as never)} fetchImpl={fetchImpl as never} selfId={1} />);
+    expect(await screen.findByRole('alert')).toHaveTextContent('模組清單載入失敗。');
+    await userEvent.click(screen.getByRole('button', { name: '設定 史蒂夫 負責的模組' }));
+    expect(screen.queryByText('沒有符合的模組。')).not.toBeInTheDocument();
+    await userEvent.click(screen.getByRole('button', { name: '重試' }));
+    expect(await screen.findByRole('checkbox', { name: /Create/ })).toBeInTheDocument();
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+  });
+
+  it('ignores a slower response from an earlier search', async () => {
+    let release: () => void = () => undefined;
+    const gate = new Promise<void>((r) => { release = r; });
+    const slow = vi.fn(async () => { await gate; return { ok: true, data: { users: [{ ...users[0], displayName: '舊結果' }] } }; });
+    const fetchImpl = routeFetch({
+      'GET /api/v1/admin/users': (url) => (url.endsWith('q=a') ? { ok: true, status: 200, json: slow }
+        : { ok: true, status: 200, json: async () => ({ ok: true, data: { users: url.endsWith('q=ab') ? [{ ...users[0], displayName: '新結果' }] : [] } }) }),
+    });
+    render(<UsersPanel api={createAdminApi(fetchImpl as never)} fetchImpl={fetchImpl as never} selfId={99} />);
+    const box = await screen.findByLabelText('搜尋使用者');
+    await userEvent.type(box, 'a{Enter}');
+    await userEvent.type(box, 'b{Enter}');
+    expect(await screen.findByText('新結果')).toBeInTheDocument();
+    await act(async () => { release(); });
+    expect(slow).toHaveBeenCalled();
+    expect(screen.getByText('新結果')).toBeInTheDocument();
+    expect(screen.queryByText('舊結果')).not.toBeInTheDocument();
+  });
+
   it('shows server errors as text', async () => {
     const fetchImpl = routeFetch({
       'GET /api/v1/admin/users': () => ({ users }),
+      'GET /api/v1/index.json': () => ({ ok: true, status: 200, json: async () => ({ mods: [] }) }),
       'POST /api/v1/admin/users/2/role': () => failure('last_admin', '不能移除最後一位管理員。', 409),
     });
     render(<UsersPanel api={createAdminApi(fetchImpl as never)} fetchImpl={fetchImpl as never} selfId={1} />);

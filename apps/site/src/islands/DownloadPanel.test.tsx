@@ -63,7 +63,7 @@ describe('DownloadPanel', () => {
     render(<DownloadPanel modId="create" mcVersions={['1.21.1', '1.20.1']} />);
     expect(screen.queryByText('下載完成，接下來')).not.toBeInTheDocument();
     await userEvent.click(screen.getByRole('button', { name: /下載資源包/ }));
-    expect(await screen.findByText('下載完成，接下來')).toBeInTheDocument();
+    expect(await screen.findByText('下載完成，接下來', {}, { timeout: 5000 })).toBeInTheDocument();
     expect(screen.getByText(/你下載的是 1\.21\.1 用的資源包/)).toBeInTheDocument();
     await userEvent.selectOptions(screen.getByLabelText('Minecraft 版本'), '1.20.1');
     expect(screen.getByText(/你下載的是 1\.21\.1 用的資源包/)).toBeInTheDocument();

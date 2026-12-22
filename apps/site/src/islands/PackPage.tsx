@@ -10,6 +10,7 @@ import { modUrl } from '../lib/config';
 import { useHydratedCart } from './cartStore';
 import { buildPack, fetchModData, type ModPayload, saveBlob } from './downloadPack';
 import { rememberGameVersion, useGameVersion } from './gameVersion';
+import { ImportMods } from './ImportMods';
 import { pickCommonVersion, sortVersions } from './pickVersion';
 
 const PACK_VERSIONS = PACK_FORMATS.map((f) => f.mcVersion);
@@ -157,7 +158,6 @@ export default function PackPage({ fetchImpl = fetch, onSave = saveBlob }: PackP
   const allSupport = payloads.every((p) => p.meta.mcVersions.includes(version));
 
   if (!cart.hydrated) return null;
-  if (cart.items.length === 0) return <EmptyState />;
 
   const changeVersion = (next: string) => {
     setChosen(next);
@@ -177,42 +177,48 @@ export default function PackPage({ fetchImpl = fetch, onSave = saveBlob }: PackP
     }
   };
 
+  const importMods = <ImportMods onVersion={changeVersion} />;
+  if (cart.items.length === 0) return <div className="grid gap-6">{importMods}<EmptyState /></div>;
+
   return (
-    <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_360px]">
-      <div className="min-w-0">
-        <div className="mb-2.5 flex items-center justify-between gap-3">
-          <h2 className="text-base font-bold">{t.pack.selected(cart.items.length)}</h2>
-          <button type="button" className="btn btn-quiet btn-sm" onClick={() => cart.clear()}>{t.pack.clear}</button>
+    <div className="grid gap-6">
+      {importMods}
+      <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_360px]">
+        <div className="min-w-0">
+          <div className="mb-2.5 flex items-center justify-between gap-3">
+            <h2 className="text-base font-bold">{t.pack.selected(cart.items.length)}</h2>
+            <button type="button" className="btn btn-quiet btn-sm" onClick={() => cart.clear()}>{t.pack.clear}</button>
+          </div>
+          <ul className="card divide-y divide-line p-0">
+            {cart.items.map((id) => <ItemRow key={id} id={id} state={loaded[id]} onRemove={() => cart.remove(id)} onRetry={() => retry(id)} />)}
+          </ul>
+          <a className="btn btn-secondary mt-3" href="/mods/"><Icon name="plus" size={14} />{t.pack.addMore}</a>
         </div>
-        <ul className="card divide-y divide-line p-0">
-          {cart.items.map((id) => <ItemRow key={id} id={id} state={loaded[id]} onRemove={() => cart.remove(id)} onRetry={() => retry(id)} />)}
-        </ul>
-        <a className="btn btn-secondary mt-3" href="/mods/"><Icon name="plus" size={14} />{t.pack.addMore}</a>
+        <section className="card grid gap-4 p-5 lg:sticky lg:top-32" aria-labelledby="pack-settings">
+          <h2 id="pack-settings" className="text-lg font-bold">{t.pack.settings}</h2>
+          {pick.fallback && chosen === null && remembered === null && <p className="rounded-lg bg-warn-soft p-3 text-sm text-fg">{t.pack.noCommonVersion}</p>}
+          <div className="grid gap-1.5 text-sm">
+            <label htmlFor={versionId} className="font-medium text-muted">{t.download.version}</label>
+            <select id={versionId} className="input cursor-pointer" value={version} onChange={(e) => changeVersion(e.target.value)}>
+              {PACK_VERSIONS.map((v) => <option key={v} value={v}>{v}</option>)}
+            </select>
+          </div>
+          {payloads.length > 0 && (
+            <dl className="grid gap-1.5 text-sm">
+              <div className="flex justify-between"><dt className="text-muted">{t.pack.totalTexts}</dt><dd className="font-bold tabular-nums">{t.pack.textsCount(totalTexts)}</dd></div>
+              <div className="flex justify-between"><dt className="text-muted">{t.pack.allSupport}</dt><dd className="font-bold">{allSupport ? t.pack.yes : t.pack.no}</dd></div>
+            </dl>
+          )}
+          <button type="button" className="btn btn-primary btn-lg w-full" disabled={!canDownload} onClick={() => void download()}>
+            {phase === 'working' ? t.download.working : <><Icon name="download" />{t.pack.download(payloads.length)}</>}
+          </button>
+          {failed > 0 && <p className="text-sm text-danger">{t.pack.unloaded(failed)}</p>}
+          <InstallGuide version={downloaded} />
+          {phase === 'error' && <p role="alert" className="text-sm text-danger">{t.download.failed}</p>}
+          <hr className="border-line" />
+          <Steps />
+        </section>
       </div>
-      <section className="card grid gap-4 p-5 lg:sticky lg:top-32" aria-labelledby="pack-settings">
-        <h2 id="pack-settings" className="text-lg font-bold">{t.pack.settings}</h2>
-        {pick.fallback && chosen === null && remembered === null && <p className="rounded-lg bg-warn-soft p-3 text-sm text-fg">{t.pack.noCommonVersion}</p>}
-        <div className="grid gap-1.5 text-sm">
-          <label htmlFor={versionId} className="font-medium text-muted">{t.download.version}</label>
-          <select id={versionId} className="input cursor-pointer" value={version} onChange={(e) => changeVersion(e.target.value)}>
-            {PACK_VERSIONS.map((v) => <option key={v} value={v}>{v}</option>)}
-          </select>
-        </div>
-        {payloads.length > 0 && (
-          <dl className="grid gap-1.5 text-sm">
-            <div className="flex justify-between"><dt className="text-muted">{t.pack.totalTexts}</dt><dd className="font-bold tabular-nums">{t.pack.textsCount(totalTexts)}</dd></div>
-            <div className="flex justify-between"><dt className="text-muted">{t.pack.allSupport}</dt><dd className="font-bold">{allSupport ? t.pack.yes : t.pack.no}</dd></div>
-          </dl>
-        )}
-        <button type="button" className="btn btn-primary btn-lg w-full" disabled={!canDownload} onClick={() => void download()}>
-          {phase === 'working' ? t.download.working : <><Icon name="download" />{t.pack.download(payloads.length)}</>}
-        </button>
-        {failed > 0 && <p className="text-sm text-danger">{t.pack.unloaded(failed)}</p>}
-        <InstallGuide version={downloaded} />
-        {phase === 'error' && <p role="alert" className="text-sm text-danger">{t.download.failed}</p>}
-        <hr className="border-line" />
-        <Steps />
-      </section>
     </div>
   );
 }

@@ -3,10 +3,10 @@ import type { ExportResult } from '@mlf/core/export';
 import type { QuestLayout } from '@mlf/core/ftbquests';
 import { Icon } from '../components/Icon';
 import { t } from '../i18n/zh-TW';
-import { buildModpackQuestFile, buildModpackResourcePack, fetchIncludedMods, fetchModpackData } from './downloadModpack';
-import { saveBlob } from './downloadPack';
+import { saveBlob } from '../lib/saveBlob';
+import type { fetchModpackData as FetchModpackData } from './downloadModpack';
 
-type FetchImpl = NonNullable<Parameters<typeof fetchModpackData>[1]>;
+type FetchImpl = NonNullable<Parameters<typeof FetchModpackData>[1]>;
 
 interface ModpackDownloadProps {
   readonly modpackId: string;
@@ -29,6 +29,8 @@ export default function ModpackDownload({ modpackId, hasPack, questLayout, fetch
     setLast(part);
     setPhase('working');
     try {
+      // 打包程式較大，按下載時才載入
+      const { buildModpackQuestFile, buildModpackResourcePack, fetchIncludedMods, fetchModpackData } = await import('./downloadModpack');
       const pack = await fetchModpackData(modpackId, fetchImpl);
       const result = part === 'pack'
         ? await buildModpackResourcePack(pack, await fetchIncludedMods(pack, fetchImpl))

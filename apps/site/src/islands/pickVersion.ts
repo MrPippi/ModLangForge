@@ -1,4 +1,4 @@
-import { DEFAULT_MC_VERSION, PACK_FORMATS, PREFERRED_MC_VERSIONS } from '@mlf/core/export';
+import { DEFAULT_MC_VERSION, PACK_FORMATS, PREFERRED_MC_VERSIONS } from '@mlf/core/packFormats';
 
 export interface VersionPick {
   readonly version: string;

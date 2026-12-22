@@ -1,5 +1,6 @@
 /**
- * 從 Modrinth（CurseForge 專有模組則從 CurseForge 截圖，需金鑰）下載各模組的展示圖，裁成 960x320 WebP 存到 apps/site/public/mod-banners/<modId>.webp。
+ * 從 Modrinth（CurseForge 專有模組則從 CurseForge 截圖，需金鑰）下載各模組的展示圖，裁成 1920x640 WebP 存到 apps/site/public/mod-banners/<modId>.webp，
+ * 並產生卡片用的 640 寬小圖 mod-banners/small/<modId>.webp。
  * 橫幅放在本站，網頁不必連到 Modrinth（CSP 不用放寬）。
  * data/banners-disabled.json 列出的模組不放橫幅，已存在的檔案會被刪除。
  * 用法：npm run banners:fetch [-- --force] [-- --only create,jei]
@@ -18,9 +19,11 @@ import { listModIds, trackingSources, type TrackingSource } from './lib/modrinth
 
 const ROOT = resolve(import.meta.dirname, '..');
 const BANNER_DIR = join(ROOT, 'apps', 'site', 'public', 'mod-banners');
+const SMALL_DIR = join(BANNER_DIR, 'small');
 const DISABLED_FILE = join(ROOT, 'data', 'banners-disabled.json');
 const BANNER_WIDTH = 1920;
 const BANNER_HEIGHT = 640;
+const SMALL_WIDTH = 640;
 /** 原始圖上限；超過視為異常檔案不處理 */
 const MAX_BANNER_BYTES = 16 * 1024 * 1024;
 const CDN_HOST = new URL(MODRINTH_CDN_PREFIX).hostname;
@@ -67,6 +70,11 @@ function toWebp(bytes: Uint8Array): Promise<Buffer> {
     .toBuffer();
 }
 
+/** 由已裁好的大圖縮成卡片用小圖 */
+function toSmallWebp(banner: Uint8Array): Promise<Buffer> {
+  return sharp(banner).resize({ width: SMALL_WIDTH }).webp({ quality: 78 }).toBuffer();
+}
+
 /** 取得橫幅來源網址；回傳字串為略過原因 */
 async function resolveSources(source: TrackingSource, apiKey: string | undefined): Promise<readonly string[] | string> {
   if (source.platform === 'modrinth') {
@@ -85,17 +93,25 @@ async function processMod(
   modId: string, force: boolean, disabled: ReadonlySet<string>, trackers: ReadonlyMap<string, TrackingSource>, apiKey: string | undefined,
 ): Promise<string> {
   const out = join(BANNER_DIR, `${modId}.webp`);
+  const small = join(SMALL_DIR, `${modId}.webp`);
   if (disabled.has(modId)) {
+    await rm(small, { force: true });
     if (!existsSync(out)) return 'skip: disabled';
     await rm(out);
     return 'removed: disabled';
   }
-  if (!force && existsSync(out)) return 'skip: exists';
+  if (!force && existsSync(out)) {
+    if (existsSync(small)) return 'skip: exists';
+    await writeFile(small, await toSmallWebp(await readFile(out)));
+    return 'ok: small image added';
+  }
   const tracker = trackers.get(modId);
   if (!tracker) return 'skip: no Modrinth or CurseForge link';
   const sources = await resolveSources(tracker, apiKey);
   if (typeof sources === 'string') return sources;
-  await writeFile(out, await toWebp(await downloadFirst(sources)));
+  const banner = await toWebp(await downloadFirst(sources));
+  await writeFile(out, banner);
+  await writeFile(small, await toSmallWebp(banner));
   return 'ok';
 }
 
@@ -106,7 +122,7 @@ async function main(): Promise<void> {
   const modIds = (await listModIds()).filter((id) => !only || only.has(id));
   const apiKey = readCurseforgeKey();
   const trackers = await trackingSources(modIds);
-  await mkdir(BANNER_DIR, { recursive: true });
+  await mkdir(SMALL_DIR, { recursive: true });
   let failed = 0;
   for (const modId of modIds) {
     try {

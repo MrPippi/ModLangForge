@@ -1,7 +1,8 @@
 import { z } from 'zod';
 import { PACK_FORMATS } from '../export/packFormats';
+import { MOD_ID_PATTERN } from './modId';
 
-export const MOD_ID_PATTERN = /^[a-z0-9_.-]+$/;
+export { MOD_ID_PATTERN };
 export const LOADERS = ['forge', 'neoforge', 'fabric', 'quilt'] as const;
 export const TRANSLATION_STATUSES = ['machine', 'partial', 'reviewed'] as const;
 export const SUMMARY_MAX = 120;

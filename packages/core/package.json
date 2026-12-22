@@ -6,6 +6,8 @@
   "exports": {
     ".": "./src/index.ts",
     "./*": "./src/*/index.ts",
+    "./modId": "./src/catalog/modId.ts",
+    "./packFormats": "./src/export/packFormats.ts",
     "./test/makeJar": "./src/test/makeJar.ts",
     "./test/zipFiles": "./src/test/zipFiles.ts"
   },

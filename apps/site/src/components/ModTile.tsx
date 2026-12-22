@@ -18,7 +18,7 @@ export function ModTile({ mod }: { readonly mod: ModSummary }) {
   return (
     <a href={modUrl(mod.modId)} className="card card-link flex h-full flex-col overflow-hidden p-0">
       <div className="h-28 shrink-0 overflow-hidden">
-        <ModBanner src={mod.banner} name={mod.name} fallback="pattern" />
+        <ModBanner src={mod.banner} name={mod.name} fallback="pattern" small />
       </div>
       <div className="flex flex-1 flex-col gap-1.5 px-4 pb-4">
         <ModIcon src={mod.icon} name={mod.name} size={52} className="relative -mt-7 border-[3px] border-surface shadow-hair" />

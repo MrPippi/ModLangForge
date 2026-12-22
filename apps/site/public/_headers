@@ -16,3 +16,17 @@
 
 /api/v1/modpacks/*
   Cache-Control: public, max-age=300
+
+# 檔名含內容雜湊，內容改變時網址也會變
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# 檔名固定：一天內直接用快取；之後七天內先顯示舊圖並在背景更新，下次才看到新圖
+/mod-icons/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/mod-banners/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/brand/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800

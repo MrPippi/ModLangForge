@@ -4,6 +4,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import MobileNav from '../components/MobileNav.astro';
 import { SITE_NAME } from '../lib/config';
+import { type JsonLd, serializeJsonLd } from '../lib/jsonLd';
 import { t } from '../i18n/zh-TW';
 
 interface Props {
@@ -12,9 +13,11 @@ interface Props {
   noindex?: boolean;
   /** 首頁有自己的大搜尋框，頁首不顯示搜尋 */
   hideHeaderSearch?: boolean;
+  /** 結構化資料（schema.org） */
+  jsonLd?: JsonLd;
 }
 
-const { title, description, noindex = false, hideHeaderSearch = false } = Astro.props;
+const { title, description, noindex = false, hideHeaderSearch = false, jsonLd } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL('/brand/icon-512.png', Astro.site);
 ---
@@ -44,6 +47,8 @@ const ogImage = new URL('/brand/icon-512.png', Astro.site);
     <meta property="og:image:height" content="512" />
     <meta name="twitter:card" content="summary" />
     {noindex && <meta name="robots" content="noindex" />}
+    {/* JSON 資料區塊不會被執行，不受 CSP script-src 限制 */}
+    {jsonLd && <script is:inline type="application/ld+json" set:html={serializeJsonLd(jsonLd)} />}
     <script is:inline>
       try {
         const saved = localStorage.getItem('mlf-theme');

@@ -11,7 +11,8 @@ import { hasModpackResourcePack, type SiteModpack, toModpackSummary } from '../.
 import { modpackDisplayName } from '../../lib/modpackSummary';
 import { formatDate, LOADER_LABELS } from '../../lib/format';
 import { packHue } from '../../components/packHue';
-import { SITE_SHORT_NAME } from '../../lib/config';
+import { modpackUrl, SITE_SHORT_NAME } from '../../lib/config';
+import { breadcrumbJsonLd } from '../../lib/jsonLd';
 import { t } from '../../i18n/zh-TW';
 
 export const getStaticPaths = (async () => {
@@ -37,6 +38,7 @@ const LINK_LABELS: Record<string, string> = { modrinth: 'Modrinth', curseforge: 
 const linkEntries = Object.entries(meta.links).filter((entry): entry is [string, string] => typeof entry[1] === 'string');
 const external = 'link inline-flex items-center gap-1';
 const hue = packHue(meta.id);
+const breadcrumbs = breadcrumbJsonLd(Astro.site!, [{ name: t.modpacks.title, path: '/modpacks/' }, { name: meta.name, path: modpackUrl(meta.id) }]);
 const tileStyle = `background-image:linear-gradient(135deg,hsl(${hue} 45% 52%),hsl(${(hue + 30) % 360} 40% 28%))`;
 const includedPercent = summary.totalMods > 0 ? Math.min(100, (summary.includedMods / summary.totalMods) * 100) : 0;
 const ownTextLines = [
@@ -46,7 +48,7 @@ const ownTextLines = [
 if (ownTextLines.length === 0) ownTextLines.push(t.modpacks.noKubejs);
 ---
 
-<BaseLayout title={`${name} 繁體中文翻譯下載 | ${SITE_SHORT_NAME}`} description={`${name} 整合包的繁體中文資源包，${includedLabel}。${meta.summary}`}>
+<BaseLayout title={`${name} 繁體中文翻譯下載 | ${SITE_SHORT_NAME}`} description={`${name} 整合包的繁體中文資源包，${includedLabel}。${meta.summary}`} jsonLd={breadcrumbs}>
   <article>
     <nav aria-label={t.modPage.breadcrumb} class="mb-2 text-sm">
       <ol class="flex flex-wrap items-center gap-1 text-muted">

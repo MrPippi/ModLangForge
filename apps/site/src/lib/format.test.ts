@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { displayName, downloadsLabel, downloadsValue, formatDate, formatDownloads, formatPercent, formatSourceVersion, formatLoaders, modPageDescription, modPageTitle, builtinPageTitle, stripColorCodes } from './format';
+import { displayName, downloadsLabel, downloadsValue, formatDate, formatDownloads, formatPercent, formatSourceVersion, formatLoaders, modPageDescription, modPageTitle, builtinPageTitle, builtinPageDescription, stripColorCodes } from './format';
 
 describe('format helpers', () => {
   it('builds display name with optional Chinese name', () => {
@@ -10,7 +10,16 @@ describe('format helpers', () => {
   it('builds SEO title and description', () => {
     expect(modPageTitle({ name: 'Create' })).toBe('Create 繁體中文翻譯下載 | ModLangForge');
     expect(modPageDescription({ name: 'JEI', summary: '查配方。', mcVersions: ['1.20.1', '1.21.1'] }, 50))
-      .toBe('JEI 繁體中文語言包，完成度 50%，支援 Minecraft 1.20.1、1.21.1。查配方。');
+      .toBe('JEI 繁體中文語言包，完成度 50%，支援 Minecraft 1.20.1–1.21.1。查配方。');
+  });
+
+  it('keeps descriptions within 160 characters', () => {
+    const meta = { name: 'JEI', summary: '查'.repeat(300), mcVersions: ['1.18.2', '1.19.2', '1.20.1', '1.21.1'] };
+    for (const text of [modPageDescription(meta, 50), builtinPageDescription(meta)]) {
+      expect([...text]).toHaveLength(160);
+      expect(text.endsWith('…')).toBe(true);
+      expect(text).toContain('Minecraft 1.18.2–1.21.1');
+    }
   });
 
   it('builds built-in page title without implying a download', () => {

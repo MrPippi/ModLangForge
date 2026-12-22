@@ -9,6 +9,7 @@ import SearchBox from '../islands/SearchBox';
 import { byUpdatedDesc, getAllSummaries, getCatalog, toSummary } from '../lib/data';
 import { githubRequestUrl, modUrl, SITE_NAME } from '../lib/config';
 import { formatDate, LOADER_LABELS } from '../lib/format';
+import { websiteJsonLd } from '../lib/jsonLd';
 import { sortVersions, versionRange } from '../islands/pickVersion';
 import { t } from '../i18n/zh-TW';
 
@@ -42,7 +43,7 @@ const stats = [
 ];
 ---
 
-<BaseLayout title={`${SITE_NAME}｜${t.site.tagline}`} description={t.site.description} hideHeaderSearch>
+<BaseLayout title={`${SITE_NAME}｜${t.site.tagline}`} description={t.site.description} hideHeaderSearch jsonLd={websiteJsonLd(Astro.site!)}>
   <section class="bleed hero-glow -mt-8 pt-12 pb-9 text-center">
     <p class="eyebrow">{t.home.eyebrow}</p>
     <h1 class="mx-auto mt-2.5 max-w-[16em] text-[clamp(1.875rem,5.4vw,3.25rem)] leading-tight font-black text-balance">{t.site.tagline}</h1>

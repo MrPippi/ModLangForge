@@ -244,3 +244,43 @@ test.describe('changelog', () => {
     await expect(page.getByText('翻譯更新').first()).toBeVisible();
   });
 });
+
+test('structured data matches the breadcrumbs and passes CSP', async ({ page }) => {
+  const violations: string[] = [];
+  page.on('console', (msg) => {
+    if (/Content Security Policy/i.test(msg.text())) violations.push(msg.text());
+  });
+  for (const [url, type] of [['/', 'WebSite'], ['/mods/create/', 'BreadcrumbList'], ['/modpacks/example-pack/', 'BreadcrumbList']] as const) {
+    await gotoHydrated(page, url);
+    const raw = await page.locator('script[type="application/ld+json"]').textContent();
+    expect(JSON.parse(raw ?? '{}')['@type']).toBe(type);
+  }
+  expect(violations).toEqual([]);
+});
+
+test('dialog locks background scroll and restores focus to its opener', async ({ page }) => {
+  await gotoHydrated(page, '/mods/create/');
+  const opener = page.getByRole('button', { name: '搜尋這個模組的所有文字' });
+  const overflow = () => page.evaluate(() => getComputedStyle(document.documentElement).overflowY);
+  for (let round = 0; round < 2; round += 1) {
+    await opener.click();
+    await expect(page.getByRole('textbox', { name: '搜尋文字' })).toBeFocused();
+    expect(await overflow()).toBe('hidden');
+    await page.keyboard.press('Escape');
+    await expect(opener).toBeFocused();
+    expect(await overflow()).not.toBe('hidden');
+  }
+});
+
+test('mobile: anchors clear the header and the more menu closes when focus leaves', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 740 });
+  await gotoHydrated(page, '/about/#takedown');
+  const header = await page.locator('header').boundingBox();
+  await expect.poll(async () => (await page.locator('#takedown').boundingBox())?.y ?? 0).toBeGreaterThanOrEqual(header?.height ?? 0);
+
+  const more = page.locator('#mobile-more');
+  await more.locator('summary').click();
+  await expect(more).toHaveAttribute('open', '');
+  await page.getByRole('link', { name: '跳到主要內容' }).focus();
+  await expect(more).not.toHaveAttribute('open', '');
+});

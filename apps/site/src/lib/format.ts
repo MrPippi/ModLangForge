@@ -1,4 +1,5 @@
 import type { CatalogMod, SourceVersion } from '@mlf/core/catalog';
+import { versionRange } from '../islands/pickVersion';
 import { SITE_SHORT_NAME } from './config';
 import type { SummaryStatus } from './summary';
 
@@ -37,12 +38,20 @@ export function builtinPageTitle(meta: Pick<CatalogMod, 'name' | 'nameZh'>): str
   return `${displayName(meta)} 已內建繁體中文 | ${SITE_SHORT_NAME}`;
 }
 
+/** 搜尋結果大約只顯示這麼長的摘要 */
+const DESCRIPTION_MAX = 160;
+
+function clampDescription(text: string): string {
+  const chars = [...text];
+  return chars.length <= DESCRIPTION_MAX ? text : `${chars.slice(0, DESCRIPTION_MAX - 1).join('')}…`;
+}
+
 export function modPageDescription(meta: Pick<CatalogMod, 'name' | 'nameZh' | 'summary' | 'mcVersions'>, percent: number): string {
-  return `${displayName(meta)} 繁體中文語言包，完成度 ${percent}%，支援 Minecraft ${meta.mcVersions.join('、')}。${meta.summary}`;
+  return clampDescription(`${displayName(meta)} 繁體中文語言包，完成度 ${percent}%，支援 Minecraft ${versionRange(meta.mcVersions)}。${meta.summary}`);
 }
 
 export function builtinPageDescription(meta: Pick<CatalogMod, 'name' | 'nameZh' | 'summary' | 'mcVersions'>): string {
-  return `${displayName(meta)} 本身已內建完整繁體中文，支援 Minecraft ${meta.mcVersions.join('、')}。${meta.summary}`;
+  return clampDescription(`${displayName(meta)} 本身已內建完整繁體中文，支援 Minecraft ${versionRange(meta.mcVersions)}。${meta.summary}`);
 }
 
 export function formatDate(iso: string): string {

@@ -13,7 +13,11 @@ export default defineConfig({
   site: SITE_URL,
   trailingSlash: 'ignore',
   build: { format: 'directory' },
-  integrations: [react(), sitemap({ filter: (page) => isSitemapPage(page) })],
+  integrations: [
+    // React 18 的串流輸出會在 2048 位元組邊界插入 NUL 字元（曾出現在 /mods 的「翻譯完成度」標籤），改用一次輸出
+    react({ experimentalDisableStreaming: true }),
+    sitemap({ filter: (page) => isSitemapPage(page) }),
+  ],
   vite: { plugins: [tailwindcss()] },
   security: {
     // 以雜湊放行 Astro 產生的內嵌腳本；Pagefind 需要 wasm-unsafe-eval，React 的 style 屬性需要 style-src-attr；Turnstile 需放行 challenges.cloudflare.com

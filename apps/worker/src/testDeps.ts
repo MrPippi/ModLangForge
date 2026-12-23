@@ -10,6 +10,7 @@ export function testDeps(over: Partial<AppDeps> = {}): AppDeps {
     repos: createD1Repos,
     verifyTurnstile: async () => true,
     loadMod: async (_env, id) => (id === 'create' ? TEST_MOD : null),
+    loadProjects: async () => ({ modrinth: { create: 'create' }, curseforge: { create: 'create' } }),
     now: () => TEST_NOW,
     fetch: async (input) => { throw new Error(`unexpected outbound fetch: ${String(input)}`); },
     ...over,

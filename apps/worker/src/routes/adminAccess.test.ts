@@ -32,6 +32,7 @@ const ADMIN_ENDPOINTS: readonly Endpoint[] = [
   { method: 'GET', route: '/api/v1/admin/publish', path: '/api/v1/admin/publish', minRole: 'admin' },
   { method: 'POST', route: '/api/v1/admin/publish', path: '/api/v1/admin/publish', body: {}, minRole: 'admin' },
   { method: 'DELETE', route: '/api/v1/admin/mods/status-changes/:id', path: '/api/v1/admin/mods/status-changes/999', minRole: 'reviewer' },
+  { method: 'POST', route: '/api/v1/admin/requests/:id/status', path: '/api/v1/admin/requests/999/status', body: { status: 'hidden' }, minRole: 'admin' },
 ];
 
 let db: D1Database;

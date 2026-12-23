@@ -1,3 +1,4 @@
+import type { ProjectRef, RequestStatus } from '@mlf/core/request';
 import type { LoginProvider, Role, SuggestionStatus } from '@mlf/core/review';
 import type { ReviewRepo } from './reviewTypes';
 
@@ -87,7 +88,30 @@ export interface ReviewScopeRepo {
   replace(userId: number, modIds: readonly string[], now: string): Promise<void>;
 }
 
+export interface ModRequest extends ProjectRef {
+  readonly id: number;
+  readonly name: string;
+  readonly createdAt: string;
+  readonly votes: number;
+  /** 目前使用者是否投過票；未登入一律 false */
+  readonly voted: boolean;
+}
+export interface NewRequest extends ProjectRef { readonly name: string; readonly userId: number; readonly now: string }
+export interface RequestRecord { readonly id: number; readonly status: RequestStatus }
+export interface RequestRepo {
+  /** 開放中且至少有一票的許願，票數多的在前 */
+  list(userId: number | null, limit: number): Promise<ModRequest[]>;
+  find(ref: ProjectRef): Promise<RequestRecord | null>;
+  /** 新增許願並投一票；已存在時只投票，隱藏中的不投票 */
+  createWithVote(r: NewRequest): Promise<RequestRecord>;
+  /** 許願不存在或已隱藏時回傳 false；重複投票不會多算 */
+  vote(id: number, userId: number, now: string): Promise<boolean>;
+  unvote(id: number, userId: number): Promise<boolean>;
+  setStatus(id: number, status: RequestStatus): Promise<boolean>;
+}
+
 export interface Repos {
+  readonly requests: RequestRepo;
   readonly suggestions: SuggestionRepo;
   readonly blocks: BlockRepo;
   readonly users: UserRepo;

@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
-  curseforgeSlug, includedModIds, platformModpackUrl, platformModUrl, resolvedModpackModSchema, resolveModpackMods, type CatalogModLinks,
-} from './index';
+  curseforgeSlug, includedModIds, platformModpackUrl, platformModUrl, resolvedModpackModSchema, resolveModpackMods, type CatalogModLinks, projectIndex } from './index';
 
 const catalog: CatalogModLinks[] = [
   { modId: 'create', links: { modrinth: 'https://modrinth.com/mod/create', curseforge: 'https://www.curseforge.com/minecraft/mc-mods/create' } },
@@ -105,5 +104,14 @@ describe('platform urls', () => {
     expect(platformModUrl({ platform: 'curseforge', slug: 'jei' })).toBe('https://www.curseforge.com/minecraft/mc-mods/jei');
     expect(platformModpackUrl('modrinth', 'example-pack')).toBe('https://modrinth.com/modpack/example-pack');
     expect(platformModpackUrl('curseforge', 'example-pack')).toBe('https://www.curseforge.com/minecraft/modpacks/example-pack');
+  });
+});
+
+describe('projectIndex', () => {
+  it('maps lower-case slugs of both platforms to mod ids', () => {
+    expect(projectIndex([
+      { modId: 'b', links: { modrinth: 'https://modrinth.com/mod/Shared' } },
+      { modId: 'a', links: { modrinth: 'https://modrinth.com/mod/shared', curseforge: 'https://www.curseforge.com/minecraft/mc-mods/a-mod' } },
+    ])).toEqual({ modrinth: { shared: 'a' }, curseforge: { 'a-mod': 'a' } });
   });
 });

@@ -20,6 +20,8 @@ export interface ModApplyResult {
   readonly results: ChangeResult[];
   readonly appliedCount: number;
   readonly credits: (string | null)[];
+  /** 這次寫入的翻譯狀態；沒有變更時為 null */
+  readonly status: StatusChange['status'] | null;
 }
 
 type Json = Record<string, unknown>;
@@ -52,12 +54,19 @@ function buildZh(en: ParsedLang, zh: ParsedLang, overrides: ReadonlyMap<string, 
   return serializeLang([...ordered, ...extras], 'json');
 }
 
-function updateMeta(meta: Json, credits: readonly (string | null)[], status: StatusChange | null, today: string): Json {
+/** 維護者指定的狀態優先；否則機器翻譯的模組有建議套用後，就算有人校對過一部分 */
+function nextStatus(meta: Json, requested: StatusChange | null, appliedCount: number): StatusChange['status'] | null {
+  if (requested) return requested.status;
+  const current = isRecord(meta.translation) ? meta.translation.status : undefined;
+  return appliedCount > 0 && current === 'machine' ? 'partial' : null;
+}
+
+function updateMeta(meta: Json, credits: readonly (string | null)[], status: StatusChange['status'] | null, today: string): Json {
   const translation = isRecord(meta.translation) ? meta.translation : {};
   const existing = Array.isArray(translation.contributors) ? translation.contributors.filter((x): x is string => typeof x === 'string') : [];
   return {
     ...meta,
-    translation: { ...translation, ...(status ? { status: status.status } : {}), contributors: mergeContributors(existing, credits) },
+    translation: { ...translation, ...(status ? { status } : {}), contributors: mergeContributors(existing, credits) },
     updatedAt: today,
   };
 }
@@ -71,10 +80,11 @@ export function applyToMod(input: ModApplyInput): ModApplyResult {
   const { en, zh, meta } = parseFiles(input.modId, input.files);
   const results = input.changes.map((c) => ({ id: c.id, outcome: outcomeFor(c, en, zh) }));
   const applied = input.changes.filter((_, i) => results[i]?.outcome === 'applied');
-  if (applied.length === 0 && !input.status) return { files: [], results, appliedCount: 0, credits: [] };
+  if (applied.length === 0 && !input.status) return { files: [], results, appliedCount: 0, credits: [], status: null };
 
   const credits = applied.map((c) => c.creditName);
-  const newMeta = updateMeta(meta, credits, input.status, input.today);
+  const status = nextStatus(meta, input.status, applied.length);
+  const newMeta = updateMeta(meta, credits, status, input.today);
   const zhText = applied.length > 0 ? buildZh(en, zh, new Map(applied.map((c) => [c.key, c.proposed]))) : input.files.zh;
   assertValid(input.modId, newMeta, en, zhText);
   const dir = `data/mods/${input.modId}`;
@@ -85,5 +95,5 @@ export function applyToMod(input: ModApplyInput): ModApplyResult {
   ];
   // 內容與原文相同的檔案不輸出，避免空 commit
   const files: PublishFile[] = candidates.filter((f) => f.content !== f.before).map(({ path, content }) => ({ path, content }));
-  return { files, results, appliedCount: applied.length, credits };
+  return { files, results, appliedCount: applied.length, credits, status };
 }

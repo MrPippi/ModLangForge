@@ -24,7 +24,6 @@ export interface PlanInput {
 interface ModPlan {
   readonly modId: string;
   readonly result: ModApplyResult;
-  readonly status: StatusChange | null;
   readonly statusIds: number[];
 }
 
@@ -37,12 +36,11 @@ function planMod(modId: string, input: PlanInput, winners: readonly ApprovedChan
   const changes = winners.filter((c) => c.modId === modId);
   if (!files) {
     const results = changes.map((c) => ({ id: c.id, outcome: 'conflict' as const }));
-    return { modId, result: { files: [], results, appliedCount: 0, credits: [] }, status: null, statusIds: [] };
+    return { modId, result: { files: [], results, appliedCount: 0, credits: [], status: null }, statusIds: [] };
   }
   const statuses = input.statusChanges.filter((s) => s.modId === modId);
-  const status = latestStatus(statuses);
-  const result = applyToMod({ modId, files, changes, status, today: input.today });
-  return { modId, result, status, statusIds: statuses.map((s) => s.id) };
+  const result = applyToMod({ modId, files, changes, status: latestStatus(statuses), today: input.today });
+  return { modId, result, statusIds: statuses.map((s) => s.id) };
 }
 
 /** 純函式：由 repo 檔案原文與待發佈變更產生要寫入的檔案、每條建議的結果與 commit 訊息 */
@@ -52,7 +50,7 @@ export function planPublish(input: PlanInput): PublishPlan {
   const mods = modIds.map((modId) => planMod(modId, input, winners));
   const message = buildCommitMessage({
     perMod: mods.filter((m) => m.result.appliedCount > 0).map((m) => ({ modId: m.modId, count: m.result.appliedCount })),
-    statuses: mods.flatMap((m) => (m.status ? [{ modId: m.modId, status: m.status.status }] : [])),
+    statuses: mods.flatMap((m) => (m.result.status ? [{ modId: m.modId, status: m.result.status }] : [])),
     contributors: mergeContributors([], mods.flatMap((m) => m.result.credits)),
   });
   return {

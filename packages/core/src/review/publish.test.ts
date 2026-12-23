@@ -95,11 +95,21 @@ describe('applyToMod', () => {
     expect(byPath(out, 'zh_tw.json')).toBe('{\n  "b": "香蕉",\n  "10": "十",\n  "a": "紅蘋果"\n}\n');
     const meta = JSON.parse(byPath(out, 'mod.json') ?? '{}');
     expect(meta.translation.contributors).toEqual(['原譯者', 'Alice']);
-    expect(meta.translation.status).toBe('machine');
+    expect(meta.translation.status).toBe('partial');
     expect(meta.updatedAt).toBe(TODAY);
     expect(meta.sourceVersions).toEqual(META.sourceVersions);
     expect(Object.keys(meta)).toEqual(Object.keys(META));
   });
+
+  it.each([['partial', null, 'partial'], ['reviewed', null, 'reviewed'], ['machine', status(), 'reviewed']] as const)(
+    'turns only machine translations into partial: %s with request %o becomes %s',
+    (current, requested, expected) => {
+      const meta = JSON.stringify({ ...META, translation: { ...META.translation, status: current } });
+      const out = applyToMod({ modId: 'create', files: files({ meta }), changes: [change()], status: requested, today: TODAY });
+      expect(JSON.parse(byPath(out, 'mod.json') ?? '{}').translation.status).toBe(expected);
+      expect(out.status).toBe(expected === current ? null : expected);
+    },
+  );
 
   it('marks a conflict when the repo value differs from base_target', () => {
     const out = applyToMod({ modId: 'create', files: files(), changes: [change({ key: 'a', baseTarget: '舊蘋果' })], status: null, today: TODAY });
@@ -157,6 +167,12 @@ describe('planPublish', () => {
     expect(plan.message).toContain('Mods: create (1)');
     expect(plan.message).toContain('Status: create -> partial');
     expect(plan.message).toContain('Contributors: Alice');
+  });
+
+  it('mentions the automatic status change in the message only when something was applied', () => {
+    const input = { mods: { create: files() }, statusChanges: [], today: TODAY };
+    expect(planPublish({ ...input, changes: [change()] }).message).toContain('Status: create -> partial');
+    expect(planPublish({ ...input, changes: [change({ baseTarget: 'x' })] }).message).not.toContain('Status:');
   });
 
   it('produces no files when nothing applies', () => {

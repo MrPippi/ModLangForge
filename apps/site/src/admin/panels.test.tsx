@@ -39,7 +39,7 @@ describe('PublishPanel', () => {
     const fetchImpl = routeFetch({ 'GET /api/v1/admin/publish': () => ({ approved: 0, mods: [], statusChanges }) });
     render(<PublishPanel api={createAdminApi(fetchImpl as never)} />);
     const items = await screen.findAllByRole('listitem');
-    expect(items.map((li) => li.querySelector('span')?.textContent)).toEqual(['create改為已校對', 'jei改為部分完成']);
+    expect(items.map((li) => li.querySelector('span')?.textContent)).toEqual(['create改為已校對', 'jei改為部分校對']);
   });
 
   it('withdraws a pending status change and reloads the summary', async () => {

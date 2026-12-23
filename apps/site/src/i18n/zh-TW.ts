@@ -242,7 +242,7 @@ export const t = {
   pack: {
     title: '合併資源包',
     description: '勾選的模組會合併成一個資源包，放進 resourcepacks 資料夾即可。',
-    empty: '合併資源包是空的，選擇上面的 mods 資料夾，或到模組頁按「加入合併資源包」。',
+    empty: '合併資源包是空的，選擇上面的 mods 資料夾，或到模組目錄按「＋」加入。',
     browse: '瀏覽模組',
     remove: '移除',
     clear: '清空',
@@ -262,6 +262,14 @@ export const t = {
     yes: '是',
     no: '否',
     addMore: '繼續加入模組',
+  },
+  quickAdd: {
+    button: (name: string) => `把 ${name} 加入合併資源包`,
+    modpackTitle: '還裝了其他模組？',
+    modpackLead: '把這個整合包已收錄的模組加入合併資源包，和你另外裝的模組合成一個。',
+    ownTextNote: '整合包自己的文字和 FTB 任務不包含在內，仍要用上面的按鈕下載。',
+    added: (n: number) => `已把 ${n} 個模組加入合併資源包。`,
+    openPack: '前往合併資源包',
   },
   updates: {
     title: '下載過的資源包有新翻譯',

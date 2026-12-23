@@ -251,6 +251,10 @@
   .card-link {
     @apply transition-[transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:shadow-raise;
   }
+  /* 卡片標題的連結：可點範圍撐滿整張 .card（外層要有 relative），卡片內其他按鈕用 z-1 疊在上面 */
+  .card-hit {
+    @apply after:absolute after:inset-0 after:rounded-xl focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-offset-2 focus-visible:after:outline-primary;
+  }
   .link {
     @apply cursor-pointer font-medium text-link underline decoration-[1.5px] underline-offset-4 hover:decoration-transparent;
   }

@@ -8,6 +8,7 @@ import { ALL, filterMods, isFiltering, type ModFilter, NO_FILTER, SORT_KEYS, typ
 import { rememberGameVersion } from './gameVersion';
 import { CatalogFilters } from './CatalogFilters';
 import { sortVersions } from './pickVersion';
+import { useCartSync } from './cartStore';
 import { useCatalogIndex } from './useCatalogIndex';
 import { useHydrated } from './useHydrated';
 import { useIncrementalList } from './useIncrementalList';
@@ -36,6 +37,7 @@ function LoadState({ kind, onRetry }: { readonly kind: 'loading' | 'error'; read
 export default function ModsBrowser({ initial, total }: { readonly initial: readonly ModSummary[]; readonly total: number }) {
   const { state, retry } = useCatalogIndex();
   const hydrated = useHydrated();
+  useCartSync();
   const [view, setView] = useViewMode();
   const statusRef = useRef<HTMLSpanElement>(null);
   // 網址上的條件要等目錄載入完才影響畫面，所以首次渲染仍與伺服器輸出一致

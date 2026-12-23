@@ -88,6 +88,25 @@ test('catalog finds mods by Chinese nickname and restores the filters on back', 
   await expect(items.first()).toContainText('Create');
 });
 
+test('mods are added to the merged pack from the catalog and a modpack page', async ({ page }) => {
+  await gotoHydrated(page, '/mods/');
+  const item = page.getByRole('list', { name: '模組清單' }).getByRole('listitem').first();
+  const add = item.getByRole('button', { name: /加入合併資源包/ });
+  await add.click();
+  await expect(add).toHaveAttribute('aria-pressed', 'true');
+  await expect(page).toHaveURL(/\/mods\/$/);
+  await add.click();
+  await expect(add).toHaveAttribute('aria-pressed', 'false');
+  // 卡片其他地方仍會進模組頁
+  await item.click({ position: { x: 20, y: 20 } });
+  await expect(page).toHaveURL(/\/mods\/[^/]+\/$/);
+
+  await gotoHydrated(page, '/modpacks/example-pack/');
+  await page.getByRole('button', { name: /^把 \d+ 個加入合併資源包$/ }).click();
+  await page.getByRole('link', { name: '前往合併資源包' }).click();
+  await expect(page.getByRole('heading', { name: /已選/ }).first()).toBeVisible();
+});
+
 test('the chosen Minecraft version carries over to other mods, and downloading shows how to install', async ({ page }) => {
   await gotoHydrated(page, '/mods/create/');
   await page.getByLabel('Minecraft 版本').selectOption('1.20.1');

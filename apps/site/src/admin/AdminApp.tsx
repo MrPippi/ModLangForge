@@ -5,6 +5,7 @@ import { createAdminApi, type Role } from './adminApi';
 import BlocksPanel from './BlocksPanel';
 import DirectEditor from './DirectEditor';
 import PublishPanel from './PublishPanel';
+import RequestsPanel from './RequestsPanel';
 import ReviewQueue from './ReviewQueue';
 import { s } from './strings';
 import UsersPanel from './UsersPanel';
@@ -14,6 +15,7 @@ const TABS: readonly { readonly id: Tab; readonly adminOnly: boolean }[] = [
   { id: 'review', adminOnly: false },
   { id: 'edit', adminOnly: false },
   { id: 'publish', adminOnly: true },
+  { id: 'requests', adminOnly: true },
   { id: 'users', adminOnly: true },
   { id: 'blocks', adminOnly: true },
 ];
@@ -73,6 +75,7 @@ export default function AdminApp({ fetchImpl = fetch }: { readonly fetchImpl?: F
         {tab === 'edit' && <DirectEditor api={api} fetchImpl={fetchImpl} />}
         {tab === 'publish' && isAdmin && <PublishPanel api={api} />}
         {tab === 'users' && isAdmin && <UsersPanel api={api} fetchImpl={fetchImpl} selfId={me.user.id} />}
+        {tab === 'requests' && isAdmin && <RequestsPanel api={api} />}
         {tab === 'blocks' && isAdmin && <BlocksPanel api={api} />}
       </div>
     </Shell>

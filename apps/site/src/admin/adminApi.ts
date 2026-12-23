@@ -1,3 +1,4 @@
+import type { RequestPlatform, RequestStatus } from '@mlf/core/request';
 import { apiGet, apiSend, type ApiResult, type FetchLike } from '../islands/api';
 import { PUBLISH_TIMEOUT_MS } from '../lib/config';
 
@@ -36,6 +37,15 @@ export interface BlockRecord {
   readonly subject: string;
   readonly reason: string | null;
   readonly createdAt: string;
+}
+
+export interface AdminRequest {
+  readonly id: number;
+  readonly platform: RequestPlatform;
+  readonly slug: string;
+  readonly name: string;
+  readonly votes: number;
+  readonly status: RequestStatus;
 }
 
 export interface PendingStatusChange {
@@ -82,6 +92,9 @@ export function createAdminApi(fetchImpl: FetchLike = fetch) {
     setReviewMods: (id: number, modIds: readonly string[]) =>
       apiSend<{ id: number; reviewMods: string[] }>(`/api/v1/admin/users/${id}/review-mods`, 'POST', { modIds }, fetchImpl),
     setBanned: (id: number, banned: boolean) => apiSend<{ id: number; banned: boolean }>(`/api/v1/admin/users/${id}/ban`, 'POST', { banned }, fetchImpl),
+    listRequests: () => apiGet<{ requests: AdminRequest[] }>('/api/v1/admin/requests', fetchImpl),
+    setRequestStatus: (id: number, status: RequestStatus) =>
+      apiSend<{ status: RequestStatus }>(`/api/v1/admin/requests/${id}/status`, 'POST', { status }, fetchImpl),
     listBlocks: () => apiGet<{ blocks: BlockRecord[] }>('/api/v1/admin/blocks', fetchImpl),
     addBlock: (subject: string, reason?: string) =>
       apiSend<{ subject: string }>('/api/v1/admin/blocks', 'POST', reason ? { subject, reason } : { subject }, fetchImpl),

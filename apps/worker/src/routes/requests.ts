@@ -101,5 +101,7 @@ export function registerRequestRoutes(app: Hono<AppEnv>, deps: AppDeps): void {
   app.put('/api/v1/requests/:id/vote', requireWrite, requireLogin, (c) => handleVote(c, deps, true));
   app.delete('/api/v1/requests/:id/vote', requireWrite, requireLogin, (c) => handleVote(c, deps, false));
   app.all('/api/v1/requests/:id/vote', methodNotAllowed(['PUT', 'DELETE']));
+  app.get('/api/v1/admin/requests', requirePermission('manage'), async (c) =>
+    ok(c, { requests: await c.get('repos').requests.listAll(REQUEST_LIMITS.adminListSize) }));
   app.post('/api/v1/admin/requests/:id/status', requireWrite, requirePermission('manage'), limitBody, (c) => handleStatus(c));
 }

@@ -1,6 +1,7 @@
 import { execFileSync } from 'node:child_process';
 import { join } from 'node:path';
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test } from '@playwright/test';
+import { testLogin } from './helpers';
 
 const WRANGLER_BIN = join(process.cwd(), 'node_modules', 'wrangler', 'bin', 'wrangler.js');
 // 只有假 playerdb 認得這個名稱；真服務會回 400 invalid_username
@@ -9,20 +10,6 @@ const E2E_MC_UUID = '0123456789abcdef0123456789abcdef';
 
 function d1(sql: string): void {
   execFileSync(process.execPath, [WRANGLER_BIN, 'd1', 'execute', 'DB', '--local', '--command', sql], { stdio: 'pipe' });
-}
-
-async function testLogin(page: Page, providerUserId: string, displayName: string): Promise<void> {
-  const status = await page.evaluate(async ({ id, name }) => {
-    const me = await fetch('/api/v1/me');
-    const { data } = (await me.json()) as { data: { csrfToken: string } };
-    const res = await fetch('/api/v1/auth/test-login', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'X-CSRF-Token': data.csrfToken },
-      body: JSON.stringify({ provider: 'discord', providerUserId: id, username: id, displayName: name }),
-    });
-    return res.status;
-  }, { id: providerUserId, name: displayName });
-  expect(status).toBe(200);
 }
 
 test('a contributor edits the profile and appears on the contributor pages', async ({ page }) => {

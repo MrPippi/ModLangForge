@@ -96,11 +96,14 @@ export interface ModRequest extends ProjectRef {
   /** 目前使用者是否投過票；未登入一律 false */
   readonly voted: boolean;
 }
+export interface AdminModRequest extends Omit<ModRequest, 'voted'> { readonly status: RequestStatus }
 export interface NewRequest extends ProjectRef { readonly name: string; readonly userId: number; readonly now: string }
 export interface RequestRecord { readonly id: number; readonly status: RequestStatus }
 export interface RequestRepo {
   /** 開放中且至少有一票的許願，票數多的在前 */
   list(userId: number | null, limit: number): Promise<ModRequest[]>;
+  /** 管理用：含已隱藏與沒有票的許願，最新的在前 */
+  listAll(limit: number): Promise<AdminModRequest[]>;
   find(ref: ProjectRef): Promise<RequestRecord | null>;
   /** 新增許願並投一票；已存在時只投票，隱藏中的不投票 */
   createWithVote(r: NewRequest): Promise<RequestRecord>;

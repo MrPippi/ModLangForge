@@ -8,7 +8,7 @@ import { StatusBadge } from '../components/StatusBadge';
 import SearchBox from '../islands/SearchBox';
 import UpdateNotice from '../islands/UpdateNotice';
 import { byUpdatedDesc, getAllSummaries, getCatalog, toSummary } from '../lib/data';
-import { githubRequestUrl, modUrl, SITE_NAME } from '../lib/config';
+import { requestsUrl, modUrl, SITE_NAME } from '../lib/config';
 import { formatDate, LOADER_LABELS } from '../lib/format';
 import { websiteJsonLd } from '../lib/jsonLd';
 import { sortVersions, versionRange } from '../islands/pickVersion';
@@ -195,9 +195,7 @@ const stats = [
       </div>
       <div class="flex flex-wrap gap-2">
         <a class="btn btn-primary" href="/translate/"><Icon name="upload" />{t.home.ctaUpload}</a>
-        <a class="btn btn-secondary" href={githubRequestUrl('')} rel="noopener noreferrer" target="_blank">
-          {t.search.requestCta}<Icon name="external" size={12} /><span class="sr-only">{t.common.newWindow}</span>
-        </a>
+        <a class="btn btn-secondary" href={requestsUrl()}>{t.search.requestCta}</a>
       </div>
     </div>
   </section>

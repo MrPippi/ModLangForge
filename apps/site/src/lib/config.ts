@@ -8,9 +8,9 @@ export const SITE_SHORT_NAME = 'ModLangForge';
 /** Cloudflare Turnstile site key；預設為官方測試金鑰（永遠通過），正式部署需以 PUBLIC_TURNSTILE_SITE_KEY 覆寫 */
 export const TURNSTILE_SITE_KEY = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '1x00000000000000000000AA';
 
-export function githubRequestUrl(query: string): string {
-  const title = encodeURIComponent(`[翻譯需求] ${query}`);
-  return `https://github.com/${REPO}/issues/new?title=${title}&labels=request`;
+/** 許願頁；name 為想要的模組名稱，會帶出到平台搜尋的連結 */
+export function requestsUrl(name = ''): string {
+  return name === '' ? '/requests/' : `/requests/?q=${encodeURIComponent(name)}`;
 }
 
 export function modUrl(modId: string): string {

@@ -1,0 +1,14 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import RequestsPage from '../../requests/RequestsPage';
+import { rs } from '../../requests/strings';
+import { SITE_SHORT_NAME } from '../../lib/config';
+---
+
+<BaseLayout title={`${rs.title} | ${SITE_SHORT_NAME}`} description={rs.description}>
+  <div class="page-head">
+    <h1 class="text-[28px] sm:text-[34px]">{rs.title}</h1>
+    <p>{rs.description}</p>
+  </div>
+  <RequestsPage client:only="react" />
+</BaseLayout>

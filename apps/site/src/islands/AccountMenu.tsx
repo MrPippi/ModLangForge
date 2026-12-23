@@ -5,23 +5,11 @@ import { s as adminStrings } from '../admin/strings';
 import { t } from '../i18n/zh-TW';
 import { ME_CHANGED_EVENT } from '../me/meApi';
 import { apiSend, loadMe, resetMe, type ApiResult, type FetchLike, type Me } from './api';
+import { PROVIDERS, startUrl } from './login';
 import MySuggestions from './MySuggestions';
-
-const PROVIDERS = [
-  { id: 'discord', label: 'Discord' },
-  { id: 'github', label: 'GitHub' },
-] as const;
 
 const ERRORS: Readonly<Record<string, string>> = t.account.errors;
 const LOGOUT_PATH = '/api/v1/auth/logout';
-
-function startUrl(provider: string, link: boolean): string {
-  const url = new URL(window.location.href);
-  url.searchParams.delete('auth_error');
-  const params = new URLSearchParams({ returnTo: `${url.pathname}${url.search}` });
-  if (link) params.set('link', '1');
-  return `/api/v1/auth/${provider}/start?${params.toString()}`;
-}
 
 function removeAuthErrorParam(): void {
   const url = new URL(window.location.href);

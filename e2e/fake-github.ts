@@ -50,6 +50,13 @@ async function handle(req: IncomingMessage, res: ServerResponse): Promise<void> 
     await send(res, await mojang.fetch(url.href, { headers: { 'User-Agent': String(req.headers['user-agent'] ?? '') } }));
     return;
   }
+  // 也扮演 Modrinth（MODRINTH_API_BASE）：只認得 e2e- 開頭的模組，誤連真服務時測試會失敗
+  const project = /^\/v2\/project\/(.+)$/.exec(url.pathname)?.[1];
+  if (project !== undefined) {
+    const found = project.startsWith('e2e-');
+    await send(res, Response.json(found ? { slug: project, title: `E2E Mod ${project}`, project_type: 'mod' } : {}, { status: found ? 200 : 404 }));
+    return;
+  }
   const method = req.method ?? 'GET';
   const body = method === 'GET' || method === 'HEAD' ? undefined : await readBody(req);
   // 轉送全部 header，讓假 GitHub 能檢查 Authorization、Accept 等正式環境細節

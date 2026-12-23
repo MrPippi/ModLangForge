@@ -5,7 +5,7 @@ import { createAdminApi } from '../admin/adminApi';
 import RequestsPanel from '../admin/RequestsPanel';
 import { failure, REVIEWER_ME, routeFetch } from '../admin/testFetch';
 import { resetMe } from '../islands/api';
-import { platformSearchUrl, projectUrl, wantedName, withVote, type ModRequest } from './requestsApi';
+import { platformSearchUrl, prefilledUrl, projectUrl, wantedName, withVote, type ModRequest } from './requestsApi';
 import RequestsPage from './RequestsPage';
 
 const ANON = { user: null, csrfToken: 'csrf' };
@@ -32,6 +32,8 @@ describe('requestsApi helpers', () => {
     expect(platformSearchUrl('modrinth', 'a b&c')).toBe('https://modrinth.com/discover/mods?q=a%20b%26c');
     expect(wantedName('?q=%20Iron%20Chests%20')).toBe('Iron Chests');
     expect(wantedName('')).toBe('');
+    expect(prefilledUrl('?url=https%3A%2F%2Fmodrinth.com%2Fmod%2FAANobbMI')).toBe('https://modrinth.com/mod/AANobbMI');
+    expect(prefilledUrl('?url=https%3A%2F%2Fevil.test%2Fmod%2Fa')).toBe('');
   });
 });
 
@@ -90,6 +92,12 @@ describe('RequestsPage', () => {
     expect(field).toHaveValue('');
     const post = fetchImpl.mock.calls.find(([, i]) => i?.method === 'POST');
     expect(JSON.parse(String(post?.[1]?.body))).toEqual({ url: 'https://modrinth.com/mod/sodium' });
+  });
+
+  it('fills in the address passed from a modpack import', async () => {
+    window.history.replaceState(null, '', '/requests/?url=https%3A%2F%2Fmodrinth.com%2Fmod%2FAANobbMI');
+    render(<RequestsPage fetchImpl={routeFetch({ 'GET /api/v1/requests': () => ({ requests: [] }) })} />);
+    expect(await screen.findByLabelText('模組頁網址')).toHaveValue('https://modrinth.com/mod/AANobbMI');
   });
 
   it('links to the mod page when covered, and keeps the text after an error', async () => {

@@ -1,4 +1,4 @@
-import type { RequestPlatform } from '@mlf/core/request';
+import { parseProjectUrl, type RequestPlatform } from '@mlf/core/request';
 import { apiGet, apiSend, type ApiResult, type FetchLike } from '../islands/api';
 
 export interface ModRequest {
@@ -37,6 +37,12 @@ const NAME_MAX = 100;
 /** ?q= 參數：從搜尋或匯入帶過來的模組名稱 */
 export function wantedName(search: string): string {
   return (new URLSearchParams(search).get('q') ?? '').trim().slice(0, NAME_MAX);
+}
+
+/** ?url= 參數：匯入整合包時帶過來的模組頁網址；不是模組頁時忽略 */
+export function prefilledUrl(search: string): string {
+  const url = new URLSearchParams(search).get('url') ?? '';
+  return parseProjectUrl(url) === null ? '' : url;
 }
 
 export function platformSearchUrl(platform: RequestPlatform, name: string): string {

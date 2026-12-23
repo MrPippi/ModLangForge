@@ -7,4 +7,4 @@ export { findNulBytes } from './nulBytes';
 export { isMissing, parseJsonText } from './fsErrors';
 export { formatModpackIssues, loadAllModpacks, MODPACKS_DIR, type LoadedModpack, type ModpackDataIssue, type ModpackLoadResult } from './loadModpacks';
 export { readExistingModpack, writeModpackFiles } from './modpackStore';
-export { listCurseforgeSlugsIn, listModIdsBySourceIn, listModrinthSlugsIn, listModIdsIn, readTrackingSourceIn } from './modIds';
+export { listCurseforgeSlugsIn, listModIdsBySourceIn, listModrinthSlugsIn, listModIdsIn, readCurseforgeSlugIn, readTrackingSourceIn } from './modIds';

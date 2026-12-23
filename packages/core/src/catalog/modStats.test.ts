@@ -23,6 +23,15 @@ describe('modStats', () => {
     const next = mergeModStats({ version: 2, mods: {} }, { ae2: { downloads: 9, platform: 'curseforge' } }, new Set(['ae2']), '2026-10-17');
     expect(next.mods.ae2).toEqual({ downloads: 9, platform: 'curseforge', fetchedAt: '2026-10-17' });
   });
+  it('records the Modrinth project id and keeps it when a fetch fails', () => {
+    const next = mergeModStats({ version: 2, mods: {} }, { jei: { downloads: 9, platform: 'modrinth', projectId: 'u6dRKJwZ' } }, new Set(['jei']), '2026-10-17');
+    expect(mergeModStats(next, {}, new Set(['jei']), '2026-10-24').mods.jei?.projectId).toBe('u6dRKJwZ');
+    expect(checkModStats({ version: 2, mods: { jei: { downloads: 1, platform: 'modrinth', projectId: 'a/b', fetchedAt: '2026-10-17' } } }, new Set(['jei']))[0]).toContain('專案 ID');
+  });
+  it('keeps a known CurseForge id when new numbers arrive without one', () => {
+    const prev = mergeModStats({ version: 2, mods: {} }, { jei: { downloads: 9, platform: 'modrinth', curseforgeId: 238222 } }, new Set(['jei']), '2026-10-17');
+    expect(mergeModStats(prev, { jei: { downloads: 10, platform: 'modrinth' } }, new Set(['jei']), '2026-10-24').mods.jei).toMatchObject({ downloads: 10, curseforgeId: 238222 });
+  });
   it('drops old values of mods that are no longer tracked or were removed', () => {
     const prev = { version: 2 as const, mods: { create: { downloads: 1, platform: 'modrinth' as const, fetchedAt: '2026-10-10' }, jei: { downloads: 2, platform: 'modrinth' as const, fetchedAt: '2026-10-10' }, gone: { downloads: 3, platform: 'modrinth' as const, fetchedAt: '2026-10-10' } } };
     const next = mergeModStats(prev, {}, new Set(['create']), '2026-10-17');

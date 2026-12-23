@@ -2,10 +2,16 @@ import type { JarIdentity } from '@mlf/core/jar';
 import { PACK_FORMATS } from '@mlf/core/packFormats';
 import type { ModSummary } from '../lib/summary';
 
+/** File，或整合包壓縮檔裡的一個項目（讀取時才解壓縮） */
+export interface ReadableFile {
+  readonly size: number;
+  arrayBuffer(): Promise<ArrayBuffer>;
+}
+
 /** 使用者選的檔案；path 為相對路徑，單獨選檔時就是檔名 */
 export interface PickedFile {
   readonly path: string;
-  readonly file: File;
+  readonly file: ReadableFile;
 }
 
 export interface ScannedJar {
@@ -14,13 +20,21 @@ export interface ScannedJar {
   readonly identity: JarIdentity | null;
 }
 
+export interface MissingMod {
+  readonly name: string;
+  /** 平台上的模組頁；只有從整合包清單讀到的才有 */
+  readonly url: string | null;
+}
+
 export interface ImportResult {
   /** 本站有翻譯，可以加入合併資源包 */
   readonly translated: readonly ModSummary[];
   /** 模組本身已有完整繁中 */
   readonly builtin: readonly ModSummary[];
-  /** 有文字但本站還沒收錄；顯示用名稱 */
-  readonly missing: readonly string[];
+  /** 本站還沒收錄。從模組檔讀到的都有文字；整合包清單看不出有沒有文字 */
+  readonly missing: readonly MissingMod[];
+  /** 整合包清單只有編號、本站找不到的數量；看不出名稱 */
+  readonly unnamed: number;
   /** 沒有文字的模組數量，多半是其他模組要用的程式庫 */
   readonly noText: number;
   /** 讀不出來的檔名 */
@@ -85,19 +99,38 @@ function findMods({ modIds, namespaces }: JarIdentity, catalog: ReadonlyMap<stri
   return declared.length > 0 ? declared : lookup(namespaces);
 }
 
-const byName = (a: string, b: string): number => a.localeCompare(b, 'en', { sensitivity: 'base' });
+const byName = (a: { readonly name: string }, b: { readonly name: string }): number => a.name.localeCompare(b.name, 'en', { sensitivity: 'base' });
+
+/** 依 key 去除重複（保留先出現的）並依名稱排序 */
+function uniqueByName<T extends { readonly name: string }>(items: readonly T[], key: (item: T) => string): T[] {
+  return [...new Map([...items].reverse().map((item) => [key(item), item])).values()].sort(byName);
+}
 
 export function matchMods(scanned: readonly ScannedJar[], mods: readonly ModSummary[]): ImportResult {
   const catalog = new Map(mods.map((m) => [m.modId, m]));
   const read = scanned.flatMap(({ fileName, identity }) => (identity ? [{ fileName, identity, found: findMods(identity, catalog) }] : []));
-  const found = [...new Set(read.flatMap((r) => r.found))].sort((a, b) => byName(a.name, b.name));
+  const found = uniqueByName(read.flatMap((r) => r.found), (m) => m.modId);
   const unmatched = read.filter((r) => r.found.length === 0);
   const withText = unmatched.filter((r) => r.identity.namespaces.length > 0);
   return {
     translated: found.filter((m) => m.status !== 'builtin'),
     builtin: found.filter((m) => m.status === 'builtin'),
-    missing: [...new Set(withText.map((r) => r.identity.name ?? r.fileName))].sort(byName),
+    missing: uniqueByName(withText.map((r) => ({ name: r.identity.name ?? r.fileName, url: null })), (m) => m.name),
+    unnamed: 0,
     noText: unmatched.length - withText.length,
     unreadable: scanned.filter((s) => s.identity === null).map((s) => s.fileName),
+  };
+}
+
+/** 合併兩份結果；同一個模組只列一次，前者優先 */
+export function mergeResults(a: ImportResult, b: ImportResult): ImportResult {
+  const id = (m: ModSummary) => m.modId;
+  return {
+    translated: uniqueByName([...a.translated, ...b.translated], id),
+    builtin: uniqueByName([...a.builtin, ...b.builtin], id),
+    missing: uniqueByName([...a.missing, ...b.missing], (m) => m.name.toLowerCase()),
+    unnamed: a.unnamed + b.unnamed,
+    noText: a.noText + b.noText,
+    unreadable: [...a.unreadable, ...b.unreadable],
   };
 }

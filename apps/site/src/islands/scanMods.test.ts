@@ -2,7 +2,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { makeJar, makeJarFile } from '@mlf/core/test/makeJar';
 import type { ModSummary } from '../lib/summary';
 import { droppedFiles } from './droppedFiles';
-import { guessGameVersion, matchMods, pickJars, scanJars, type ScannedJar } from './scanMods';
+import { guessGameVersion, type ImportResult, matchMods, mergeResults, pickJars, scanJars, type ScannedJar } from './scanMods';
 
 const summary = (modId: string, over: Partial<ModSummary> = {}): ModSummary => ({
   modId, name: modId, nameZh: null, aliases: [], summary: '', mcVersions: ['1.20.1'], loaders: ['forge'],
@@ -47,7 +47,7 @@ describe('matchMods', () => {
     ], catalog);
     expect(result.translated.map((m) => m.modId)).toEqual(['create']);
     expect(result.builtin.map((m) => m.modId)).toEqual(['litematica']);
-    expect(result).toMatchObject({ missing: ['New Mod'], noText: 1, unreadable: ['bad.jar'] });
+    expect(result).toMatchObject({ missing: [{ name: 'New Mod', url: null }], noText: 1, unreadable: ['bad.jar'] });
   });
 
   it('falls back to the language namespace, but trusts a declared id first', () => {
@@ -58,7 +58,19 @@ describe('matchMods', () => {
   it('lists a mod once and names jars without mod information by file', () => {
     const result = matchMods([jar(['create']), jar(['create']), jar([], ['x'])], catalog);
     expect(result.translated).toHaveLength(1);
-    expect(result.missing).toEqual(['unknown.jar']);
+    expect(result.missing).toEqual([{ name: 'unknown.jar', url: null }]);
+  });
+});
+
+describe('mergeResults', () => {
+  it('lists each mod once, keeps the entry with a link and adds the counts', () => {
+    const empty: ImportResult = { translated: [], builtin: [], missing: [], unnamed: 0, noText: 0, unreadable: [] };
+    const merged = mergeResults(
+      { ...empty, translated: [summary('jei')], missing: [{ name: 'New Mod', url: 'https://modrinth.com/mod/x' }] },
+      { ...empty, translated: [summary('create'), summary('jei')], missing: [{ name: 'new mod', url: null }], noText: 2, unreadable: ['bad.jar'] },
+    );
+    expect(merged.translated.map((m) => m.modId)).toEqual(['create', 'jei']);
+    expect(merged).toMatchObject({ missing: [{ name: 'New Mod', url: 'https://modrinth.com/mod/x' }], noText: 2, unreadable: ['bad.jar'] });
   });
 });
 
@@ -90,6 +102,10 @@ describe('droppedFiles', () => {
     const open = vi.spyOn(saves, 'createReader');
     expect(paths(await droppedFiles(drop(dir('/mc', [saves, dir('/mc/mods', [file('/mc/mods/a.jar')])]))))).toEqual(['mc/mods/a.jar']);
     expect(open).not.toHaveBeenCalled();
+  });
+
+  it('accepts packs dropped directly but not archives inside a folder', async () => {
+    expect(paths(await droppedFiles(drop(file('/pack.mrpack'), file('/pack.zip'), file('/a.txt'), dir('/mods', [file('/mods/b.zip'), file('/mods/c.jar')]))))).toEqual(['pack.mrpack', 'pack.zip', 'mods/c.jar']);
   });
 
   it('falls back to plain files', async () => {

@@ -12,6 +12,10 @@ export const modStatsSchema = z.object({
     z.object({
       downloads: z.number().int().min(0),
       platform: statsPlatformSchema,
+      /** Modrinth 專案 ID；整合包清單以它記錄模組 */
+      projectId: z.string().regex(/^[A-Za-z0-9]+$/, { message: '專案 ID 只能有英數字' }).optional(),
+      /** CurseForge 專案編號；整合包清單以它記錄模組 */
+      curseforgeId: z.number().int().positive().optional(),
       fetchedAt: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, { message: '日期格式須為 YYYY-MM-DD' }),
     }),
   ),
@@ -30,6 +34,13 @@ export function checkModStats(raw: unknown, knownModIds: ReadonlySet<string>): r
     .map((id) => `${id}: 不是已收錄的模組`);
 }
 
+export interface FetchedStats {
+  readonly downloads: number;
+  readonly platform: StatsPlatform;
+  readonly projectId?: string;
+  readonly curseforgeId?: number;
+}
+
 export interface DownloadDrop {
   readonly modId: string;
   readonly before: number;
@@ -42,7 +53,7 @@ export interface DownloadDrop {
  */
 export function findDownloadDrops(
   prev: ModStats,
-  fetched: Readonly<Record<string, { readonly downloads: number; readonly platform: StatsPlatform }>>,
+  fetched: Readonly<Record<string, FetchedStats>>,
 ): DownloadDrop[] {
   const ratio = (d: DownloadDrop): number => (d.before - d.after) / d.before;
   return Object.entries(fetched)
@@ -60,15 +71,15 @@ export function findDownloadDrops(
  */
 export function mergeModStats(
   prev: ModStats,
-  fetched: Readonly<Record<string, { readonly downloads: number; readonly platform: StatsPlatform }>>,
+  fetched: Readonly<Record<string, FetchedStats>>,
   linkedModIds: ReadonlySet<string>,
   today: string,
 ): ModStats {
   const merged: Record<string, ModStats['mods'][string]> = Object.fromEntries(
     Object.entries(prev.mods).filter(([id]) => linkedModIds.has(id)),
   );
-  for (const [id, { downloads, platform }] of Object.entries(fetched)) {
-    if (linkedModIds.has(id)) merged[id] = { downloads, platform, fetchedAt: today };
+  for (const [id, { downloads, platform, projectId, curseforgeId = merged[id]?.curseforgeId }] of Object.entries(fetched)) {
+    if (linkedModIds.has(id)) merged[id] = { downloads, platform, ...(projectId ? { projectId } : {}), ...(curseforgeId ? { curseforgeId } : {}), fetchedAt: today };
   }
   const mods = Object.fromEntries(Object.entries(merged).sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0)));
   return { version: 2, mods };

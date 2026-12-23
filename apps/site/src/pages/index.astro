@@ -162,8 +162,13 @@ const stats = [
 
     {toReview.length > 0 && (
       <section aria-labelledby="review-title" class="min-w-0">
-        <h2 id="review-title" class="text-[22px] font-bold">{t.home.review}</h2>
-        <p class="mt-1 text-sm text-muted">{t.home.reviewLead}</p>
+        <div class="flex flex-wrap items-end justify-between gap-2">
+          <div>
+            <h2 id="review-title" class="text-[22px] font-bold">{t.home.review}</h2>
+            <p class="mt-1 text-sm text-muted">{t.home.reviewLead}</p>
+          </div>
+          <a class="link inline-flex min-h-11 items-center gap-1 text-sm" href="/review/">{t.home.reviewAll}<Icon name="arrowRight" size={12} /></a>
+        </div>
         <ul class="mt-4 grid gap-3">
           {toReview.map((mod) => (
             <li>

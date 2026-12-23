@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { BuiltinTag } from '../components/BuiltinTag';
 import { Icon } from '../components/Icon';
 import { t } from '../i18n/zh-TW';
-import { githubRequestUrl } from '../lib/config';
+import { requestsUrl } from '../lib/config';
 import { formatPercent } from '../lib/format';
 import { createSearchClient, type SearchClient, type SearchResult, SearchUnavailableError } from './searchClient';
 
@@ -31,11 +31,7 @@ function EmptyResult({ query }: { readonly query: string }) {
       <p className="mt-1 text-sm text-muted">{t.search.emptyHint}</p>
       <div className="mt-4 flex flex-wrap justify-center gap-3">
         <a className="btn btn-primary" href="/translate/"><Icon name="upload" />{t.search.uploadCta}</a>
-        <a className="btn btn-secondary" href={githubRequestUrl(query)} rel="noopener noreferrer" target="_blank">
-          {t.search.requestCta}
-          <Icon name="external" size={12} />
-          <span className="sr-only">{t.common.newWindow}</span>
-        </a>
+        <a className="btn btn-secondary" href={requestsUrl(query)}>{t.search.requestCta}</a>
       </div>
     </div>
   );

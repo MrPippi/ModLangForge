@@ -5,7 +5,7 @@ export const REQUEST_STATUSES = ['open', 'hidden'] as const;
 export type RequestStatus = (typeof REQUEST_STATUSES)[number];
 
 /** 許願與投票的限制 */
-export const REQUEST_LIMITS = { maxUrl: 300, createPerHour: 20, votesPerHour: 120, listSize: 200 } as const;
+export const REQUEST_LIMITS = { maxUrl: 300, createPerHour: 20, votesPerHour: 120, listSize: 200, adminListSize: 500 } as const;
 
 /** 平台上的一個模組；slug 一律小寫，用來比對是否為同一個 */
 export interface ProjectRef {

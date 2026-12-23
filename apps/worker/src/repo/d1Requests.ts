@@ -1,4 +1,4 @@
-import type { ModRequest, NewRequest, RequestRepo, RequestRecord } from './types';
+import type { AdminModRequest, ModRequest, NewRequest, RequestRepo, RequestRecord } from './types';
 
 interface ListRow {
   readonly id: number;
@@ -27,6 +27,16 @@ async function list(db: D1Database, userId: number | null, limit: number): Promi
   return results.map((r) => ({ id: r.id, platform: r.platform, slug: r.slug, name: r.name, createdAt: r.created_at, votes: r.votes, voted: r.voted === 1 }));
 }
 
+async function listAll(db: D1Database, limit: number): Promise<AdminModRequest[]> {
+  const { results } = await db
+    .prepare(`SELECT r.id, r.platform, r.slug, r.name, r.created_at, r.status, COALESCE(c.votes, 0) AS votes
+              FROM mod_requests r LEFT JOIN (${COUNTED_VOTES}) c ON c.request_id = r.id
+              ORDER BY r.id DESC LIMIT ?`)
+    .bind(limit)
+    .all<Omit<ListRow, 'voted'> & Pick<AdminModRequest, 'status'>>();
+  return results.map((r) => ({ id: r.id, platform: r.platform, slug: r.slug, name: r.name, createdAt: r.created_at, votes: r.votes, status: r.status }));
+}
+
 const insertVote = (db: D1Database, userId: number, now: string, where: string, args: readonly (string | number)[]) =>
   db.prepare(`INSERT INTO mod_request_votes (request_id, user_id, created_at)
               SELECT id, ?1, ?2 FROM mod_requests WHERE status = 'open' AND ${where}
@@ -50,6 +60,7 @@ export function createD1Requests(db: D1Database): RequestRepo {
     (await db.prepare(`SELECT 1 AS hit FROM mod_requests WHERE id = ? AND status = 'open'`).bind(id).first()) !== null;
   return {
     list: (userId, limit) => list(db, userId, limit),
+    listAll: (limit) => listAll(db, limit),
     find: ({ platform, slug }) => db.prepare('SELECT id, status FROM mod_requests WHERE platform = ? AND slug = ?').bind(platform, slug).first<RequestRecord>(),
     createWithVote: (r) => createWithVote(db, r),
     async vote(id, userId, now) {

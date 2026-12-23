@@ -45,7 +45,7 @@ describe('AdminApp access', () => {
     unmount();
     resetMe();
     render(<AdminApp fetchImpl={routeFetch(routes, ADMIN_ME) as never} />);
-    expect((await screen.findAllByRole('tab')).map((t) => t.textContent)).toEqual(['審核', '直接編輯', '發佈', '使用者', '封鎖']);
+    expect((await screen.findAllByRole('tab')).map((t) => t.textContent)).toEqual(['審核', '直接編輯', '發佈', '許願', '使用者', '封鎖']);
   });
 });
 

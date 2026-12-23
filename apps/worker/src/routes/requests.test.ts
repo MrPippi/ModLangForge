@@ -146,6 +146,8 @@ describe('POST /api/v1/admin/requests/:id/status', () => {
     expect((await send('POST', path, admin, { status: 'gone' })).status).toBe(400);
     expect((await send('POST', path, admin, { status: 'hidden' })).status).toBe(200);
     expect(await list()).toEqual([]);
+    const all = await readJson<{ requests: unknown[] }>(await send('GET', '/api/v1/admin/requests', admin));
+    expect(all.data.requests).toMatchObject([{ id, name: 'Sodium', votes: 1, status: 'hidden' }]);
     expect(await codeOf(await wish(admin))).toEqual([409, 'request_hidden']);
     expect(await codeOf(await send('PUT', `/api/v1/requests/${id}/vote`, admin))).toEqual([404, 'request_not_found']);
     await send('POST', path, admin, { status: 'open' });

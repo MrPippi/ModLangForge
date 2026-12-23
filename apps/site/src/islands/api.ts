@@ -58,7 +58,7 @@ export function resetMe(): void {
   meCache = null;
 }
 
-export async function apiSend<T>(path: string, method: 'POST' | 'DELETE', body?: unknown, fetchImpl: FetchLike = fetch, timeoutMs?: number): Promise<ApiResult<T>> {
+export async function apiSend<T>(path: string, method: 'POST' | 'PUT' | 'DELETE', body?: unknown, fetchImpl: FetchLike = fetch, timeoutMs?: number): Promise<ApiResult<T>> {
   const me = await loadMe(fetchImpl);
   if (!me.ok) return me;
   return request<T>(fetchImpl, path, {

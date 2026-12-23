@@ -32,7 +32,7 @@ describe('ImportMods', () => {
     expect(onVersion).toHaveBeenCalledWith('1.20.1');
     expect(screen.getByText(/看起來你玩的是 Minecraft 1\.20\.1/)).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Litematica' })).toHaveAttribute('href', '/mods/litematica/');
-    expect(screen.getByRole('link', { name: /Mod newmod/ })).toHaveAttribute('href', expect.stringContaining('github.com'));
+    expect(screen.getByRole('link', { name: /Mod newmod/ })).toHaveAttribute('href', expect.stringContaining('/requests/?q='));
   });
 
   it('explains when nothing usable was picked', async () => {

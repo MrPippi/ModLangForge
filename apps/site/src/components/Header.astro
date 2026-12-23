@@ -20,6 +20,7 @@ const nav = [
   { href: '/pack/', label: t.nav.pack },
   { href: '/translate/', label: t.nav.translate },
   { href: '/review/', label: t.nav.review },
+  { href: '/requests/', label: t.nav.requests },
   { href: '/contributors/', label: t.nav.contributors },
   { href: '/changelog/', label: t.nav.changelog },
   { href: '/about/', label: t.nav.about },
@@ -72,7 +73,7 @@ const isCurrent = (item: { href: string; exact?: boolean }) => (item.exact ? pat
           <a
             href={item.href}
             aria-current={isCurrent(item) ? 'page' : undefined}
-            class="inline-flex min-h-11 items-center border-b-2 border-transparent px-3 text-sm font-medium text-muted transition-colors hover:text-fg aria-[current=page]:border-primary aria-[current=page]:text-fg"
+            class="inline-flex min-h-11 items-center border-b-2 border-transparent px-2.5 text-sm font-medium text-muted transition-colors hover:text-fg lg:px-3 aria-[current=page]:border-primary aria-[current=page]:text-fg"
           >
             {item.label}
           </a>

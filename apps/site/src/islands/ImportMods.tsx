@@ -1,7 +1,7 @@
 import { type DragEvent, type ReactNode, useEffect, useRef, useState } from 'react';
 import { Icon } from '../components/Icon';
 import { t } from '../i18n/zh-TW';
-import { githubRequestUrl, modUrl } from '../lib/config';
+import { requestsUrl, modUrl } from '../lib/config';
 import type { ModSummary } from '../lib/summary';
 import { useCart } from './cartStore';
 import { fetchCatalogIndex } from './catalogIndex';
@@ -102,7 +102,7 @@ function Result({ result, version }: { readonly result: ImportResult; readonly v
           <ResultGroup title={t.importMods.missing(missing.length)} hint={t.importMods.missingHint}>
             {missing.map((name) => (
               <li key={name}>
-                <a className="link inline-flex min-h-8 items-center gap-1" href={githubRequestUrl(name)} target="_blank" rel="noopener noreferrer">
+                <a className="link inline-flex min-h-8 items-center gap-1" href={requestsUrl(name)} target="_blank" rel="noopener noreferrer">
                   {name}<Icon name="external" size={10} /><span className="sr-only">{t.common.newWindow}</span>
                 </a>
               </li>

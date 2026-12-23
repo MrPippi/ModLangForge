@@ -17,6 +17,9 @@
 /api/v1/projects.json
   Cache-Control: public, max-age=300
 
+/api/v1/terms.json
+  Cache-Control: public, max-age=300
+
 /api/v1/glossary.json
   Cache-Control: public, max-age=300
 

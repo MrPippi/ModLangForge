@@ -1,0 +1,18 @@
+export const gs = {
+  title: '用語對照',
+  description: '查一個英文用語在各個模組裡怎麼翻，讓同樣的東西有同樣的名字。',
+  ruledTitle: '本站統一用語',
+  ruledLead: '這些用語已經決定好譯法，翻譯時請照這裡寫。',
+  sharedTitle: '各模組的譯法',
+  sharedLead: '兩個以上的模組都有的用語，和它們目前的譯法。很多是機器翻譯，用的模組多不代表翻得對，請當作參考。',
+  searchLabel: '搜尋用語',
+  searchPlaceholder: '輸入英文或中文，也可以貼上整句英文',
+  onlyMixed: '只看譯法不一致的',
+  loading: '載入中…',
+  loadFailed: '用語載入失敗，請檢查網路後再試一次。',
+  retry: '重試',
+  count: (n: number) => `${n.toLocaleString('zh-TW')} 個用語`,
+  empty: '找不到符合的用語。可以換個寫法，或只輸入其中一個單字。',
+  modCount: (n: number) => `${n} 個模組`,
+  usedBy: (zh: string, n: number) => `「${zh}」用在 ${n} 個模組`,
+} as const;

@@ -1,4 +1,5 @@
 export { GLOSSARY_LEVELS, glossaryFileSchema, glossaryTermSchema, type GlossaryLevel, type GlossaryTerm } from './schema';
+export { collectSharedTerms, type SharedTerm, type SharedVariant } from './shared';
 export { mergeGlossaries } from './merge';
 export { findTerms } from './match';
 export { checkGlossary, type GlossaryIssue } from './check';

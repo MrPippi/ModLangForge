@@ -1,7 +1,9 @@
 import { useCallback, useEffect, useId, useRef, useState } from 'react';
 import { checkFormat } from '@mlf/core/validate';
 import { validateSuggestion } from '@mlf/core/review';
+import { Icon } from '../components/Icon';
 import { t } from '../i18n/zh-TW';
+import { glossaryUrl } from '../lib/config';
 import { submitSuggestion } from './suggestApi';
 import TurnstileWidget from './TurnstileWidget';
 
@@ -87,6 +89,9 @@ export default function SuggestForm({ modId, entryKey, source, current, fetchImp
       <div className="grid gap-1 text-[13px] text-muted">
         <span>{t.suggest.original}</span>
         <span className="rounded-lg bg-surface-2 px-3 py-2.5 text-[15px] break-words text-fg">{source}</span>
+        <a className="link inline-flex min-h-8 items-center gap-1 justify-self-start" href={glossaryUrl(source)} target="_blank" rel="noopener noreferrer">
+          {t.suggest.lookUp}<Icon name="external" size={10} /><span className="sr-only">{t.common.newWindow}</span>
+        </a>
       </div>
       <div className="grid gap-1 text-[13px] text-muted">
         <span>{t.suggest.current}</span>

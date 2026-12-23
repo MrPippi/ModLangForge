@@ -1,0 +1,37 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { gs } from '../../glossary/strings';
+import TermsBrowser from '../../glossary/TermsBrowser';
+import { getGlossary } from '../../lib/data';
+import { SITE_SHORT_NAME } from '../../lib/config';
+
+// 只適用單一模組的用語不列在這裡
+const { global: ruled } = await getGlossary();
+---
+
+<BaseLayout title={`${gs.title} | ${SITE_SHORT_NAME}`} description={gs.description}>
+  <div class="page-head">
+    <h1 class="text-[28px] sm:text-[34px]">{gs.title}</h1>
+    <p>{gs.description}</p>
+  </div>
+  {ruled.length > 0 && (
+    <section aria-labelledby="ruled-title">
+      <h2 id="ruled-title" class="text-[22px] font-bold">{gs.ruledTitle}</h2>
+      <p class="mt-1 text-sm text-muted">{gs.ruledLead}</p>
+      <dl class="card mt-4 grid gap-x-8 gap-y-3 p-5 sm:grid-cols-2 lg:grid-cols-3">
+        {ruled.map((term) => (
+          <div class="flex flex-wrap items-baseline gap-x-3">
+            <dt lang="en" class="text-muted">{term.en}</dt>
+            <dd class="font-bold">{term.zh}</dd>
+            {term.note && <dd class="w-full text-xs text-muted">{term.note}</dd>}
+          </div>
+        ))}
+      </dl>
+    </section>
+  )}
+  <section class="pt-9" aria-labelledby="shared-title">
+    <h2 id="shared-title" class="text-[22px] font-bold">{gs.sharedTitle}</h2>
+    <p class="mt-1 mb-4 max-w-[60ch] text-sm text-muted">{gs.sharedLead}</p>
+    <TermsBrowser client:only="react" />
+  </section>
+</BaseLayout>

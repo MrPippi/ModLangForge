@@ -11,6 +11,8 @@ import { useHydratedCart } from './cartStore';
 import { buildPack, fetchModData, type ModPayload, saveBlob } from './downloadPack';
 import { rememberGameVersion, useGameVersion } from './gameVersion';
 import { ImportMods } from './ImportMods';
+import { logModsDownload } from './redownload';
+import { UpdatesPanel } from './UpdatesPanel';
 import { pickCommonVersion, sortVersions } from './pickVersion';
 
 const PACK_VERSIONS = PACK_FORMATS.map((f) => f.mcVersion);
@@ -170,6 +172,7 @@ export default function PackPage({ fetchImpl = fetch, onSave = saveBlob }: PackP
     try {
       onSave(await buildPack(payloads, version));
       setDownloaded(version);
+      logModsDownload(payloads, version);
       setPhase('idle');
     } catch (err) {
       if (import.meta.env.DEV) console.error('buildPack failed', err);
@@ -177,12 +180,12 @@ export default function PackPage({ fetchImpl = fetch, onSave = saveBlob }: PackP
     }
   };
 
-  const importMods = <ImportMods onVersion={changeVersion} />;
-  if (cart.items.length === 0) return <div className="grid gap-6">{importMods}<EmptyState /></div>;
+  const top = <><UpdatesPanel /><ImportMods onVersion={changeVersion} /></>;
+  if (cart.items.length === 0) return <div className="grid gap-6">{top}<EmptyState /></div>;
 
   return (
     <div className="grid gap-6">
-      {importMods}
+      {top}
       <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_360px]">
         <div className="min-w-0">
           <div className="mb-2.5 flex items-center justify-between gap-3">

@@ -9,7 +9,7 @@ import { GuideProgress } from '../components/GuideProgress';
 import { StatusBadge } from '../components/StatusBadge';
 import DownloadPanel from '../islands/DownloadPanel';
 import SuggestDialog from '../islands/SuggestDialog';
-import { modBanner, modDownloads, modIcon, type SiteMod } from '../lib/data';
+import { getRevisions, modBanner, modDownloads, modIcon, type SiteMod } from '../lib/data';
 import { contributorsUrl, modUrl } from '../lib/config';
 import { cappedPercent, progressTier } from '../lib/progress';
 import { splitLatestCoverage, versionCoverage, type VersionCoverage } from '@mlf/core/catalog';
@@ -31,6 +31,7 @@ const coverageLabel = (c: VersionCoverage): string => (c.nothingToTranslate ? t.
 const versions = sortVersions(meta.mcVersions);
 const banner = modBanner(meta.modId);
 const downloads = modDownloads(meta.modId);
+const revisions = (await getRevisions()).mods[meta.modId];
 const breadcrumbs = breadcrumbJsonLd(Astro.site!, [{ name: t.mods.title, path: '/mods/' }, { name: meta.name, path: modUrl(meta.modId) }]);
 const external = 'link inline-flex items-center gap-1';
 const shownPercent = progressTier(stats.translated, stats.total, stats.percent) === 'complete' ? stats.percent : cappedPercent(stats.percent);
@@ -59,7 +60,7 @@ const noteBox = 'flex items-start gap-3 rounded-xl p-4 text-sm text-fg';
         </div>
         <div class="mt-4 grid gap-4 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-start lg:gap-8">
           <div class="lg:order-last" data-pagefind-ignore>
-            <DownloadPanel client:idle modId={meta.modId} mcVersions={meta.mcVersions} />
+            <DownloadPanel client:idle modId={meta.modId} mcVersions={meta.mcVersions} revisions={revisions} />
           </div>
           <div class="min-w-0">
             <p class="max-w-[68ch] text-muted">{meta.summary}</p>

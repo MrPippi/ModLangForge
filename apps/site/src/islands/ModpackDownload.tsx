@@ -5,6 +5,7 @@ import { Icon } from '../components/Icon';
 import { InstallGuide } from '../components/InstallGuide';
 import { t } from '../i18n/zh-TW';
 import { saveBlob } from '../lib/saveBlob';
+import { logModpackDownload } from './redownload';
 import type { fetchModpackData as FetchModpackData } from './downloadModpack';
 
 type FetchImpl = NonNullable<Parameters<typeof FetchModpackData>[1]>;
@@ -35,12 +36,16 @@ export default function ModpackDownload({ modpackId, hasPack, questLayout, fetch
       // 打包程式較大，按下載時才載入
       const { buildModpackQuestFile, buildModpackResourcePack, fetchIncludedMods, fetchModpackData } = await import('./downloadModpack');
       const pack = await fetchModpackData(modpackId, fetchImpl);
+      const mods = part === 'pack' ? await fetchIncludedMods(pack, fetchImpl) : [];
       const result = part === 'pack'
-        ? await buildModpackResourcePack(pack, await fetchIncludedMods(pack, fetchImpl))
+        ? await buildModpackResourcePack(pack, mods)
         : buildModpackQuestFile(pack);
       if (!result) throw new Error(`modpack ${modpackId} has no ${part} to download`);
       onSave(result);
-      if (part === 'pack') setDownloaded(pack.meta.source.mcVersion);
+      if (part === 'pack') {
+        setDownloaded(pack.meta.source.mcVersion);
+        logModpackDownload(pack, mods);
+      }
       setPhase('idle');
     } catch (err) {
       if (import.meta.env.DEV) console.error('modpack download failed', err);

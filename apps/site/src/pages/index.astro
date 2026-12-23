@@ -6,6 +6,7 @@ import { BuiltinTag } from '../components/BuiltinTag';
 import { ModTile } from '../components/ModTile';
 import { StatusBadge } from '../components/StatusBadge';
 import SearchBox from '../islands/SearchBox';
+import UpdateNotice from '../islands/UpdateNotice';
 import { byUpdatedDesc, getAllSummaries, getCatalog, toSummary } from '../lib/data';
 import { githubRequestUrl, modUrl, SITE_NAME } from '../lib/config';
 import { formatDate, LOADER_LABELS } from '../lib/format';
@@ -66,6 +67,8 @@ const stats = [
       ))}
     </dl>
   </section>
+
+  <UpdateNotice client:idle />
 
   <section class="pt-9" aria-labelledby="ways-title">
     <h2 id="ways-title" class="text-[22px] font-bold">{t.home.waysTitle}</h2>

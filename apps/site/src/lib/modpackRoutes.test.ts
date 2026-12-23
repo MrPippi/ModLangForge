@@ -12,7 +12,7 @@ const packs = [
   toSiteModpack({ meta: metaOf('alpha-pack', 'alpha Pack'), kubejs: {} }, [], []),
 ];
 
-vi.mock('./data', () => ({ getModpacks: async () => packs }));
+vi.mock('./data', () => ({ getModpacks: async () => packs, getRevisions: async () => ({ version: 1, mods: {}, modpacks: {} }) }));
 
 const call = (route: (ctx: never) => unknown, props: unknown = {}) => (route as (ctx: unknown) => Promise<Response> | Response)({ props });
 
@@ -41,10 +41,11 @@ describe('GET /api/v1/modpacks/<id>.json', () => {
 
   it('serves the modpack payload with KubeJS texts', async () => {
     const { GET } = await import('../pages/api/v1/modpacks/[modpackId].json');
-    const res = await call(GET, { pack: packs[0] });
-    const body = await res.json() as { version: number; meta: { id: string }; kubejs: Record<string, unknown> };
+    const res = await call(GET, { pack: packs[0], revision: 'r1' });
+    const body = await res.json() as { version: number; revision: string; meta: { id: string }; kubejs: Record<string, unknown> };
     expect(body.version).toBe(1);
     expect(body.meta.id).toBe('zeta-pack');
+    expect(body.revision).toBe('r1');
     expect(body.kubejs).toEqual({ kubejs: { en_us: { a: 'A' }, zh_tw: {} } });
   });
 });

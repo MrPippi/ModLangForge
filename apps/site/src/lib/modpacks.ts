@@ -93,6 +93,8 @@ export interface ModpackApiBody {
   readonly kubejs: Readonly<Record<string, { readonly en_us: Readonly<Record<string, string>>; readonly zh_tw: Readonly<Record<string, string>> }>>;
   /** FTB 任務；整合包沒有任務檔時省略 */
   readonly ftbquests?: QuestApiBody;
+  /** 整合包自己的文字的指紋；收錄的模組各自有指紋 */
+  readonly revision: string;
 }
 
 function questApi(p: Pick<SiteModpack, 'meta' | 'quests'>): { readonly ftbquests?: QuestApiBody } {
@@ -104,12 +106,13 @@ function questApi(p: Pick<SiteModpack, 'meta' | 'quests'>): { readonly ftbquests
   return {};
 }
 
-export function toModpackApiBody(p: Pick<SiteModpack, 'meta' | 'resolved' | 'kubejs' | 'quests'>): ModpackApiBody {
+export function toModpackApiBody(p: Pick<SiteModpack, 'meta' | 'resolved' | 'kubejs' | 'quests'>, revision: string): ModpackApiBody {
   return {
     version: 1,
     meta: p.meta,
     mods: p.resolved,
     kubejs: Object.fromEntries(Object.entries(p.kubejs).map(([ns, texts]) => [ns, { en_us: texts.en, zh_tw: texts.zh }])),
     ...questApi(p),
+    revision,
   };
 }

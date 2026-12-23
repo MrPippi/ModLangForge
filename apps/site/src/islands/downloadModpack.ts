@@ -16,6 +16,8 @@ export interface ModpackPayload {
   readonly kubejs: KubejsData;
   /** FTB 任務文字；只在 supported 時存在 */
   readonly ftbquests?: QuestData;
+  /** 整合包自己的文字的指紋；快取到舊版 API 時沒有 */
+  readonly revision?: string;
 }
 
 /** 命名空間會成為資源包路徑 assets/<ns>/lang/，不合法者整份 payload 視為無效 */
@@ -28,6 +30,7 @@ const payloadSchema = z.object({
   mods: z.array(resolvedModpackModSchema),
   kubejs: noProtoKey.pipe(z.record(namespace, z.object({ en_us: langRecordSchema, zh_tw: langRecordSchema }))),
   ftbquests: questApiSchema.optional(),
+  revision: z.string().min(1).optional(),
 });
 
 export async function fetchModpackData(id: string, fetchImpl: FetchLike = fetch): Promise<ModpackPayload> {
@@ -43,6 +46,7 @@ export async function fetchModpackData(id: string, fetchImpl: FetchLike = fetch)
     mods: body.mods,
     kubejs: Object.fromEntries(Object.entries(body.kubejs).map(([ns, texts]) => [ns, { en: texts.en_us, zh: texts.zh_tw }])),
     ...(quests ? { ftbquests: quests } : {}),
+    ...(body.revision ? { revision: body.revision } : {}),
   };
 }
 

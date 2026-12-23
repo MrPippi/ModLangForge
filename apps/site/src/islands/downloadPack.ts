@@ -3,6 +3,7 @@ import type { GuideFiles, ModProject } from '@mlf/core';
 import { catalogModSchema, catalogToProject, type CatalogMod, keysNotNeededFor } from '@mlf/core/catalog';
 import { exportProjects, type ExportResult } from '@mlf/core/export';
 import { DATA_TIMEOUT_MS, modApiUrl } from '../lib/config';
+import type { ModRevisions } from '../lib/revision';
 export { saveBlob } from '../lib/saveBlob';
 
 export interface GuidePayload {
@@ -15,6 +16,8 @@ export interface ModPayload {
   readonly en_us: Readonly<Record<string, string>>;
   readonly zh_tw: Readonly<Record<string, string>>;
   readonly guide?: GuidePayload;
+  /** 譯文指紋；快取到舊版 API 時沒有 */
+  readonly revisions?: ModRevisions;
 }
 
 type FetchLike = (url: string, init?: RequestInit) => Promise<Pick<Response, 'ok' | 'status' | 'json'>>;
@@ -52,6 +55,7 @@ export async function fetchModData(modId: string, fetchImpl: FetchLike = fetch):
     en_us: body.en_us,
     zh_tw: body.zh_tw,
     ...(guide.data ? { guide: guide.data } : {}),
+    ...(isStringRecord(body.revisions) ? { revisions: body.revisions } : {}),
   };
 }
 

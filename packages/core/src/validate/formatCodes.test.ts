@@ -8,6 +8,11 @@ describe('extractTokens', () => {
     ]);
   });
 
+  it('does not take a percentage followed by a word as a placeholder', () => {
+    expect(extractTokens('50% chance, 100% (half) and 10% damage')).toEqual([]);
+    expect(extractTokens('%,d and %-5s')).toEqual(['%,d', '%-5s']);
+  });
+
   it('returns empty for plain text', () => {
     expect(extractTokens('鑽石劍')).toEqual([]);
   });

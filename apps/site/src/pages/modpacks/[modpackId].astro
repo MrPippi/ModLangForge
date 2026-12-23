@@ -5,6 +5,7 @@ import { Icon } from '../../components/Icon';
 import { ModpackModList } from '../../components/ModpackModList';
 import { ProgressLine } from '../../components/ProgressLine';
 import { StatusBadge } from '../../components/StatusBadge';
+import AddModpackMods from '../../islands/AddModpackMods';
 import ModpackDownload from '../../islands/ModpackDownload';
 import { getModpacks } from '../../lib/data';
 import { hasModpackResourcePack, type SiteModpack, toModpackSummary } from '../../lib/modpacks';
@@ -32,6 +33,7 @@ const name = modpackDisplayName(meta);
 const summary = toModpackSummary(pack);
 const includedLabel = t.modpacks.includedMods(summary.includedMods, summary.totalMods);
 const hasPack = hasModpackResourcePack(pack);
+const addable = included.filter((m) => !m.builtin).map((m) => m.modId);
 const questLayout = meta.ftbquests?.status === 'supported' && (questStats?.translated ?? 0) > 0 ? meta.ftbquests.layout : undefined;
 const canDownload = hasPack || questLayout !== undefined;
 const LINK_LABELS: Record<string, string> = { modrinth: 'Modrinth', curseforge: 'CurseForge', homepage: '首頁' };
@@ -134,6 +136,7 @@ if (ownTextLines.length === 0) ownTextLines.push(t.modpacks.noKubejs);
           ) : (
             <p class="text-sm text-muted">{t.modpackPage.nothing}</p>
           )}
+          {addable.length > 0 && <AddModpackMods client:idle modIds={addable} mcVersion={meta.source.mcVersion} hasOwnText={hasTranslatedText} />}
           <hr class="border-line" />
           <div>
             <h3 class="mb-2 text-sm font-bold">{t.modPage.installTitle}</h3>

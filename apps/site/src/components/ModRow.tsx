@@ -3,6 +3,7 @@ import { modUrl } from '../lib/config';
 import { downloadsLabel, LOADER_LABELS, showStatusBadge } from '../lib/format';
 import { versionRange } from '../islands/pickVersion';
 import { t } from '../i18n/zh-TW';
+import { AddToPackButton } from './AddToPackButton';
 import { BuiltinTag } from './BuiltinTag';
 import { Icon } from './Icon';
 import { ModIcon } from './ModIcon';
@@ -12,11 +13,11 @@ import { StatusBadge } from './StatusBadge';
 /** 模組目錄條列模式的一列：緊湊單行，窄螢幕時中繼資訊自動換行 */
 export function ModRow({ mod }: { readonly mod: ModSummary }) {
   return (
-    <a href={modUrl(mod.modId)} className="card card-link flex items-center gap-3 px-3.5 py-3">
+    <div className="card card-link relative flex items-center gap-3 px-3.5 py-3">
       <ModIcon src={mod.icon} name={mod.name} size={40} />
       <div className="min-w-0 flex-1">
         <div className="flex items-center gap-2">
-          <h3 className="min-w-0 truncate font-semibold">{mod.name}</h3>
+          <h3 className="min-w-0 truncate font-semibold"><a href={modUrl(mod.modId)} className="card-hit">{mod.name}</a></h3>
           {mod.nameZh && <span className="truncate text-sm text-muted">{mod.nameZh}</span>}
           {showStatusBadge(mod.status) && <StatusBadge status={mod.status} />}
         </div>
@@ -28,7 +29,7 @@ export function ModRow({ mod }: { readonly mod: ModSummary }) {
           {mod.downloads !== null && (
             <>
               <span aria-hidden="true">·</span>
-              <span>
+              <span className="inline-flex items-center gap-1">
                 <Icon name="download" size={11} />{downloadsLabel(mod.downloads.count)} <span>{t.common.platformNames[mod.downloads.platform]}</span>
               </span>
             </>
@@ -50,8 +51,11 @@ export function ModRow({ mod }: { readonly mod: ModSummary }) {
       {mod.status === 'builtin' ? (
         <BuiltinTag />
       ) : (
-        <ProgressRing translated={mod.translated} total={mod.total} percent={mod.percent} />
+        <div className="flex shrink-0 flex-col items-center gap-2 sm:flex-row">
+          <ProgressRing translated={mod.translated} total={mod.total} percent={mod.percent} />
+          <AddToPackButton modId={mod.modId} name={mod.name} />
+        </div>
       )}
-    </a>
+    </div>
   );
 }

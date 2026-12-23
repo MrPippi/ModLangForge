@@ -55,8 +55,7 @@ export const useCart = create<CartState>()((set, get) => {
 });
 
 /** 在 island 掛載後從 localStorage 載入購物車，並同步其他分頁的變更 */
-export function useHydratedCart(): CartState {
-  const state = useCart();
+export function useCartSync(): void {
   useEffect(() => {
     if (!useCart.getState().hydrated) useCart.getState().hydrate();
     const onStorage = (e: StorageEvent) => {
@@ -65,5 +64,10 @@ export function useHydratedCart(): CartState {
     window.addEventListener('storage', onStorage);
     return () => window.removeEventListener('storage', onStorage);
   }, []);
+}
+
+export function useHydratedCart(): CartState {
+  const state = useCart();
+  useCartSync();
   return state;
 }

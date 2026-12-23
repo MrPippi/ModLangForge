@@ -1,0 +1,85 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { Icon } from '../../components/Icon';
+import { ModIcon } from '../../components/ModIcon';
+import { StatusBadge } from '../../components/StatusBadge';
+import { getCatalog, toSummary } from '../../lib/data';
+import { modUrl, SITE_SHORT_NAME } from '../../lib/config';
+import { downloadsLabel } from '../../lib/format';
+import { BOARD_SIZE, buildReviewBoard, toBoardMod } from '../../lib/reviewBoard';
+import { t } from '../../i18n/zh-TW';
+
+const board = buildReviewBoard((await getCatalog()).map((m) => toBoardMod(m, toSummary(m))));
+const shown = board.queue.slice(0, BOARD_SIZE);
+const share = (n: number) => `width:${board.total > 0 ? (n / board.total) * 100 : 0}%`;
+const groups = [
+  { status: 'reviewed', count: board.reviewed, color: 'bg-primary' },
+  { status: 'partial', count: board.partial, color: 'bg-info' },
+  { status: 'machine', count: board.machine, color: 'bg-surface-3' },
+] as const;
+---
+
+<BaseLayout title={`${t.review.title} | ${SITE_SHORT_NAME}`} description={t.review.description}>
+  <div class="page-head">
+    <h1 class="text-[28px] sm:text-[34px]">{t.review.title}</h1>
+    <p>{t.review.description}</p>
+  </div>
+
+  <div class="grid gap-4 lg:grid-cols-2">
+    <section class="card p-5" aria-labelledby="progress-title">
+      <h2 id="progress-title" class="text-lg font-bold">{t.review.progressTitle}</h2>
+      <p class="mt-2"><span class="text-[28px] font-black tabular-nums">{board.reviewed + board.partial}</span><span class="text-muted tabular-nums"> / {t.review.checked(board.total)}</span></p>
+      <div class="mt-3 flex h-2.5 overflow-hidden rounded-full bg-surface-3" aria-hidden="true">
+        {groups.map((g) => <div class={g.color} style={share(g.count)}></div>)}
+      </div>
+      <dl class="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-sm">
+        {groups.map((g) => (
+          <div class="flex items-center gap-2">
+            <dt class="flex items-center gap-2 text-muted"><span class:list={['size-2.5 rounded-full', g.color]} aria-hidden="true"></span>{t.mods.statusOptions[g.status]}</dt>
+            <dd class="font-bold tabular-nums">{g.count}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+
+    <section class="card p-5" aria-labelledby="how-title">
+      <h2 id="how-title" class="text-lg font-bold">{t.review.howTitle}</h2>
+      <ol class="mt-3 grid gap-3 text-sm text-muted">
+        {t.review.steps.map((step, i) => (
+          <li class="grid grid-cols-[28px_1fr] items-center gap-3">
+            <span class="grid size-7 place-items-center rounded-full bg-primary-soft text-[13px] font-bold text-link" aria-hidden="true">{i + 1}</span>
+            <span>{step}</span>
+          </li>
+        ))}
+      </ol>
+      <a class="link mt-3 inline-flex min-h-11 items-center gap-1 text-sm" href="/contributors/">{t.review.contributors}<Icon name="arrowRight" size={12} /></a>
+    </section>
+  </div>
+
+  <section class="pt-9" aria-labelledby="queue-title">
+    <h2 id="queue-title" class="text-[22px] font-bold">{t.review.queueTitle}</h2>
+    <p class="mt-1 text-sm text-muted">{t.review.queueLead}</p>
+    <ul class="card mt-4 divide-y divide-line p-0" aria-labelledby="queue-title">
+      {shown.map((mod) => (
+        <li class="relative flex items-center gap-3.5 px-4 py-3 transition-colors hover:bg-surface-2">
+          <ModIcon src={mod.icon} name={mod.name} size={40} />
+          <div class="min-w-0 flex-1">
+            <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
+              <a class="card-hit min-w-0 truncate font-bold" href={`${modUrl(mod.modId)}#preview-title`}>{mod.name}</a>
+              {mod.status !== 'machine' && <StatusBadge status={mod.status} />}
+            </div>
+            <p class="mt-0.5 flex flex-wrap gap-x-3 text-[13px] text-muted tabular-nums">
+              <span>{t.review.entries(mod.translated)}</span>
+              {mod.downloads && <span class="inline-flex items-center gap-1"><Icon name="download" size={11} />{downloadsLabel(mod.downloads.count)}</span>}
+              {mod.warnings > 0 && <span class="inline-flex items-center gap-1 text-warn"><Icon name="warning" size={11} />{t.review.warnings(mod.warnings)}</span>}
+            </p>
+          </div>
+          <span class="hidden items-center gap-1.5 text-sm font-medium text-link sm:inline-flex" aria-hidden="true"><Icon name="edit" size={13} />{t.review.open}</span>
+        </li>
+      ))}
+    </ul>
+    {board.queue.length > shown.length && (
+      <a class="link mt-3 inline-flex min-h-11 items-center gap-1 text-sm" href="/mods/?status=machine&status=partial&sort=downloads">{t.review.all(board.queue.length)}<Icon name="arrowRight" size={12} /></a>
+    )}
+  </section>
+</BaseLayout>

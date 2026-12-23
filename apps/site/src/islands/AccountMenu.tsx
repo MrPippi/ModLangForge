@@ -193,7 +193,7 @@ export default function AccountMenu({ fetchImpl = fetch }: { readonly fetchImpl?
           ) : (
             <>
               <Icon name="user" />
-              <span className="sr-only md:not-sr-only">{t.account.login}</span>
+              <span className="sr-only md:not-sr-only md:whitespace-nowrap">{t.account.login}</span>
             </>
           )}
         </summary>

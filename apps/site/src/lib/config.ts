@@ -8,6 +8,11 @@ export const SITE_SHORT_NAME = 'ModLangForge';
 /** Cloudflare Turnstile site key；預設為官方測試金鑰（永遠通過），正式部署需以 PUBLIC_TURNSTILE_SITE_KEY 覆寫 */
 export const TURNSTILE_SITE_KEY = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '1x00000000000000000000AA';
 
+/** 用語對照頁；query 可以是一個用語或整句原文 */
+export function glossaryUrl(query = ''): string {
+  return query === '' ? '/glossary/' : `/glossary/?q=${encodeURIComponent([...query].slice(0, 300).join(''))}#shared-title`;
+}
+
 /** 許願頁。知道模組頁網址時直接帶入表單；只有名稱時會帶出到平台搜尋的連結 */
 export function requestsUrl(name = '', projectUrl: string | null = null): string {
   if (projectUrl !== null) return `/requests/?url=${encodeURIComponent(projectUrl)}`;

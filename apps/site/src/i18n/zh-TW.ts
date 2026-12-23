@@ -26,6 +26,7 @@ export const t = {
     pack: '合併資源包',
     translate: '自己翻譯',
     review: '協助校對',
+    glossary: '用語對照',
     requests: '許願',
     contributors: '貢獻者',
     about: '關於',
@@ -166,6 +167,7 @@ export const t = {
   suggest: {
     open: '建議修改',
     searchAll: '搜尋這個模組的所有文字',
+    lookUp: '查這些字在其他模組怎麼翻',
     searchLabel: '搜尋文字',
     searchPlaceholder: '輸入英文或中文',
     title: '建議修改譯文',
@@ -278,6 +280,7 @@ export const t = {
       '送出後由維護者審核，通過就會更新到網站，模組也會標示為「部分校對」。不登入也能送出；登入的話會在貢獻者頁署名。',
     ],
     contributors: '看看有哪些貢獻者',
+    glossary: '查用語在其他模組怎麼翻',
     queueTitle: '最需要校對的模組',
     queueLead: '還沒校對完的模組，越多人下載的排越前面。',
     entries: (n: number) => `${n.toLocaleString('zh-TW')} 條譯文`,

@@ -23,6 +23,7 @@ export default function ModStatusControl({ api, modId }: { readonly api: AdminAp
         </select>
       </label>
       <button type="button" className="btn btn-secondary" disabled={busy} onClick={() => void queue()}>{s.queueStatus}</button>
+      <p className="w-full text-hint">{s.statusHint}</p>
       {message && <span role="status" className="rounded-lg bg-primary-soft px-3 py-2 text-sm">{message}</span>}
     </div>
   );

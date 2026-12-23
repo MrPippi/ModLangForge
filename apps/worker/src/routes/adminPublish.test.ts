@@ -75,6 +75,7 @@ describe('POST /api/v1/admin/publish', () => {
     expect(fake.fileAtHead('data/mods/create/zh_tw.json')).toBe('{\n  "a": "紅蘋果 %s"\n}\n');
     const meta = JSON.parse(fake.fileAtHead('data/mods/create/mod.json') ?? '{}');
     expect(meta.translation.contributors).toEqual(['原譯者', '貢獻者']);
+    expect(meta.translation.status).toBe('partial');
     expect(meta.updatedAt).toBe('2026-10-15');
     expect(fake.commits().at(-1)?.message).toContain('Mods: create (1)');
     expect(await statusOf(id)).toBe('published');

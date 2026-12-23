@@ -32,6 +32,7 @@ export function testEnv(overrides: Partial<Env> = {}): Env {
     GITHUB_INSTALLATION_ID: '99',
     REPO: 'MrPippi/ModLangForge',
     MOJANG_API_BASE: 'https://mojang.test',
+    MODRINTH_API_BASE: 'https://modrinth.test',
     ...overrides,
   };
 }

@@ -2,6 +2,7 @@ import { Hono } from 'hono';
 import type { AppEnv, FetchLike } from './appEnv';
 import { envGuard, type Env } from './env';
 import { fail } from './http';
+import type { ProjectIndex } from '@mlf/core/request';
 import type { ModStrings } from './modSource';
 import { withSecurityHeaders } from './securityHeaders';
 import type { Repos } from './repo/types';
@@ -13,12 +14,15 @@ import { registerAdminUserRoutes } from './routes/adminUsers';
 import { registerAuthRoutes } from './routes/auth';
 import { registerContributorRoutes } from './routes/contributors';
 import { registerMeRoutes } from './routes/me';
+import { registerRequestRoutes } from './routes/requests';
 import { registerSuggestionRoutes } from './routes/suggestions';
 
 export interface AppDeps {
   readonly repos: (db: D1Database) => Repos;
   readonly verifyTurnstile: (secret: string, token: string, ip: string, expectedHostname: string | null) => Promise<boolean>;
   readonly loadMod: (env: Env, modId: string) => Promise<ModStrings | null>;
+  /** 已收錄模組的平台 slug 對照 */
+  readonly loadProjects: (env: Env) => Promise<ProjectIndex>;
   readonly now: () => Date;
   /** 對外 HTTP（OAuth、GitHub）；測試注入假實作 */
   readonly fetch: FetchLike;
@@ -47,6 +51,7 @@ export function createApp(deps: AppDeps): Hono<AppEnv> {
   registerAdminReviewRoutes(app, deps);
   registerAdminPublishRoutes(app, deps);
   registerContributorRoutes(app);
+  registerRequestRoutes(app, deps);
 
   app.all('/api/*', (c) => fail(c, 404, 'not_found', '找不到這個 API。'));
   // Worker 轉出的靜態資產不會套用 _headers，需手動補上安全標頭

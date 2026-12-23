@@ -53,6 +53,12 @@ function slugIndexes(catalog: readonly CatalogModLinks[]): SlugIndexes {
   return { modrinth: slugIndex(catalog, 'modrinth'), curseforge: slugIndex(catalog, 'curseforge') };
 }
 
+/** 各平台的 slug（小寫）→ modId，可直接輸出成 JSON */
+export function projectIndex(catalog: readonly CatalogModLinks[]): Record<ModpackPlatform, Record<string, string>> {
+  const { modrinth, curseforge } = slugIndexes(catalog);
+  return { modrinth: Object.fromEntries(modrinth), curseforge: Object.fromEntries(curseforge) };
+}
+
 /**
  * 以平台 slug 對照已收錄模組。slug 不分大小寫；不跨平台對照；
  * 多個模組連到同一 slug 時取 modId 排序最前者，結果固定。

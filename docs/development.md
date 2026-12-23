@@ -117,7 +117,7 @@ npm run migrate:source-versions           # 把舊版 mod.json 的 modVersion �
 | Deploy command | `npx wrangler d1 migrations apply DB --remote && npx wrangler deploy` |
 | 建置變數 | `NODE_VERSION=24`、`SITE_URL=https://modlangforge.com`、`PUBLIC_TURNSTILE_SITE_KEY=<Turnstile site key>` |
 
-- 執行時使用的一般變數（`SITE_URL`、`ADMIN_BOOTSTRAP`、`GITHUB_API_BASE`、`REPO`、`MOJANG_API_BASE`）寫在 `wrangler.jsonc`。機密資料只存放在 Worker secrets 中（`TURNSTILE_SECRET`、`IP_HASH_SALT`、`SESSION_SECRET`、`DISCORD_CLIENT_ID`／`DISCORD_CLIENT_SECRET`、`GITHUB_APP_CLIENT_ID`／`GITHUB_APP_CLIENT_SECRET`、`GITHUB_APP_ID`、`GITHUB_APP_PRIVATE_KEY`），不會放進建置變數或版本控制。
+- 執行時使用的一般變數（`SITE_URL`、`ADMIN_BOOTSTRAP`、`GITHUB_API_BASE`、`REPO`、`MOJANG_API_BASE`、`MODRINTH_API_BASE`）寫在 `wrangler.jsonc`。機密資料只存放在 Worker secrets 中（`TURNSTILE_SECRET`、`IP_HASH_SALT`、`SESSION_SECRET`、`DISCORD_CLIENT_ID`／`DISCORD_CLIENT_SECRET`、`GITHUB_APP_CLIENT_ID`／`GITHUB_APP_CLIENT_SECRET`、`GITHUB_APP_ID`、`GITHUB_APP_PRIVATE_KEY`），不會放進建置變數或版本控制。
 - 當 `SITE_URL` 是正式網址時，必須設定 `PUBLIC_TURNSTILE_SITE_KEY`，否則建置會失敗。`robots.txt` 與 sitemap 會依 `SITE_URL` 產生；`PUBLIC_REPO` 用來指定 GitHub repo（預設為 `MrPippi/ModLangForge`），供頁尾與「翻譯需求」連結使用。
 - CI 會在建置後統計 `apps/site/dist` 的檔案數量：超過 15,000 個時發出警告，超過 20,000 個（Workers 免費方案每個版本的上限）時判定失敗。
 - 如果 Workers Builds 暫時無法使用，可以手動部署：依上表設定建置變數後執行 `npm run build`，再執行 `npx wrangler deploy`。

@@ -21,6 +21,8 @@ export interface Env {
   readonly REPO: string;
   /** Minecraft 名稱查詢（正式 https://playerdb.co，代理 Mojang；測試指向假服務） */
   readonly MOJANG_API_BASE: string;
+  /** 許願時查模組名稱（正式 https://api.modrinth.com；測試指向假服務） */
+  readonly MODRINTH_API_BASE: string;
   readonly ADMIN_BOOTSTRAP?: string;
   readonly TEST_LOGIN_ENABLED?: string;
 }
@@ -32,6 +34,7 @@ export const ENV_GROUPS = {
   github: ['GITHUB_APP_CLIENT_ID', 'GITHUB_APP_CLIENT_SECRET', 'GITHUB_API_BASE'],
   githubApp: ['GITHUB_APP_ID', 'GITHUB_APP_PRIVATE_KEY', 'GITHUB_INSTALLATION_ID', 'GITHUB_API_BASE', 'REPO'],
   mojang: ['MOJANG_API_BASE'],
+  modrinth: ['MODRINTH_API_BASE'],
 } as const satisfies Readonly<Record<string, readonly (keyof Env)[]>>;
 
 export type EnvGroup = keyof typeof ENV_GROUPS;

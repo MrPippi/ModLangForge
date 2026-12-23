@@ -16,6 +16,8 @@
       "/api/v1/admin/*",
       "/api/v1/contributors",
       "/api/v1/contributors/*",
+      "/api/v1/requests",
+      "/api/v1/requests/*",
       "/contributors/*"
     ]
   },
@@ -30,7 +32,9 @@
     "REPO": "MrPippi/ModLangForge",
     // Mojang（api.mojang.com / api.minecraftservices.com）對 Cloudflare Workers 出口回 403；
     // 改走 playerdb.co（代理 Mojang）。只送出玩家名稱，不帶其他使用者資料。
-    "MOJANG_API_BASE": "https://playerdb.co"
+    "MOJANG_API_BASE": "https://playerdb.co",
+    // 許願時查模組名稱；只送出網址上的模組代稱
+    "MODRINTH_API_BASE": "https://api.modrinth.com"
   },
   // 正式網域；3C2 Task 6 已在 dashboard 綁定，這裡讓部署以設定為準。
   // 有 routes 時 wrangler dev 會把請求改寫成此網域（Origin 檢查失敗），本機請加 --local-upstream localhost:<port>（npm run dev:worker 已加）。

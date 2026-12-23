@@ -174,6 +174,23 @@ test('importing a mods folder adds every translated mod to the merged pack', asy
   expect(zip.file('assets/jei/lang/zh_tw.json')).not.toBeNull();
 });
 
+test('importing a modpack file adds its translated mods without installing it', async ({ page }, testInfo) => {
+  const { modrinthIds } = (await (await page.request.get('/api/v1/projects.json')).json()) as { modrinthIds: Record<string, string> };
+  const idOf = (modId: string) => Object.entries(modrinthIds).find(([, m]) => m === modId)![0];
+  const files = [['create', idOf('create')], ['jei', idOf('jei')], ['zzznotamod', 'ZzzNotAMod']]
+    .map(([name, id]) => ({ path: `mods/${name}-1.0.jar`, downloads: [`https://cdn.modrinth.com/data/${id}/versions/1/${name}.jar`] }));
+  const file = testInfo.outputPath('pack.mrpack');
+  await writeFile(file, await makeJar({ 'modrinth.index.json': JSON.stringify({ dependencies: { minecraft: '1.20.1' }, files }) }));
+
+  await page.goto('/pack/');
+  await page.getByLabel('選擇整合包檔').setInputFiles(file);
+  await expect(page.getByText('這個整合包是 Minecraft 1.20.1，已經先選好這個版本。')).toBeVisible();
+  await page.getByRole('button', { name: '把 2 個加入合併資源包' }).click();
+  await expect(page.getByLabel('Minecraft 版本')).toHaveValue('1.20.1');
+  await page.getByText('還沒收錄（1）').click();
+  await expect(page.getByRole('link', { name: /zzznotamod/ })).toHaveAttribute('href', '/requests/?url=https%3A%2F%2Fmodrinth.com%2Fmod%2FZzzNotAMod');
+});
+
 test('a downloaded pack with new translations is offered again', async ({ page }) => {
   await gotoHydrated(page, '/mods/create/');
   await page.getByLabel('Minecraft 版本').selectOption('1.20.1');

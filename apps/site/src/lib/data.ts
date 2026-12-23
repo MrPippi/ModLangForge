@@ -96,6 +96,16 @@ export function modDownloads(modId: string): ModDownloads | null {
   return entry ? { count: entry.downloads, platform: entry.platform } : null;
 }
 
+/** 平台的專案編號 → modId；整合包清單以編號記錄模組 */
+export function projectIds(modIds: readonly string[]): { readonly modrinthIds: Record<string, string>; readonly curseforgeIds: Record<string, string> } {
+  const mods = modStats()?.mods ?? {};
+  const idMap = (field: 'projectId' | 'curseforgeId') => Object.fromEntries(modIds.flatMap((modId) => {
+    const id = mods[modId]?.[field];
+    return id === undefined ? [] : [[String(id), modId]];
+  }));
+  return { modrinthIds: idMap('projectId'), curseforgeIds: idMap('curseforgeId') };
+}
+
 interface SiteData {
   readonly mods: readonly SiteMod[];
   readonly builtinMods: readonly BuiltinMod[];

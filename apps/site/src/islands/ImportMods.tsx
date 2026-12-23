@@ -6,19 +6,24 @@ import type { ModSummary } from '../lib/summary';
 import { useCart } from './cartStore';
 import { fetchCatalogIndex } from './catalogIndex';
 import { droppedFiles } from './droppedFiles';
-import { guessGameVersion, type ImportResult, matchMods, type PickedFile, pickJars, scanJars } from './scanMods';
+import { importFiles, type ImportOutcome, pickImportable } from './importFiles';
+import { PackFileError } from './packFileError';
+import type { PickedFile } from './scanMods';
+import type { SiteProjects } from './siteProjects';
 
 type Phase =
   | { readonly kind: 'idle' }
   | { readonly kind: 'reading'; readonly done: number; readonly total: number }
   | { readonly kind: 'empty' }
   | { readonly kind: 'error'; readonly files: readonly PickedFile[] }
-  | { readonly kind: 'done'; readonly result: ImportResult; readonly version: string | null };
+  | { readonly kind: 'badPack' }
+  | ({ readonly kind: 'done' } & ImportOutcome);
 
 interface ImportModsProps {
-  /** 從檔名看出遊戲版本時呼叫 */
+  /** 看得出遊戲版本，且本站有這個版本時呼叫 */
   readonly onVersion: (version: string) => void;
   readonly loadCatalog?: () => Promise<readonly ModSummary[]>;
+  readonly loadProjects?: () => Promise<SiteProjects>;
 }
 
 const loadIndex = () => fetchCatalogIndex();
@@ -30,9 +35,10 @@ function toPicked(list: FileList | null): PickedFile[] {
   return Array.from(list ?? []).map((file) => ({ path: file.webkitRelativePath || file.name, file }));
 }
 
-function FilePicker({ className, folder = false, disabled, onPick, children }: {
+function FilePicker({ className, folder = false, accept, disabled, onPick, children }: {
   readonly className: string;
   readonly folder?: boolean;
+  readonly accept?: string;
   readonly disabled: boolean;
   readonly onPick: (files: PickedFile[]) => void;
   readonly children: ReactNode;
@@ -45,7 +51,7 @@ function FilePicker({ className, folder = false, disabled, onPick, children }: {
         multiple
         disabled={disabled}
         className="sr-only"
-        {...(folder ? FOLDER_ATTRIBUTES : { accept: '.jar' })}
+        {...(folder ? FOLDER_ATTRIBUTES : { accept })}
         onChange={(e) => {
           const files = toPicked(e.target.files);
           e.target.value = '';
@@ -75,10 +81,15 @@ function ModLinks({ mods }: { readonly mods: readonly ModSummary[] }) {
   return mods.map((m) => <li key={m.modId}><a className="link inline-flex min-h-8 items-center" href={modUrl(m.modId)}>{m.name}</a></li>);
 }
 
-function Result({ result, version }: { readonly result: ImportResult; readonly version: string | null }) {
+function versionNote({ value, from, supported }: NonNullable<ImportOutcome['version']>): string {
+  if (!supported) return t.importMods.packVersionUnsupported(value);
+  return from === 'pack' ? t.importMods.packVersion(value) : t.importMods.version(value);
+}
+
+function Result({ result, version }: ImportOutcome) {
   const items = useCart((s) => s.items);
   const addMany = useCart((s) => s.addMany);
-  const { translated, builtin, missing, noText, unreadable } = result;
+  const { translated, builtin, missing, unnamed, noText, unreadable } = result;
   const toAdd = translated.map((m) => m.modId).filter((id) => !items.includes(id));
   return (
     <div className="grid gap-3">
@@ -94,15 +105,15 @@ function Result({ result, version }: { readonly result: ImportResult; readonly v
       ) : (
         <p className="font-bold">{t.importMods.noneFound}</p>
       )}
-      {version !== null && <p className="text-sm text-muted">{t.importMods.version(version)}</p>}
+      {version !== null && <p className="text-sm text-muted">{versionNote(version)}</p>}
       <div>
         {translated.length > 0 && <ResultGroup title={t.importMods.translated(translated.length)}><ModLinks mods={translated} /></ResultGroup>}
         {builtin.length > 0 && <ResultGroup title={t.importMods.builtin(builtin.length)} hint={t.importMods.builtinHint}><ModLinks mods={builtin} /></ResultGroup>}
         {missing.length > 0 && (
-          <ResultGroup title={t.importMods.missing(missing.length)} hint={t.importMods.missingHint}>
-            {missing.map((name) => (
+          <ResultGroup title={t.importMods.missing(missing.length)} hint={missing.some((m) => m.url !== null) ? `${t.importMods.missingHint}${t.importMods.missingFromList}` : t.importMods.missingHint}>
+            {missing.map(({ name, url }) => (
               <li key={name}>
-                <a className="link inline-flex min-h-8 items-center gap-1" href={requestsUrl(name)} target="_blank" rel="noopener noreferrer">
+                <a className="link inline-flex min-h-8 items-center gap-1" href={requestsUrl(name, url)} target="_blank" rel="noopener noreferrer">
                   {name}<Icon name="external" size={10} /><span className="sr-only">{t.common.newWindow}</span>
                 </a>
               </li>
@@ -111,13 +122,14 @@ function Result({ result, version }: { readonly result: ImportResult; readonly v
         )}
         {unreadable.length > 0 && <ResultGroup title={t.importMods.unreadable(unreadable.length)}>{unreadable.map((f) => <li key={f}>{f}</li>)}</ResultGroup>}
       </div>
+      {unnamed > 0 && <p className="text-hint">{t.importMods.unnamed(unnamed)}</p>}
       {noText > 0 && <p className="text-hint">{t.importMods.noText(noText)}</p>}
     </div>
   );
 }
 
-/** 選擇 mods 資料夾，找出本站有翻譯的模組並一次加入合併資源包；檔案只在瀏覽器裡讀取 */
-export function ImportMods({ onVersion, loadCatalog = loadIndex }: ImportModsProps) {
+/** 選擇 mods 資料夾或整合包檔，找出本站有翻譯的模組並一次加入合併資源包；檔案只在瀏覽器裡讀取 */
+export function ImportMods({ onVersion, loadCatalog = loadIndex, loadProjects }: ImportModsProps) {
   const [phase, setPhase] = useState<Phase>({ kind: 'idle' });
   const [dragging, setDragging] = useState(false);
   // 每次匯入遞增；較舊的匯入或卸載後的結果一律丟棄
@@ -127,18 +139,17 @@ export function ImportMods({ onVersion, loadCatalog = loadIndex }: ImportModsPro
   const start = async (files: readonly PickedFile[]) => {
     const id = ++run.current;
     const update = (next: Phase) => { if (run.current === id) setPhase(next); };
-    const jars = pickJars(files);
-    if (jars.length === 0) return update({ kind: 'empty' });
-    update({ kind: 'reading', done: 0, total: jars.length });
+    const { packs, jars } = pickImportable(files);
+    if (packs.length + jars.length === 0) return update({ kind: 'empty' });
+    update({ kind: 'reading', done: 0, total: packs.length + jars.length });
     try {
-      const [mods, scanned] = await Promise.all([loadCatalog(), scanJars(jars, (done) => update({ kind: 'reading', done, total: jars.length }))]);
+      const outcome = await importFiles(files, { loadCatalog, loadProjects, onProgress: (done, total) => update({ kind: 'reading', done, total }) });
       if (run.current !== id) return;
-      const version = guessGameVersion(scanned.map((s) => s.fileName));
-      if (version !== null) onVersion(version);
-      update({ kind: 'done', result: matchMods(scanned, mods), version });
+      if (outcome.version?.supported) onVersion(outcome.version.value);
+      update({ kind: 'done', ...outcome });
     } catch (err) {
       if (import.meta.env.DEV) console.error('import mods failed', err);
-      update({ kind: 'error', files });
+      update(err instanceof PackFileError ? { kind: 'badPack' } : { kind: 'error', files });
       // 讀檔可能還在進行，作廢這次匯入，免得後到的進度蓋掉錯誤訊息
       if (run.current === id) run.current += 1;
     }
@@ -170,7 +181,8 @@ export function ImportMods({ onVersion, loadCatalog = loadIndex }: ImportModsPro
       </div>
       <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
         <FilePicker folder className="btn btn-secondary" disabled={reading} onPick={(f) => void start(f)}><Icon name="box" />{t.importMods.pickFolder}</FilePicker>
-        <FilePicker className="link inline-flex min-h-11 items-center text-sm" disabled={reading} onPick={(f) => void start(f)}>{t.importMods.pickFiles}</FilePicker>
+        <FilePicker accept=".mrpack,.zip" className="btn btn-secondary" disabled={reading} onPick={(f) => void start(f)}><Icon name="layers" />{t.importMods.pickPack}</FilePicker>
+        <FilePicker accept=".jar" className="link inline-flex min-h-11 items-center text-sm" disabled={reading} onPick={(f) => void start(f)}>{t.importMods.pickFiles}</FilePicker>
       </div>
       <p className="text-hint">{t.importMods.privacy}</p>
       {/* 容器一直存在，內容出現時螢幕報讀器才會讀出；逐一變動的進度不朗讀 */}
@@ -182,6 +194,7 @@ export function ImportMods({ onVersion, loadCatalog = loadIndex }: ImportModsPro
         </div>
       )}
       {phase.kind === 'empty' && <p role="alert" className="text-sm text-danger">{t.importMods.empty}</p>}
+      {phase.kind === 'badPack' && <p role="alert" className="text-sm text-danger">{t.importMods.badPack}</p>}
       {phase.kind === 'error' && (
         <p role="alert" className="flex flex-wrap items-center gap-x-2 text-sm text-danger">
           {t.importMods.failed}

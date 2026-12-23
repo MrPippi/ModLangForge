@@ -63,6 +63,11 @@ export async function readTrackingSourceIn(dataDir: string, modId: string): Prom
   return null;
 }
 
+/** 單一模組 links.curseforge 的 slug；沒有連結時為 null */
+export async function readCurseforgeSlugIn(dataDir: string, modId: string): Promise<string | null> {
+  return curseforgeSlug((await readLinksIn(dataDir, modId)).curseforge);
+}
+
 /** data/mods 與 data/builtin-mods 所有條目 links.curseforge 的 slug（fetch:curseforge 用來判斷是否已收錄） */
 export async function listCurseforgeSlugsIn(dataDir: string): Promise<ReadonlySet<string>> {
   const ids = await listModIdsIn(dataDir);

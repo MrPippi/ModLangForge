@@ -27,10 +27,12 @@
 {
   "version": 2,
   "mods": {
-    "alexsmobs": { "downloads": 15693802, "platform": "modrinth", "fetchedAt": "2026-10-19" }
+    "ae2": { "downloads": 6635573, "platform": "modrinth", "projectId": "XxWD5pD3", "curseforgeId": 223794, "fetchedAt": "2026-12-21" }
   }
 }
 ```
+
+`projectId` 是 Modrinth 的專案 ID，`curseforgeId` 是 CurseForge 的專案編號；網站匯入整合包檔時用它們對照模組。沒有對應連結，或還沒查到編號的模組不會有這些欄位；查詢 CurseForge 編號需要金鑰。
 
 `platform` 是下載量的來源（`modrinth` 或 `curseforge`），網站會依它顯示「Modrinth 下載量」或「CurseForge 下載量」。兩個平台的數字計算方式不同，網站上的排序仍會把它們放在一起比較。沒有 CurseForge 金鑰時，只會更新 Modrinth 模組，CurseForge 模組原有的下載量會保留。
 

@@ -5,7 +5,7 @@ import { t } from '../i18n/zh-TW';
 import type { FetchLike } from '../islands/api';
 import { PROVIDERS, startUrl } from '../islands/login';
 import { githubModpackRequestUrl, modUrl } from '../lib/config';
-import { createRequest, platformSearchUrl, wantedName, type CreateResult } from './requestsApi';
+import { createRequest, platformSearchUrl, prefilledUrl, wantedName, type CreateResult } from './requestsApi';
 import { rs } from './strings';
 
 function FindHint({ name }: { readonly name: string }) {
@@ -51,7 +51,7 @@ interface Props {
 export function RequestForm({ loggedIn, fetchImpl, onRequested }: Props) {
   const id = useId();
   const [wanted] = useState(() => wantedName(window.location.search));
-  const [url, setUrl] = useState('');
+  const [url, setUrl] = useState(() => prefilledUrl(window.location.search));
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [result, setResult] = useState<CreateResult | null>(null);

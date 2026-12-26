@@ -114,7 +114,7 @@
   "gui.xaero_box_not_closing_menu_when_hopping": "跳到路徑點時不關閉選單（在選單中按左鍵）",
   "gui.xaero_wm_update_notification": "更新通知",
   "gui.xaero_wm_adjust_height_for_carpetlike_blocks": "調整矮方塊的 Y 座標",
-  "gui.xaero_wm_box_adjust_height_for_carpetlike_blocks": "對地毯、一層雪、睡蓮葉等像地毯一樣矮的方塊，將高度值減 1。避免這些方塊像完整方塊一樣在地圖上造成強烈陰影，路徑點與在這些方塊上的傳送也會更合理。",
+  "gui.xaero_wm_box_adjust_height_for_carpetlike_blocks": "對地毯、一層雪、荷葉等像地毯一樣矮的方塊，將高度值減 1。避免這些方塊像完整方塊一樣在地圖上造成強烈陰影，路徑點與在這些方塊上的傳送也會更合理。",
   "gui.xaero_box_only_current_map_waypoints": "只顯示與目前世界地圖綁定的路徑點，即使已在完整路徑點選單中為小地圖選擇了其他路徑點子世界。",
   "gui.xaero_box_waypoints_selected_by_minimap": "顯示與遊戲中及小地圖相同路徑點子世界的路徑點。子世界可以在完整路徑點選單中切換。",
   "gui.xaero_wm_min_zoom_local_waypoints": "本地路徑點的最小縮放",

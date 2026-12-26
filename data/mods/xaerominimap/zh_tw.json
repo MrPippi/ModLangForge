@@ -441,7 +441,7 @@
   "gui.xaero_category_duplicate_confirm": "要複製以下類別嗎？",
   "gui.xaero_reverse_entity_radar": "反轉雷達渲染順序",
   "gui.xaero_adjust_height_for_carpetlike_blocks": "調整矮方塊的 Y 座標",
-  "gui.xaero_box_adjust_height_for_carpetlike_blocks": "對地毯、一層雪、睡蓮葉等像地毯一樣矮的方塊，將高度值減 1，避免這些方塊像完整方塊一樣在地圖上造成強烈陰影。",
+  "gui.xaero_box_adjust_height_for_carpetlike_blocks": "對地毯、一層雪、荷葉等像地毯一樣矮的方塊，將高度值減 1，避免這些方塊像完整方塊一樣在地圖上造成強烈陰影。",
   "gui.xaero_box_category": "檢視／編輯 §e%1$s",
   "gui.xaero_box_category_settings": "§e%1$s 的設定",
   "gui.xaero_auto_convert_wp_distance_km": "距離轉換為公里的門檻",

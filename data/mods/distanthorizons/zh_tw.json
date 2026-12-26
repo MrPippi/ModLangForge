@@ -183,7 +183,7 @@
   "distanthorizons.config.client.advanced.graphics.culling.blocksToIgnore": "要忽略的方塊",
   "distanthorizons.config.client.advanced.graphics.culling.blocksToIgnore.@tooltip": "決定哪些方塊應被渲染為 LOD。 \n\n§NONE:§r LOD 包含所有方塊\n§NON_COLLIDING:§r LOD 只渲染實心方塊（芒草、火把等會被忽略）",
   "distanthorizons.config.client.advanced.graphics.culling.tintWithAvoidedBlocks": "以被避開的方塊染色",
-  "distanthorizons.config.client.advanced.graphics.culling.tintWithAvoidedBlocks.@tooltip": "§4注意：會讓雪、地毯與活板門看起來非常糟糕§r\n被避開的方塊下方的方塊是否應染上被避開方塊的顏色？\n§6啟用：§r草地上的紅花會把下方的草染成紅色\n§6停用：§r被略過的方塊不會改變其下方表面的顏色",
+  "distanthorizons.config.client.advanced.graphics.culling.tintWithAvoidedBlocks.@tooltip": "§4注意：會讓雪、地毯與地板門看起來非常糟糕§r\n被避開的方塊下方的方塊是否應染上被避開方塊的顏色？\n§6啟用：§r草地上的紅花會把下方的草染成紅色\n§6停用：§r被略過的方塊不會改變其下方表面的顏色",
   "distanthorizons.config.client.advanced.graphics.overrideVanillaGraphicsSettings": "覆寫原版設定",
   "distanthorizons.config.client.advanced.graphics.overrideVanillaGraphicsSettings.@tooltip": "啟用後，DH 設定期間會自動變更部分原版圖形設定，\n以提供更好的體驗。\n\n例如停用原版的雲（會渲染在 DH 的 LOD 之上），\n以及區塊淡入效果（DH 已會淡化 MC 區塊）。",
   "distanthorizons.config.client.advanced.graphics.experimental": "實驗性",

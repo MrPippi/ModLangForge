@@ -56,6 +56,27 @@
     { "en": "Bamboo Planks", "zh": "竹材" },
     { "en": "Chiseled", "zh": "浮雕" },
     { "en": "Mossy", "zh": "青苔" },
-    { "en": "Spruce", "zh": "杉木" }
+    { "en": "Spruce", "zh": "杉木" },
+    { "en": "Music Disc", "zh": "唱片" },
+    { "en": "Lily Pad", "zh": "荷葉" },
+    { "en": "Trapdoor", "zh": "地板門" },
+    { "en": "Slab", "zh": "半磚" },
+    { "en": "Hanging Sign", "zh": "懸掛式", "note": "原版寫法：懸掛式橡木告示牌" },
+    { "en": "Chest Boat", "zh": "儲物箱", "note": "原版寫法：儲物箱橡木船" },
+    { "en": "Birch", "zh": "樺木" },
+    { "en": "Mangrove", "zh": "紅樹林" },
+    { "en": "Azalea", "zh": "杜鵑叢" },
+    { "en": "Mycelium", "zh": "菌絲土" },
+    { "en": "Sculk", "zh": "伏聆" },
+    { "en": "Echo Shard", "zh": "回聲碎片" },
+    { "en": "Deep Dark", "zh": "深淵" },
+    { "en": "Ancient City", "zh": "遠古城市" },
+    { "en": "Lush Caves", "zh": "蒼鬱洞窟" },
+    { "en": "Cauldron", "zh": "鍋釜" },
+    { "en": "Breeze Rod", "zh": "旋風桿" },
+    { "en": "End Rod", "zh": "終界燭" },
+    { "en": "Dragon Fireball", "zh": "龍炎彈" },
+    { "en": "Health Boost", "zh": "生命值提升" },
+    { "en": "Swift Sneak", "zh": "迅捷潛行" }
   ]
 }

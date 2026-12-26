@@ -168,7 +168,7 @@
   "item.sophisticatedstorage.jukebox_upgrade": "唱片機升級",
   "item.sophisticatedstorage.jukebox_upgrade.tooltip": "可攜式唱片機",
   "item.sophisticatedstorage.advanced_jukebox_upgrade": "進階唱片機升級",
-  "item.sophisticatedstorage.advanced_jukebox_upgrade.tooltip": "可攜式唱片機，支援更多音樂唱片\n並提供更多播放選項",
+  "item.sophisticatedstorage.advanced_jukebox_upgrade.tooltip": "可攜式唱片機，支援更多唱片\n並提供更多播放選項",
   "item.sophisticatedstorage.stack_upgrade_tier_1": "堆疊升級 第 1 階",
   "item.sophisticatedstorage.stack_upgrade_tier_1.tooltip": "將單一欄位可容納的堆疊數量乘以 2",
   "item.sophisticatedstorage.stack_upgrade_tier_1_plus": "堆疊升級 第 1 階加強版",

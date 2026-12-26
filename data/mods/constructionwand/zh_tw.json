@@ -34,7 +34,7 @@
   "constructionwand.option.direction.player.desc": "放置的方塊朝向玩家",
   "constructionwand.option.replace": "取代：",
   "constructionwand.option.replace.yes": "§a是",
-  "constructionwand.option.replace.yes.desc": "取代部分方塊，例如流體、雪與高草叢",
+  "constructionwand.option.replace.yes.desc": "取代部分方塊，例如流體、雪與芒草",
   "constructionwand.option.replace.no": "§c否",
   "constructionwand.option.replace.no.desc": "不取代方塊",
   "constructionwand.option.match": "比對：",

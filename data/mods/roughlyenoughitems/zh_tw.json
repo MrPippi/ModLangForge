@@ -18,7 +18,7 @@
   "text.rei.recipes.not.full.desc.command": "/recipe give @p *",
   "text.rei.recipes.not.full.button.okay": "好，我知道了！",
   "config.rei.options.filtering.force_local_recipes": "本機配方備援",
-  "config.rei.options.filtering.force_local_recipes.desc": "針對不傳送配方資料的多人伺服器（例如 2b2t），利用你客戶端自己的資料包合成配方顯示。§e自動：在伺服器同步自己的配方前，以本機配方作為備援；§e一律：即使伺服器提供配方，也載入本機配方；§e永不：關閉。§e警告：部分配方可能在伺服器上並不存在。",
+  "config.rei.options.filtering.force_local_recipes.desc": "針對不傳送配方資料的多人伺服器（例如 2b2t），利用你用戶端自己的資料包合成配方顯示。§e自動：在伺服器同步自己的配方前，以本機配方作為備援；§e一律：即使伺服器提供配方，也載入本機配方；§e永不：關閉。§e警告：部分配方可能在伺服器上並不存在。",
   "config.rei.value.filtering.force_local_recipes.never": "永不",
   "config.rei.value.filtering.force_local_recipes.auto": "自動",
   "config.rei.value.filtering.force_local_recipes.always": "一律"

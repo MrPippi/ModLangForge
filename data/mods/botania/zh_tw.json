@@ -615,7 +615,7 @@
   "botania.page.spectrolus1.5": "大家都知道這種花會吃加工過的羊毛，但你不禁好奇，如果直接給它「產地直送」的羊毛會怎麼樣？……",
   "botania.entry.shulk_me_not": "勿落草",
   "botania.tagline.shulk_me_not": "從界伏蚌取得瑪那",
-  "botania.page.shulk_me_not0": "$(item)勿落草$(0)是一種產能花，能利用界伏蚌的$(thing)飄浮$(0)之力產生$(thing)瑪那$(0)。$(p)當附近的怪物成為界伏蚌的目標並被其投射物擊中，且$(item)勿落草$(0)的內部緩衝是空的，該怪物與界伏蚌都會被殺死，並在過程中產生極為大量的$(thing)瑪那$(0)。",
+  "botania.page.shulk_me_not0": "$(item)勿落草$(0)是一種產能花，能利用界伏蚌的$(thing)懸浮$(0)之力產生$(thing)瑪那$(0)。$(p)當附近的怪物成為界伏蚌的目標並被其投射物擊中，且$(item)勿落草$(0)的內部緩衝是空的，該怪物與界伏蚌都會被殺死，並在過程中產生極為大量的$(thing)瑪那$(0)。",
   "botania.page.shulk_me_not1": "另外有幾點要說明：$(p)兩個實體的經驗值與戰利品都會消失，而且兩者都必須在這朵花的範圍內。",
   "botania.page.shulk_me_not2": "$(o)不建議拔花瓣$()。",
   "botania.page.turntable2": "同樣地，從側面用裝有$(l:basics/wand)$(item)森林法杖$(0)$(/l)的$(item)發射器$(0)可以改變速度，從底部則可以改變方向。",

@@ -1,5 +1,5 @@
 {
-  "enchantment.minecraft.breach.desc": "提高對穿戴護甲目標的攻擊效果。",
+  "enchantment.minecraft.breach.desc": "提高對穿戴盔甲目標的攻擊效果。",
   "enchantment.minecraft.density.desc": "依墜落距離提高攻擊傷害。",
   "enchantment.minecraft.wind_burst.desc": "重擊攻擊會將使用者彈回空中。",
   "enchdesc.activate.message": "按住 Shift 以檢視附魔說明。",
@@ -124,7 +124,7 @@
   "enchantment.improved_exp.treatment.desc": "移除穿戴者身上的負面效果。",
   "enchantment.improved_exp.hungry.desc": "穿戴者會持續失去飢餓值與飽和度。",
   "enchantment.improved_exp.jumper.desc": "讓穿戴者可以在空中跳躍。",
-  "enchantment.improved_exp.oxidation.desc": "攻擊對目標護甲造成更多傷害。",
+  "enchantment.improved_exp.oxidation.desc": "攻擊對目標盔甲造成更多傷害。",
   "enchantment.improved_exp.levitation.desc": "穿戴者會飄浮。",
   "enchantment.improved_exp.bury.desc": "攻擊實體會把它推進地面。",
   "enchantment.improved_exp.recovery.desc": "使用者攻擊他人時會回復生命值。",

@@ -129,7 +129,7 @@
   "configuration.mekanism.client.qio.sort.type.tooltip": "在 QIO 儀表板中檢視物品時的排序方式。",
   "configuration.mekanism.client.qio.tooltip": "調整 Mekanism 的 QIO 設定",
   "configuration.mekanism.client.render_range.block_entity": "方塊實體渲染範圍",
-  "configuration.mekanism.client.render_range.block_entity.tooltip": "Mekanism 新增的方塊實體渲染器（例如多方塊結構的內容物）可渲染的範圍。原版對大多數方塊（例如儲物箱）的方塊實體渲染範圍預設為 64，對信標與終界傳送門等方塊則使用 256。調低此數值很可能提升效能，代價是多方塊結構內容物與風力發電機會突然出現",
+  "configuration.mekanism.client.render_range.block_entity.tooltip": "Mekanism 新增的方塊實體渲染器（例如多方塊結構的內容物）可渲染的範圍。原版對大多數方塊（例如儲物箱）的方塊實體渲染範圍預設為 64，對烽火台與終界傳送門等方塊則使用 256。調低此數值很可能提升效能，代價是多方塊結構內容物與風力發電機會突然出現",
   "configuration.mekanism.client.rendering": "渲染設定",
   "configuration.mekanism.client.rendering.button": "編輯渲染設定",
   "configuration.mekanism.client.rendering.tooltip": "調整 Mekanism 渲染特定方塊的方式，以及 Mekanism 新增的粒子數量。",

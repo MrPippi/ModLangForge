@@ -289,7 +289,7 @@
   "waystones.configuration.compatibility.blueMap": "啟用 BlueMap 支援",
   "waystones.configuration.compatibility.blueMap.tooltip": "啟用後，Waystones 會在 BlueMap 中為傳送石與共享石新增標記。",
   "block.waystones.andesite_waystone": "傳送石",
-  "block.waystones.mossy_andesite_waystone": "苔蘚傳送石",
+  "block.waystones.mossy_andesite_waystone": "青苔傳送石",
   "block.waystones.sandstone_waystone": "沙質傳送石",
   "block.waystones.copper_sharestone": "銅共享石",
   "block.waystones.prismarine_sharestone": "海磷石共享石",

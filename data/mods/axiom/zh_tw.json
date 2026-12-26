@@ -1155,7 +1155,7 @@
   "axiom.config": "Axiom 設定",
   "axiom.config.capabilities": "能力",
   "axiom.config.capabilities.type_replace": "（取代模式）類型取代",
-  "axiom.config.capabilities.type_replace.description": "取代模式在取代時會沿用方塊的類型。例如手持橡木木板取代階梯，會得到橡木階梯",
+  "axiom.config.capabilities.type_replace.description": "取代模式在取代時會沿用方塊的類型。例如手持橡木材取代階梯，會得到橡木階梯",
   "axiom.config.capabilities.infinite_reach_limit.description": "限制無限觸及的距離（其實沒那麼無限！）",
   "axiom.config.block_attributes": "方塊屬性",
   "axiom.config.movement": "移動",

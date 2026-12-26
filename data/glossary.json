@@ -42,6 +42,20 @@
     { "en": "Levitation", "zh": "懸浮" },
     { "en": "Armor Toughness", "zh": "盔甲強度" },
     { "en": "Jump Boost", "zh": "跳躍提升" },
-    { "en": "Client", "zh": "用戶端" }
+    { "en": "Client", "zh": "用戶端" },
+    { "en": "Glowstone", "zh": "螢光石" },
+    { "en": "Glowstone Dust", "zh": "螢石粉" },
+    { "en": "Lodestone Compass", "zh": "磁石羅盤" },
+    { "en": "Recovery Compass", "zh": "回生羅盤" },
+    { "en": "Elder Guardian", "zh": "遠古深海守衛" },
+    { "en": "Armor", "zh": "盔甲" },
+    { "en": "Horse Armor", "zh": "馬鎧" },
+    { "en": "Wolf Armor", "zh": "狼鎧" },
+    { "en": "Beacon", "zh": "烽火台" },
+    { "en": "Planks", "zh": "木材" },
+    { "en": "Bamboo Planks", "zh": "竹材" },
+    { "en": "Chiseled", "zh": "浮雕" },
+    { "en": "Mossy", "zh": "青苔" },
+    { "en": "Spruce", "zh": "杉木" }
   ]
 }

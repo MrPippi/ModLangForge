@@ -483,7 +483,7 @@
   "gui.xaero_manual_cave_mode_start_auto": "自動",
   "gui.xaero_chunk_grid_line_width": "區塊網格線寬",
   "gui.xaero_radar_render_over_minimap": "在小地圖邊框上顯示",
-  "gui.xaero_box_radar_render_over_minimap": "將實體顯示在小地圖邊框上，而不是邊框內。以此方式顯示的實體會像路徑點一樣，超出範圍時貼在邊框上。不過可見的實體仍限於遊戲客戶端已載入的實體。 \n \n 「玩家清單」選項 - 只在按下「玩家清單」按鍵綁定（預設為 TAB）時顯示在小地圖上。",
+  "gui.xaero_box_radar_render_over_minimap": "將實體顯示在小地圖邊框上，而不是邊框內。以此方式顯示的實體會像路徑點一樣，超出範圍時貼在邊框上。不過可見的實體仍限於遊戲用戶端已載入的實體。 \n \n 「玩家清單」選項 - 只在按下「玩家清單」按鍵綁定（預設為 TAB）時顯示在小地圖上。",
   "gui.xaero_radar_render_radar_over_frame": "雷達顯示在邊框上",
   "gui.xaero_radar_over_map_never": "從不",
   "gui.xaero_radar_over_map_list": "玩家清單",

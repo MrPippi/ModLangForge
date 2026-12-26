@@ -1,7 +1,7 @@
 {
   "debugify.fix_explanation.mc-105068": "讓盾牌破裂音效成為區域音效。",
   "debugify.fix_explanation.mc_176559": "檢查是否應重置方塊破壞進度而比較物品變化時，不考慮物品耐久度。",
-  "debugify.fix_explanation.mc-231097": "丟出物品時，若玩家目前正在使用物品，客戶端會傳送「放開使用中物品」封包。",
+  "debugify.fix_explanation.mc-231097": "丟出物品時，若玩家目前正在使用物品，用戶端會傳送「放開使用中物品」封包。",
   "debugify.fix_effect.mc-231097": "這可能導致非常嚴格的反作弊（例如 Anti-Gaming-Chair）將其標記為「無效封包順序」，進而可能遭到封鎖。",
   "debugify.fix_explanation.mc-46503": "清除重生時的著色器效果。",
   "debugify.fix_explanation.mc-118740": "在執行右鍵動作時，於準心顯示攻擊冷卻。",
@@ -18,7 +18,7 @@
   "debugify.fix_explanation.mc-272431": "修正終界龍前往路徑節點時的速度，使其能正確抵達目的地，而不會在目的地上方繞圈。",
   "debugify.fix_effect.mc-272431": "避免終界龍陷入零圈與一圈循環，因為牠不再會慢慢棲息在終界噴泉或移動節點上方。",
   "debugify.fix_explanation.mc-297837": "計算要使用哪個路徑點發射器時，只使用水平距離，因為遠距離會使用方位角距離，並透過地平線角度推測俯仰角。",
-  "debugify.fix_effect.mc-297837": "這讓客戶端即使在玩家距離很遠時，也能取得其精確位置，但僅限垂直方向。",
+  "debugify.fix_effect.mc-297837": "這讓用戶端即使在玩家距離很遠時，也能取得其精確位置，但僅限垂直方向。",
   "debugify.fix_explanation.mc-299115": "擁有者的參照會在偏轉時轉換為實體。若擁有者已離線，此轉換會失敗。",
   "debugify.fix_explanation.mc-61489": "預設停用，因為部分玩家或模組可能偏好原本的書本介面位置。",
   "debugify.fix_explanation.mc-136249": "在玩家進行波濤旋轉攻擊時，忽略水中移動效率屬性（由深海探索者提供）。",

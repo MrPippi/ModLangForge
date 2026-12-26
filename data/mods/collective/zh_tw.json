@@ -440,7 +440,7 @@
   "collective.starterkit.gui.choose": "選擇%s",
   "collective.starterkit.message.activekitsreloaded": "所有啟用中的套組已重新載入。",
   "collective.starterkit.message.addscurrentinventory": "將你目前的物品欄加入啟用中的套組。",
-  "collective.starterkit.message.allowsplayerschoose": "讓玩家可以透過指令選擇新手套組。只有在客戶端未安裝 %s 且伺服器已啟用套組選擇時才需要。",
+  "collective.starterkit.message.allowsplayerschoose": "讓玩家可以透過指令選擇新手套組。只有在用戶端未安裝 %s 且伺服器已啟用套組選擇時才需要。",
   "collective.starterkit.message.availablekits": "可用的套組：%s",
   "collective.starterkit.message.chosenkit": "%1$s 選擇了「%2$s」套組！",
   "collective.starterkit.message.currentactivestarter": "目前啟用中的新手套組：",

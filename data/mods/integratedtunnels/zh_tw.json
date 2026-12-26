@@ -440,7 +440,7 @@
   "info_book.integratedtunnels.concepts": "基本概念",
   "info_book.integratedtunnels.concepts.text1": "&lIntegrated Tunnels&r 為不同的傳輸類型新增了 4 種部件，分別是 &o輸入器&r、&o輸出器&r 與兩種 &o介面&r。",
   "info_book.integratedtunnels.concepts.text2": "輸入器（藍色）會一直嘗試從目標拉取內容，送到同一網路中的介面（白色）。",
-  "info_book.integratedtunnels.concepts.text3": "輸出器（橘色）會一直嘗試把同一網路中介面（白色）內的內容推送到目標。此時物品一律由左向右傳輸。",
+  "info_book.integratedtunnels.concepts.text3": "輸出器（橙色）會一直嘗試把同一網路中介面（白色）內的內容推送到目標。此時物品一律由左向右傳輸。",
   "info_book.integratedtunnels.concepts.text4": "你可以在網路中加入多個介面，並設定優先順序，決定先填入或先清空哪一個。",
   "info_book.integratedtunnels.concepts.text5": "若想指定哪些材料可以通過介面，可以使用過濾介面。例如想讓容器只能存放特定物品時，這會很有用。",
   "info_book.integratedtunnels.concepts.text6": "此外，你也可以加入多個輸入器與輸出器，同樣可設定相對優先順序。",

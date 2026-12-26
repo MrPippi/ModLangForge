@@ -1,6 +1,6 @@
 // apps/site/src/contributors/contributors.test.tsx
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { render, screen, within } from '@testing-library/react';
+import { render, screen, waitFor, within } from '@testing-library/react';
 import { resetMe } from '../islands/api';
 import { failure, routeFetch } from '../admin/testFetch';
 import ContributorProfile from './ContributorProfile';
@@ -74,7 +74,8 @@ describe('ContributorProfile', () => {
     expect(screen.getByText('未驗證')).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'create' })).toHaveAttribute('href', '/mods/create/');
     expect(screen.getByText('已發佈 3 條')).toBeInTheDocument();
-    expect(document.title).toContain('Alice');
+    // 標題在 effect 中更新，可能晚於畫面出現
+    await waitFor(() => expect(document.title).toContain('Alice'));
   });
 
   it('says not found for hidden contributors and for the bare shell path', async () => {

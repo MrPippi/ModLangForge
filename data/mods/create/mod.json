@@ -313,7 +313,7 @@
   ],
   "format": "json",
   "translation": {
-    "status": "reviewed",
+    "status": "partial",
     "license": "CC-BY-SA-4.0",
     "source": {
       "name": "ModLangForge 貢獻者",

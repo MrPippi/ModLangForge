@@ -29,5 +29,7 @@
   "commands.refinedstorage.network.get.error.not_found": "找不到網路。",
   "commands.refinedstorage.network.autocrafting.get.error.not_found": "找不到工作。",
   "commands.refinedstorage.network.autocrafting.cancel.single": "已取消 %d 個工作。",
-  "commands.refinedstorage.network.autocrafting.cancel.multiple": "已取消 %d 個工作。"
+  "commands.refinedstorage.network.autocrafting.cancel.multiple": "已取消 %d 個工作。",
+  "misc.refinedstorage.storage_type.item": "物品",
+  "misc.refinedstorage.storage_type.fluid": "流體"
 }

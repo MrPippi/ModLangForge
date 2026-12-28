@@ -142,19 +142,19 @@
       "missingKeys": []
     },
     {
-      "modVersion": "7.2.9-forge-1.21.4",
+      "modVersion": "7.2.11-forge-1.21.4",
       "mcVersion": "1.21.4",
       "loader": "forge",
       "missingKeys": []
     },
     {
-      "modVersion": "7.2.9-neoforge-1.21.4",
+      "modVersion": "7.2.11-neoforge-1.21.4",
       "mcVersion": "1.21.4",
       "loader": "neoforge",
       "missingKeys": []
     },
     {
-      "modVersion": "7.2.9-fabric-1.21.4",
+      "modVersion": "7.2.11-fabric-1.21.4",
       "mcVersion": "1.21.4",
       "loader": "fabric",
       "missingKeys": []
@@ -305,5 +305,5 @@
     "contributors": [],
     "builtinPercent": 96
   },
-  "updatedAt": "2026-12-21"
+  "updatedAt": "2026-12-28"
 }

@@ -14,7 +14,7 @@
   },
   "sourceVersions": [
     {
-      "modVersion": "26.1.2-1.31.8",
+      "modVersion": "26.1.2-1.32.1",
       "mcVersion": "26.1.2",
       "loaders": [
         "forge",
@@ -31,7 +31,14 @@
         "neoforge",
         "fabric"
       ],
-      "missingKeys": []
+      "missingKeys": [
+        "infobook.cyclopscore.section_index",
+        "infobook.cyclopscore.home",
+        "gui.cyclopscore.rewards.collect",
+        "gui.cyclopscore.rewards.collected",
+        "gui.cyclopscore.rewards.collectFailure",
+        "gui.cyclopscore.rewards.undiscovered"
+      ]
     },
     {
       "modVersion": "1.21.1-1.30.3",
@@ -41,25 +48,53 @@
         "neoforge",
         "fabric"
       ],
-      "missingKeys": []
+      "missingKeys": [
+        "infobook.cyclopscore.section_index",
+        "infobook.cyclopscore.home",
+        "gui.cyclopscore.rewards.collect",
+        "gui.cyclopscore.rewards.collected",
+        "gui.cyclopscore.rewards.collectFailure",
+        "gui.cyclopscore.rewards.undiscovered"
+      ]
     },
     {
       "modVersion": "1.20.4-1.19.3",
       "mcVersion": "1.20.4",
       "loader": "neoforge",
-      "missingKeys": []
+      "missingKeys": [
+        "infobook.cyclopscore.section_index",
+        "infobook.cyclopscore.home",
+        "gui.cyclopscore.rewards.collect",
+        "gui.cyclopscore.rewards.collected",
+        "gui.cyclopscore.rewards.collectFailure",
+        "gui.cyclopscore.rewards.undiscovered"
+      ]
     },
     {
       "modVersion": "1.20.1-1.22.5",
       "mcVersion": "1.20.1",
       "loader": "forge",
-      "missingKeys": []
+      "missingKeys": [
+        "infobook.cyclopscore.section_index",
+        "infobook.cyclopscore.home",
+        "gui.cyclopscore.rewards.collect",
+        "gui.cyclopscore.rewards.collected",
+        "gui.cyclopscore.rewards.collectFailure",
+        "gui.cyclopscore.rewards.undiscovered"
+      ]
     },
     {
       "modVersion": "1.19.2-1.20.1",
       "mcVersion": "1.19.2",
       "loader": "forge",
-      "missingKeys": []
+      "missingKeys": [
+        "infobook.cyclopscore.section_index",
+        "infobook.cyclopscore.home",
+        "gui.cyclopscore.rewards.collect",
+        "gui.cyclopscore.rewards.collected",
+        "gui.cyclopscore.rewards.collectFailure",
+        "gui.cyclopscore.rewards.undiscovered"
+      ]
     }
   ],
   "mcVersions": [
@@ -95,5 +130,5 @@
     "contributors": [],
     "builtinPercent": 0
   },
-  "updatedAt": "2026-12-21"
+  "updatedAt": "2026-12-28"
 }

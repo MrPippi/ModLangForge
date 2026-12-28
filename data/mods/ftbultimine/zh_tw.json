@@ -125,5 +125,11 @@
   "ftbultimine.server_settings.experience_per_block.tooltip": "可以是小數",
   "ftbultimine.server_settings.ultimine_cooldown": "Ultimine 冷卻時間（刻）",
   "ftbultimine.server_settings.ultimine_cooldown.tooltip": "連續使用連鎖挖掘功能所需間隔的時間（單位為刻）\n若已安裝 FTB Ranks，且存在 'ftbultimine.ultimine_cooldown' 節點，則以該節點為優先",
-  "ftbultimine.server_settings.right_click_crystals": "允許 Ultimine 採集晶體"
+  "ftbultimine.server_settings.right_click_crystals": "允許 Ultimine 採集晶體",
+  "key.ftbultimine.shapes.select_shape.ftbultimine.shapeless": "無形狀",
+  "key.ftbultimine.shapes.select_shape.ftbultimine.small_tunnel": "小型隧道",
+  "key.ftbultimine.shapes.select_shape.ftbultimine.large_tunnel": "大型隧道 (3x3)",
+  "key.ftbultimine.shapes.select_shape.ftbultimine.small_square": "小型方形 (3x3)",
+  "key.ftbultimine.shapes.select_shape.ftbultimine.mining_tunnel": "採礦隧道",
+  "key.ftbultimine.shapes.select_shape.ftbultimine.escape_tunnel": "逃生隧道"
 }

@@ -12,7 +12,7 @@
   },
   "sourceVersions": [
     {
-      "modVersion": "26.3.0-9.6-fabric+forge+neo",
+      "modVersion": "26.3.0-9.8-fabric+forge+neo",
       "mcVersion": "26.3",
       "loaders": [
         "forge",
@@ -126,7 +126,7 @@
       ]
     },
     {
-      "modVersion": "26.1.2-9.6-fabric+forge+neo",
+      "modVersion": "26.1.2-9.8-fabric+forge+neo",
       "mcVersion": "26.1.2",
       "loaders": [
         "forge",
@@ -405,7 +405,7 @@
       ]
     },
     {
-      "modVersion": "1.21.1-8.99-fabric+forge+neo",
+      "modVersion": "1.21.1-9.8-fabric+forge+neo",
       "mcVersion": "1.21.1",
       "loaders": [
         "forge",
@@ -413,15 +413,7 @@
         "fabric"
       ],
       "missingKeys": [
-        "collective.collective.gui.reset",
-        "collective.deathbackup.message.experienceloadedforyou",
-        "collective.deathbackup.message.loadexperiencewarning",
-        "collective.deathbackup.message.noexperience",
-        "collective.deathbackup.message.successfullyloadedexperience",
-        "collective.deathbackup.message.successfullyloadedexperienceof",
-        "collective.deathbackup.message.usageloadxp",
-        "collective.quickpaths.message.blocksrestored",
-        "key.category.quicksaving.quicksaving"
+        "collective.collective.gui.reset"
       ]
     },
     {
@@ -477,5 +469,5 @@
     },
     "contributors": []
   },
-  "updatedAt": "2026-12-21"
+  "updatedAt": "2026-12-28"
 }

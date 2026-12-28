@@ -17,7 +17,7 @@
   },
   "sourceVersions": [
     {
-      "modVersion": "26.3-1.5.53.2547",
+      "modVersion": "26.3-1.5.55.2556",
       "mcVersion": "26.3",
       "loader": "neoforge",
       "missingKeys": [
@@ -28,7 +28,7 @@
       ]
     },
     {
-      "modVersion": "26.2-1.5.51.2546",
+      "modVersion": "26.2-1.5.53.2558",
       "mcVersion": "26.2",
       "loader": "neoforge",
       "missingKeys": [
@@ -39,7 +39,7 @@
       ]
     },
     {
-      "modVersion": "26.1.2-1.5.53.2545",
+      "modVersion": "26.1.2-1.5.55.2557",
       "mcVersion": "26.1.2",
       "loader": "neoforge",
       "missingKeys": [
@@ -219,5 +219,5 @@
     },
     "contributors": []
   },
-  "updatedAt": "2026-12-21"
+  "updatedAt": "2026-12-28"
 }

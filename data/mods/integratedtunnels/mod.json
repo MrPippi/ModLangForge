@@ -14,7 +14,7 @@
   },
   "sourceVersions": [
     {
-      "modVersion": "26.1.2-1.13.4",
+      "modVersion": "26.1.2-1.13.6",
       "mcVersion": "26.1.2",
       "loader": "neoforge",
       "missingKeys": []
@@ -36,7 +36,13 @@
         "aspect.integratedtunnels.write.integer.world.entity.item.slot.export",
         "aspect.integratedtunnels.write.integer.world.entity.item.slot.export.info",
         "aspect.integratedtunnels.write.integer.world.entity.item.slot.import",
-        "aspect.integratedtunnels.write.integer.world.entity.item.slot.import.info"
+        "aspect.integratedtunnels.write.integer.world.entity.item.slot.import.info",
+        "aspect.integratedtunnels.error.block_break_denied",
+        "info_book.integratedtunnels.world.claims",
+        "info_book.integratedtunnels.world.claims.text1",
+        "info_book.integratedtunnels.world.claims.text2",
+        "info_book.integratedtunnels.world.claims.text3",
+        "info_book.integratedtunnels.world.claims.text4"
       ]
     },
     {
@@ -44,7 +50,13 @@
       "mcVersion": "1.21.1",
       "loader": "neoforge",
       "missingKeys": [
-        "info_book.integratedtunnels.concepts.text9"
+        "info_book.integratedtunnels.concepts.text9",
+        "aspect.integratedtunnels.error.block_break_denied",
+        "info_book.integratedtunnels.world.claims",
+        "info_book.integratedtunnels.world.claims.text1",
+        "info_book.integratedtunnels.world.claims.text2",
+        "info_book.integratedtunnels.world.claims.text3",
+        "info_book.integratedtunnels.world.claims.text4"
       ]
     },
     {
@@ -69,7 +81,13 @@
         "aspect.integratedtunnels.write.integer.world.entity.item.slot.export.info",
         "aspect.integratedtunnels.write.integer.world.entity.item.slot.import",
         "aspect.integratedtunnels.write.integer.world.entity.item.slot.import.info",
-        "info_book.integratedtunnels.concepts.text9"
+        "info_book.integratedtunnels.concepts.text9",
+        "aspect.integratedtunnels.error.block_break_denied",
+        "info_book.integratedtunnels.world.claims",
+        "info_book.integratedtunnels.world.claims.text1",
+        "info_book.integratedtunnels.world.claims.text2",
+        "info_book.integratedtunnels.world.claims.text3",
+        "info_book.integratedtunnels.world.claims.text4"
       ]
     },
     {
@@ -86,7 +104,13 @@
         "aspect.aspecttypes.integratedtunnels.boolean.player.networkinventory.info",
         "aspect.aspecttypes.integratedtunnels.boolean.passiveioignorefilter",
         "aspect.aspecttypes.integratedtunnels.boolean.passiveioignorefilter.info",
-        "info_book.integratedtunnels.concepts.text9"
+        "info_book.integratedtunnels.concepts.text9",
+        "aspect.integratedtunnels.error.block_break_denied",
+        "info_book.integratedtunnels.world.claims",
+        "info_book.integratedtunnels.world.claims.text1",
+        "info_book.integratedtunnels.world.claims.text2",
+        "info_book.integratedtunnels.world.claims.text3",
+        "info_book.integratedtunnels.world.claims.text4"
       ]
     }
   ],
@@ -120,5 +144,5 @@
     "contributors": [],
     "builtinPercent": 0
   },
-  "updatedAt": "2026-12-21"
+  "updatedAt": "2026-12-28"
 }

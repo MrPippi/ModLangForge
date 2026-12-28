@@ -40,5 +40,11 @@
   "multiblock.cyclopscore.error.blockCount.max": "Expected at most %s of %s, while %s were found.",
   "multiblock.cyclopscore.error.blockCount.min": "Expected at least %s of %s, while %s were found.",
   "multiblock.cyclopscore.error.hollow.air": "Position %s must be hollow.",
-  "block.air": "Air"
+  "block.air": "Air",
+  "infobook.cyclopscore.section_index": "%s of %s",
+  "infobook.cyclopscore.home": "Home",
+  "gui.cyclopscore.rewards.collect": "Collect",
+  "gui.cyclopscore.rewards.collected": "Collected",
+  "gui.cyclopscore.rewards.collectFailure": "Can't collect rewards, is your inventory full?",
+  "gui.cyclopscore.rewards.undiscovered": "Not discovered yet"
 }

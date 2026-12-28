@@ -145,18 +145,18 @@
       ]
     },
     {
-      "modVersion": "2.13.54",
+      "modVersion": "2.13.59",
       "mcVersion": "1.21.1",
-      "loader": "fabric",
+      "loader": "neoforge",
       "missingKeys": [
         "gui.reset",
         "minecraft.material"
       ]
     },
     {
-      "modVersion": "2.13.58",
+      "modVersion": "2.13.60",
       "mcVersion": "1.21.1",
-      "loader": "neoforge",
+      "loader": "fabric",
       "missingKeys": [
         "gui.reset",
         "minecraft.material"
@@ -311,5 +311,5 @@
     },
     "contributors": []
   },
-  "updatedAt": "2026-12-15"
+  "updatedAt": "2026-12-28"
 }

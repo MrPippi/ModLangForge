@@ -14,7 +14,7 @@
   },
   "sourceVersions": [
     {
-      "modVersion": "26.3-1.5.147.2288",
+      "modVersion": "26.3-1.5.148.2291",
       "mcVersion": "26.3",
       "loader": "neoforge",
       "missingKeys": [
@@ -31,7 +31,7 @@
       ]
     },
     {
-      "modVersion": "26.2-1.5.146.2287",
+      "modVersion": "26.2-1.5.147.2290",
       "mcVersion": "26.2",
       "loader": "neoforge",
       "missingKeys": [
@@ -48,7 +48,7 @@
       ]
     },
     {
-      "modVersion": "26.1.2-1.5.146.2286",
+      "modVersion": "26.1.2-1.5.147.2293",
       "mcVersion": "26.1.2",
       "loader": "neoforge",
       "missingKeys": [
@@ -97,7 +97,8 @@
         "sophisticatedstorage.configuration.capacity",
         "gui.sophisticatedstorage.status.tier_upgrade_open_storage",
         "gui.sophisticatedstorage.status.tier_upgrade_packed_storage",
-        "gui.sophisticatedstorage.status.tier_upgrade_access_denied"
+        "gui.sophisticatedstorage.status.tier_upgrade_access_denied",
+        "gui.sophisticatedstorage.tank.memorized"
       ]
     },
     {
@@ -133,7 +134,8 @@
         "sophisticatedstorage.configuration.capacity",
         "gui.sophisticatedstorage.status.tier_upgrade_open_storage",
         "gui.sophisticatedstorage.status.tier_upgrade_packed_storage",
-        "gui.sophisticatedstorage.status.tier_upgrade_access_denied"
+        "gui.sophisticatedstorage.status.tier_upgrade_access_denied",
+        "gui.sophisticatedstorage.tank.memorized"
       ]
     },
     {
@@ -169,7 +171,8 @@
         "sophisticatedstorage.configuration.capacity",
         "gui.sophisticatedstorage.status.tier_upgrade_open_storage",
         "gui.sophisticatedstorage.status.tier_upgrade_packed_storage",
-        "gui.sophisticatedstorage.status.tier_upgrade_access_denied"
+        "gui.sophisticatedstorage.status.tier_upgrade_access_denied",
+        "gui.sophisticatedstorage.tank.memorized"
       ]
     },
     {
@@ -205,7 +208,8 @@
         "sophisticatedstorage.configuration.capacity",
         "gui.sophisticatedstorage.status.tier_upgrade_open_storage",
         "gui.sophisticatedstorage.status.tier_upgrade_packed_storage",
-        "gui.sophisticatedstorage.status.tier_upgrade_access_denied"
+        "gui.sophisticatedstorage.status.tier_upgrade_access_denied",
+        "gui.sophisticatedstorage.tank.memorized"
       ]
     },
     {
@@ -241,7 +245,8 @@
         "sophisticatedstorage.configuration.capacity",
         "gui.sophisticatedstorage.status.tier_upgrade_open_storage",
         "gui.sophisticatedstorage.status.tier_upgrade_packed_storage",
-        "gui.sophisticatedstorage.status.tier_upgrade_access_denied"
+        "gui.sophisticatedstorage.status.tier_upgrade_access_denied",
+        "gui.sophisticatedstorage.tank.memorized"
       ]
     },
     {
@@ -255,7 +260,8 @@
         "sophisticatedstorage.configuration.maxUpgradesPerStorage.tooltip",
         "gui.sophisticatedstorage.status.tier_upgrade_open_storage",
         "gui.sophisticatedstorage.status.tier_upgrade_packed_storage",
-        "gui.sophisticatedstorage.status.tier_upgrade_access_denied"
+        "gui.sophisticatedstorage.status.tier_upgrade_access_denied",
+        "gui.sophisticatedstorage.tank.memorized"
       ]
     },
     {
@@ -390,7 +396,8 @@
         "sophisticatedstorage.configuration.capacity",
         "gui.sophisticatedstorage.status.tier_upgrade_open_storage",
         "gui.sophisticatedstorage.status.tier_upgrade_packed_storage",
-        "gui.sophisticatedstorage.status.tier_upgrade_access_denied"
+        "gui.sophisticatedstorage.status.tier_upgrade_access_denied",
+        "gui.sophisticatedstorage.tank.memorized"
       ]
     }
   ],
@@ -424,5 +431,5 @@
     },
     "contributors": []
   },
-  "updatedAt": "2026-12-21"
+  "updatedAt": "2026-12-28"
 }

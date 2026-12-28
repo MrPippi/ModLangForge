@@ -453,5 +453,6 @@
   "sophisticatedstorage.configuration.capacity": "Capacity (mB)",
   "gui.sophisticatedstorage.status.tier_upgrade_open_storage": "Close the storage before upgrading its tier",
   "gui.sophisticatedstorage.status.tier_upgrade_packed_storage": "Unpack the storage before upgrading its tier",
-  "gui.sophisticatedstorage.status.tier_upgrade_access_denied": "You cannot upgrade storage you cannot open"
+  "gui.sophisticatedstorage.status.tier_upgrade_access_denied": "You cannot upgrade storage you cannot open",
+  "gui.sophisticatedstorage.tank.memorized": "Memorized: %s"
 }

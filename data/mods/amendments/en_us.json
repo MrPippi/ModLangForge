@@ -313,5 +313,15 @@
   "item.amendments.dye_bottle.cyan": "Cyan",
   "fluid.amendments.dye": "Dye",
   "entity.amendments.medium_fireball": "Fireball",
-  "entity.amendments.medium_dragon_fireball": "Dragon Fireball"
+  "entity.amendments.medium_dragon_fireball": "Dragon Fireball",
+  "amendments.configuration.hotbar": "Hotbar",
+  "amendments.configuration.slot_animation": "Slot Animation",
+  "amendments.configuration.slot_animation.speed": "Speed",
+  "amendments.configuration.slot_animation.speed.description": "Makes the selected hotbar slot slide to its new position. Higher is faster, 0 for vanilla behavior",
+  "amendments.configuration.slot_animation.wrap": "Wrap",
+  "amendments.configuration.slot_animation.wrap.description": "If the hotbar slot animation wraps around the edges",
+  "amendments.configuration.slot_animation.layer": "Layer",
+  "amendments.configuration.slot_animation.layer.description": "Draws the sliding selection in front of or behind the items. AUTO puts it behind when the selection texture has a background",
+  "amendments.configuration.hotbar.raise_bar": "Raise Bar",
+  "amendments.configuration.hotbar.raise_bar.description": "Raises the hotbar by 2 pixels. could have issues with mods that add hotbar stuff"
 }

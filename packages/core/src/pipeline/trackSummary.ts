@@ -85,6 +85,8 @@ export function renderTrackSummary(report: TrackReport): string {
     ...section('已寫入', written.length === 0 ? [] : ['| 模組 | 組合 | 版本 | 新增 key | 沿用譯文 |', '|---|---|---|---|---|',
       ...written.map((w) => `| ${w.modId} | ${combo(w.target)} | ${versionCell(w.target, w.replaced)} | ${w.added} | ${w.reused} |`)]),
     ...section('需要補翻譯', pendingTranslation(written)),
+    ...section('校對狀態調降', [...new Set(report.entries.flatMap((e) => (e.result.kind === 'written' && e.result.statusDowngraded ? [e.modId] : [])))]
+      .map((modId) => `- ${modId}：已校對 → 部分校對（新 key 尚未翻譯或沿用的譯文未經人工確認）`)),
     ...section('內建繁中條目重新檢查', builtinLines(report.builtin ?? [])),
     ...section('格式碼衝突（這些文字在該版本不提供翻譯，其餘照常寫入）', conflicts.map((c) => `- ${c.modId} ${combo(c.target)} ${c.target.version.modVersion}：${c.keys.map((k) => `\`${k}\``).join('、')}`)),
     ...section('錯誤', errors.map((e) => `- ${e.modId} ${combo(e.target)} ${e.target.version.modVersion}：${e.message}`)),

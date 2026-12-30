@@ -65,7 +65,11 @@ export interface ApplyTarget {
 }
 
 export type ApplyResult =
-  | { readonly kind: 'written'; readonly addedKeys: number; readonly reusedKeys: number; readonly conflicts: readonly KeyConflict[]; readonly replaced: readonly SourceVersion[] }
+  | {
+    readonly kind: 'written'; readonly addedKeys: number; readonly reusedKeys: number; readonly conflicts: readonly KeyConflict[]; readonly replaced: readonly SourceVersion[];
+    /** 這次把已校對（reviewed）的模組降為 partial（見 withReviewStatusAfterAdd） */
+    readonly statusDowngraded?: true;
+  }
   | { readonly kind: 'error'; readonly message: string };
 
 /** 最新 MC 版本有收錄的載入器中最優先的一個；各載入器的 jar 內建繁中可能不同，只看這一個以免數字隨處理順序跳動 */
@@ -87,6 +91,15 @@ function withLatestBuiltinPercent(meta: CatalogMod, target: ApplyTarget, builtin
   return { ...meta, translation: { ...meta.translation, builtinPercent } };
 }
 
+/**
+ * 已校對的模組加入新 key 後就不再整份校對過：新 key 沒有譯文，自動沿用的譯文也沒人看過，因此降為 partial，
+ * 讓網站不再標示「已校對」並把它放回待校對清單。machine 與 partial 不變。
+ */
+export function withReviewStatusAfterAdd(meta: CatalogMod, addedKeys: number): CatalogMod {
+  if (addedKeys === 0 || meta.translation.status !== 'reviewed') return meta;
+  return { ...meta, translation: { ...meta.translation, status: 'partial' } };
+}
+
 /** 把一個平台版本併入模組資料；格式碼衝突的 key 不併入（見 planAddVersion）；任何例外轉為 error 結果 */
 export async function applyVersion(io: ApplyVersionIO, modId: string, target: ApplyTarget, today: string): Promise<ApplyResult> {
   try {
@@ -99,12 +112,17 @@ export async function applyVersion(io: ApplyVersionIO, modId: string, target: Ap
     const plan = planAddVersion(meta, en, ref, incoming, today);
     const reused = zh ? reuseTranslations(plan.en, zh, plan.addedKeys) : {};
     const reusedKeys = Object.keys(reused).length;
+    const nextMeta = withReviewStatusAfterAdd(withLatestBuiltinPercent(plan.meta, target, extracted.builtinPercent), plan.addedKeys.length);
+    const statusDowngraded = meta.translation.status === 'reviewed' && nextMeta.translation.status !== 'reviewed';
     await io.writeMod(modId, {
-      meta: withLatestBuiltinPercent(plan.meta, target, extracted.builtinPercent),
+      meta: nextMeta,
       en: plan.en,
       ...(zh && reusedKeys > 0 ? { zh: { ...zh, ...reused } } : {}),
     });
-    return { kind: 'written', addedKeys: plan.addedKeys.length, reusedKeys, conflicts: plan.conflicts, replaced: plan.replaced };
+    return {
+      kind: 'written', addedKeys: plan.addedKeys.length, reusedKeys, conflicts: plan.conflicts, replaced: plan.replaced,
+      ...(statusDowngraded ? { statusDowngraded: true as const } : {}),
+    };
   } catch (err) {
     return { kind: 'error', message: err instanceof Error ? err.message : String(err) };
   }

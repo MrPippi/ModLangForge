@@ -62,6 +62,38 @@ describe('applyVersion', () => {
     expect(io.files().zh).toEqual({ 'block.oak': '橡木', 'item.oak': '橡木' });
   });
 
+  it('downgrades a reviewed mod to partial when the version adds keys', async () => {
+    const reviewed = { ...baseMeta, translation: { ...baseMeta.translation, status: 'reviewed' as const } };
+    const io = memoryIO({ meta: reviewed, en: { a: 'Apple' }, zh: { a: '蘋果' } }, { '2.1': { a: 'Apple', b: 'Banana' } });
+    const result = await applyVersion(io, 'demo', { mcVersion: '1.21.1', loader: 'neoforge', version: version('2.1') }, '2026-12-30');
+    expect(io.files().meta.translation.status).toBe('partial');
+    expect(result).toMatchObject({ kind: 'written', statusDowngraded: true });
+  });
+
+  it('downgrades a reviewed mod even when every new key reuses an existing translation, since nobody checked the reuse', async () => {
+    const reviewed = { ...baseMeta, translation: { ...baseMeta.translation, status: 'reviewed' as const } };
+    const io = memoryIO({ meta: reviewed, en: { 'block.oak': 'Oak' }, zh: { 'block.oak': '橡木' } }, { '2.1': { 'block.oak': 'Oak', 'item.oak': 'Oak' } });
+    await applyVersion(io, 'demo', { mcVersion: '1.21.1', loader: 'neoforge', version: version('2.1') }, '2026-12-30');
+    expect(io.files().meta.translation.status).toBe('partial');
+  });
+
+  it('keeps a reviewed mod reviewed when the version adds no keys', async () => {
+    const reviewed = { ...baseMeta, translation: { ...baseMeta.translation, status: 'reviewed' as const } };
+    const io = memoryIO({ meta: reviewed, en: { a: 'Apple' }, zh: { a: '蘋果' } }, { '2.1': { a: 'Apple' } });
+    const result = await applyVersion(io, 'demo', { mcVersion: '1.21.1', loader: 'neoforge', version: version('2.1') }, '2026-12-30');
+    expect(io.files().meta.translation.status).toBe('reviewed');
+    expect(result).not.toHaveProperty('statusDowngraded');
+  });
+
+  it('leaves machine and partial status unchanged when keys are added', async () => {
+    for (const status of ['machine', 'partial'] as const) {
+      const meta = { ...baseMeta, translation: { ...baseMeta.translation, status } };
+      const io = memoryIO({ meta, en: { a: 'Apple' } }, { '2.1': { a: 'Apple', b: 'Banana' } });
+      await applyVersion(io, 'demo', { mcVersion: '1.21.1', loader: 'neoforge', version: version('2.1') }, '2026-12-30');
+      expect(io.files().meta.translation.status).toBe(status);
+    }
+  });
+
   it('leaves zh_tw untouched when nothing is reused', async () => {
     const io = memoryIO({ meta: baseMeta, en: { a: 'Apple' }, zh: { a: '蘋果' } }, { '2.1': { a: 'Apple', b: 'Banana' } });
     await applyVersion(io, 'demo', { mcVersion: '1.21.1', loader: 'neoforge', version: version('2.1') }, '2026-10-24');

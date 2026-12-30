@@ -50,16 +50,24 @@ test.describe('search', () => {
 test.describe('mods catalog', () => {
   test('filters by status and sorts by recent update', async ({ page }) => {
     await gotoHydrated(page, '/mods/');
-    const reviewed = page.getByRole('checkbox', { name: /^已校對/ });
-    await expect(reviewed).toBeEnabled();
+    const { mods } = (await (await page.request.get('/api/v1/index.json')).json()) as { mods: { name: string; status: string; updatedAt: string }[] };
+    // 每個狀態有幾個模組會隨翻譯資料改變（例如追蹤到新 key 時「已校對」會降為「部分校對」），所以依目錄資料挑模組最少的狀態來篩選
+    const statuses = [['partial', '部分校對'], ['reviewed', '已校對'], ['builtin', '模組內建繁中'], ['machine', '機器翻譯']] as const;
+    const { label, expected } = statuses
+      .map(([status, text]) => ({ label: text, expected: mods.filter((m) => m.status === status) }))
+      .filter((s) => s.expected.length > 0)
+      .reduce((a, b) => (b.expected.length < a.expected.length ? b : a));
+    expect(expected.length).toBeLessThan(mods.length);
+    const checkbox = page.getByRole('checkbox', { name: `${label} ${expected.length}`, exact: true });
+    await expect(checkbox).toBeEnabled();
     const items = page.getByRole('list', { name: '模組清單' }).getByRole('listitem');
 
-    await reviewed.check();
-    await expect(page.getByText('共 1 個模組')).toBeVisible();
-    await expect(items).toHaveCount(1);
-    await expect(items.first()).toContainText('Create');
+    await checkbox.check();
+    await expect(page.getByText(`共 ${expected.length} 個模組`)).toBeVisible();
+    await expect(items).toHaveCount(expected.length);
+    for (const { name } of expected) await expect(items.filter({ hasText: name })).not.toHaveCount(0);
 
-    await reviewed.uncheck();
+    await checkbox.uncheck();
     await page.getByLabel('排序').selectOption('updated');
     // 清單分批載入，捲到底直到全部項目都出現，才檢查最舊的模組
     const total = Number((await page.getByText(/共 \d+ 個模組/).textContent())?.match(/\d+/)?.[0]);
@@ -67,7 +75,6 @@ test.describe('mods catalog', () => {
       await items.last().scrollIntoViewIfNeeded();
       await expect(items).toHaveCount(total, { timeout: 1000 });
     }).toPass();
-    const { mods } = (await (await page.request.get('/api/v1/index.json')).json()) as { mods: { name: string; updatedAt: string }[] };
     const oldest = mods.reduce((a, b) => (b.updatedAt.localeCompare(a.updatedAt) || a.name.localeCompare(b.name)) < 0 ? b : a);
     await expect(items.last()).toContainText(oldest.name);
   });

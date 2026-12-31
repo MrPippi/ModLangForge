@@ -40,5 +40,11 @@
   "multiblock.cyclopscore.error.blockCount.max": "最多只能有 %s 個 %s，但找到 %s 個。",
   "multiblock.cyclopscore.error.blockCount.min": "至少需要 %s 個 %s，但只找到 %s 個。",
   "multiblock.cyclopscore.error.hollow.air": "位置 %s 必須是空的。",
-  "block.air": "空氣"
+  "block.air": "空氣",
+  "infobook.cyclopscore.section_index": "第 %s 頁，共 %s 頁",
+  "infobook.cyclopscore.home": "首頁",
+  "gui.cyclopscore.rewards.collect": "領取",
+  "gui.cyclopscore.rewards.collected": "已領取",
+  "gui.cyclopscore.rewards.collectFailure": "無法領取獎勵，物品欄是否已滿？",
+  "gui.cyclopscore.rewards.undiscovered": "尚未發現"
 }

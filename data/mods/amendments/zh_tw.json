@@ -313,5 +313,15 @@
   "item.amendments.dye_bottle.cyan": "青色",
   "fluid.amendments.dye": "染料",
   "entity.amendments.medium_fireball": "火球",
-  "entity.amendments.medium_dragon_fireball": "龍炎彈"
+  "entity.amendments.medium_dragon_fireball": "龍炎彈",
+  "amendments.configuration.slot_animation.speed": "速度",
+  "amendments.configuration.slot_animation.speed.description": "讓選取的快捷欄格子滑動至新位置。數值越大越快，0 為原版行為",
+  "amendments.configuration.slot_animation.wrap": "環繞",
+  "amendments.configuration.slot_animation.wrap.description": "快捷欄格子動畫是否會在邊緣環繞",
+  "amendments.configuration.slot_animation.layer": "圖層",
+  "amendments.configuration.slot_animation.layer.description": "將滑動的選取框繪製在物品的前方或後方。AUTO 會在選取框材質有背景時將其置於後方",
+  "amendments.configuration.hotbar": "快捷欄",
+  "amendments.configuration.slot_animation": "格子動畫",
+  "amendments.configuration.hotbar.raise_bar": "抬高快捷欄",
+  "amendments.configuration.hotbar.raise_bar.description": "將快捷欄抬高 2 像素。可能與會在快捷欄加上內容的模組產生問題"
 }

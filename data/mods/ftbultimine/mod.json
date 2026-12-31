@@ -13,7 +13,7 @@
   },
   "sourceVersions": [
     {
-      "modVersion": "ftb-ultimine-neoforge-26.1.2.7",
+      "modVersion": "ftb-ultimine-neoforge-26.1.2.8",
       "mcVersion": "26.1.2",
       "loader": "neoforge",
       "missingKeys": [
@@ -21,6 +21,12 @@
         "key.categories.ftbultimine",
         "ftbultimine.change_shape.next",
         "ftbultimine.change_shape.prev",
+        "ftbultimine.shape.ftbultimine.shapeless",
+        "ftbultimine.shape.ftbultimine.small_tunnel",
+        "ftbultimine.shape.ftbultimine.large_tunnel",
+        "ftbultimine.shape.ftbultimine.small_square",
+        "ftbultimine.shape.ftbultimine.mining_tunnel",
+        "ftbultimine.shape.ftbultimine.escape_tunnel",
         "ftbultimine.shape.shapeless",
         "ftbultimine.shape.small_tunnel",
         "ftbultimine.shape.large_tunnel",
@@ -99,7 +105,20 @@
         "ftbultimine.server_settings.experience_per_block.tooltip",
         "ftbultimine.server_settings.ultimine_cooldown",
         "ftbultimine.server_settings.ultimine_cooldown.tooltip",
-        "ftbultimine.server_settings.right_click_crystals"
+        "ftbultimine.server_settings.right_click_crystals",
+        "key.category.ftbultimine.shapes",
+        "key.ftbultimine.shapes.select_shape.ftbultimine.shapeless",
+        "key.ftbultimine.shapes.select_shape.ftbultimine.small_tunnel",
+        "key.ftbultimine.shapes.select_shape.ftbultimine.large_tunnel",
+        "key.ftbultimine.shapes.select_shape.ftbultimine.small_square",
+        "key.ftbultimine.shapes.select_shape.ftbultimine.mining_tunnel",
+        "key.ftbultimine.shapes.select_shape.ftbultimine.escape_tunnel",
+        "ftbultimine.client_settings.general.double_tap_window_ms",
+        "ftbultimine.client_settings.general.double_tap_window_ms.tooltip",
+        "ftbultimine.server_settings.features.right_click_planting",
+        "ftbultimine.server_settings.features.right_click_planting.tooltip",
+        "ftbultimine.server_settings.costs_limits.limit_to_world_border",
+        "ftbultimine.server_settings.costs_limits.limit_to_world_border.tooltip"
       ]
     },
     {
@@ -185,7 +204,20 @@
         "key.ftbultimine.default.ftbultimine",
         "key.ftbultimine.default.change_shape.next",
         "key.ftbultimine.default.change_shape.prev",
-        "ftbultimine.server_settings.right_click_crystals"
+        "ftbultimine.server_settings.right_click_crystals",
+        "key.category.ftbultimine.shapes",
+        "key.ftbultimine.shapes.select_shape.ftbultimine.shapeless",
+        "key.ftbultimine.shapes.select_shape.ftbultimine.small_tunnel",
+        "key.ftbultimine.shapes.select_shape.ftbultimine.large_tunnel",
+        "key.ftbultimine.shapes.select_shape.ftbultimine.small_square",
+        "key.ftbultimine.shapes.select_shape.ftbultimine.mining_tunnel",
+        "key.ftbultimine.shapes.select_shape.ftbultimine.escape_tunnel",
+        "ftbultimine.client_settings.general.double_tap_window_ms",
+        "ftbultimine.client_settings.general.double_tap_window_ms.tooltip",
+        "ftbultimine.server_settings.features.right_click_planting",
+        "ftbultimine.server_settings.features.right_click_planting.tooltip",
+        "ftbultimine.server_settings.costs_limits.limit_to_world_border",
+        "ftbultimine.server_settings.costs_limits.limit_to_world_border.tooltip"
       ]
     },
     {
@@ -267,7 +299,20 @@
         "key.ftbultimine.default.ftbultimine",
         "key.ftbultimine.default.change_shape.next",
         "key.ftbultimine.default.change_shape.prev",
-        "ftbultimine.server_settings.max_blocks.tooltip"
+        "ftbultimine.server_settings.max_blocks.tooltip",
+        "key.category.ftbultimine.shapes",
+        "key.ftbultimine.shapes.select_shape.ftbultimine.shapeless",
+        "key.ftbultimine.shapes.select_shape.ftbultimine.small_tunnel",
+        "key.ftbultimine.shapes.select_shape.ftbultimine.large_tunnel",
+        "key.ftbultimine.shapes.select_shape.ftbultimine.small_square",
+        "key.ftbultimine.shapes.select_shape.ftbultimine.mining_tunnel",
+        "key.ftbultimine.shapes.select_shape.ftbultimine.escape_tunnel",
+        "ftbultimine.client_settings.general.double_tap_window_ms",
+        "ftbultimine.client_settings.general.double_tap_window_ms.tooltip",
+        "ftbultimine.server_settings.features.right_click_planting",
+        "ftbultimine.server_settings.features.right_click_planting.tooltip",
+        "ftbultimine.server_settings.costs_limits.limit_to_world_border",
+        "ftbultimine.server_settings.costs_limits.limit_to_world_border.tooltip"
       ]
     }
   ],
@@ -298,5 +343,5 @@
     },
     "contributors": []
   },
-  "updatedAt": "2026-12-15"
+  "updatedAt": "2026-12-28"
 }

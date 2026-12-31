@@ -45,7 +45,7 @@
       ]
     },
     {
-      "modVersion": "1.13.0",
+      "modVersion": "1.13.1",
       "mcVersion": "26.3",
       "loader": "fabric",
       "missingKeys": []
@@ -80,13 +80,13 @@
       ]
     },
     {
-      "modVersion": "1.13.0",
+      "modVersion": "1.13.1",
       "mcVersion": "26.2",
       "loader": "fabric",
       "missingKeys": []
     },
     {
-      "modVersion": "1.13.0",
+      "modVersion": "1.13.1",
       "mcVersion": "26.1.2",
       "loader": "fabric",
       "missingKeys": []
@@ -118,13 +118,13 @@
       ]
     },
     {
-      "modVersion": "1.13.0",
+      "modVersion": "1.13.1",
       "mcVersion": "1.21.11",
       "loader": "fabric",
       "missingKeys": []
     },
     {
-      "modVersion": "1.13.0",
+      "modVersion": "1.13.1",
       "mcVersion": "1.21.10",
       "loader": "fabric",
       "missingKeys": []
@@ -353,5 +353,5 @@
     "contributors": [],
     "builtinPercent": 59
   },
-  "updatedAt": "2026-12-21"
+  "updatedAt": "2026-12-28"
 }

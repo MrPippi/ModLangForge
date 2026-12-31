@@ -499,5 +499,11 @@
   "info_book.integratedtunnels.tutorials.place_logwood.text1": "試著用 &l世界方塊輸出器&r 打造一套只放置木製原木的系統。可使用 &l標籤值&r 運算子，取得 &ologs&r 標籤中所有物品的清單。",
   "info_book.integratedtunnels.tutorials.click_sword": "用劍點擊",
   "info_book.integratedtunnels.tutorials.click_sword.text1": "這些點擊的工作可能相當無聊，何不交給 &l玩家模擬器&r？先合成一個，再放入內含 &o鑽石劍&r 的 &l變數卡&r，讓它使用物品網路中的 &o鑽石劍&r 自動攻擊。",
-  "info_book.integratedtunnels.concepts.text9": "請注意，若已安裝 &lIntegrated Crafting&r 之類的自動合成模組，你就能在輸出器中使用 &o合成&r 設定。啟用後，若要輸出的材料不存在，會先自動合成。"
+  "info_book.integratedtunnels.concepts.text9": "請注意，若已安裝 &lIntegrated Crafting&r 之類的自動合成模組，你就能在輸出器中使用 &o合成&r 設定。啟用後，若要輸出的材料不存在，會先自動合成。",
+  "aspect.integratedtunnels.error.block_break_denied": "可能因區塊認領而無法破壞方塊。請在認領設定中允許假玩家，詳見「%s」中的「區塊認領」。",
+  "info_book.integratedtunnels.world.claims": "區塊認領",
+  "info_book.integratedtunnels.world.claims.text1": "區塊認領與保護類模組可能會阻止部件與世界互動。&l世界方塊輸入器&r 與 &l玩家模擬器&r 會以這個假玩家的身分行動：",
+  "info_book.integratedtunnels.world.claims.text2": "[IntegratedTunnels]\n41c82c87-7afb-4024\n-bb57-13d2c99cae77",
+  "info_book.integratedtunnels.world.claims.text3": "如果認領模組不允許破壞方塊，&l世界方塊輸入器&r 會顯示錯誤，並在重新允許破壞後自動繼續運作。",
+  "info_book.integratedtunnels.world.claims.text4": "若要解決這個問題，請自行認領目標方塊所在的區塊，並在認領設定中允許假玩家。如果你的認領模組只能允許特定的假玩家，請加入上方的 UUID。有些認領模組也會禁止破壞認領範圍邊緣、緊鄰他人區塊的方塊。如果仍然無法解決，請詢問伺服器管理員，因為伺服器可以全面禁止假玩家。"
 }

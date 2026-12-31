@@ -97,7 +97,17 @@
         "item.amendments.dye_bottle.cyan",
         "fluid.amendments.dye",
         "entity.amendments.medium_fireball",
-        "entity.amendments.medium_dragon_fireball"
+        "entity.amendments.medium_dragon_fireball",
+        "amendments.configuration.hotbar",
+        "amendments.configuration.slot_animation",
+        "amendments.configuration.slot_animation.speed",
+        "amendments.configuration.slot_animation.speed.description",
+        "amendments.configuration.slot_animation.wrap",
+        "amendments.configuration.slot_animation.wrap.description",
+        "amendments.configuration.slot_animation.layer",
+        "amendments.configuration.slot_animation.layer.description",
+        "amendments.configuration.hotbar.raise_bar",
+        "amendments.configuration.hotbar.raise_bar.description"
       ]
     },
     {
@@ -180,7 +190,17 @@
         "item.amendments.dye_bottle.cyan",
         "fluid.amendments.dye",
         "entity.amendments.medium_fireball",
-        "entity.amendments.medium_dragon_fireball"
+        "entity.amendments.medium_dragon_fireball",
+        "amendments.configuration.hotbar",
+        "amendments.configuration.slot_animation",
+        "amendments.configuration.slot_animation.speed",
+        "amendments.configuration.slot_animation.speed.description",
+        "amendments.configuration.slot_animation.wrap",
+        "amendments.configuration.slot_animation.wrap.description",
+        "amendments.configuration.slot_animation.layer",
+        "amendments.configuration.slot_animation.layer.description",
+        "amendments.configuration.hotbar.raise_bar",
+        "amendments.configuration.hotbar.raise_bar.description"
       ]
     },
     {
@@ -300,7 +320,17 @@
         "item.amendments.dye_bottle.cyan",
         "fluid.amendments.dye",
         "entity.amendments.medium_fireball",
-        "entity.amendments.medium_dragon_fireball"
+        "entity.amendments.medium_dragon_fireball",
+        "amendments.configuration.hotbar",
+        "amendments.configuration.slot_animation",
+        "amendments.configuration.slot_animation.speed",
+        "amendments.configuration.slot_animation.speed.description",
+        "amendments.configuration.slot_animation.wrap",
+        "amendments.configuration.slot_animation.wrap.description",
+        "amendments.configuration.slot_animation.layer",
+        "amendments.configuration.slot_animation.layer.description",
+        "amendments.configuration.hotbar.raise_bar",
+        "amendments.configuration.hotbar.raise_bar.description"
       ]
     },
     {
@@ -414,11 +444,21 @@
         "item.amendments.dye_bottle.cyan",
         "fluid.amendments.dye",
         "entity.amendments.medium_fireball",
-        "entity.amendments.medium_dragon_fireball"
+        "entity.amendments.medium_dragon_fireball",
+        "amendments.configuration.hotbar",
+        "amendments.configuration.slot_animation",
+        "amendments.configuration.slot_animation.speed",
+        "amendments.configuration.slot_animation.speed.description",
+        "amendments.configuration.slot_animation.wrap",
+        "amendments.configuration.slot_animation.wrap.description",
+        "amendments.configuration.slot_animation.layer",
+        "amendments.configuration.slot_animation.layer.description",
+        "amendments.configuration.hotbar.raise_bar",
+        "amendments.configuration.hotbar.raise_bar.description"
       ]
     },
     {
-      "modVersion": "1.21-2.3.6",
+      "modVersion": "1.21-2.3.8",
       "mcVersion": "1.21.1",
       "loaders": [
         "neoforge",
@@ -434,12 +474,18 @@
         "amendments.configuration.misc.handle_holder_item_size.description",
         "amendments.configuration.misc.hotbar_slot_animation_speed",
         "amendments.configuration.misc.hotbar_slot_animation_speed.description",
+        "amendments.configuration.container_pickup.pickup_sound.description",
+        "amendments.configuration.hotbar_slot_animation",
+        "amendments.configuration.hotbar_slot_animation.speed",
+        "amendments.configuration.hotbar_slot_animation.speed.description",
+        "amendments.configuration.hotbar_slot_animation.wrap",
+        "amendments.configuration.hotbar_slot_animation.wrap.description",
+        "amendments.configuration.hotbar_slot_animation.layer",
+        "amendments.configuration.hotbar_slot_animation.layer.description",
         "amendments.configuration.hotbar_slot_animation.opaque_behavior",
         "amendments.configuration.hotbar_slot_animation.opaque_behavior.description",
         "amendments.configuration.projectiles.slimeball_3d",
         "amendments.configuration.projectiles.slimeball_3d.description",
-        "amendments.configuration.disc_spin_pivot",
-        "amendments.configuration.jukebox.disc_spin_pivot",
         "block.amendments.carpet_stairs",
         "block.amendments.carpet_slab",
         "block.amendments.liquid_cauldron",
@@ -763,7 +809,17 @@
         "amendments.configuration.smart_pickup_persistence.timer",
         "amendments.configuration.smart_pickup_persistence.timer.description",
         "entity.amendments.medium_fireball",
-        "entity.amendments.medium_dragon_fireball"
+        "entity.amendments.medium_dragon_fireball",
+        "amendments.configuration.hotbar",
+        "amendments.configuration.slot_animation",
+        "amendments.configuration.slot_animation.speed",
+        "amendments.configuration.slot_animation.speed.description",
+        "amendments.configuration.slot_animation.wrap",
+        "amendments.configuration.slot_animation.wrap.description",
+        "amendments.configuration.slot_animation.layer",
+        "amendments.configuration.slot_animation.layer.description",
+        "amendments.configuration.hotbar.raise_bar",
+        "amendments.configuration.hotbar.raise_bar.description"
       ]
     },
     {
@@ -1084,7 +1140,17 @@
         "item.amendments.dye_bottle.magenta",
         "item.amendments.dye_bottle.pink",
         "item.amendments.dye_bottle.cyan",
-        "fluid.amendments.dye"
+        "fluid.amendments.dye",
+        "amendments.configuration.hotbar",
+        "amendments.configuration.slot_animation",
+        "amendments.configuration.slot_animation.speed",
+        "amendments.configuration.slot_animation.speed.description",
+        "amendments.configuration.slot_animation.wrap",
+        "amendments.configuration.slot_animation.wrap.description",
+        "amendments.configuration.slot_animation.layer",
+        "amendments.configuration.slot_animation.layer.description",
+        "amendments.configuration.hotbar.raise_bar",
+        "amendments.configuration.hotbar.raise_bar.description"
       ]
     }
   ],
@@ -1110,5 +1176,5 @@
     "contributors": [],
     "builtinPercent": 27
   },
-  "updatedAt": "2026-12-15"
+  "updatedAt": "2026-12-28"
 }

@@ -16,12 +16,19 @@
   },
   "sourceVersions": [
     {
-      "modVersion": "26.302.2",
+      "modVersion": "26.303.0",
       "mcVersion": "26.3",
       "loader": "fabric",
       "missingKeys": [
+        "item.betternether.cincinnasite_excavator",
+        "item.betternether.cincinnasite_excavator_diamond",
+        "item.betternether.cincinnasite_hammer",
+        "item.betternether.cincinnasite_hammer_diamond",
         "item.betternether.nether_reed_boat",
         "item.betternether.nether_reed_chest_boat",
+        "item.betternether.nether_ruby_excavator",
+        "item.betternether.nether_ruby_hammer",
+        "pack.betternether.vanilla-hammers_extensions.description",
         "tag.betternether.anchor_tree_logs",
         "tag.betternether.flaming_ruby_enchantable",
         "tag.betternether.mushroom_fir_logs",
@@ -32,6 +39,7 @@
         "tag.betternether.stalagnate_logs",
         "tag.betternether.wart_logs",
         "tag.betternether.willow_logs",
+        "vanilla-hammers_extension.title",
         "gamerule.growLargeAnchorTrees",
         "gamerule.growLargeAnchorTrees.description",
         "gamerule.growLargeWillows",
@@ -110,7 +118,7 @@
       ]
     },
     {
-      "modVersion": "26.201.6",
+      "modVersion": "26.201.7",
       "mcVersion": "26.2",
       "loader": "fabric",
       "missingKeys": [
@@ -143,7 +151,6 @@
         "subtitles.betternether.music_disc.gloom_woods",
         "subtitles.betternether.music_disc.gloomsculk",
         "pack.betternether.glimmerwild_extensions.description",
-        "title.link.betternether.asset_license",
         "block.betternether.crafting_table_crimson",
         "block.betternether.crafting_table_warped",
         "itemGroup.betternether.nether_blocks",
@@ -151,7 +158,7 @@
       ]
     },
     {
-      "modVersion": "26.101.6",
+      "modVersion": "26.101.7",
       "mcVersion": "26.1.2",
       "loader": "fabric",
       "missingKeys": [
@@ -184,7 +191,6 @@
         "subtitles.betternether.music_disc.gloom_woods",
         "subtitles.betternether.music_disc.gloomsculk",
         "pack.betternether.glimmerwild_extensions.description",
-        "title.link.betternether.asset_license",
         "block.betternether.crafting_table_crimson",
         "block.betternether.crafting_table_warped",
         "itemGroup.betternether.nether_blocks",
@@ -192,7 +198,7 @@
       ]
     },
     {
-      "modVersion": "26.101.6",
+      "modVersion": "26.101.7",
       "mcVersion": "26.1.1",
       "loader": "fabric",
       "missingKeys": [
@@ -225,7 +231,6 @@
         "subtitles.betternether.music_disc.gloom_woods",
         "subtitles.betternether.music_disc.gloomsculk",
         "pack.betternether.glimmerwild_extensions.description",
-        "title.link.betternether.asset_license",
         "block.betternether.crafting_table_crimson",
         "block.betternether.crafting_table_warped",
         "itemGroup.betternether.nether_blocks",
@@ -233,7 +238,7 @@
       ]
     },
     {
-      "modVersion": "26.101.6",
+      "modVersion": "26.101.7",
       "mcVersion": "26.1",
       "loader": "fabric",
       "missingKeys": [
@@ -266,7 +271,6 @@
         "subtitles.betternether.music_disc.gloom_woods",
         "subtitles.betternether.music_disc.gloomsculk",
         "pack.betternether.glimmerwild_extensions.description",
-        "title.link.betternether.asset_license",
         "block.betternether.crafting_table_crimson",
         "block.betternether.crafting_table_warped",
         "itemGroup.betternether.nether_blocks",
@@ -274,7 +278,7 @@
       ]
     },
     {
-      "modVersion": "21.800.5",
+      "modVersion": "21.800.6",
       "mcVersion": "1.21.8",
       "loader": "fabric",
       "missingKeys": [
@@ -415,7 +419,6 @@
         "pack.betternether.glimmerwild_extensions.description",
         "entity.betternether.gloomwood_boat",
         "entity.betternether.gloomwood_chest_boat",
-        "title.link.betternether.asset_license",
         "block.betternether.crafting_table_crimson",
         "block.betternether.crafting_table_warped",
         "itemGroup.betternether.nether_blocks",
@@ -1152,5 +1155,5 @@
     },
     "contributors": []
   },
-  "updatedAt": "2026-12-15"
+  "updatedAt": "2026-12-28"
 }
